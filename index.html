@@ -2376,9 +2376,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261128180924';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261128180924"></script>
-<script src="backend-firebase.js?v=20261128180924"></script>
+<script>window.GM_BUILD='20261128181246';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261128181246"></script>
+<script src="backend-firebase.js?v=20261128181246"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -4861,8 +4861,8 @@ function parsePer(q0){ let ambL=null; let q=nrm(q0||''), de=null, ate=null, txt=
   else if((m=q.match(/\b(?:ate|antes de)\s+((?:19|20)\d{2})\b/))){ const a=+m[1]-(/antes/.test(m[0])?1:0); ate=a+'-12-31'; txt=`até ${a}`; tira(m[0]); }
   else if((m=q.match(/\b(?:anos|decada de)\s*(\d{2,4})\b/))){ let d=+m[1]; if(d<100) d+=d<=30?2000:1900; d=Math.floor(d/10)*10; de=d+'-01-01'; ate=(d+9)+'-12-31'; txt=`nos anos ${String(d).slice(2)}`; tira(m[0]); }
   else if((m=q.match(/\b(?:ultimos|nos ultimos)\s+(\d{1,2})\s+anos\b/))){ const a=Y-(+m[1])+1; de=a+'-01-01'; txt=`nos últimos ${m[1]} anos`; tira(m[0]); }
-  else if((m=q.match(/\b(?:neste|deste|no|do)\s+seculo(?:\s+21|\s+xxi)?\b|\bseculo\s+(?:21|xxi)\b/))){ de='2001-01-01'; txt='neste século'; tira(m[0]); }
   else if((m=q.match(/\bseculo\s+(?:20|xx|passado)\b/))){ ate='2000-12-31'; txt='no século 20'; tira(m[0]); }
+  else if((m=q.match(/\b(?:neste|deste|no|do)\s+seculo(?:\s+21|\s+xxi)?\b|\bseculo\s+(?:21|xxi)\b/))){ de='2001-01-01'; txt='neste século'; tira(m[0]); }
   else if((m=q.match(/\bpontos corridos\b/))){ de='2003-01-01'; txt='na era dos pontos corridos'; }
   else if((m=q.match(/\b(?:em|no ano de|na temporada|temporada)\s+((?:19|20)\d{2})\b/))){ de=m[1]+'-01-01'; ate=m[1]+'-12-31'; txt=`em ${m[1]}`; tira(m[0]); }
   const CP=[[/\bbrasileir(ao|oes|o|os)\b|serie a\b/,'Campeonato Brasileiro','no Brasileirão'],[/\blibertadores\b|\bliberta\b/,'Libertadores','na Libertadores'],[/\bcopa do brasil\b/,'Copa do Brasil','na Copa do Brasil'],[/(?<!america |atletico |galo )\bmineiro(s)?\b|\bestadual\b/,'Campeonato Mineiro','no Mineiro'],[/\bsul[ -]?americana\b|\bsula\b/,'Sul-Americana','na Sul-Americana']];
@@ -7829,7 +7829,16 @@ function rdPeriodoTxt(n){ const ano=+hojeStr().slice(0,4); let m;
   if(/(ultimos|nos ultimos) (\d+) anos/.test(n)){ const k=+n.match(/ultimos (\d+) anos/)[1]; return [ano-k+1,ano,`nos últimos ${k} anos`]; }
   return null; }
 const rdPeriodoLimpa=n=>n.replace(/\b((neste|nesse|deste|desse|no|do) )?seculo( (21|xxi|20|xx|passado))?\b|\b(anos|decada de) ?(19|20)?\d0\b|era dos pontos corridos|pontos corridos|(nos )?ultimos \d+ anos/g,' ');
-function respostaDireta(q){
+// período em qualquer resposta direta: "placar mais comum nos anos 90", "gols em finais neste século"
+const RD_NATIVO=new Set(['anos','idade','elenco','elenco-rank','aniv','9x2','mrv100','estadio']);
+function respostaDireta(q){ const r0=respostaDireta0(q); if(r0&&RD_NATIVO.has(r0.k)) return r0;
+  let PQ=null; try{ PQ=parsePer(q); }catch(e){} if(!PQ||!PQ.per) return r0;
+  const lim=rdPeriodoLimpa(nrm(PQ.limpo||'')).replace(/\b(na|no|nas|nos|da|do|em|de|desde|durante|ate|a)\s*$/,'').replace(/\s+/g,' ').trim(); if(!lim) return r0;
+  const bak=J, rv=_REVEL; let r=null; try{ J=J.filter(j=>comPer(PQ.per,()=>inPer(j))); _RDSET=new Set(J.map(j=>j.id)); _REVEL=null; r=respostaDireta0(lim); }catch(e){ r=null; } finally{ J=bak; _REVEL=rv; _RDSET=null; }
+  if(!r||RD_NATIVO.has(r.k)) return r0||r; const txt=PQ.per.txt||'';
+  r.html=r.html.replace(/<h2>([\s\S]*?)<\/h2>/,(m,t)=>`<h2>${t}${txt?' '+esc(txt):''}</h2>`); r.k+='+per'; return r; }
+let _RDSET=null; const advJ=a=>_RDSET?a.jogos.filter(j=>_RDSET.has(j.id)):a.jogos;
+function respostaDireta0(q){
   const n=nrm(q).replace(/[?!.]+$/,'').trim(); let m;
   const R=J.filter(j=>j.resultado);
   const h=(tit,lede,body)=>`<h2>${esc(tit)}</h2>${lede?`<p class="lede">${lede}</p>`:''}${body||''}`;
@@ -7897,23 +7906,23 @@ function respostaDireta(q){
           return {k:'anos', html:h(`${res.nome} ${y1} x ${y2}`,res.lede||'',`<table><thead><tr><th></th><th class="n">${y1}</th><th class="n">${y2}</th></tr></thead><tbody>${linhas.map(([l,va,vb])=>`<tr><td>${l}</td><td class="n">${va}</td><td class="n">${vb}</td></tr>`).join('')}</tbody></table><p class="count"><a href="#temporada-${y1}">Temporada ${y1}</a> · <a href="#temporada-${y2}">Temporada ${y2}</a>${res.link?' · '+res.link:''}</p>`)}; } } } }
   // X contra o Y (jogador ou técnico contra adversário)
   if((m=n.match(/^(.+?)\s+(?:contra|x|vs|diante d)\s*(?:o |a |os |as )?(.+)$/))){
-    const adv=rdAdv(m[2]); if(adv){ let P=rdJogador(m[1]), T=rdTecnico(m[1]); if(P&&T){ const nP=adv.jogos.filter(j=>rdIn(j,P.nome)).length, nT=adv.jogos.filter(j=>j.tecnico_galo===T.nome).length; if(nT>nP) P=null; else T=null; } else if(P) T=null;
-      if(P){ const L=adv.jogos.filter(j=>rdIn(j,P.nome)).sort((a,b)=>a.data<b.data?-1:1); const r=rec(L.filter(j=>j.resultado)); const g=L.reduce((t,j)=>t+j.gols.filter(x=>x.jogador===P.nome&&x.lado!=='adv'&&isGoal(x)).length,0);
+    const adv=rdAdv(m[2]); if(adv){ let P=rdJogador(m[1]), T=rdTecnico(m[1]); if(P&&T){ const nP=advJ(adv).filter(j=>rdIn(j,P.nome)).length, nT=advJ(adv).filter(j=>j.tecnico_galo===T.nome).length; if(nT>nP) P=null; else T=null; } else if(P) T=null;
+      if(P){ const L=advJ(adv).filter(j=>rdIn(j,P.nome)).sort((a,b)=>a.data<b.data?-1:1); const r=rec(L.filter(j=>j.resultado)); const g=L.reduce((t,j)=>t+j.gols.filter(x=>x.jogador===P.nome&&x.lado!=='adv'&&isGoal(x)).length,0);
         return {k:'jog-adv', html:h(`${nomeV(P.nome)} contra o ${adv.nome}`, L.length?`${rdRes(r)}. ${nomeV(P.nome)} marcou ${g} ${g===1?'gol':'gols'}.`:`Não há jogos de ${esc(nomeV(P.nome))} contra o ${esc(adv.nome)} na base.`, L.length?rdTabJogos(L.slice().reverse(),j=>{ const k=j.gols.filter(x=>x.jogador===P.nome&&x.lado!=='adv'&&isGoal(x)).length; return k?'⚽'.repeat(k):''; })+`<p class="count"><a href="#jogador-${slug(P.nome)}">${esc(nomeV(P.nome))}</a> · <a href="#${adv._href}">${esc(adv.nome)}</a></p>`:'')}; }
-      if(T){ const L=adv.jogos.filter(j=>j.tecnico_galo===T.nome).sort((a,b)=>a.data<b.data?-1:1); const r=rec(L.filter(j=>j.resultado));
+      if(T){ const L=advJ(adv).filter(j=>j.tecnico_galo===T.nome).sort((a,b)=>a.data<b.data?-1:1); const r=rec(L.filter(j=>j.resultado));
         return {k:'tec-adv', html:h(`${T.nome} contra o ${adv.nome}`, L.length?`Como técnico do Galo: ${rdRes(r)}.`:`${esc(T.nome)} não enfrentou o ${esc(adv.nome)} como técnico do Galo.`, L.length?rdTabJogos(L.slice().reverse())+`<p class="count"><a href="${tecHref(T.nome)}">${esc(T.nome)}</a> · <a href="#${adv._href}">${esc(adv.nome)}</a></p>`:'')}; } } }
   if(/contra quem|quem (o galo )?mais (venceu|ganhou|derrotou|perdeu)|maiores? fregues|mais vezes? (o galo )?(venceu|perdeu)/.test(n)&&/venc|ganh|derrot|fregues|perd/.test(n)){ const perdeu=(/perd|carrasc|algoz/.test(n)||/(venceu|ganhou|derrotou|bateu) (d)?o galo/.test(n))&&!/fregues/.test(n); const L=advRows().slice().sort((a,b)=>perdeu?b.D-a.D:b.V-a.V);
     return {k:perdeu?'adv-d':'adv-v', html:h(perdeu?'Adversários que mais venceram o Galo':'Adversários que o Galo mais venceu','',`<table><thead><tr><th></th><th>Adversário</th><th class="n">${perdeu?'Derrotas':'Vitórias'}</th><th class="n">Jogos</th><th class="n hide-s">V</th><th class="n hide-s">E</th><th class="n hide-s">D</th><th class="n">Aprov.</th></tr></thead><tbody>${L.slice(0,25).map((a,i)=>`<tr class="click" onclick="location.hash='${a._href}'"><td class="n">${i+1}</td><td>${esc(a.nome)}</td><td class="n"><b>${perdeu?a.D:a.V}</b></td><td class="n">${a.J}</td><td class="n hide-s">${a.V}</td><td class="n hide-s">${a.E}</td><td class="n hide-s">${a.D}</td><td class="n">${a.ap}%</td></tr>`).join('')}</tbody></table>`)}; }
-  if((m=n.match(/^(?:jogos|retrospecto|confrontos?|historico|partidas|resultados)(?: do galo)? (?:contra|com|x|diante d)\s*(?:o |a |os |as )?(.+)$/))){ const adv=rdAdv(m[1].replace(/\b(no|na|em|desde|de|ate)\b.*$/,'').trim()); if(adv&&!/\b(no|na|em|desde|ate|19\d\d|20\d\d)\b/.test(m[1])){ const L=adv.jogos.slice().sort((a,b)=>a.data<b.data?1:-1);
+  if((m=n.match(/^(?:jogos|retrospecto|confrontos?|historico|partidas|resultados)(?: do galo)? (?:contra|com|x|diante d)\s*(?:o |a |os |as )?(.+)$/))){ const adv=rdAdv(m[1].replace(/\b(no|na|em|desde|de|ate)\b.*$/,'').trim()); if(adv&&!/\b(no|na|em|desde|ate|19\d\d|20\d\d)\b/.test(m[1])){ const L=advJ(adv).slice().sort((a,b)=>a.data<b.data?1:-1);
     return {k:'confronto', html:h(`Galo contra o ${adv.nome}`,`${N(adv.J)} jogos · ${adv.V} vitórias, ${adv.E} empates e ${adv.D} derrotas · ${adv.ap}% de aproveitamento.`,`<p><a class="more" href="#${adv._href}">Confronto completo →</a></p><h3>Últimos jogos</h3>${rdTabJogos(L.slice(0,10))}`)}; } }
   // última vez que o Galo venceu/perdeu/empatou (com) o X
   if((m=n.match(/^(?:qual (?:foi )?a |quando foi a )?ultima vez (?:que )?(?:o galo |o atletico )?(venceu|ganhou|bateu|perdeu|empatou|jogou|enfrentou)(?: para| com| contra| do| de)?\s*(?:o |a |os |as )?(.+)$/))){
-    const adv=rdAdv(m[2]); if(adv){ const t=/venc|ganh|bat/.test(m[1])?'V':/perd/.test(m[1])?'D':/empat/.test(m[1])?'E':null; const L=adv.jogos.filter(j=>j.resultado&&(!t||j.resultado===t)).sort((a,b)=>a.data<b.data?-1:1); const u=L[L.length-1];
+    const adv=rdAdv(m[2]); if(adv){ const t=/venc|ganh|bat/.test(m[1])?'V':/perd/.test(m[1])?'D':/empat/.test(m[1])?'E':null; const L=advJ(adv).filter(j=>j.resultado&&(!t||j.resultado===t)).sort((a,b)=>a.data<b.data?-1:1); const u=L[L.length-1];
       const verbo={V:'venceu',D:'perdeu para',E:'empatou com'}[t]||'enfrentou';
       return {k:'ultima', html:h(`Última vez que o Galo ${verbo} o ${adv.nome}`, u?`Foi em ${fmtD(u.data)}, pelo ${esc(u.competicao||'')}: ${u.galo_mandante===false?`${esc(adv.nome)} ${u.gc} x ${u.gp} Galo`:`Galo ${u.gp} x ${u.gc} ${esc(adv.nome)}`}. Faz ${N(Math.round((Date.now()-Date.parse(u.data))/86400000))} dias.`:'Nunca aconteceu na base.', u?rdTabJogos(L.slice(-5).reverse())+`<p class="count"><a class="more" href="#jogo-${u.id}">Abrir o jogo →</a> · <a href="#${adv._href}">Todo o confronto com o ${esc(adv.nome)}</a></p>`:'')}; } }
   // placar mais comum contra o X
   if((m=n.match(/placar(?:es)? mais (?:comum|comuns|frequente|frequentes|repetido)(?: (?:contra|com|diante d|x|vs)\s*(?:o |a |os |as )?(.+))?$/))){
-    const adv=m[1]?rdAdv(m[1]):null; const L=(adv?adv.jogos:R).filter(j=>j.resultado&&j.gp!=null); const c={}; L.forEach(j=>{ const k=`${j.gp} x ${j.gc}`; c[k]=(c[k]||0)+1; }); const o=Object.entries(c).sort((a,b)=>b[1]-a[1]);
+    const adv=m[1]?rdAdv(m[1]):null; const L=(adv?advJ(adv):R).filter(j=>j.resultado&&j.gp!=null); const c={}; L.forEach(j=>{ const k=`${j.gp} x ${j.gc}`; c[k]=(c[k]||0)+1; }); const o=Object.entries(c).sort((a,b)=>b[1]-a[1]);
     if(o.length) return {k:'placar', html:h(`Placares mais comuns${adv?' contra o '+adv.nome:' do Galo'}`, `O placar que mais se repetiu foi Galo ${o[0][0]}, em ${o[0][1]} de ${N(L.length)} jogos.`, `<ol class="rank">${o.slice(0,12).map(([k,v],i)=>`<li><span class="rank-n">${i+1}</span>Galo ${k}<b>${v}</b></li>`).join('')}</ol>${adv?`<p class="count"><a href="#${adv._href}">Todo o confronto com o ${esc(adv.nome)} →</a></p>`:''}`)}; }
   // jogos com menos/mais de N mil pessoas (opcional: no estádio)
   if((m=n.match(/(menos|mais|acima|abaixo) de (\d+)(?: ?mil| ?000)? (?:pessoas|torcedores|pagantes|publico|de publico)/)||n.match(/publico (?:com |de |abaixo |acima )?(menos|mais|acima|abaixo) de (\d+)/))){
@@ -7989,7 +7998,7 @@ function respostaDireta(q){
     let res={nome:'',f:()=>true}; if(ctx){ const T0=/\b(por|pelo|tecnico|treinador)\b/.test(n)?rdTecnico(ctx):null; const r=T0?{nome:T0.nome,f:j=>j.tecnico_galo===T0.nome}:rdContexto(ctx); if(r) res=r; else return null; }
     const G=R.filter(j=>(!y1||(j.temporada>=y1&&j.temporada<=y2))&&res.f(j)).sort((a,b)=>a.data<b.data?-1:1);
     const _inJ=(j,nm)=>{ const e=j.escalacao_galo||{}; return (e.titulares||[]).includes(nm)||(e.substituicoes||[]).some(x=>x.entrou===nm); };
-    const P={}; const pega=(nm,j)=>{ const na=nasc(nm); if(!na) return; const o=P[nm]; const sel=acao==='ultimo'?(!o||j.data>o.j.data):(!o||j.data<o.j.data); if(sel) P[nm]={nm,j,i:idade(j.data,na)}; };
+    const P={}; const pega=(nm,j)=>{ const na=nasc(nm); if(!na) return; const o=P[nm]; const tarde=acao==='ultimo'||(!novo&&acao!=='estreia'); const sel=tarde?(!o||j.data>o.j.data):(!o||j.data<o.j.data); if(sel) P[nm]={nm,j,i:idade(j.data,na)}; };
     G.forEach(j=>{ if(acao==='gol') (j.gols||[]).forEach(g=>{ if(isGoal(g)) pega(g.jogador,j); }); else { const e=j.escalacao_galo||{}; [...(e.titulares||[]),...(e.substituicoes||[]).map(x=>x.entrou)].filter(Boolean).forEach(nm=>pega(nm,j)); } });
     let L=Object.values(P).filter(o=>o.i.y>=13&&o.i.y<=45); if(acao==='estreia'){ const PJ={}; D.jogadores.forEach(p=>PJ[p.nome]=p); L=L.filter(o=>PJ[o.nm]&&PJ[o.nm].primeiro===o.j.data); }
     L.sort((a,b)=>novo?a.i.v-b.i.v:b.i.v-a.i.v); L=L.slice(0,30); if(!L.length) return null;
