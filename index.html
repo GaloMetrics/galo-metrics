@@ -598,7 +598,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .esc-zona{border:2px dashed var(--ink);padding:14px 16px;margin:8px 0;background:rgba(201,150,43,.06)}.esc-zona.esc-drag,tr.esc-drag{background:rgba(201,150,43,.22)!important}tr.esc-ativo{outline:3px solid #C9962B}tr.esc-ok{background:rgba(31,122,67,.10)}tr.esc-ok .esc-acoes{opacity:.4}.esc-th{width:40px}.esc-busca{width:100%;min-width:260px;padding:6px 8px;border:1px solid var(--ink);background:var(--paper);font:inherit}.esc-th img{width:32px;height:32px;object-fit:contain}.esc-acoes{white-space:nowrap}.esc-acoes .ghost{padding:5px 9px;font-size:11px;cursor:pointer}.esc-acoes label.ghost{display:inline-block;border:1px solid var(--ink);font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:1px}
 .cat-semideia{margin:26px 0 10px;border-top:3px solid var(--ink);padding-top:14px}.cat-semideia>summary{cursor:pointer;font-family:Oswald,sans-serif;font-weight:700;font-size:20px;letter-spacing:1px;text-transform:uppercase;padding:6px 0}.cat-semideia>summary:hover{color:#8C6610}.cat-g{margin:6px 0 14px}.cat-g h3 small{font-weight:400;margin-left:4px}.cat-mais{margin-top:6px}.cat-mais summary{cursor:pointer;font-family:Oswald,sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#8C6610;padding:4px 0}.cat-mais[open] summary{margin-bottom:6px}.novas-g{margin:18px 0 6px}.novas-g h3{font-family:Oswald,sans-serif;font-weight:700;font-size:16px;letter-spacing:1.5px;text-transform:uppercase;color:#8C6610;border-bottom:2px solid var(--ink);padding-bottom:4px;margin:0 0 10px}.chip-novo{background:#fff8e6;display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;padding:8px 12px;text-transform:none;letter-spacing:0}.chip-novo b{color:var(--ink);text-transform:uppercase;font-size:15px;letter-spacing:1px;line-height:1.1}.chip-novo span{color:#8C6610;font-family:'Archivo',sans-serif;font-weight:500;font-size:12px;letter-spacing:0;text-transform:none;line-height:1.2}.chip-novo:hover span{color:inherit}
 /* GALO METRICS — direção de arte de revista esportiva, versão 09 */
-.gm-cover{background:#171714 url('https://midias.diariodepernambuco.com.br/static/app/noticia_157970175445/2020/08/18/3859067/20200817232700539511u.jpg') center 38%/cover no-repeat;color:#f5edda;padding:18px 24px 14px;margin:0 0 24px;position:relative;overflow:hidden;border-bottom:9px solid #e5b52f}
+.gm-cover{background:#171714;color:#f5edda;padding:18px 24px 14px;margin:0 0 24px;position:relative;overflow:hidden;border-bottom:9px solid #e5b52f}
 .gm-cover:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.28;background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 4px,transparent 5px),radial-gradient(circle at 80% 20%,#d7b85b 0 1px,transparent 1.5px);background-size:auto,7px 7px}
 .gm-cover-top,.gm-cover-bottom{display:flex;justify-content:space-between;gap:12px;font:700 10px 'IBM Plex Mono',monospace;letter-spacing:1.5px;border-bottom:1px solid #77715f;padding-bottom:9px;position:relative;z-index:1}
 .gm-cover-grid{display:grid;grid-template-columns:1fr 210px;gap:20px;position:relative;z-index:1;padding:30px 0 24px}.gm-cover{box-shadow:inset 0 0 0 1000px rgba(15,14,12,.36)}
@@ -621,7 +621,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;appeara
 .gm-front-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-bottom:24px}
 .gm-feature,.gm-scoreboard{border:2px solid #171714;padding:14px;background:#f2ead8}
 .gm-label{border-bottom:2px solid #171714;padding-bottom:8px;margin-bottom:12px;color:#a63227}
-.gm-player-cover{display:flex;min-height:190px;align-items:end;text-decoration:none;color:#171714;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(20,19,16,.78),rgba(20,19,16,.12) 78%),url('https://www.pagina12.com.ar/resizer/v2/LUEB3F7DTNGW5LKIMLTRG7YLLQ.jpg?auth=b671b7bf676c1b8420ee9708af00fafc468cfbacaa39fd51ab92ecbac5e90b1b') center 30%/cover no-repeat;padding:15px}
+.gm-player-cover{display:flex;min-height:190px;align-items:end;text-decoration:none;color:#171714;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(20,19,16,.78),rgba(20,19,16,.12) 78%),#2a2925;padding:15px}
 .gm-player-cover:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 4px,#17171425 5px),linear-gradient(90deg,#171714aa,transparent 75%)}
 .gm-player-number{position:absolute;right:8px;top:-18px;color:#f0c43e;font:900 140px/.95 'Galo Metrics Display',Oswald,sans-serif;opacity:.9;letter-spacing:-8px}
 .gm-player-copy{position:relative;color:#fff;text-shadow:1px 2px #171714;display:flex;flex-direction:column;gap:5px}
@@ -1577,8 +1577,7 @@ nav#nav .nav-sep{display:none!important}
  padding:13px 18px!important;
  color:#f5edda!important;
  background:
- linear-gradient(90deg,rgba(12,12,11,.88),rgba(12,12,11,.72)),
- url("assets/gm-editorial-strip.jpg") center 48%/cover!important;
+ linear-gradient(90deg,rgba(12,12,11,.88),rgba(12,12,11,.72)) !important;
  border:1px solid #171714!important;
  border-bottom:5px solid #e5b52f!important;
  box-shadow:4px 4px 0 #171714!important;
@@ -2383,9 +2382,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261128204842';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261128204842"></script>
-<script src="backend-firebase.js?v=20261128204842"></script>
+<script>window.GM_BUILD='20261128205402';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261128205402"></script>
+<script src="backend-firebase.js?v=20261128205402"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -6711,12 +6710,17 @@ async function desenhaArteDupla(s){ const nomes=s.n.split('|'); const pr=(s.de||
   const semF=_semF;
   if(semF) T(`* Faltam as escalações de ${semF} jogos dessa época: os números podem ser ainda maiores.`,P,Math.min(y+20,A.BOT-30),'cas',24,INK,'left',W-2*P);
   return cv; }
+/* arte tipográfica no lugar de fotos de terceiros */
+function artePlaca(grande,peq,w=640,h=400){ const e=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const fs=Math.min(h*.62, w*1.5/Math.max(2,String(grande).length));
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="#171714"/><g stroke="#2a2925" stroke-width="2">${Array.from({length:12},(_,i)=>`<line x1="${i*60-200}" y1="0" x2="${i*60+200}" y2="${h}"/>`).join('')}</g><text x="50%" y="${h*.6}" text-anchor="middle" font-family="Oswald,Impact,sans-serif" font-weight="700" font-size="${fs}" fill="#e5b52f">${e(grande)}</text><text x="50%" y="${h*.86}" text-anchor="middle" font-family="Courier New,monospace" font-weight="700" font-size="${h*.07}" letter-spacing="6" fill="#f4f1ea">${e(peq)}</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); }
 function capa9x2(){ const md=hojeStr().slice(5); if(md<'11-25'||md>'12-04') return ''; const h=hojeStr(); let n=+h.slice(0,4)-1927; if(h.slice(5)<'11-27') n--;
   return `<a class="gm-duplas-teaser" href="#9x2" aria-label="Abrir o dossiê dos ${n} anos do 9 x 2"><img class="gm-nx-img" src="assets/9x2/trio-maldito.jpg" alt="Said, Jairo e Mário de Castro, o trio maldito"><span class="gm-duplas-copy"><small>★ NOVIDADE <i>03 · ESPECIAL</i></small><strong>${n} anos do 9x2</strong><span>27/11/1927: Galo 9 x 2 Palestra, a maior goleada do clássico. Jornais da época, gol a gol e o caso Ninão.</span><b>VER O DOSSIÊ ↗︎</b></span></a>`; }
 function capaDuplas(){ const nx=capa9x2(); if(nx) return nx; if(typeof mrv100Ativo==='function'&&mrv100Ativo()){ const L=J.filter(j=>j.estadio==='Arena MRV').sort((a,b)=>a.data<b.data?-1:1), j100=L[99];
     const sub=j100&&j100.resultado?`Jogo 100: Galo ${j100.gp} x ${j100.gc} ${esc(j100.adversario)}. O dossiê completo da casa do Galo.`:`Jogo 100: Galo x ${j100?esc(j100.adversario):''}. O dossiê completo da casa do Galo.`;
-    return `<a class="gm-duplas-teaser" href="#arena-mrv-100" aria-label="Abrir o dossiê 100 jogos na Arena MRV"><img class="gm-mrv-img" src="assets/arena-mrv-foto.jpg" alt="Escudo do Galo na fachada da Arena MRV"><span class="gm-duplas-copy"><small>★ NOVIDADE <i>02 · ESPECIAL</i></small><strong>100 jogos na Arena MRV</strong><span>${sub}</span><b>VER O DOSSIÊ ↗︎</b></span></a>`.replace(/^/,nx); }
-  return `<a class="gm-duplas-teaser" href="#duplas" aria-label="Abrir Duplas e Trios"><img src="assets/duplas-trios-foto.jpg" alt="Dois jogadores do Atlético Mineiro lado a lado"><span class="gm-duplas-copy"><small>★ NOVIDADE <i>01 · ESPECIAL</i></small><strong>Duplas e trios</strong><span>Quem mais jogou junto pelo Galo? Descubra as parcerias que marcaram época.</span><b>EXPLORAR A SEÇÃO ↗︎</b></span></a>`; }
+    return `<a class="gm-duplas-teaser" href="#arena-mrv-100" aria-label="Abrir o dossiê 100 jogos na Arena MRV"><img class="gm-mrv-img" src="${artePlaca('100','ARENA MRV')}" alt=""><span class="gm-duplas-copy"><small>★ NOVIDADE <i>02 · ESPECIAL</i></small><strong>100 jogos na Arena MRV</strong><span>${sub}</span><b>VER O DOSSIÊ ↗︎</b></span></a>`.replace(/^/,nx); }
+  return `<a class="gm-duplas-teaser" href="#duplas" aria-label="Abrir Duplas e Trios"><img src="${artePlaca('2+3','DUPLAS E TRIOS')}" alt=""><span class="gm-duplas-copy"><small>★ NOVIDADE <i>01 · ESPECIAL</i></small><strong>Duplas e trios</strong><span>Quem mais jogou junto pelo Galo? Descubra as parcerias que marcaram época.</span><b>EXPLORAR A SEÇÃO ↗︎</b></span></a>`; }
 
 const perTxt=pr=>perTxtB(pr);
 const comSufixo=(t,pr)=>{ const sx=perTxt(pr); return sx&&!nrm(t).includes(nrm(sx).replace(/^(no|na|em) /,''))?t+' '+sx:(pr&&pr.de||pr&&pr.ate?t+' '+perTxt({...pr,grupo:null,txt:null}):t); };
@@ -7464,7 +7468,7 @@ function vArena100(){
       <p class="mrv-deck">O dossiê completo da casa do Galo desde a inauguração, em ${fmtD(L[0].data)}: campanha, sequências, artilheiros, gols minuto a minuto, viradas, mata-matas, cada edição, jogadores, técnicos, árbitros, público, renda, comparativos e todos os jogos.</p>
       <div class="mrv-capa-pe"><span>Belo Horizonte, MG</span><span>${ano0}–${anoN}</span></div>
     </div>
-    <figure class="mrv-capa-foto"><img src="assets/mrv-capa.jpg" alt="Escudo do Atlético na fachada da Arena MRV, ao entardecer"></figure>
+    <figure class="mrv-capa-foto"><img src="${artePlaca('100','ARENA MRV',640,640)}" alt=""></figure>
   </div>
   <div class="mrv-faixa" aria-hidden="true"></div>
   <div class="mrv-fachada" aria-label="Números da Arena MRV">${fach.map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>
@@ -7472,7 +7476,6 @@ function vArena100(){
   <div class="mrv-indice" role="navigation" aria-label="Índice do dossiê"><div class="mrv-indice-t">Índice</div><ol>${SUM.map(([id,t],i)=>`<li><a href="javascript:void 0" onclick="document.getElementById('${id}')?.scrollIntoView({behavior:'smooth'})"><span>${t}</span><i>${String(i+1).padStart(2,'0')}</i></a></li>`).join('')}</ol></div>
   ${wrap('mrv-marcos','Marcos',`<dl class="mrv-marcos">${marcos.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`)}
   ${sec('mrv-linha')}
-  ${foto('assets/mrv-noite.jpg','Arena MRV iluminada à noite, vista do alto','Arena MRV à noite, vista do alto','mrv-foto-larga mrv-foto-noite')}
   ${sec('mrv-seq')}
   ${wrap('mrv-art','Artilheiros',`<div class="grid2"><div><h3>Artilheiros</h3>${rk(gm,25)}</div><div><h3>Mais jogos</h3>${rk(jm,25)}</div></div>
   ${hat.length?`<h3>Três gols ou mais em um jogo</h3><ol class="rank">${hat.map(([n,v,j],i)=>`<li><span class="rank-n">${i+1}</span>${lk(n)} · ${jl(j)}<b>${v}</b></li>`).join('')}</ol>`:''}`,`${N(nGols)} gols de ${N(nArt)} jogadores diferentes (sem contar gols contra).`)}
@@ -7482,7 +7485,6 @@ function vArena100(){
   <div class="grid2"><div><h3>Por competição</h3><table>${cab}<tbody>${Object.entries(comp).sort((a,b)=>b[1].length-a[1].length).map(([k,l])=>linha(esc(k),l)).join('')}</tbody></table></div>
   <div><h3>Por temporada</h3><table>${cab}<tbody>${Object.keys(temp).sort().map(k=>linha(`<a href="#temporada-${k}">${k}</a>`,temp[k])).join('')}</tbody></table></div></div>`)}
   ${sec('mrv-jog')}
-  ${foto('assets/mrv-torcida.jpg','Torcida do Galo com as luzes dos celulares acesas nas arquibancadas da Arena MRV','Torcida do Galo com as luzes dos celulares acesas na Arena MRV','mrv-foto-larga mrv-foto-torcida')}
   ${sec('mrv-tec')}${sec('mrv-arb')}
   ${wrap('mrv-adv','Adversários',`<table>${cab}<tbody>${Object.entries(adv).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])).map(([k,l])=>linha(`<a href="#adversario-${slug(l[0].adversario_id||k)}">${esc(k)}</a>`,l)).join('')}</tbody></table>`)}
   ${sec('mrv-origem')}${sec('mrv-cal')}
