@@ -2365,6 +2365,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .ag-live{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:#171714;color:#f4f1ea;padding:14px 16px;margin-bottom:10px;border-left:6px solid #d94a3a}.ag-live b{font-family:Oswald,sans-serif;letter-spacing:2px;color:#e8877c}.ag-live span{font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase}.ag-live small{color:#bdbab2}.ag-dot{width:10px;height:10px;border-radius:50%;background:#d94a3a;animation:agP 1.2s infinite}@keyframes agP{50%{opacity:.25}}
 .ag-rec{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border:2px solid var(--ink);border-left:6px solid #c9a54a;padding:12px 16px;margin-bottom:10px;background:#fff8e6}.ag-rec small{flex-basis:100%;font-family:'Courier Prime',monospace;letter-spacing:2px;color:#8C6610;font-size:11px}.ag-rec b{font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase}.ag-rec span{color:#6b6862;font-size:13px}.ag-fonte{margin-top:6px}
 
+.ag-est{width:100%;max-width:560px;border-collapse:collapse}.ag-est td,.ag-est th{padding:6px 10px;border-bottom:1px solid #d9d4c7;text-align:center}.ag-est td.n{font-family:'Courier Prime',monospace;font-weight:700;font-size:16px;width:90px}
 .ag-dono{border:2px solid var(--ink);padding:16px 18px;margin:0 0 22px;background:#fff8e6}.ag-pend .ag-c button{margin-top:6px}.ag-conf{flex-basis:100%;font-family:'Courier Prime',monospace;font-size:12px;color:#8C6610;font-weight:700}
 @media (max-width:640px){.ag-l{grid-template-columns:1fr}.ag-c{text-align:left}}</style>
 </head>
@@ -2382,9 +2383,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261128203553';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261128203553"></script>
-<script src="backend-firebase.js?v=20261128203553"></script>
+<script>window.GM_BUILD='20261128204002';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261128204002"></script>
+<script src="backend-firebase.js?v=20261128204002"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -2673,10 +2674,10 @@ function vJogo(id){
   const L = galoLeft ? {n:'Atlético',uf:'MG',g:j.gp} : {n:j.adversario,uf:j.adversario_uf,g:j.gc};
   const R = galoLeft ? {n:j.adversario,uf:j.adversario_uf,g:j.gc} : {n:'Atlético',uf:'MG',g:j.gp};
   const g=[...j.gols].sort((a,b)=>(a.minuto??999)-(b.minuto??999));
-  const goalList = g.length?`<h2>Gols</h2><ul class="goal-list">${g.map(x=>`<li><span class="mono">${x.minuto!=null?x.minuto+"'":'–'}</span><span>${isGoal(x)?`<a href="#jogador-${slug(x.jogador)}">${esc(x.jogador)}</a>`:esc(x.jogador)} ${x.tipo?`<span class="tag light">${esc(x.tipo)}</span>`:''}</span><span class="tag" style="${x.lado==='galo'?'background:var(--ink);color:var(--paper)':''}">${x.lado==='galo'?'Galo':esc(j.adversario)}</span></li>`).join('')}</ul>`:'';
+  const goalList = g.length?`<h2>Gols</h2><ul class="goal-list">${g.map(x=>`<li><span class="mono">${x.minuto!=null?x.minuto+"'":'–'}</span><span>${isGoal(x)?`<a href="#jogador-${slug(x.jogador)}">${esc(x.jogador)}</a>`:esc(x.jogador)} ${x.tipo?`<span class="tag light">${esc(x.tipo)}</span>`:''}${x.assist?` <span class="count">assist. ${esc(nomeV(x.assist))}</span>`:''}</span><span class="tag" style="${x.lado==='galo'?'background:var(--ink);color:var(--paper)':''}">${x.lado==='galo'?'Galo':esc(j.adversario)}</span></li>`).join('')}</ul>`:'';
   const ladoG = galoLeft ? 'galo' : 'adv';
   const ehContra = x => /contra/i.test(x.tipo||'');
-  const marc = lado => { const m=new Map(); g.filter(x=>x.lado===lado).forEach(x=>{ const k=x.jogador+(ehContra(x)?' (contra)':''); if(!m.has(k)) m.set(k,{x,min:[]}); m.get(k).min.push((x.minuto!=null?x.minuto+"'":'')+(/p[eê]nal/i.test(x.tipo||'')?' pên.':'')); });
+  const marc = lado => { const m=new Map(); g.filter(x=>x.lado===lado).forEach(x=>{ const k=x.jogador+(ehContra(x)?' (contra)':''); if(!m.has(k)) m.set(k,{x,min:[]}); m.get(k).min.push((x.minuto!=null?x.minuto+"'":'')+(/p[eê]nal/i.test(x.tipo||'')?' pên.':'')+(x.assist?' (assist. '+nomeV(x.assist)+')':'')); });
     return m.size?`<div class="scorers">${[...m.entries()].map(([k,v])=>`<div>${lado==='galo'&&isGoal(v.x)&&D.jogadores.some(p=>p.nome===v.x.jogador)?`<a href="#jogador-${slug(v.x.jogador)}">${esc(k)}</a>`:esc(k)} <span class="mono">${v.min.filter(Boolean).join(', ')}</span></div>`).join('')}</div>`:''; };
   const golsDe = (lado) => { const c={}; g.filter(x=>x.lado===lado&&!ehContra(x)).forEach(x=>{ c[x.jogador]=(c[x.jogador]||0)+1; }); return c; };
   const bola = n => n ? `<span class="gb" title="${n} ${n>1?'gols':'gol'}">${n>3?'⚽×'+n:'⚽'.repeat(n)}</span>` : '';
@@ -2698,7 +2699,7 @@ function vJogo(id){
       <div class="grid2"><div><h2>${esc(L.n)}</h2>${lineup(galoLeft?eg:ea, galoLeft?j.tecnico_galo:j.tecnico_adv, galoLeft)}</div>
       <div><h2>${esc(R.n)}</h2>${lineup(galoLeft?ea:eg, galoLeft?j.tecnico_adv:j.tecnico_galo, !galoLeft)}</div></div>
       ${eg&&eg.reservas&&eg.reservas.length?`<p class="count"><b>Banco do Galo:</b> ${eg.reservas.map(n=>`<a href="#jogador-${slug(n)}">${esc(nomeV(n))}</a>`).join(', ')}</p>`:''}
-      ${j.obs?`<div class="note"><b>Obs.</b> ${esc(j.obs)}</div>`:''}`;
+      ${j.obs?`<div class="note"><b>Obs.</b> ${esc(j.obs)}</div>`:''}${j.estat&&j.estat.length?`<h2>Estatísticas da partida</h2><table class="ag-est"><thead><tr><th>Galo</th><th></th><th>${esc(j.adversario)}</th></tr></thead><tbody>${j.estat.map(x=>`<tr><td class="n">${esc(x.g??'–')}</td><td>${esc(x.k)}</td><td class="n">${esc(x.a??'–')}</td></tr>`).join('')}</tbody></table><p class="count">Fonte: TheSportsDB.</p>`:''}`;
   } else {
     const mt=[j.cidade?`<div><span>Local</span>${esc(j.cidade)}</div>`:'', j.estadio?`<div><span>Estádio</span><a href="${estHref(j.estadio)}">${esc(j.estadio)}</a></div>`:'', j.publico!=null?`<div><span>Público</span>${N(j.publico)} ${esc(j.publico_tipo||'')}</div>`:''].join('');
     ficha = `${mt?`<div class="meta">${mt}</div>`:''}<div class="note">Ficha completa (escalação${j.estadio?'':', estádio'}${j.publico!=null?'':', público'}) ainda não cadastrada para este jogo.${j.cidade_fonte?' Local e público: RSSSF Brasil (Jackass Molibidenio).':''}</div>`;
@@ -3724,7 +3725,7 @@ function formJogo(j){
   const eg=escTxt(j.escalacao_galo), ea=escTxt(j.escalacao_adv), novo=!j.id;
   const advs=advRows().slice().sort((a,b)=>b.J-a.J);
   const f=(n,l,v,t='text',ex='')=>`<label>${l}<input name="${n}" type="${t}" value="${esc(v??'')}" ${ex}></label>`;
-  return `<form id="jform" class="dono jform"><h2 style="margin-top:0">${novo?'Novo jogo':'Editar este jogo'}</h2>${pre?'<p class="nota-gm"><b>Provisório, vindo da TheSportsDB.</b> Data, adversário, mando e placar já estão preenchidos. Confira, complete gols e escalação se quiser, e salve para aprovar.</p>':''}
+  return `<form id="jform" class="dono jform"><h2 style="margin-top:0">${novo?'Novo jogo':'Editar este jogo'}</h2>${pre?`<p class="nota-gm"><b>Provisório, vindo da TheSportsDB.</b> Já preenchidos: data, adversário, mando, placar${(AG_PRE.fontes||[]).length?', '+AG_PRE.fontes.join(', '):''}. ${(AG_PRE.fontes||[]).includes('gols')?'Confira os nomes dos autores dos gols e das assistências: os jogadores do Galo foram trocados pelo nome usado na base quando havia um só candidato.':'A TheSportsDB ainda não tem os gols deste jogo, então eles ficam para você completar.'}${AG_PRE.extra&&AG_PRE.extra.assist.length?' Assistências: '+AG_PRE.extra.assist.map(a=>esc(a.assist)+' para '+esc(nomeV(a.jogador))).join('; ')+'.':''} Salve para aprovar.</p>`:''}
   <div class="dgrid">${f('data','Data',j.data,'date','required')}${f('competicao','Competição',j.competicao,'text','list="dcomps" required')}${f('fase','Fase',j.fase)}
   <label>Adversário<input name="adversario_id" list="dadvs" value="${esc(j.adversario_id||'')}" placeholder="escolha da lista ou digite um novo" required></label>
   ${f('adversario','Nome do adversário (se for novo)',j.adversario)}${f('adversario_uf','UF ou país (se for novo)',j.adversario_uf)}${j.adversario_id&&!novo?`<p class="count">Nome ou estado do clube errado? <a href="#adversario-${slug(j.adversario_id)}">Edite o clube</a> e a mudança vale para todos os jogos dele.</p>`:''}
@@ -3758,6 +3759,8 @@ function ligaFormJogo(j){
     e.grupo=grupoDe(e.competicao);
     if((e.gp!=null)!==(e.gc!=null)){ msg.textContent='Preencha os dois lados do placar, ou deixe os dois em branco.'; return; }
     let id=j.id; if(!id){ id=Math.max(...J.map(x=>x.id))+1; e.novo=true; } else if(j.novo) e.novo=true;
+    if(typeof AG_PRE!=='undefined'&&AG_PRE&&String(AG_PRE.id||0)===String(j.id||0)&&AG_PRE.extra){ const X=AG_PRE.extra; if(X.estat) e.estat=X.estat;
+      X.assist.forEach(a=>{ const g=e.gols.find(g=>g.lado==='galo'&&!g.assist&&g.minuto===a.minuto&&nrm(g.jogador)===nrm(a.jogador)); if(g) g.assist=a.assist; }); e.fonte_auto='TheSportsDB'; }
     msg.textContent='Salvando…';
     try{ await GDB.doc('edicoes/'+id).set(e); EDIC[id]=e; aplicaEdicao(id,e); aplicaClubes(); reordena(); if(typeof AG_PRE!=='undefined'&&AG_PRE){ AG_PRE=null; } toast('Jogo salvo. Já vale para todo mundo.'); location.hash='jogo-'+id; route(); }
     catch(err){ msg.textContent='Não foi possível salvar agora. Tente de novo.'; }
@@ -7785,6 +7788,35 @@ async function agendaHome(forca){ const el=document.getElementById('gm-agenda');
   clearTimeout(_agTimer); const agora=Date.now(); const vivo=[...c.next,...c.last].map(tsdbJogo).some(e=>Math.abs(agora-e.ts)<150*60000);
   if(vivo) _agTimer=setTimeout(()=>{ if(document.getElementById('gm-agenda')&&!document.hidden) agendaHome(true); },60000); }
 
+/* detalhes do jogo na TheSportsDB (gols, assistências, escalações, estatísticas), quando ela tiver */
+const TSDB_EST={'Shots on Goal':'Finalizações no gol','Shots off Goal':'Finalizações para fora','Total Shots':'Finalizações','Blocked Shots':'Finalizações bloqueadas','Shots insidebox':'Finalizações dentro da área','Shots outsidebox':'Finalizações fora da área','Fouls':'Faltas','Corner Kicks':'Escanteios','Offsides':'Impedimentos','Ball Possession':'Posse de bola','Yellow Cards':'Cartões amarelos','Red Cards':'Cartões vermelhos','Goalkeeper Saves':'Defesas do goleiro','Total passes':'Passes','Passes accurate':'Passes certos','Passes %':'Precisão de passe','expected_goals':'Gols esperados (xG)'};
+function agNomeGalo(n){ n=String(n||'').trim(); if(!n) return n; const k=nrm(n); const rec=D.jogadores.filter(p=>(p.ultimo||'')>=String(new Date().getFullYear()-2));
+  let m=rec.filter(p=>nrm(p.nome)===k||nrm(nomeV(p.nome))===k); if(m.length===1) return m[0].nome;
+  const tk=k.split(/\s+/), ul=tk[tk.length-1]; m=rec.filter(p=>{ const b=nrm(nomeV(p.nome)).split(/\s+/); return b[b.length-1]===ul&&(tk.length===1||b[0]===tk[0]||b.length===1); }); if(m.length===1) return m[0].nome;
+  m=rec.filter(p=>nrm(nomeV(p.nome)).split(/\s+/).includes(ul)); return m.length===1?m[0].nome:n; }
+async function agDetalhes(e){ const id=String(e.id).replace('tsdb',''), K='gm_agdet_'+id;
+  try{ const c=JSON.parse(localStorage.getItem(K)||'null'); if(c) return c; }catch(_){}
+  const u=p=>fetch(`${TSDB.base}${TSDB.key}/${p}?id=${id}`,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const [tl,lu,st,ev]=await Promise.all([u('lookuptimeline.php'),u('lookuplineup.php'),u('lookupeventstats.php'),u('lookupevent.php')]);
+  const casa=e.galo_mandante, ehGalo=h=>(String(h).toLowerCase()==='yes')===casa, out={gols:[],assist:{},esc:null,escA:null,estat:null,arbitro:'',publico:null,fontes:[]};
+  const T=(tl&&tl.timeline)||[];
+  T.filter(x=>/goal/i.test(x.strTimeline||'')&&!/miss/i.test(x.strTimelineDetail||'')).forEach(x=>{ const og=/own/i.test(x.strTimelineDetail||''), doGalo=ehGalo(x.strHome);
+    const lado=og?(doGalo?'adv':'galo'):(doGalo?'galo':'adv'); const nome=doGalo?agNomeGalo(x.strPlayer):x.strPlayer;
+    const g={jogador:nome, minuto:x.intTime!=null&&x.intTime!==''?+x.intTime:null, tipo:og?'contra':/pen/i.test(x.strTimelineDetail||'')?'penalty':null, lado};
+    if(x.strAssist&&!og){ g.assist=doGalo?agNomeGalo(x.strAssist):x.strAssist; } out.gols.push(g); });
+  const E=(ev&&ev.events&&ev.events[0])||{};
+  if(!out.gols.length){ const pg=(s,lado,galo)=>String(s||'').split(';').map(z=>z.trim()).filter(Boolean).forEach(z=>{ const mm=z.match(/^(\d+)'?\s*:?\s*(.*)$/); const n=(mm?mm[2]:z).replace(/^\s*:/,'').trim(); out.gols.push({jogador:galo?agNomeGalo(n):n, minuto:mm?+mm[1]:null, tipo:/\(p(en)?\)/i.test(n)?'penalty':null, lado}); });
+    pg(casa?E.strHomeGoalDetails:E.strAwayGoalDetails,'galo',1); pg(casa?E.strAwayGoalDetails:E.strHomeGoalDetails,'adv',0); }
+  if(out.gols.length) out.fontes.push('gols');
+  const L=(lu&&lu.lineup)||[]; if(L.length){ const lado=g=>L.filter(x=>ehGalo(x.strHome)===g);
+    const ord=x=>/goal|^g$/i.test(x.strPosition||'')?0:1; const mk=(g,fn)=>{ const l=lado(g); const tit=l.filter(x=>String(x.strSubstitute).toLowerCase()!=='yes').sort((a,b)=>ord(a)-ord(b)).map(x=>fn(x.strPlayer)); return tit.length?{titulares:tit,substituicoes:[]}:null; };
+    out.esc=mk(true,agNomeGalo); out.escA=mk(false,n=>n);
+    T.filter(x=>/subst/i.test(x.strTimeline||'')).forEach(x=>{ const g=ehGalo(x.strHome), alvo=g?out.esc:out.escA; if(!alvo) return; const f=g?agNomeGalo:(n=>n); alvo.substituicoes.push({entrou:f(x.strPlayer), saiu:x.strAssist?f(x.strAssist):null}); });
+    if(out.esc) out.fontes.push('escalações'); }
+  const S=(st&&st.eventstats)||[]; if(S.length){ out.estat=S.map(x=>({k:TSDB_EST[x.strStat]||x.strStat, g:casa?x.intHome:x.intAway, a:casa?x.intAway:x.intHome})).filter(x=>x.g!=null||x.a!=null); if(out.estat.length) out.fontes.push('estatísticas'); else out.estat=null; }
+  if(E.strReferee){ out.arbitro=E.strReferee; } if(E.intSpectators){ out.publico=+E.intSpectators||null; }
+  try{ if(out.fontes.length) localStorage.setItem(K,JSON.stringify(out)); }catch(_){} return out; }
+
 /* ---------- Jogos provisórios para o dono conferir (TheSportsDB) ---------- */
 let AG_PRE=null;
 const agIgn=()=>{ try{ return JSON.parse(localStorage.getItem('gm_ag_ign')||'[]'); }catch(e){ return []; } };
@@ -7797,7 +7829,12 @@ function agPendentes(c){ if(!c) return []; const lim=new Date(Date.now()-60*864e
     if(m){ if(!m.estadio&&e.estadio) camp.estadio=e.estadio; out.push({k:e.id, tipo:'placar', id:m.id, e, c:{gp:e.gp, gc:e.gc, ...(camp.estadio?{estadio:camp.estadio}:{})}}); }
     else { if(e.estadio) camp.estadio=e.estadio; out.push({k:e.id, tipo:'novo', id:0, e, c:camp, advNovo:!A}); }
   }); return out.sort((a,b)=>b.e.ts-a.e.ts); }
-function agConfere(k){ const p=(window._AGP||[]).find(x=>x.k===k); if(!p) return; AG_PRE={id:p.id, c:p.c, k};
+async function agConfere(k){ const p=(window._AGP||[]).find(x=>x.k===k); if(!p) return; toast('Buscando gols e escalações na TheSportsDB…');
+  let d=null; try{ d=await agDetalhes(p.e); }catch(_){}
+  const c={...p.c}, base=p.id?byId[p.id]:null, vazio=v=>v==null||v===''||(Array.isArray(v)&&!v.length);
+  if(d){ if(d.gols.length&&(!base||vazio(base.gols))) c.gols=d.gols; const semEsc=e=>!e||!e.titulares||!e.titulares.length; if(d.esc&&(!base||semEsc(base.escalacao_galo))) c.escalacao_galo=d.esc; if(d.escA&&(!base||semEsc(base.escalacao_adv))) c.escalacao_adv=d.escA;
+    if(d.arbitro&&(!base||!base.arbitro)) c.arbitro=d.arbitro; if(d.publico&&(!base||!base.publico)) c.publico=d.publico; }
+  AG_PRE={id:p.id, c, k, extra:{estat:d&&d.estat||null, assist:(c.gols||[]).filter(g=>g.assist).map(g=>({jogador:g.jogador,minuto:g.minuto,assist:g.assist}))}, fontes:d?d.fontes:[]};
   if(p.id){ if(location.hash==='#jogo-'+p.id){ route.keep=true; route(); } else location.hash='jogo-'+p.id; } else { if(location.hash==='#novo-jogo') route(); else location.hash='novo-jogo'; }
   setTimeout(()=>{ const f=document.getElementById('jform'); if(f) f.scrollIntoView({behavior:'smooth',block:'start'}); },400); }
 function agIgnora(k){ try{ const l=agIgn(); l.push(k); localStorage.setItem('gm_ag_ign',JSON.stringify(l.slice(-80))); }catch(e){} blocoAgendaDonoLiga(); }
