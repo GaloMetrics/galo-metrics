@@ -2376,9 +2376,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261128180333';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261128180333"></script>
-<script src="backend-firebase.js?v=20261128180333"></script>
+<script>window.GM_BUILD='20261128180846';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261128180846"></script>
+<script src="backend-firebase.js?v=20261128180846"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -7821,6 +7821,14 @@ function elencoDe(L){ const inJ=(j,n)=>{ const e=j.escalacao_galo||{}; return (e
   return Object.values(P).filter(o=>PJ[o.nome]&&!/^n[aã]o identificado/i.test(o.nome)).map(o=>{ const b=B[o.nome]||null, nasc=b&&/^\d{4}-\d\d-\d\d$/.test(b.nascimento||'')?b.nascimento:null; let idade=null;
     if(nasc){ const d=o.pri.data; idade=+d.slice(0,4)-+nasc.slice(0,4)-(d.slice(5)<nasc.slice(5)?1:0); }
     const g=b?nascDe(o.nome):null; return {...o, p:PJ[o.nome], ficha:!!b, base:ehBaseGalo(o.nome), idade, estreia:(PJ[o.nome].primeiro||'')===o.pri.data, estr:!!(g&&g.iso3&&g.iso3!=='BRA')}; }).sort((a,b)=>b.j-a.j); }
+function rdPeriodoTxt(n){ const ano=+hojeStr().slice(0,4); let m;
+  if(/\b(neste|nesse|deste|desse|no|do) seculo\b|seculo (21|xxi)\b/.test(n)) return [2001,ano,'no século 21'];
+  if(/seculo (20|xx|passado)\b/.test(n)) return [1901,2000,'no século 20'];
+  if((m=n.match(/\b(?:anos|decada de) ?(19|20)?(\d0)\b/))){ const d=+((m[1]||(+m[2]>=30?'19':'20'))+m[2]); return [d,d+9,`nos anos ${m[2]}`]; }
+  if(/pontos corridos/.test(n)) return [2003,ano,'na era dos pontos corridos'];
+  if(/(ultimos|nos ultimos) (\d+) anos/.test(n)){ const k=+n.match(/ultimos (\d+) anos/)[1]; return [ano-k+1,ano,`nos últimos ${k} anos`]; }
+  return null; }
+const rdPeriodoLimpa=n=>n.replace(/\b((neste|nesse|deste|desse|no|do) )?seculo( (21|xxi|20|xx|passado))?\b|\b(anos|decada de) ?(19|20)?\d0\b|era dos pontos corridos|pontos corridos|(nos )?ultimos \d+ anos/g,' ');
 function respostaDireta(q){
   const n=nrm(q).replace(/[?!.]+$/,'').trim(); let m;
   const R=J.filter(j=>j.resultado);
@@ -7976,8 +7984,8 @@ function respostaDireta(q){
     const novo=/nov|jove/.test(m[1]); const acao=/marc|gol|fez|anot/.test(n)?'gol':/estre|debut/.test(n)?'estreia':(novo?'jogo':'ultimo');
     const B=(D.bios&&D.bios.jogadores)||{}; const nasc=nm=>{ const b=B[nm]; return b&&/^\d{4}-\d\d-\d\d$/.test(b.nascimento||'')?b.nascimento:null; };
     const idade=(d,na)=>{ const a=new Date(na+'T12:00Z'), b=new Date(d+'T12:00Z'); let y=b.getUTCFullYear()-a.getUTCFullYear(); const an=new Date(a); an.setUTCFullYear(a.getUTCFullYear()+y); if(an>b){ y--; an.setUTCFullYear(a.getUTCFullYear()+y); } const dias=Math.round((b-an)/864e5); return {y,dias,v:y*1000+dias}; };
-    const anosM=[...n.matchAll(/\b((?:19|20)\d{2})\b/g)].map(x=>+x[1]); const y1=anosM[0], y2=anosM[1]||anosM[0];
-    const ctx=n.replace(/\bclassicos?\b/g,' cruzeiro ').replace(/\b((?:19|20)\d{2})\b/g,' ').replace(/\b(mais|novos?|novas?|jovens?|velhos?|velhas?|experientes?|veteranos?|jogadores?|atletas?|a|o|os|as|que|quem|jogar|jogaram|jogou|estrear|estrearam|estreou|estreia|marcar|marcaram|marcou|fazer|fez|gols?|do|da|de|em|no|na|nos|nas|pelo|pela|por|com|galo|atletico|ultimo|ultima|jogo|historia|entre|ate|e|time|temporada)\b/g,' ').replace(/\s+/g,' ').trim();
+    const PT=rdPeriodoTxt(n); const anosM=PT?[]:[...n.matchAll(/\b((?:19|20)\d{2})\b/g)].map(x=>+x[1]); const y1=PT?PT[0]:anosM[0], y2=PT?PT[1]:(anosM[1]||anosM[0]);
+    const ctx=rdPeriodoLimpa(n).replace(/\bclassicos?\b/g,' cruzeiro ').replace(/\b((?:19|20)\d{2})\b/g,' ').replace(/\b(mais|novos?|novas?|jovens?|velhos?|velhas?|experientes?|veteranos?|jogadores?|atletas?|a|o|os|as|que|quem|jogar|jogaram|jogou|estrear|estrearam|estreou|estreia|marcar|marcaram|marcou|fazer|fez|gols?|do|da|de|em|no|na|nos|nas|pelo|pela|por|com|galo|atletico|ultimo|ultima|jogo|historia|entre|ate|e|time|temporada)\b/g,' ').replace(/\s+/g,' ').trim();
     let res={nome:'',f:()=>true}; if(ctx){ const T0=/\b(por|pelo|tecnico|treinador)\b/.test(n)?rdTecnico(ctx):null; const r=T0?{nome:T0.nome,f:j=>j.tecnico_galo===T0.nome}:rdContexto(ctx); if(r) res=r; else return null; }
     const G=R.filter(j=>(!y1||(j.temporada>=y1&&j.temporada<=y2))&&res.f(j)).sort((a,b)=>a.data<b.data?-1:1);
     const _inJ=(j,nm)=>{ const e=j.escalacao_galo||{}; return (e.titulares||[]).includes(nm)||(e.substituicoes||[]).some(x=>x.entrou===nm); };
@@ -7986,22 +7994,22 @@ function respostaDireta(q){
     let L=Object.values(P).filter(o=>o.i.y>=13&&o.i.y<=45); if(acao==='estreia'){ const PJ={}; D.jogadores.forEach(p=>PJ[p.nome]=p); L=L.filter(o=>PJ[o.nm]&&PJ[o.nm].primeiro===o.j.data); }
     L.sort((a,b)=>novo?a.i.v-b.i.v:b.i.v-a.i.v); L=L.slice(0,30); if(!L.length) return null;
     const verbo={jogo:novo?'a jogar':'a jogar',ultimo:'a jogar',estreia:'a estrear',gol:'a marcar'}[acao];
-    const per=y1?(y1===y2?' em '+y1:` de ${y1} a ${y2}`):''; const tit=`${novo?'Mais novos':'Mais velhos'} ${verbo} pelo Galo${res.nome&&res.nome!=='Temporada'?' · '+res.nome:''}${per}`;
+    const per=PT?' '+PT[2]:y1?(y1===y2?' em '+y1:` de ${y1} a ${y2}`):''; const tit=`${novo?'Mais novos':'Mais velhos'} ${verbo} pelo Galo${res.nome&&res.nome!=='Temporada'?' · '+res.nome:''}${per}`;
     const id=o=>`${o.i.y} anos e ${o.i.dias} ${o.i.dias===1?'dia':'dias'}`;
     return {k:'idade', html:h(tit, `${esc(nomeV(L[0].nm))}: ${id(L[0])}, em ${fmtD(L[0].j.data)} contra ${esc(L[0].j.adversario)}.`, rdRank(L.map(o=>({nome:nomeV(o.nm), href:'#jogo-'+o.j.id, obs:`${fmtD(o.j.data)} · ${esc(o.j.adversario)}`, v:`${o.i.y}a ${o.i.dias}d`})))+`<p class="count">Idade ${acao==='gol'?(novo?'no primeiro gol':'no último gol'):acao==='estreia'?'na estreia':novo?'no primeiro jogo':'no último jogo'}${per?' do período':''}. Só jogadores com data de nascimento na ficha. Também dá: "mais novos a estrear", "mais novo a marcar", "mais velhos a jogar em 2025", "mais novos na Libertadores".</p>`)}; }
   // elenco utilizado: quantos jogadores, quantos da base, sub-20, sub-23, estreantes, estrangeiros
   if(/jogadores (utilizados|usados)|quantos jogadores|elenco (de|do|da|em|no|na|utilizado)|^elenco |usou quantos|(da base|sub.?20|sub.?23) (em|no|na|de) |(quantos|jogadores) (da base|sub.?20|sub.?23|estreantes|estrangeiros)|temporadas? (com )?mais (jogadores )?(da base|sub.?20|crias)/.test(n)){
-    const anosM=[...n.matchAll(/\b((?:19|20)\d{2})\b/g)].map(x=>+x[1]); let y1=anosM[0], y2=anosM[1]||anosM[0];
+    const PT=rdPeriodoTxt(n); const anosM=PT?[]:[...n.matchAll(/\b((?:19|20)\d{2})\b/g)].map(x=>+x[1]); let y1=PT?PT[0]:anosM[0], y2=PT?PT[1]:(anosM[1]||anosM[0]);
     if(/temporadas? (com )?mais/.test(n)||(!anosM.length&&/temporadas|por ano|ano a ano/.test(n))){ const crit=/sub.?20/.test(n)?'s20':/sub.?23/.test(n)?'s23':'base'; const T={}; R.forEach(j=>(T[j.temporada] ||= []).push(j));
       const L=Object.entries(T).filter(([y])=>+y>=1960).map(([y,l])=>{ const E=elencoDe(l), k=E.filter(o=>crit==='base'?o.base:crit==='s20'?o.idade!=null&&o.idade<20:o.idade!=null&&o.idade<23).length; return {y:+y,n:E.length,k}; }).filter(o=>o.n>=15).sort((a,b)=>b.k-a.k||b.k/b.n-a.k/a.n);
       const rot=crit==='base'?'da base':crit==='s20'?'sub-20':'sub-23';
       return {k:'elenco-rank', html:h(`Temporadas com mais jogadores ${rot}`, `${L[0].y}: ${L[0].k} jogadores ${rot} entre ${L[0].n} utilizados.`, rdRank(L.slice(0,25).map(o=>({nome:String(o.y), href:'#temporada-'+o.y, obs:`de ${o.n} utilizados · ${Math.round(100*o.k/o.n)}%`, v:o.k})))+`<p class="count">Desde 1960. Base e idade só dos jogadores com ficha. Sub-20 e sub-23 pela idade no primeiro jogo da temporada.</p>`)}; }
-    const ctx=n.replace(/\b((?:19|20)\d{2})\b/g,' ').replace(/\b(quantos|quais|jogadores?|utilizados|usados|usou|elenco|o|a|os|as|do|da|de|em|no|na|nos|nas|galo|atletico|foram|eram|sao|e|tals|da base|base|sub.?20|sub.?23|estreantes|estrangeiros|pelo|pela|por|com|ate|entre|temporada|ano|-)\b/g,' ').replace(/\s+/g,' ').trim();
+    const ctx=rdPeriodoLimpa(n).replace(/\b((?:19|20)\d{2})\b/g,' ').replace(/\b(quantos|quais|jogadores?|utilizados|usados|usou|elenco|o|a|os|as|do|da|de|em|no|na|nos|nas|galo|atletico|foram|eram|sao|e|tals|da base|base|sub.?20|sub.?23|estreantes|estrangeiros|pelo|pela|por|com|ate|entre|temporada|ano|-)\b/g,' ').replace(/\s+/g,' ').trim();
     let res={nome:'',f:()=>true}; if(ctx){ const T0=/\b(por|pelo|tecnico|treinador|comando)\b/.test(n)?rdTecnico(ctx):null; const r=T0?{nome:T0.nome, f:j=>j.tecnico_galo===T0.nome}:rdContexto(ctx); if(r) res=r; }
     if(!y1&&!ctx){ y1=y2=+hojeStr().slice(0,4); }
     const L=R.filter(j=>(!y1||(j.temporada>=y1&&j.temporada<=y2))&&res.f(j)); if(!L.length) return null;
     const E=elencoDe(L); const cnt=f=>E.filter(f); const base=cnt(o=>o.base), s20=cnt(o=>o.idade!=null&&o.idade<20), s23=cnt(o=>o.idade!=null&&o.idade<23), est=cnt(o=>o.estreia), gri=cnt(o=>o.estr), semF=cnt(o=>!o.ficha);
-    const per=y1?(y1===y2?String(y1):`${y1} a ${y2}`):''; const tit=`Jogadores utilizados${res.nome&&res.nome!=='Temporada'?' · '+res.nome:''}${per?' · '+per:''}`;
+    const per=PT?PT[2].replace(/^(no|na|nos) /,''):y1?(y1===y2?String(y1):`${y1} a ${y2}`):''; const tit=`Jogadores utilizados${res.nome&&res.nome!=='Temporada'?' · '+res.nome:''}${per?' · '+per:''}`;
     const pc=k=>E.length?Math.round(100*k/E.length)+'%':'';
     const lista=(t,A,obs)=>A.length?`<details class="rd-mais"><summary>${t} (${A.length})</summary>${rdRank(A.map(o=>({nome:nomeV(o.nome), href:'#jogador-'+slug(o.nome), obs:obs(o), v:o.j})))}</details>`:'';
     return {k:'elenco', html:h(tit, `${N(E.length)} jogadores entraram em campo em ${N(L.length)} ${L.length===1?'jogo':'jogos'}. ${base.length} ${base.length===1?'era':'eram'} da base (${pc(base.length)}), ${s20.length} ${s20.length===1?'tinha':'tinham'} menos de 20 anos e ${est.length} ${est.length===1?'estreou':'estrearam'} pelo Galo no período.`,
