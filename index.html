@@ -2364,6 +2364,8 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .gm-agenda{margin:22px 0}.ag-lista{border:2px solid var(--ink);background:#f7f5ef}.ag-l{display:grid;grid-template-columns:150px 1fr auto;gap:12px;align-items:center;padding:11px 14px;border-bottom:1px solid #d9d4c7;text-decoration:none;color:var(--ink)}.ag-l:last-child{border-bottom:0}.ag-l:hover{background:#efe8d6}.ag-d{font-family:'Courier Prime',monospace;font-size:13px;color:#8C6610;text-transform:uppercase}.ag-v{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:17px}.ag-v i{font-style:normal;color:#8e8c86;margin:0 4px}.ag-c{font-size:13px;color:#6b6862;text-align:right}
 .ag-live{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:#171714;color:#f4f1ea;padding:14px 16px;margin-bottom:10px;border-left:6px solid #d94a3a}.ag-live b{font-family:Oswald,sans-serif;letter-spacing:2px;color:#e8877c}.ag-live span{font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase}.ag-live small{color:#bdbab2}.ag-dot{width:10px;height:10px;border-radius:50%;background:#d94a3a;animation:agP 1.2s infinite}@keyframes agP{50%{opacity:.25}}
 .ag-rec{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border:2px solid var(--ink);border-left:6px solid #c9a54a;padding:12px 16px;margin-bottom:10px;background:#fff8e6}.ag-rec small{flex-basis:100%;font-family:'Courier Prime',monospace;letter-spacing:2px;color:#8C6610;font-size:11px}.ag-rec b{font-family:Oswald,sans-serif;font-size:22px;text-transform:uppercase}.ag-rec span{color:#6b6862;font-size:13px}.ag-fonte{margin-top:6px}
+
+.ag-dono{border:2px solid var(--ink);padding:16px 18px;margin:0 0 22px;background:#fff8e6}.ag-pend .ag-c button{margin-top:6px}.ag-conf{flex-basis:100%;font-family:'Courier Prime',monospace;font-size:12px;color:#8C6610;font-weight:700}
 @media (max-width:640px){.ag-l{grid-template-columns:1fr}.ag-c{text-align:left}}</style>
 </head>
 <body>
@@ -2380,9 +2382,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261128203046';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261128203046"></script>
-<script src="backend-firebase.js?v=20261128203046"></script>
+<script>window.GM_BUILD='20261128203553';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261128203553"></script>
+<script src="backend-firebase.js?v=20261128203553"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -3524,6 +3526,7 @@ function vDono(){
   const ajJ=Object.entries(CFG.jogos||{}), ajR=Object.entries(CFG.raridade||{});
   return `<div class="kicker">Só você vê esta página</div><h1>Página do dono</h1>
   <p class="lede">O que você muda aqui vale para todo mundo que abre o site, na hora. Os dados da base não são apagados: estes ajustes ficam por cima deles.</p>
+  ${typeof blocoAgendaDono==='function'?blocoAgendaDono():''}
   <a class="capa-breve" href="#dono-falta" style="text-decoration:none;color:inherit;margin-bottom:22px"><span class="kk">★ O que falta</span><span>Escudos de adversários, fotos de jogadores, fichas de jogos e outros dados que ainda faltam na base, em ordem de prioridade →</span></a>
   <a class="capa-breve" href="#dono-listas" style="text-decoration:none;color:inherit;margin-bottom:22px"><span class="kk">★ Listas com datas</span><span>Cole datas (lançamentos de GTA, discos, eleições…) e veja os jogos do Galo ligados a cada uma. Entra na busca.</span></a>
   <a class="capa-breve" href="#dono-uso" style="text-decoration:none;color:inherit;margin-bottom:22px"><span class="kk">★ Uso do site</span><span>Quantas pessoas entraram (com e sem login), páginas mais abertas, pacotinhos, desafios, amigos e de onde vieram →</span></a>
@@ -3717,10 +3720,11 @@ function parseGols(t,lado){ return t.split('\n').map(s=>s.trim()).filter(Boolean
 const escTxt=e=>e?{t:(e.titulares||[]).join('\n'), s:(e.substituicoes||[]).map(x=>`${x.entrou}${x.saiu?' > '+x.saiu:''}`).join('\n')}:{t:'',s:''};
 function parseEsc(t,s){ const tit=t.split('\n').map(x=>x.trim()).filter(Boolean); if(!tit.length) return null; return {titulares:tit, substituicoes:s.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{ const [a,b]=x.split('>').map(y=>y.trim()); return {entrou:a, saiu:b||null}; })}; }
 function formJogo(j){
+  const pre=typeof AG_PRE!=='undefined'&&AG_PRE&&String(AG_PRE.id||0)===String(j.id||0); if(pre) j={...j,...AG_PRE.c};
   const eg=escTxt(j.escalacao_galo), ea=escTxt(j.escalacao_adv), novo=!j.id;
   const advs=advRows().slice().sort((a,b)=>b.J-a.J);
   const f=(n,l,v,t='text',ex='')=>`<label>${l}<input name="${n}" type="${t}" value="${esc(v??'')}" ${ex}></label>`;
-  return `<form id="jform" class="dono jform"><h2 style="margin-top:0">${novo?'Novo jogo':'Editar este jogo'}</h2>
+  return `<form id="jform" class="dono jform"><h2 style="margin-top:0">${novo?'Novo jogo':'Editar este jogo'}</h2>${pre?'<p class="nota-gm"><b>Provisório, vindo da TheSportsDB.</b> Data, adversário, mando e placar já estão preenchidos. Confira, complete gols e escalação se quiser, e salve para aprovar.</p>':''}
   <div class="dgrid">${f('data','Data',j.data,'date','required')}${f('competicao','Competição',j.competicao,'text','list="dcomps" required')}${f('fase','Fase',j.fase)}
   <label>Adversário<input name="adversario_id" list="dadvs" value="${esc(j.adversario_id||'')}" placeholder="escolha da lista ou digite um novo" required></label>
   ${f('adversario','Nome do adversário (se for novo)',j.adversario)}${f('adversario_uf','UF ou país (se for novo)',j.adversario_uf)}${j.adversario_id&&!novo?`<p class="count">Nome ou estado do clube errado? <a href="#adversario-${slug(j.adversario_id)}">Edite o clube</a> e a mudança vale para todos os jogos dele.</p>`:''}
@@ -3755,7 +3759,7 @@ function ligaFormJogo(j){
     if((e.gp!=null)!==(e.gc!=null)){ msg.textContent='Preencha os dois lados do placar, ou deixe os dois em branco.'; return; }
     let id=j.id; if(!id){ id=Math.max(...J.map(x=>x.id))+1; e.novo=true; } else if(j.novo) e.novo=true;
     msg.textContent='Salvando…';
-    try{ await GDB.doc('edicoes/'+id).set(e); EDIC[id]=e; aplicaEdicao(id,e); aplicaClubes(); reordena(); toast('Jogo salvo. Já vale para todo mundo.'); location.hash='jogo-'+id; route(); }
+    try{ await GDB.doc('edicoes/'+id).set(e); EDIC[id]=e; aplicaEdicao(id,e); aplicaClubes(); reordena(); if(typeof AG_PRE!=='undefined'&&AG_PRE){ AG_PRE=null; } toast('Jogo salvo. Já vale para todo mundo.'); location.hash='jogo-'+id; route(); }
     catch(err){ msg.textContent='Não foi possível salvar agora. Tente de novo.'; }
   };
   const dz=$('#jdesfaz'); if(dz) dz.onclick=async()=>{ try{ await GDB.doc('edicoes/'+j.id).delete(); toast('Edições desfeitas. Recarregando…'); setTimeout(()=>location.reload(),800); }catch(e){ toast('Não foi possível agora.'); } };
@@ -3763,7 +3767,7 @@ function ligaFormJogo(j){
 }
 function vNovoJogo(){ if(!DONO) return vDono(); setTimeout(()=>ligaFormJogo({})); const prox=J.find(j=>!j.resultado&&j.data>=hojeStr());
   return `<a class="back" href="#jogos">← Jogos</a><div class="kicker">Página do dono</div><h1>Novo jogo</h1>${prox?`<p class="count">Para lançar o resultado de um jogo que já está na base, como ${esc(fmtD(prox.data))} contra ${esc(prox.adversario)}, abra <a href="#jogo-${prox.id}">a página dele</a> e use "Editar este jogo".</p>`:''}${formJogo({mando:'C'})}`; }
-function blocoDonoJogo(j){ if(!DONO) return ''; setTimeout(()=>ligaFormJogo(j)); return `<details class="dono-ed" ${location.hash.includes('editar')?'open':''}><summary>✎ Editar este jogo (só você vê este botão)</summary>${formJogo(j)}</details>`; }
+function blocoDonoJogo(j){ if(!DONO) return ''; setTimeout(()=>ligaFormJogo(j)); return `<details class="dono-ed" ${location.hash.includes('editar')||(typeof AG_PRE!=='undefined'&&AG_PRE&&AG_PRE.id===j.id)?'open':''}><summary>✎ Editar este jogo (só você vê este botão)</summary>${formJogo(j)}</details>`; }
 function blocoDonoJogador(p){
   const x=JOGX[slug(p.nome)]||{};
   const vis=x.bio?`<div class="nota-gm bio"><b>Perfil.</b> ${esc(x.bio)}</div>`:'';
@@ -7763,18 +7767,48 @@ function agendaHTML(){ if(!AGENDA) return ''; const hoje=hojeStr(), agora=Date.n
   const ao=[...nx,...ls].find(e=>e.ts<=agora&&agora-e.ts<150*60000&&!/^(FT|AET|PEN|Match Finished|Finished)$/i.test(e.status));
   const ultBase=J.filter(j=>j.resultado).reduce((m,j)=>j.data>m?j.data:m,'');
   const rec=ls.filter(e=>e.gp!=null&&e.data>ultBase&&!J.some(j=>j.resultado&&agMesmo(j,e))).sort((a,b)=>b.ts-a.ts)[0];
-  const fut=[...base.map(j=>{ const t=nx.find(e=>agMesmo(j,e))||{}; return {...j,hora:((D.proximo||{})[j.id]||{}).hora||t.hora||'',estadio:j.estadio||t.estadio||'',daBase:1}; }),...nx.filter(e=>e.ts>agora-150*60000&&!base.some(j=>agMesmo(j,e)))].sort((a,b)=>a.data<b.data?-1:a.data>b.data?1:0).slice(0,6);
+  const prox0=base.slice().sort((a,b)=>a.data<b.data?-1:1)[0];
+  const fut=[...base.filter(j=>j!==prox0).map(j=>{ const t=nx.find(e=>agMesmo(j,e))||{}; return {...j,hora:((D.proximo||{})[j.id]||{}).hora||t.hora||'',estadio:j.estadio||t.estadio||'',daBase:1}; }),...nx.filter(e=>e.ts>agora-150*60000&&!base.some(j=>agMesmo(j,e))&&!(prox0==null&&e===nx.slice().sort((a,b)=>a.ts-b.ts)[0]&&document.querySelector('.gm-next')))].sort((a,b)=>a.data<b.data?-1:a.data>b.data?1:0).slice(0,6);
   const lnk=x=>x.daBase?`#jogo-${x.id}`:(ADV_HREF(x.adversario_id)||'#adversarios');
   const linha=x=>`<a class="ag-l" href="${lnk(x)}"><span class="ag-d">${DIAS[new Date(x.data+'T12:00').getDay()].slice(0,3)} ${fmtD(x.data).slice(0,5)}${x.hora?' · '+esc(x.hora):''}</span><span class="ag-v">${x.galo_mandante===false?`${esc(x.adversario)} <i>x</i> Galo`:`Galo <i>x</i> ${esc(x.adversario)}`}</span><span class="ag-c">${esc(x.competicao||'')}${x.estadio?' · '+esc(x.estadio):''}</span></a>`;
   let h='';
   if(ao) h+=`<div class="ag-live"><span class="ag-dot"></span><b>AO VIVO</b><span>${ao.galo_mandante?`Galo ${ao.gp??'-'} x ${ao.gc??'-'} ${esc(ao.adversario)}`:`${esc(ao.adversario)} ${ao.gc??'-'} x ${ao.gp??'-'} Galo`}</span><small>${esc(({'1H':'1º tempo','HT':'Intervalo','2H':'2º tempo','ET':'Prorrogação','P':'Pênaltis','BT':'Intervalo da prorrogação'})[ao.status]||'Em andamento')}${ao.gp==null?' · placar ao vivo indisponível, atualiza a cada minuto':' · atualiza a cada minuto'}</small></div>`;
-  if(rec) h+=`<div class="ag-rec"><small>RESULTADO RECENTE · ainda não lançado na base</small><b>${rec.galo_mandante?`Galo ${rec.gp} x ${rec.gc} ${esc(rec.adversario)}`:`${esc(rec.adversario)} ${rec.gc} x ${rec.gp} Galo`}</b><span>${fmtD(rec.data)} · ${esc(rec.competicao)}</span></div>`;
+  if(rec) h+=`<div class="ag-rec"><small>RESULTADO RECENTE · ainda não lançado na base</small><b>${rec.galo_mandante?`Galo ${rec.gp} x ${rec.gc} ${esc(rec.adversario)}`:`${esc(rec.adversario)} ${rec.gc} x ${rec.gp} Galo`}</b><span>${fmtD(rec.data)} · ${esc(rec.competicao)}</span>${DONO?'<a class="ag-conf" href="#dono">Conferir e aprovar no painel →</a>':''}</div>`;
   if(fut.length) h+=`<div class="ag-lista">${fut.map(linha).join('')}</div>`;
   return h?`<section class="gm-agenda"><div class="gm-section-head"><span>AGENDA</span><h2>PRÓXIMOS JOGOS</h2><a href="#jogos">CALENDÁRIO ↗︎</a></div>${h}<p class="count ag-fonte">Datas e horários de Brasília. Jogos ainda não lançados na base vêm da TheSportsDB e podem mudar.</p></section>`:''; }
 const ADV_HREF=id=>{ const r=advRows().find(z=>z.id===id); return r?'#'+r._href:''; };
 async function agendaHome(forca){ const el=document.getElementById('gm-agenda'); if(!el) return; const c=await agendaBusca(forca); if(!c) return; AGENDA=c; const el2=document.getElementById('gm-agenda'); if(!el2) return; el2.innerHTML=agendaHTML();
+  try{ const hoje=hojeStr(), pj=J.filter(j=>!j.resultado&&j.data>=hoje).sort((a,b)=>a.data<b.data?-1:1)[0], w=document.querySelector('.gm-next .prox-when');
+    const t=pj&&c.next.map(tsdbJogo).find(e=>agMesmo(pj,e)); const X=pj?((D.proximo||{})[pj.id]||{}):{};
+    if(w&&t&&!X.hora&&!w.dataset.ag){ w.dataset.ag=1; w.textContent+=' · '+t.hora; }
+    const lc=document.querySelector('.gm-next .meta div'); if(lc&&t&&t.estadio&&/a definir/.test(lc.textContent)) lc.lastChild.textContent=t.estadio; }catch(e){}
   clearTimeout(_agTimer); const agora=Date.now(); const vivo=[...c.next,...c.last].map(tsdbJogo).some(e=>Math.abs(agora-e.ts)<150*60000);
   if(vivo) _agTimer=setTimeout(()=>{ if(document.getElementById('gm-agenda')&&!document.hidden) agendaHome(true); },60000); }
+
+/* ---------- Jogos provisórios para o dono conferir (TheSportsDB) ---------- */
+let AG_PRE=null;
+const agIgn=()=>{ try{ return JSON.parse(localStorage.getItem('gm_ag_ign')||'[]'); }catch(e){ return []; } };
+function agPendentes(c){ if(!c) return []; const lim=new Date(Date.now()-60*864e5).toISOString().slice(0,10), ign=agIgn(), out=[];
+  c.last.map(tsdbJogo).filter(e=>e.gp!=null&&e.gc!=null&&e.data>=lim&&!ign.includes(e.id)).forEach(e=>{
+    const m=J.find(j=>agMesmo(j,e));
+    if(m&&m.resultado) return;
+    const A=advRows().find(a=>a.id===e.adversario_id);
+    const camp={data:e.data, competicao:e.competicao, adversario_id:A?A.id:e.adversario_id, adversario:e.adversario, mando:e.mando, gp:e.gp, gc:e.gc};
+    if(m){ if(!m.estadio&&e.estadio) camp.estadio=e.estadio; out.push({k:e.id, tipo:'placar', id:m.id, e, c:{gp:e.gp, gc:e.gc, ...(camp.estadio?{estadio:camp.estadio}:{})}}); }
+    else { if(e.estadio) camp.estadio=e.estadio; out.push({k:e.id, tipo:'novo', id:0, e, c:camp, advNovo:!A}); }
+  }); return out.sort((a,b)=>b.e.ts-a.e.ts); }
+function agConfere(k){ const p=(window._AGP||[]).find(x=>x.k===k); if(!p) return; AG_PRE={id:p.id, c:p.c, k};
+  if(p.id){ if(location.hash==='#jogo-'+p.id){ route.keep=true; route(); } else location.hash='jogo-'+p.id; } else { if(location.hash==='#novo-jogo') route(); else location.hash='novo-jogo'; }
+  setTimeout(()=>{ const f=document.getElementById('jform'); if(f) f.scrollIntoView({behavior:'smooth',block:'start'}); },400); }
+function agIgnora(k){ try{ const l=agIgn(); l.push(k); localStorage.setItem('gm_ag_ign',JSON.stringify(l.slice(-80))); }catch(e){} blocoAgendaDonoLiga(); }
+function blocoAgendaDono(){ setTimeout(blocoAgendaDonoLiga); return `<section class="ag-dono" id="ag-dono"><div class="kicker">Automático · TheSportsDB</div><h2 style="margin-top:4px">Jogos para conferir</h2><p class="count">Buscando resultados novos…</p></section>`; }
+async function blocoAgendaDonoLiga(){ const el=document.getElementById('ag-dono'); if(!el) return; const c=await agendaBusca(true); const el2=document.getElementById('ag-dono'); if(!el2) return;
+  if(!c){ el2.querySelector('.count').textContent='Não foi possível falar com a TheSportsDB agora. Tente de novo mais tarde.'; return; }
+  AGENDA=c; const L=window._AGP=agPendentes(c);
+  const pl=e=>e.galo_mandante?`Galo ${e.gp} x ${e.gc} ${esc(e.adversario)}`:`${esc(e.adversario)} ${e.gc} x ${e.gp} Galo`;
+  el2.innerHTML=`<div class="kicker">Automático · TheSportsDB</div><h2 style="margin-top:4px">Jogos para conferir${L.length?` <span class="chip">${L.length}</span>`:''}</h2>`+
+   (L.length?`<p class="count">Resultados que a TheSportsDB já tem e a base ainda não. Nada entra no site até você abrir, conferir (placar, gols, escalação) e salvar.</p><div class="ag-lista">${L.map(p=>`<div class="ag-l ag-pend"><span class="ag-d">${fmtD(p.e.data).slice(0,5)} · ${p.tipo==='placar'?'lançar placar':'jogo novo'}</span><span class="ag-v">${pl(p.e)}</span><span class="ag-c">${esc(p.e.competicao)}${p.advNovo?' · clube novo na base':''}<br><button type="button" class="more" onclick="agConfere('${p.k}')">Conferir e aprovar</button> <button type="button" class="ghost" onclick="agIgnora('${p.k}')">Ignorar</button></span></div>`).join('')}</div>`
+   :`<p class="count">Nenhum resultado novo para conferir. A base está em dia com a TheSportsDB.</p>`); }
 
 /* ---------- Respostas diretas da busca (perguntas que não são uma lista pronta) ---------- */
 function rdJogador(t){ const k=nrm(t).trim(); if(k.length<3) return null; const c=D.jogadores.filter(p=>{ const a=nrm(p.nome), b=nrm(nomeV(p.nome)), s=a.replace(/\s*\(.*\)/,'').trim(); return a===k||b===k||s===k; }); return c.sort((a,b)=>b.jogos-a.jogos)[0]||null; }
