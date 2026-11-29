@@ -2377,7 +2377,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .aviso-prev{display:inline-block;background:var(--ink);color:var(--paper);font:700 12px Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;margin:0 0 12px}.advj-busca input{width:100%;max-width:480px;margin:6px 0 10px}.advj-clube{margin:22px 0}
 .advr-box{border:1px dashed var(--ink);padding:8px 10px;margin:10px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.advr-b{padding:4px 9px!important;font-size:12px!important}.advr-l li{margin:6px 0}
 </style>
-<link rel="preload" href="data/galo.json?v=20261129124517" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261129134529" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2393,9 +2393,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261129124517';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261129124517"></script>
-<script src="backend-firebase.js?v=20261129124517"></script>
+<script>window.GM_BUILD='20261129134529';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261129134529"></script>
+<script src="backend-firebase.js?v=20261129134529"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -8215,7 +8215,7 @@ function blocoEloJog(p){ const id='elo-'+slug(p.nome); setTimeout(async()=>{ con
 let ADVJ=null, ADVR={sep:[],nj:[],ng:[],jn:[]}, _advrP=null;
 const ADVJ_LANCADO=false;
 const advjVe=()=>ADVJ_LANCADO||DONO;
-function carregaAdvR(){ if(_advrP) return _advrP; _advrP=(async()=>{ for(let i=0;i<40&&!GDB;i++) await new Promise(r=>setTimeout(r,250)); if(!GDB) return ADVR; try{ const s=await GDB.doc('site/advj').get(); if(s.exists){ const o=JSON.parse(s.data().s||'{}'); ADVR={sep:o.sep||[],nj:o.nj||[],ng:o.ng||[],jn:o.jn||[]}; ADVJ=null; } }catch(e){} return ADVR; })(); return _advrP; }
+function carregaAdvR(){ if(_advrP) return _advrP; _advrP=(async()=>{ for(let i=0;i<40&&!GDB;i++) await new Promise(r=>setTimeout(r,250)); if(!GDB) return ADVR; try{ const [s,w]=await Promise.all([GDB.doc('site/advj').get(),GDB.doc('site/advjwd').get()]); if(s.exists){ const o=JSON.parse(s.data().s||'{}'); ADVR={sep:o.sep||[],nj:o.nj||[],ng:o.ng||[],jn:o.jn||[]}; ADVJ=null; } if(w.exists){ ADVWD=JSON.parse(w.data().s||'{}'); ADVJ=null; } }catch(e){} return ADVR; })(); return _advrP; }
 async function advrSalva(){ await GDB.doc('site/advj').set({s:JSON.stringify(ADVR), t:Date.now()}); ADVJ=null; }
 const advClubeId=s=>{ const m=String(s).match(/^(.*?)-([A-Z]{2})(?:\s*\(.*\))?$/); return m?nrm(m[1]).trim()+' '+m[2].toLowerCase():null; };
 function advjMonta(){ if(ADVJ) return ADVJ; const ano=d=>+String(d).slice(0,4), nk=s=>nrm(String(s)).replace(/\s+/g,' ').trim();
@@ -8224,14 +8224,19 @@ function advjMonta(){ if(ADVJ) return ADVJ; const ano=d=>+String(d).slice(0,4), 
     (j.gols||[]).forEach(g=>{ if(g.lado!=='galo'&&g.jogador&&g.jogador!=='Não identificado'&&!nrm(g.tipo||'').includes('contra')){ gl[g.jogador]=(gl[g.jogador]||0)+1; ns.add(g.jogador); } });
     const tit=new Set((j.escalacao_adv&&j.escalacao_adv.titulares)||[]);
     ns.forEach(n=>{ if(!n||n.length<2) return; const k=nk(n)+'|'+j.adversario_id; (G[k]=G[k]||[]).push({j,g:gl[n]||0,tit:tit.has(n),nome:n}); }); });
-  // 2. separa por clube quando há intervalo de mais de 6 anos (ou regra do dono)
+  // 2. separa por clube quando há intervalo de mais de 6 anos, regra do dono, ou dois jogadores diferentes no Wikidata
   const sepR={}; ADVR.sep.forEach(([n,c,y])=>{ (sepR[n+'|'+c]=sepR[n+'|'+c]||new Set()).add(+y); });
+  const WDI={}; Object.entries(ADVWD||{}).forEach(([q,o])=>o.n.forEach(n=>o.st.forEach(([c,y0,y1])=>{ (WDI[n+'|'+c]=WDI[n+'|'+c]||[]).push({q,y0,y1:y1||y0+3}); })));
+  Object.entries(WDI).forEach(([k,st])=>{ if(!G[k]) return; const qs=[...new Set(st.map(s=>s.q))]; if(qs.length<2) return; const ss=st.slice().sort((a,b)=>a.y0-b.y0); for(let i=1;i<ss.length;i++){ if(ss[i].q!==ss[i-1].q&&ss[i].y0>ss[i-1].y1-1) (sepR[k]=sepR[k]||new Set()).add(ss[i].y0); } });
   const CL=[]; Object.entries(G).forEach(([k,l])=>{ const [n,cid]=k.split('|'); l.sort((a,b)=>a.j.data<b.j.data?-1:1); let cur=null; const S=sepR[k]||new Set();
     l.forEach(o=>{ const y=ano(o.j.data), py=cur?ano(cur.l[cur.l.length-1].j.data):null; if(!cur||y-py>6||[...S].some(s=>py<s&&y>=s)){ cur={nk:n, club:cid, l:[]}; CL.push(cur); } cur.l.push(o); }); });
   CL.forEach((c,i)=>{ c.i=i; c.y0=ano(c.l[0].j.data); c.y1=ano(c.l[c.l.length-1].j.data); c.id=c.nk+'|'+c.club+'|'+c.y0; });
   const porNk={}; CL.forEach(c=>{ (porNk[c.nk]=porNk[c.nk]||[]).push(c); });
+  const njS0=new Set(ADVR.nj.map(x=>x.join('#')));
   const pai=CL.map((_,i)=>i), raiz=i=>pai[i]===i?i:(pai[i]=raiz(pai[i])), une=(a,b)=>{ a=raiz(a); b=raiz(b); if(a!==b) pai[b]=a; };
   const byId={}; CL.forEach(c=>{ byId[c.id]=c; });
+  CL.forEach(c=>{ const st=(WDI[c.nk+'|'+c.club]||[]).filter(s=>s.y0-1<=c.y1&&s.y1+1>=c.y0); const qs=[...new Set(st.map(s=>s.q))]; if(qs.length===1) c.wd=qs[0]; });
+  { const porQ={}; CL.forEach(c=>{ if(c.wd) (porQ[c.wd]=porQ[c.wd]||[]).push(c); }); Object.values(porQ).forEach(cs=>cs.slice(1).forEach(c=>{ if(!njS0.has(cs[0].id+'#'+c.id)&&!njS0.has(c.id+'#'+cs[0].id)) une(cs[0].i,c.i); })); }
   // 3. ex-jogadores do Galo: a ficha lista os clubes; confirma e junta as passagens
   const bios=(D.bios&&D.bios.jogadores)||{}, ngS=new Set(ADVR.ng), galoN={};
   D.jogadores.filter(p=>p.jogos&&p.primeiro).forEach(p=>{ const B=bios[p.nome]||{}; const cls=new Set((B.clubes||[]).map(advClubeId).filter(Boolean)); [nomeV(p.nome),B.conhecido].filter(Boolean).forEach(s=>{ const k=nk(s); (galoN[k]=galoN[k]||[]).push({p,cls}); }); });
@@ -8241,7 +8246,7 @@ function advjMonta(){ if(ADVJ) return ADVJ; const ano=d=>+String(d).slice(0,4), 
   ADVR.jn.forEach(([a,b])=>{ if(byId[a]&&byId[b]) une(byId[a].i,byId[b].i); });
   // 5. nomes raros (até 3 passagens): passagens seguidas por clubes diferentes viram a mesma pessoa
   const njS=new Set(ADVR.nj.map(x=>x.join('#')));
-  Object.values(porNk).forEach(cs=>{ if(cs.length>3) return; cs=cs.filter(c=>!c.galoF).sort((a,b)=>a.y0-b.y0); for(let i=1;i<cs.length;i++){ const a=cs[i-1], b=cs[i]; if(a.club!==b.club&&b.y0-a.y1<=3&&b.y0>=a.y1-1&&!njS.has(a.id+'#'+b.id)&&!njS.has(b.id+'#'+a.id)){ une(a.i,b.i); b.auto=a.auto=true; } } });
+  Object.values(porNk).forEach(cs=>{ if(cs.length>3) return; cs=cs.filter(c=>!c.galoF).sort((a,b)=>a.y0-b.y0); for(let i=1;i<cs.length;i++){ const a=cs[i-1], b=cs[i]; if(a.club!==b.club&&b.y0-a.y1<=3&&b.y0>=a.y1-1&&!njS.has(a.id+'#'+b.id)&&!njS.has(b.id+'#'+a.id)&&!(a.wd&&b.wd&&a.wd!==b.wd)){ une(a.i,b.i); b.auto=a.auto=true; } } });
   // 6. pessoas
   const grp={}; CL.forEach(c=>{ (grp[raiz(c.i)]=grp[raiz(c.i)]||[]).push(c); });
   const CNM={}; advRows().forEach(a=>{ CNM[a.id]=a.nome; });
@@ -8249,11 +8254,30 @@ function advjMonta(){ if(ADVJ) return ADVJ; const ano=d=>+String(d).slice(0,4), 
     const gr={}; l.forEach(o=>{ gr[o.nome]=(gr[o.nome]||0)+1; }); const nome=Object.entries(gr).sort((a,b)=>b[1]-a[1])[0][0];
     const clubes=[...new Set(cs.map(c=>c.club))]; const gl=cs.find(c=>c.galo);
     return {nome, nk:cs[0].nk, cs, l, clubes, clN:clubes.map(id=>CNM[id]||id), r:rec(js), n:js.length, gols:l.reduce((s,o)=>s+o.g,0), a:js[0].data, b:js[js.length-1].data, tit:l.filter(o=>o.tit).length,
-      galo:gl?gl.galo:null, galoF:!!gl, junto:cs.length>1, auto:cs.some(c=>c.auto)&&cs.length>1, hom:(porNk[cs[0].nk]||[]).length, grafias:Object.keys(gr)}; });
+      galo:gl?gl.galo:null, galoF:!!gl, wd:(cs.find(z=>z.wd)||{}).wd||null, junto:cs.length>1, auto:cs.some(c=>c.auto)&&cs.length>1, hom:(porNk[cs[0].nk]||[]).length, grafias:Object.keys(gr)}; });
   // 7. ligação provável com o Galo (sem ficha com clubes para confirmar)
   out.forEach(c=>{ if(c.galo||c.hom>3) return; const ps=(galoN[c.nk]||[]).filter(x=>!x.cls.size&&ano(x.p.primeiro)-8<=ano(c.b)&&ano(x.p.ultimo)+8>=ano(c.a)&&!c.cs.some(z=>ngS.has(z.id+'|'+x.p.nome))); const u=[...new Set(ps.map(x=>x.p.nome))]; if(u.length===1) c.galo=u[0]; });
   out.forEach(c=>{ c.key=slug(c.nome)+'-'+ano(c.a)+'-'+slug(c.clubes[0]); }); const vistos={}; out.forEach(c=>{ while(vistos[c.key]) c.key+='x'; vistos[c.key]=1; });
   ADVJ={L:out, por:Object.fromEntries(out.map(c=>[c.key,c]))}; return ADVJ; }
+/* Wikidata para jogadores adversários: passagens (clube, ano de início e fim) dos jogadores dos clubes que mais enfrentaram o Galo */
+let ADVWD=null;
+async function advWdImporta(log,nClubes){ const rows=advRows().map(a=>({a, n:a.jogos.filter(j=>j.escalacao_adv&&(j.escalacao_adv.titulares||[]).length).length})).filter(x=>x.n>=8).sort((x,y)=>y.n-x.n).slice(0,nClubes||30);
+  const nk=s=>nrm(String(s)).replace(/\s+/g,' ').trim(); const out={}, sem=[]; let i=0;
+  // nomes que aparecem em cada clube (para guardar só o que interessa)
+  const nomesC={}; J.forEach(j=>{ if(!j.escalacao_adv) return; const s=(nomesC[j.adversario_id]=nomesC[j.adversario_id]||new Set()); elenco(j.escalacao_adv).forEach(n=>s.add(nk(n))); (j.gols||[]).forEach(g=>{ if(g.lado!=='galo'&&g.jogador) s.add(nk(g.jogador)); }); });
+  for(const {a} of rows){ i++; const nm=a.nome.replace(/"/g,''), uf=(a.uf||'').toUpperCase();
+    const q=`SELECT ?club ?p ?nome ?alt ?ini ?fim WHERE {
+ { SELECT DISTINCT ?club WHERE { VALUES ?l { "${nm}"@pt "${nm}"@en } { ?club rdfs:label ?l } UNION { ?club skos:altLabel ?l } ?club wdt:P31/wdt:P279* wd:Q476028 . ${uf.length===2?'?club wdt:P17 wd:Q155 .':''} } LIMIT 4 }
+ ?p p:P54 ?st . ?st ps:P54 ?club . ?p wdt:P31 wd:Q5 . ?st pq:P580 ?ini . OPTIONAL { ?st pq:P582 ?fim }
+ OPTIONAL { ?p rdfs:label ?nome FILTER(lang(?nome)="pt") } OPTIONAL { ?p skos:altLabel ?alt FILTER(lang(?alt)="pt" || lang(?alt)="en") } }`;
+    let d=null; try{ d=await abJson('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(q),90000); }catch(e){ log(`${i}/${rows.length} ${a.nome}: ${e.message}`); await new Promise(r=>setTimeout(r,3000)); continue; }
+    const B=(d.results&&d.results.bindings)||[]; const clubs=new Set(B.map(b=>b.club.value)); if(!B.length){ sem.push(a.nome); log(`${i}/${rows.length} ${a.nome}: não achei o clube no Wikidata.`); continue; }
+    if(clubs.size>1){ sem.push(a.nome); log(`${i}/${rows.length} ${a.nome}: mais de um clube com esse nome no Wikidata, pulei.`); continue; }
+    const P={}; B.forEach(b=>{ const v=k=>b[k]?b[k].value:null, qid=v('p').split('/').pop(); const x=P[qid]||(P[qid]={n:new Set(),st:new Set()}); [v('nome'),v('alt')].filter(Boolean).forEach(s=>x.n.add(nk(s))); const y0=v('ini')&&+v('ini').slice(0,4), y1=v('fim')&&+v('fim').slice(0,4); if(y0) x.st.add(y0+'-'+(y1||'')); });
+    const S=nomesC[a.id]||new Set(); let k=0; Object.entries(P).forEach(([qid,x])=>{ const ns=[...x.n].filter(n=>S.has(n)); if(!ns.length) return; const o=out[qid]||(out[qid]={n:[],st:[]}); ns.forEach(n=>{ if(!o.n.includes(n)) o.n.push(n); }); [...x.st].forEach(s=>{ const [y0,y1]=s.split('-'); o.st.push([a.id,+y0,y1?+y1:null]); }); k++; });
+    log(`${i}/${rows.length} ${a.nome}: ${Object.keys(P).length} jogadores no Wikidata, ${k} com nome que aparece nas escalações.`); await new Promise(r=>setTimeout(r,window.__wdFast?0:1500)); }
+  await GDB.doc('site/advjwd').set({s:JSON.stringify(out), t:Date.now()}); ADVWD=out; ADVJ=null;
+  log(`Pronto: ${Object.keys(out).length} jogadores do Wikidata ligados às escalações.${sem.length?' Clubes sem resultado: '+sem.join(', ')+'.':''}`); }
 /* regras do dono: carregam antes de montar; botões só na prévia do dono */
 function advjPrep(){ if(DONO&&!_advrP) carregaAdvR().then(()=>{ if(!ADVJ&&/^#(advj|adversario-)/.test(location.hash)){ route.keep=true; route(); } }); }
 document.addEventListener('click',async e=>{ const b=e.target.closest&&e.target.closest('[data-advr]'); if(!b||!DONO) return; e.preventDefault(); let o; try{ o=JSON.parse(b.dataset.advr); }catch(_){ return; }
@@ -8265,13 +8289,14 @@ function advjDonoFicha(c){ if(!DONO) return ''; const b=[];
   if(c.cs.length>1) b.push(advrBtn('Separar as passagens',{t:'nj', pares:c.cs.slice(1).map((z,i)=>[c.cs[i].id,z.id]), volta:'advj'}));
   c.cs.forEach(z=>{ const ys=[...new Set(z.l.map(o=>+o.j.data.slice(0,4)))]; if(ys.length<2) return; let bg=0, by=null; for(let i=1;i<ys.length;i++){ if(ys[i]-ys[i-1]>bg){ bg=ys[i]-ys[i-1]; by=ys[i]; } } if(by&&ys[ys.length-1]-ys[0]>=8) b.push(advrBtn(`Separar ${esc(c.clN[c.clubes.indexOf(z.club)]||z.club)} a partir de ${by}`,{t:'sep', nk:z.nk, club:z.club, y:by, volta:'advj'})); });
   return b.length?`<div class="advr-box"><b>Ajustes (só você vê):</b> ${b.join(' ')}</div>`:''; }
-function vAdvRevisao(){ if(!DONO) return vEmBreve(); advjPrep(); const {L}=advjMonta(); const sp=c=>+c.b.slice(0,4)-+c.a.slice(0,4);
+function vAdvRevisao(){ if(!DONO) return vEmBreve(); advjPrep(); setTimeout(()=>{ const b=document.getElementById('advwd-b'); if(!b) return; b.onclick=async()=>{ const m=document.getElementById('advwd-msg'); m.innerHTML=''; b.disabled=true; try{ await advWdImporta(t=>{ m.innerHTML+=esc(t)+'<br>'; }); route.keep=true; route(); }catch(e){ m.innerHTML+='Erro: '+esc(e.message); b.disabled=false; } }; },0); const {L}=advjMonta(); const sp=c=>+c.b.slice(0,4)-+c.a.slice(0,4);
   const longos=L.filter(c=>c.clubes.length===1&&sp(c)>=15&&c.n>=8).sort((a,b)=>b.n-a.n).slice(0,40);
   const auto=L.filter(c=>c.auto).sort((a,b)=>b.n-a.n).slice(0,60);
   const prov=L.filter(c=>c.galo&&!c.galoF).sort((a,b)=>b.n-a.n).slice(0,60), conf=L.filter(c=>c.galoF).length;
   const li=(c,extra)=>`<li><a href="${advjLink(c)}"><b>${esc(c.nome)}</b></a> <span class="count">${esc(c.clN.join(' + '))} · ${advjPer(c)} · ${N(c.n)} jogos${c.grafias.length>1?' · grafias: '+esc(c.grafias.join(', ')):''}</span>${extra||''}</li>`;
   return `<a class="back" href="#advj">← Jogadores adversários</a><div class="kicker">Prévia · só você vê</div><h1>Revisão dos homônimos</h1>
-  <p class="lede">${N(L.length)} jogadores. ${N(conf)} ligados ao Galo pela ficha (a lista de clubes do jogador confirma). Abaixo, os casos que valem uma olhada. Cada ajuste fica salvo e vale para o site todo.</p>
+  <p class="lede">${N(L.length)} jogadores. ${N(conf)} ligados ao Galo pela ficha (a lista de clubes do jogador confirma). ${N(L.filter(c=>c.wd).length)} conferidos no Wikidata. Abaixo, os casos que valem uma olhada. Cada ajuste fica salvo e vale para o site todo.</p>
+  <div class="advr-box"><b>Wikidata:</b> ${ADVWD?'dados carregados':'ainda não buscado'}. <button type="button" class="more" id="advwd-b">Buscar passagens no Wikidata (30 clubes)</button><span id="advwd-msg" class="count" style="flex-basis:100%"></span></div>
   <h2>Passagens longas num clube só (${longos.length})</h2><p class="count">Quinze anos ou mais com o mesmo nome no mesmo clube: podem ser dois jogadores. O botão separa no maior intervalo entre os jogos.</p><ul class="advr-l">${longos.map(c=>li(c,' '+advjDonoFicha(c).replace(/^<div class="advr-box"><b>Ajustes \(só você vê\):<\/b> /,'').replace(/<\/div>$/,''))).join('')}</ul>
   <h2>Juntados por nome raro e passagens seguidas (${auto.length})</h2><p class="count">Mesmo nome em clubes diferentes, uma passagem logo depois da outra. Separe se forem pessoas diferentes.</p><ul class="advr-l">${auto.map(c=>li(c,' '+advrBtn('Separar',{t:'nj', pares:c.cs.slice(1).map((z,i)=>[c.cs[i].id,z.id]), volta:'advj-revisao'}))).join('')}</ul>
   <h2>Ligação com o Galo só pelo nome (${prov.length})</h2><p class="count">O jogador do Galo não tem a lista de clubes na ficha, então a ligação é pelo nome e pela época.</p><ul class="advr-l">${prov.map(c=>li(c,` → <a href="#jogador-${slug(c.galo)}">${esc(c.galo)}</a> `+advrBtn('Não é ele',{t:'ng', ids:c.cs.map(z=>z.id), galo:c.galo, volta:'advj-revisao'}))).join('')}</ul>
@@ -8307,7 +8332,7 @@ function vAdvJogador(k){ if(!advjVe()) return vEmBreve(); advjPrep(); const c=ad
   return `${advjAviso()}<a class="back" href="#advj">← Jogadores adversários</a><div class="kicker">Jogador adversário · ${esc(c.clN.join(', '))} · ${advjPer(c)}</div><h1>${esc(c.nome)}</h1>
   <div class="tiles"><div class="tile"><b>${N(c.n)}</b><span>Jogos contra o Galo</span></div><div class="tile"><b>${N(c.gols)}</b><span>Gols no Galo</span></div><div class="tile"><b>${r.D}</b><span>Vitórias sobre o Galo</span></div><div class="tile"><b>${r.E}</b><span>Empates</span></div><div class="tile"><b>${r.V}</b><span>Derrotas para o Galo</span></div></div>
   ${c.galo?`<p class="count">Também jogou pelo Galo: <a href="#jogador-${slug(c.galo)}">${esc(c.galo)}</a>${c.galoF?' (confirmado pela lista de clubes da ficha dele).':' (mesmo nome e mesma época; provável).'}</p>`:''}
-  ${c.junto&&c.auto?`<p class="count">Passagens por ${esc(c.clN.join(' e '))} juntadas pelo nome e pela época.</p>`:''}${c.grafias.length>1?`<p class="count">Aparece na base como ${esc(c.grafias.join(', '))}.</p>`:''}${advjDonoFicha(c)}
+  ${c.junto&&c.auto?`<p class="count">Passagens por ${esc(c.clN.join(' e '))} juntadas pelo nome e pela época.</p>`:''}${c.wd?`<p class="count">Passagens conferidas no <a href="https://www.wikidata.org/wiki/${esc(c.wd)}" target="_blank" rel="noopener">Wikidata</a>.</p>`:''}${c.grafias.length>1?`<p class="count">Aparece na base como ${esc(c.grafias.join(', '))}.</p>`:''}${advjDonoFicha(c)}
   ${melhor?`<p>Maior vitória sobre o Galo: <a href="#jogo-${melhor.id}">${pl(melhor)}</a>, em ${fmtD(melhor.data)}.</p>`:''}
   <h2>Os jogos contra o Galo</h2><table><thead><tr><th>Data</th><th>Jogo</th><th>Competição</th><th class="n">Gols dele</th></tr></thead><tbody>${js.map(j=>`<tr class="click" onclick="location.hash='jogo-${j.id}'"><td>${fmtD(j.data)}</td><td><span class="res ${j.resultado}" style="margin-right:6px">${j.resultado}</span>${pl(j)}</td><td>${esc(j.competicao||'')}</td><td class="n">${gm[j.id]||''}</td></tr>`).join('')}</tbody></table>
   ${homs.length?`<p class="count">Outros com o mesmo nome: ${homs.map(x=>`<a href="${advjLink(x)}">${esc(x.nome)} (${esc(x.clN.join(' + '))}, ${advjPer(x)})</a>${DONO?' '+advrBtn('juntar',{t:'jn', a:c.cs[0].id, b:x.cs[0].id}):''}`).join(' · ')}.</p>`:''}`; }
