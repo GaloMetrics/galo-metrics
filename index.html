@@ -2373,7 +2373,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 @media (max-width:640px){.ag-l{grid-template-columns:1fr}.ag-c{text-align:left}}.elo-prev{margin:18px 0 4px}.elo-prev h3{margin:0 0 6px}
 .elo-jog{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:10px 0;margin:12px 0}.elo-jog:empty{display:none}.elo-n{font-family:Oswald,sans-serif;font-size:34px;font-weight:700;line-height:1}.elo-jog small{flex-basis:100%;color:var(--mute);font-size:12px}.elo-jog .up{color:var(--v)}.elo-jog .dn{color:var(--d)}
 </style>
-<link rel="preload" href="data/galo.json?v=20261129113846" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261129114157" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2389,9 +2389,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261129113846';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261129113846"></script>
-<script src="backend-firebase.js?v=20261129113846"></script>
+<script>window.GM_BUILD='20261129114157';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261129114157"></script>
+<script src="backend-firebase.js?v=20261129114157"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -8124,11 +8124,12 @@ function rdContr(n){ const VEN=/\b(vend|saidas?|negociad|negociou|faturou|recebe
 /* ---------- PlayerElo (chave grátis do dono, só no navegador dele; resultado salvo em site/elo para todos) ---------- */
 const PE={base:'https://data-api.playerelo.football/v1/', time:1062};
 const peKey=()=>{ try{ return localStorage.getItem('gm_pe_key')||''; }catch(e){ return ''; } };
+const peProxy=()=>{ try{ return (localStorage.getItem('gm_pe_proxy')||'').replace(/\/+$/,''); }catch(e){ return ''; } };
 let PE_USO=null, PE_RAW={};
 async function peGet(path){ const k=peKey(); if(!k) throw new Error('sem chave');
-  let r; try{ r=await fetch(PE.base+path,{headers:{Authorization:'Bearer '+k}}); }catch(e){ throw new Error('a PlayerElo não respondeu (rede ou bloqueio do navegador)'); }
+  const px=peProxy(); let r; try{ r=px?await fetch(px+'/v1/'+path,{headers:{'x-pe-key':k}}):await fetch(PE.base+path,{headers:{Authorization:'Bearer '+k}}); }catch(e){ throw new Error(px?'o intermediário não respondeu (confira o endereço do worker)':'a PlayerElo bloqueia pedidos feitos direto do navegador: falta o endereço do intermediário (worker)'); }
   const j=await r.json().catch(()=>null); PE_RAW[path.split('?')[0]]=j;
-  if(r.status===401||r.status===403) throw new Error('chave recusada pela PlayerElo');
+  if(r.status===403&&j&&j.error==='pedido não permitido') throw new Error('o intermediário recusou o pedido (abra o painel pelo galometrics.com.br)'); if(r.status===401||r.status===403) throw new Error('chave recusada pela PlayerElo');
   if(r.status===429) throw new Error('limite da PlayerElo atingido (10 por minuto ou 500 por mês)');
   if(!r.ok||!j) throw new Error('HTTP '+r.status+(j&&(j.detail||j.error||j.message)?': '+(j.detail||j.error||j.message):''));
   return j; }
@@ -8179,13 +8180,13 @@ async function peAtualiza(log){ if(!GDB) throw new Error('banco do site indispon
   log('Salvo. Já aparece para todos os visitantes.'+(PE_USO?' '+PE_USO+'.':'')); }
 function blocoEloDono(){ setTimeout(async()=>{ const f=document.getElementById('pe-form'); if(!f) return; const msg=document.getElementById('pe-msg'), st=document.getElementById('pe-st'), raw=document.getElementById('pe-raw'); const log=t=>{ msg.innerHTML+=esc(t)+'<br>'; };
     const atu=async()=>{ const E=await carregaElo(); st.innerHTML=E&&E.t?`Última atualização: <b>${eloDt(E.t)}</b> · ${N(Object.keys(E.j).length)} jogadores com nota${E.p?` · previsão do jogo de ${fmtD(E.p.data)}`:''}${(Date.now()-E.t)>7*864e5?' · <b>já passou uma semana, vale atualizar</b>':''}.`:'Ainda não foi atualizado.'; }; atu();
-    f.onsubmit=ev=>{ ev.preventDefault(); const k=f.elements.k.value.trim(); try{ if(k) localStorage.setItem('gm_pe_key',k); else localStorage.removeItem('gm_pe_key'); }catch(e){} msg.innerHTML=k?'Chave salva só neste navegador.<br>':'Chave apagada.<br>'; };
+    f.onsubmit=ev=>{ ev.preventDefault(); const k=f.elements.k.value.trim(), w=f.elements.w.value.trim(); try{ if(k) localStorage.setItem('gm_pe_key',k); else localStorage.removeItem('gm_pe_key'); if(w) localStorage.setItem('gm_pe_proxy',/^https?:/.test(w)?w:'https://'+w); else localStorage.removeItem('gm_pe_proxy'); }catch(e){} msg.innerHTML=(k?'Chave salva só neste navegador.':'Chave apagada.')+(w?' Intermediário salvo.':' Sem intermediário.')+'<br>'; };
     document.getElementById('pe-at').onclick=async ev=>{ const b=ev.target; if(!peKey()){ msg.textContent='Cole a chave primeiro.'; return; } msg.innerHTML=''; b.disabled=true; PE_RAW={};
       try{ await peAtualiza(log); }catch(e){ log('Erro: '+e.message); } b.disabled=false; atu();
       raw.innerHTML=Object.keys(PE_RAW).length?`<details><summary>Resposta da API (para conferência)</summary><pre style="white-space:pre-wrap;font-size:11px;max-height:260px;overflow:auto">${esc(Object.entries(PE_RAW).map(([k,v])=>k+'\n'+JSON.stringify(Array.isArray(v)?v.slice(0,2):(v&&peLista(v).length?{...v,[Object.keys(v).find(x=>Array.isArray(v[x]))]:peLista(v).slice(0,2)}:v),null,1).slice(0,1500)).join('\n\n'))}</pre></details>`:''; }; });
   return `<section class="ag-dono"><div class="kicker">Notas Elo e previsão · PlayerElo (plano grátis)</div><h2 style="margin-top:4px">Nota dos jogadores e chance no próximo jogo</h2>
-  <p class="count">A chave fica salva só neste navegador. Cada atualização gasta 3 ou 4 consultas (elenco, jogos das próximas duas semanas, previsão do jogo do Galo), de 500 por mês. Atualize uma vez por semana e, se quiser, de novo na véspera do jogo. O resultado fica salvo no site e os visitantes não gastam nada.</p>
-  <form id="pe-form" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label style="flex:1;min-width:240px">Chave da PlayerElo<input name="k" type="password" value="${esc(peKey())}" autocomplete="off"></label><button class="more" type="submit">Salvar chave</button><button type="button" class="ghost" id="pe-at">Atualizar notas e previsão</button></form>
+  <p class="count">A PlayerElo não aceita pedidos feitos direto de um site, então eles passam por um intermediário grátis na Cloudflare, que só repassa e não guarda a chave. A chave fica salva só neste navegador. Cada atualização gasta 3 ou 4 consultas (elenco, jogos das próximas duas semanas, previsão do jogo do Galo), de 500 por mês. Atualize uma vez por semana e, se quiser, de novo na véspera do jogo. O resultado fica salvo no site e os visitantes não gastam nada.</p>
+  <form id="pe-form" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label style="flex:1;min-width:220px">Chave da PlayerElo<input name="k" type="password" value="${esc(peKey())}" autocomplete="off"></label><label style="flex:1;min-width:220px">Endereço do intermediário (worker)<input name="w" type="url" placeholder="https://galo-elo.SEU-USUARIO.workers.dev" value="${esc(peProxy())}" autocomplete="off"></label><button class="more" type="submit">Salvar</button><button type="button" class="ghost" id="pe-at">Atualizar notas e previsão</button></form>
   <p id="pe-st" class="count"></p><p id="pe-msg" class="count" role="status"></p><div id="pe-raw"></div></section>`; }
 /* home: chances no cartão do próximo jogo */
 async function eloHome(){ const E=await carregaElo(); if(!E||!E.p) return; const hoje=hojeStr(), pj=J.filter(j=>!j.resultado&&j.data>=hoje).sort((a,b)=>a.data<b.data?-1:1)[0]; if(!pj) return;
