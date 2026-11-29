@@ -2384,9 +2384,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261128220525';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261128220525"></script>
-<script src="backend-firebase.js?v=20261128220525"></script>
+<script>window.GM_BUILD='20261128220842';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261128220842"></script>
+<script src="backend-firebase.js?v=20261128220842"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -7794,6 +7794,9 @@ async function agendaHome(forca){ const el=document.getElementById('gm-agenda');
     const t=pj&&c.next.map(tsdbJogo).find(e=>agMesmo(pj,e)); const X=pj?((D.proximo||{})[pj.id]||{}):{};
     if(w&&t&&!X.hora&&!w.dataset.ag){ w.dataset.ag=1; w.textContent+=' · '+t.hora; }
     const lc=document.querySelector('.gm-next .meta div'); if(lc&&t&&t.estadio&&/a definir/.test(lc.textContent)) lc.lastChild.textContent=t.estadio; }catch(e){}
+  try{ const hoje=hojeStr(), pj=J.filter(j=>!j.resultado&&j.data>=hoje).sort((a,b)=>a.data<b.data?-1:1)[0], mt=document.querySelector('.gm-next .meta');
+    if(pj&&mt&&!mt.querySelector('.ag-prev')){ const t=c.next.map(tsdbJogo).find(e=>agMesmo(pj,e)); const hora=((D.proximo||{})[pj.id]||{}).hora||(t&&t.hora)||'';
+      previsaoJogo(pj,hora).then(v=>{ if(!v||mt.querySelector('.ag-prev')) return; mt.insertAdjacentHTML('beforeend',`<div class="ag-prev"><span>Previsão do tempo</span>${esc(previsaoTxt(v))}</div>`); }); } }catch(e){}
   clearTimeout(_agTimer); const agora=Date.now(); const vivo=[...c.next,...c.last].map(tsdbJogo).some(e=>Math.abs(agora-e.ts)<150*60000);
   if(vivo) _agTimer=setTimeout(()=>{ if(document.getElementById('gm-agenda')&&!document.hidden) agendaHome(true); },60000); }
 
@@ -7950,6 +7953,16 @@ function blocoClimaDono(){ setTimeout(async()=>{ await carregaClima(); const b=d
   return `<section class="ag-dono"><div class="kicker">Clima histórico · Open-Meteo (grátis, sem chave)</div><h2 style="margin-top:4px">O tempo no dia de cada jogo</h2>
   <p class="count">Máxima, mínima, chuva e condição do dia, na cidade do jogo, para todos os jogos desde 1940 (antes disso não há dados). É a reanálise ERA5: o dia inteiro na região, não o horário exato do jogo.</p>
   <p id="clima-st" class="count"></p><button type="button" class="more" id="clima-imp">Buscar clima dos jogos</button><p id="clima-msg" class="count" role="status"></p><div id="clima-prog" class="count"></div></section>`; }
+/* previsão do tempo para o próximo jogo (Open-Meteo, até 16 dias antes) */
+async function previsaoJogo(j,hora){ const g=geoC(j.cidade); if(!g) return null; const dias=(Date.parse(j.data)-Date.parse(hojeStr()))/864e5; if(dias<0||dias>15) return null;
+  const K='gm_prev_'+j.id; try{ const c=JSON.parse(localStorage.getItem(K)||'null'); if(c&&Date.now()-c.t<3*3600000) return c.v; }catch(e){}
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${g.lat}&longitude=${g.lon}&start_date=${j.data}&end_date=${j.data}&timezone=America%2FSao_Paulo&hourly=temperature_2m,precipitation_probability,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code`;
+  let d=null; try{ const r=await fetch(u); if(r.ok) d=await r.json(); }catch(e){} if(!d||!d.daily) return null;
+  const v={max:d.daily.temperature_2m_max[0], min:d.daily.temperature_2m_min[0], pp:d.daily.precipitation_probability_max[0], cod:d.daily.weather_code[0]};
+  const hm=String(hora||'').match(/(\d{1,2})\s*[h:]\s*(\d{2})?/); if(hm&&d.hourly){ const H=+hm[1]+((+hm[2]||0)>=30?1:0); const i=Math.min(23,H); v.h=H; v.t=d.hourly.temperature_2m[i]; v.php=d.hourly.precipitation_probability[i]; v.hcod=d.hourly.weather_code[i]; }
+  try{ localStorage.setItem(K,JSON.stringify({t:Date.now(),v})); }catch(e){} return v; }
+function previsaoTxt(v){ if(!v) return ''; if(v.h!=null&&v.t!=null) return `${Math.round(v.t)}° na hora do jogo${v.php!=null?`, ${v.php}% de chance de chuva`:''}${WMO(v.hcod)?' · '+WMO(v.hcod):''}`;
+  return `máxima de ${Math.round(v.max)}°, mínima de ${Math.round(v.min)}°${v.pp!=null?`, ${v.pp}% de chance de chuva`:''}${WMO(v.cod)?' · '+WMO(v.cod):''}`; }
 /* busca: chuva, frio, calor */
 function rdClima(n){ if(!/(chuv|chov|\btemporal\b|\bfrio\b|\bfrios\b|gelad|\bcalor\b|quente|\d+\s*(graus|°)|\bclima\b)/.test(n)) return null;
   if(!/\b(jogo|jogos|aproveitamento|galo|partida|partidas|mais|retrospecto|com|sob|debaixo|no|na|em)\b/.test(n)) return null;
