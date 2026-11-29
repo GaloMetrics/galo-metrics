@@ -2383,9 +2383,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261128211428';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261128211428"></script>
-<script src="backend-firebase.js?v=20261128211428"></script>
+<script>window.GM_BUILD='20261128211557';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261128211557"></script>
+<script src="backend-firebase.js?v=20261128211557"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -7832,11 +7832,12 @@ async function apifGet(path){ const k=apifKey(); if(!k) throw new Error('sem cha
   if(!r.ok||!j) throw new Error('HTTP '+r.status);
   const er=j.errors&&(Array.isArray(j.errors)?j.errors.join(' '):Object.values(j.errors).join(' ')); if(er){ const m=String(er).match(/from (\d{4}) to (\d{4})/); if(m){ try{ localStorage.setItem('gm_apif_anos',m[1]+'-'+m[2]); }catch(e){} } throw new Error(/do not have access to this season/i.test(er)&&m?`O plano grátis só libera as temporadas de ${m[1]} a ${m[2]}.`:er); }
   return j.response||[]; }
-async function apifTime(){ try{ const c=JSON.parse(localStorage.getItem('gm_apif_team2')||'null'); if(c) return c.id; }catch(e){}
+async function apifTime(){ try{ const c=JSON.parse(localStorage.getItem('gm_apif_team3')||'null'); if(c) return c.id; }catch(e){}
+  try{ const V=await apifGet('teams?id=1062'); if(V[0]&&/atl[eé]tico/i.test(V[0].team.name)&&/brazil/i.test(V[0].team.country||'')){ localStorage.setItem('gm_apif_team3',JSON.stringify({id:1062,n:V[0].team.name})); return 1062; } }catch(e){}
   const L=await apifGet('teams?search=Atletico'); const br=L.filter(x=>/brazil/i.test(x.team.country||'')&&!/\b(u\d\d|w|women|fem|sub)\b/i.test(x.team.name));
   const t=br.find(x=>/^atletico[- ]?(mg|mineiro)$/i.test(x.team.name.trim()))||br.find(x=>/mineiro|-mg\b/i.test(x.team.name))||br.find(x=>/belo horizonte/i.test((x.venue||{}).city||''));
-  if(!t) throw new Error('Não achei o Atlético na API-Football.'); try{ localStorage.setItem('gm_apif_team2',JSON.stringify({id:t.team.id,n:t.team.name})); }catch(e){} return t.team.id; }
-const apifTimeNome=()=>{ try{ const c=JSON.parse(localStorage.getItem('gm_apif_team2')||'null'); return c?`${c.n} (id ${c.id})`:''; }catch(e){ return ''; } };
+  if(!t) throw new Error('Não achei o Atlético na API-Football.'); try{ localStorage.setItem('gm_apif_team3',JSON.stringify({id:t.team.id,n:t.team.name})); }catch(e){} return t.team.id; }
+const apifTimeNome=()=>{ try{ const c=JSON.parse(localStorage.getItem('gm_apif_team3')||'null'); return c?`${c.n} (id ${c.id})`:''; }catch(e){ return ''; } };
 function apifNome(n,pool){ n=String(n||'').trim(); if(!n) return n; const k=nrm(n).replace(/\./g,'. ').replace(/\s+/g,' ').trim(), tk=k.split(' '), ul=tk[tk.length-1], ini=tk.length>1?tk[0].replace('.',''):'';
   const ok=b=>{ const w=nrm(nomeV(b)).split(/\s+/); return nrm(b)===k||nrm(nomeV(b))===k||(w[w.length-1]===ul||w.includes(ul))&&(!ini||w[0].startsWith(ini)||w.length===1); };
   if(pool&&pool.length){ const m=pool.filter(ok); if(m.length===1) return m[0]; }
