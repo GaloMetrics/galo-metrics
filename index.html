@@ -2368,9 +2368,10 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .ag-js td,.ag-js th{padding:6px 8px}.ag-js td.n{font-family:'Courier Prime',monospace}
 .apif-bar{height:10px;border:2px solid var(--ink);background:#fff;margin:8px 0 6px}.apif-bar i{display:block;height:100%;background:#e5b52f;transition:width .4s}
 .gm-chuva{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
+.wk-box{display:flex;gap:18px;align-items:flex-start;border-top:2px solid var(--ink);padding:14px 0;margin:10px 0}.wk-box p{margin:6px 0}.wk-foto{margin:0;flex:0 0 120px}.wk-foto img{width:120px;height:150px;object-fit:cover;filter:grayscale(.15);border:2px solid var(--ink)}.wk-foto figcaption{font-size:11px;color:#6b6862;margin-top:3px}@media(max-width:560px){.wk-box{flex-direction:column}}
 .ag-dono{border:2px solid var(--ink);padding:16px 18px;margin:0 0 22px;background:#fff8e6}.ag-pend .ag-c button{margin-top:6px}.ag-conf{flex-basis:100%;font-family:'Courier Prime',monospace;font-size:12px;color:#8C6610;font-weight:700}
 @media (max-width:640px){.ag-l{grid-template-columns:1fr}.ag-c{text-align:left}}</style>
-<link rel="preload" href="data/galo.json?v=20261129110535" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261129111028" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2386,9 +2387,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261129110535';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261129110535"></script>
-<script src="backend-firebase.js?v=20261129110535"></script>
+<script>window.GM_BUILD='20261129111028';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261129111028"></script>
+<script src="backend-firebase.js?v=20261129111028"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -2750,7 +2751,7 @@ function vJogador(s){
   <div class="tiles">${GK&&!(ag?ag.atual:p.gols)?'':`<div class="tile"><b>${ag?ag.atual:p.gols}</b>${ag&&ag.base!==ag.atual?`<small class="basesm">base ${ag.base}</small>`:''}<span>Gols</span></div>`}${aj&&!p.jogos?`<div class="tile"><b>${N(ajAtual)}</b><small class="basesm">sem escalações na base</small><span>Jogos</span></div>`:''}${p.jogos?`<div class="tile"><b>${aj?N(ajAtual):p.jogos}</b>${aj&&p.jogos!==ajAtual?`<small class="basesm">base ${p.jogos}*</small>`:''}<span>Jogos${aj?'':'*'}</span></div>${GK?`<div class="tile"><b>${N(GK.cs.length)}</b><small class="basesm">${Math.round(100*GK.cs.length/GK.gj.length)}% dos ${GK.gj.length} jogos no gol</small><span>Sem sofrer gols*</span></div><div class="tile"><b>${(GK.sofr/Math.max(1,GK.tit)).toFixed(2).replace('.',',')}</b><span>Gols sofridos por jogo*</span></div>${(()=>{ const pr=penResumo(p.nome); return pr.l.length?`<div class="tile"><b>${pr.l.length}</b><small class="basesm">${pr.jogo} no jogo · ${pr.disputa} em disputas</small><span>Pênaltis defendidos*</span></div>`:''; })()}`:`<div class="tile"><b>${p.gols_penalti}</b><span>De pênalti*</span></div>${(()=>{ const f=golsDeTipo(p.nome,e=>e.falta); return f?`<div class="tile"><b>${f}</b><span>De falta</span></div>`:''; })()}${(()=>{ const d=golsDeTipo(p.nome,e=>e.decisivo); return d?`<div class="tile"><b>${d}</b><span>Gols da vitória</span></div>`:''; })()}`}<div class="tile"><b>${aprov(r)}</b><span>Aproveit. do time*</span></div>`:''}</div>
   ${blocoDonoJogador(p)}
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">${tw(`${nomeV(p.nome)} pelo Galo: ${N(ag?ag.atual:p.gols)} gols${p.jogos?`, ${N(aj?ajAtual:p.jogos)} jogos`:''}, de ${(p.primeiro||'').slice(0,4)} a ${(p.ultimo||'').slice(0,4)}.`)}</div>
-  ${typeof blocoContrJog==='function'?blocoContrJog(p):''}  ${typeof fichaCanto==='function'?fichaCanto(p):''}${cartaArquivo(p)}${notaAcc}${p.jogos&&antes30(p)?`<p class="count">*Na base, a partir de ${fmtD(D.meta.escalacoes_desde)}, período com escalações.</p>`:''}
+  ${typeof blocoContrJog==='function'?blocoContrJog(p):''}${typeof blocoWiki==='function'&&!p.soAceito?blocoWiki(p.nome,'jog'):''}  ${typeof fichaCanto==='function'?fichaCanto(p):''}${cartaArquivo(p)}${notaAcc}${p.jogos&&antes30(p)?`<p class="count">*Na base, a partir de ${fmtD(D.meta.escalacoes_desde)}, período com escalações.</p>`:''}
   ${perfilJogador(p,list,gpj,comps,GK)}
   ${typeof blocoAvalJogador==='function'?blocoAvalJogador(p):''}
   ${typeof blocoParceiros==='function'?blocoParceiros(p):''}
@@ -6962,7 +6963,7 @@ function subNome(p){ const B=(D.bios&&D.bios.jogadores||{})[p.nome]; if(!B) retu
   const ns=(B.nascimento?`Nascido em ${fmtD(B.nascimento)}${(B.falecimento||idadeDe(B.nascimento)>=95)?'':` (${idadeDe(B.nascimento)} anos)`}${B.naturalidade?' em '+natLink(B,p.nome):''}`:(B.naturalidade?'Natural de '+natLink(B,p.nome):''))+(B.falecimento?`. Faleceu em ${fmtD(B.falecimento)}`:'');
   if(!nc&&!ns) return '';
   return `<div class="sub-nome">${nc?`<b>${nc}</b>`:''}${nc&&ns?'<br>':''}${ns}</div>`; }
-function fichaTec(nome){ const B=nome&&(D.bios&&D.bios.tecnicos||{})[nome]; return B?fichaCanto({nome},B,'Ficha do técnico'):''; }
+function fichaTec(nome){ const B=nome&&(D.bios&&D.bios.tecnicos||{})[nome]; return (B?fichaCanto({nome},B,'Ficha do técnico'):'')+(nome&&typeof blocoWiki==='function'?blocoWiki(nome,'tec'):''); }
 function fichaCanto(p,B0,tit){ const B=B0||(D.bios&&D.bios.jogadores||{})[p.nome]; if(!B) return '';
   const idade=d=>{ if(!d) return ''; const n=new Date(d+'T12:00:00'), h=new Date(); let a=h.getFullYear()-n.getFullYear(); if(h<new Date(h.getFullYear(),n.getMonth(),n.getDate())) a--; return a; };
   const clube=c=>/^atl[eé]tico$/i.test(c)?'<b>Galo</b>':clubeLink(c);
@@ -8115,6 +8116,29 @@ function rdContr(n){ const VEN=/\b(vend|saidas?|negociad|negociou|faturou|recebe
   const vv=c=>c.eur?eurF(c.eur):c.tipo==='custo zero'?'custo zero':'empréstimo';
   const it=L.map(c=>({nome:c.nome, href:c.jogador?'#jogador-'+slug(c.jogador):'', obs:`${c.temp} · ${W.prep} ${esc(c[W.lado])} · ${esc(c.pos)}, ${c.idade} anos${c.emprestimo&&c.eur?' · empréstimo':''}`, v:vv(c)}));
   return {k:'contr', html:`<h2>${W.tit}${tt.length?' '+esc(tt.join(' ')):''}</h2><p class="lede">${L.length} ${L.length===1?W.um:W.uns}${tot?`, somando ${eurF(tot)}`:''}. A mais cara: ${esc(L[0].nome)}, ${vv(L[0])} em ${L[0].temp}.</p>${rdRank(it,30)}<p class="count">Fonte: Transfermarkt (${SRC.length} maiores ${W.ent}s da história do clube). Valores em euros, na época de cada transferência, sem correção.</p>`}; }
+
+/* ---------- Wikipédia: resumo e foto livre no perfil (busca só quando o perfil abre) ---------- */
+const WIKI_API='https://pt.wikipedia.org/w/api.php', WIKI_REST='https://pt.wikipedia.org/api/rest_v1/page/summary/';
+async function wikiAcha(nome, tipo){ const K='gm_wiki_'+tipo+'_'+nome; try{ const c=JSON.parse(localStorage.getItem(K)||'null'); if(c&&Date.now()-c.t<14*864e5) return c.v; }catch(e){}
+  const nv=nomeV(nome), B=(D.bios&&D.bios[tipo==='tec'?'tecnicos':'jogadores']||{})[nome]||{}, cheio=B.nome_completo||nv;
+  const toks=nrm(nv).split(/\s+/).filter(w=>w.length>2), ano=String(B.nascimento||'').slice(0,4);
+  const q=`${nv} ${tipo==='tec'?'treinador':'futebolista'} Atlético Mineiro`;
+  let v=null;
+  try{ const r=await fetch(`${WIKI_API}?action=query&list=search&srsearch=${encodeURIComponent(q)}&srlimit=6&format=json&origin=*`).then(r=>r.json());
+    const cands=((r.query||{}).search||[]).filter(x=>!/^(Clube|Lista|Campeonato|Copa|Temporada|Sele|Estádio)/i.test(x.title)&&/atl[eé]tico/i.test(x.snippet+' '+x.title+' Atlético'));
+    for(const c of cands.slice(0,4)){ const t=nrm(c.title); if(!toks.some(w=>t.includes(w))) continue;
+      const s=await fetch(WIKI_REST+encodeURIComponent(c.title.replace(/ /g,'_'))).then(r=>r.ok?r.json():null).catch(()=>null); if(!s||s.type==='disambiguation') continue;
+      const ex=s.extract||'', ds=(s.description||'')+' '+ex;
+      if(!/futebol|treinador|técnico/i.test(ds)) continue;
+      if(ano){ const anos=[...ex.matchAll(/\b(1[89]\d\d|20[0-2]\d)\b/g)].map(m=>m[1]); if(anos.length&&!anos.slice(0,3).includes(ano)) continue; }
+      v={titulo:s.title, extrato:ex, url:(s.content_urls&&s.content_urls.desktop&&s.content_urls.desktop.page)||('https://pt.wikipedia.org/wiki/'+encodeURIComponent(c.title)), foto:s.thumbnail?s.thumbnail.source:null, fotoPag:s.originalimage?s.originalimage.source:null}; break; }
+  }catch(e){ return null; }
+  try{ localStorage.setItem(K,JSON.stringify({t:Date.now(),v})); }catch(e){} return v; }
+function blocoWiki(nome, tipo){ const id='wk-'+Math.random().toString(36).slice(2,8);
+  setTimeout(async()=>{ const el=document.getElementById(id); if(!el) return; const v=await wikiAcha(nome,tipo); const el2=document.getElementById(id); if(!el2) return; if(!v){ el2.remove(); return; }
+    const frases=v.extrato.split(/(?<=[.!?])\s+/).slice(0,3).join(' ');
+    el2.innerHTML=`<div class="wk-box">${v.foto?`<figure class="wk-foto"><img src="${esc(v.foto)}" alt="${esc(nomeV(nome))}" loading="lazy"><figcaption>Foto: Wikimedia Commons</figcaption></figure>`:''}<div><div class="kicker">Na Wikipédia</div><p>${esc(frases)}</p><p class="count">Trecho de <a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.titulo)}</a>, Wikipédia em português (licença CC BY-SA 4.0).</p></div></div>`; },60);
+  return `<div id="${id}" class="wk"></div>`; }
 
 /* ---------- Jogos provisórios para o dono conferir (TheSportsDB) ---------- */
 let AG_PRE=null;
