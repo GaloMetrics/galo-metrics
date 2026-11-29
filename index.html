@@ -2384,9 +2384,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261128220842';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261128220842"></script>
-<script src="backend-firebase.js?v=20261128220842"></script>
+<script>window.GM_BUILD='20261128221336';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261128221336"></script>
+<script src="backend-firebase.js?v=20261128221336"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -7937,16 +7937,29 @@ function climaLinha(j){ const c=climaDe(j); if(!c) return ''; const ch=c.mm>=1?`
 function climaAlvo(){ return J.filter(j=>j.resultado&&j.data>='1940-01-01'&&geoC(j.cidade)); }
 async function climaImporta(log,prog){ await carregaClima(); const M={...CLIMA}; const L=climaAlvo().filter(j=>!M[j.id]); const n=L.length;
   if(!n){ log('Todos os jogos desde 1940 já têm clima.'); return; }
-  log(`${n} jogos sem clima. Vai um por um, uns 4 por segundo (limites do Open-Meteo: 600 por minuto e 5.000 por hora). Deixe a página aberta; se parar, é só clicar de novo que continua.`);
-  let ok=0, i=0, ult=Date.now(); const grava=async()=>{ await GDB.doc('site/clima').set({m:M, em:Date.now()}); CLIMA=M; };
-  for(const j of L){ i++; const g=geoC(j.cidade);
-    const url=`https://archive-api.open-meteo.com/v1/archive?latitude=${g.lat}&longitude=${g.lon}&start_date=${j.data}&end_date=${j.data}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,weather_code&timezone=auto`;
-    let r=null; for(let t=0;t<3;t++){ try{ r=await fetch(url); }catch(e){ r=null; } if(r&&r.status===429){ const tx=await r.text(); if(/hour/i.test(tx)){ await grava(); log(`Limite por hora do Open-Meteo. ${ok} salvos nesta rodada; clique de novo daqui a 1 hora.`); return; } if(/day/i.test(tx)){ await grava(); log(`Limite diário do Open-Meteo. ${ok} salvos; continue amanhã.`); return; } await new Promise(z=>setTimeout(z,61000)); continue; } break; }
-    if(r&&r.ok){ const d=(await r.json()).daily||{}; const v=k=>d[k]&&d[k][0]!=null?+(+d[k][0]).toFixed(1):null; if(v('temperature_2m_max')!=null){ M[j.id]=[v('temperature_2m_max'),v('temperature_2m_min'),v('precipitation_sum')||0,d.weather_code?d.weather_code[0]:null]; ok++; } }
-    if(i%250===0){ try{ await grava(); }catch(e){ log('Falhou ao salvar: '+e.message); return; } }
-    if(prog&&(i%10===0||i===n)) prog(`<div class="apif-bar"><i style="width:${Math.round(100*i/n)}%"></i></div><b>${i} de ${n} jogos</b> · ${ok} com clima · último: ${esc(fmtD(j.data))} em ${esc((j.cidade||'').split(',')[0])} · faltam uns ${Math.ceil((n-i)/4/60)} min`);
-    const dt=Date.now()-ult; if(dt<250) await new Promise(z=>setTimeout(z,250-dt)); ult=Date.now(); }
-  try{ await grava(); }catch(e){ log('Falhou ao salvar: '+e.message); return; } log(`Pronto: ${ok} jogos ganharam clima.`); }
+  // agrupa por cidade e ano: muitas partidas no mesmo ano viram uma consulta só (de jan a dez); as outras vão uma a uma
+  const grp={}; L.forEach(j=>{ (grp[j.cidade+'|'+j.data.slice(0,4)] ||= []).push(j); }); const T=[];
+  Object.values(grp).forEach(l=>{ l.sort((a,b)=>a.data<b.data?-1:1); if(l.length>=27) T.push(l); else l.forEach(j=>T.push([j])); });
+  log(`${n} jogos sem clima, em ${T.length} consultas. Deixe a página aberta; se parar, é só clicar de novo que continua.`);
+  let ok=0, feitos=0, ult=0; const grava=async()=>{ await GDB.doc('site/clima').set({m:M, em:Date.now()}); CLIMA=M; };
+  const st=(t,x)=>prog&&prog(`<div class="apif-bar"><i style="width:${Math.round(100*feitos/n)}%"></i></div><b>${feitos} de ${n} jogos</b> · ${ok} com clima · ${t}${x?'<br>'+x:''}`);
+  const espera=async(ms,why)=>{ for(let s2=Math.ceil(ms/1000);s2>0;s2--){ st(why,`retomando em ${s2} s`); await new Promise(z=>setTimeout(z,1000)); } };
+  for(let k=0;k<T.length;k++){ const l=T[k], j0=l[0], g=geoC(j0.cidade), d0=l[0].data, d1=l[l.length-1].data;
+    const url=`https://archive-api.open-meteo.com/v1/archive?latitude=${g.lat}&longitude=${g.lon}&start_date=${d0}&end_date=${d1}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,weather_code&timezone=America%2FSao_Paulo`;
+    st(`consultando ${fmtD(d0)}${l.length>1?' a '+fmtD(d1)+` (${l.length} jogos)`:''} em ${esc(j0.cidade.split(',')[0])}…`);
+    const dt=Date.now()-ult; if(dt<400) await new Promise(z=>setTimeout(z,400-dt)); ult=Date.now();
+    let dd=null, erro='';
+    for(let t=0;t<4&&!dd;t++){ let r=null; const ac=new AbortController(), to=setTimeout(()=>ac.abort(),25000);
+      try{ r=await fetch(url,{signal:ac.signal}); }catch(e){ erro=e.name==='AbortError'?'sem resposta em 25 s':'falha de conexão ('+e.message+')'; } clearTimeout(to);
+      if(!r){ await espera(5000,erro); continue; }
+      if(r.status===429){ const tx=(await r.text()).slice(0,200); if(/hour/i.test(tx)){ await grava(); log(`Limite por hora do Open-Meteo. ${ok} salvos; clique de novo daqui a 1 hora.`); return; } if(/day/i.test(tx)){ await grava(); log(`Limite diário do Open-Meteo. ${ok} salvos; continue amanhã.`); return; } await espera(61000,'Open-Meteo pediu uma pausa (limite por minuto).'); continue; }
+      if(!r.ok){ erro=`erro ${r.status}: ${(await r.text()).slice(0,160)}`; break; }
+      dd=(await r.json()).daily||null; }
+    if(dd&&dd.time){ const ix={}; dd.time.forEach((t,i)=>ix[t]=i); l.forEach(j=>{ const i=ix[j.data]; if(i==null) return; const v=kk=>dd[kk]&&dd[kk][i]!=null?+(+dd[kk][i]).toFixed(1):null; if(v('temperature_2m_max')!=null){ M[j.id]=[v('temperature_2m_max'),v('temperature_2m_min'),v('precipitation_sum')||0,dd.weather_code?dd.weather_code[i]:null]; ok++; } }); }
+    else if(erro) log(`Jogo de ${fmtD(d0)} em ${j0.cidade.split(',')[0]}: ${erro}`);
+    feitos+=l.length;
+    if(k%40===39){ try{ await grava(); }catch(e){ log('Falhou ao salvar: '+e.message); return; } } }
+  try{ await grava(); }catch(e){ log('Falhou ao salvar: '+e.message); return; } st('pronto'); log(`Pronto: ${ok} jogos ganharam clima.`); }
 function blocoClimaDono(){ setTimeout(async()=>{ await carregaClima(); const b=document.getElementById('clima-imp'); if(!b) return; const msg=document.getElementById('clima-msg'), st=document.getElementById('clima-st'), pr=document.getElementById('clima-prog');
     const atu=()=>{ const A=climaAlvo(), c=A.filter(j=>CLIMA&&CLIMA[j.id]).length; st.innerHTML=`<b>${N(c)} de ${N(A.length)}</b> jogos desde 1940 já têm clima${c<A.length?` · faltam ${N(A.length-c)}`:' · completo ✓'}.`; }; atu();
     b.onclick=async()=>{ msg.innerHTML=''; b.disabled=true; try{ await climaImporta(t=>{ msg.innerHTML+=esc(t)+'<br>'; },h=>{ pr.innerHTML=h; }); }catch(e){ msg.innerHTML+='Erro: '+esc(e.message); } b.disabled=false; atu(); }; });
