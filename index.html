@@ -2377,7 +2377,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .aviso-prev{display:inline-block;background:var(--ink);color:var(--paper);font:700 12px Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;margin:0 0 12px}.advj-busca input{width:100%;max-width:480px;margin:6px 0 10px}.advj-clube{margin:22px 0}
 .advr-box{border:1px dashed var(--ink);padding:8px 10px;margin:10px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.advr-b{padding:4px 9px!important;font-size:12px!important}.advr-l li{margin:6px 0}
 </style>
-<link rel="preload" href="data/galo.json?v=20261129135326" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261129135958" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2393,9 +2393,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261129135326';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261129135326"></script>
-<script src="backend-firebase.js?v=20261129135326"></script>
+<script>window.GM_BUILD='20261129135958';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261129135958"></script>
+<script src="backend-firebase.js?v=20261129135958"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -8273,11 +8273,14 @@ async function advWdImporta(log,nClubes){ const rows=advRows().map(a=>({a, n:a.j
   const nomesC={}; J.forEach(j=>{ if(!j.escalacao_adv) return; const s=(nomesC[j.adversario_id]=nomesC[j.adversario_id]||new Set()); elenco(j.escalacao_adv).forEach(n=>s.add(nk(n))); (j.gols||[]).forEach(g=>{ if(g.lado!=='galo'&&g.jogador) s.add(nk(g.jogador)); }); });
   for(const {a} of rows){ i++; const nm=a.nome.replace(/"/g,''), uf=(a.uf||'').toUpperCase();
     log(`${i}/${rows.length} ${a.nome}…`);
-    const q1=`SELECT DISTINCT ?club WHERE { VALUES ?l { "${nm}"@pt "${nm}"@en } { ?club rdfs:label ?l } UNION { ?club skos:altLabel ?l } VALUES ?t { wd:Q476028 wd:Q847017 } ?club wdt:P31 ?t . ${uf.length===2?'?club wdt:P17 wd:Q155 .':''} } LIMIT 5`;
+    const VAR=[nm,`${nm} Esporte Clube`,`${nm} Futebol Clube`,`${nm} Atlético Clube`,`${nm} Football Club`,`${nm} Sport Club`,`${nm} Clube`,`Esporte Clube ${nm}`,`Clube Atlético ${nm}`,`Associação Atlética ${nm}`,`Sociedade Esportiva ${nm}`,`Clube de Regatas ${nm}`,`Sport Club ${nm}`,`${nm} Esporte Clube (${uf})`];
+    const q1=`SELECT DISTINCT ?club ?sl ?ok WHERE { VALUES ?l { ${VAR.map(v=>'"'+v+'"@pt').join(' ')} "${nm}"@en } { ?club rdfs:label ?l } UNION { ?club skos:altLabel ?l } VALUES ?t { wd:Q476028 wd:Q847017 } ?club wdt:P31 ?t . ${uf.length===2?'?club wdt:P17 wd:Q155 .':''} ?club wikibase:sitelinks ?sl . ${uf.length===2?`OPTIONAL { ?club wdt:P131+ ?s . ?s wdt:P300 "BR-${uf}" . BIND(1 AS ?ok) }`:''} } LIMIT 20`;
     let c1=null; try{ c1=await wdSparql(q1); }catch(e){ log(`${i}/${rows.length} ${a.nome}: ${e.message}`); continue; }
-    const cls=[...new Set(((c1.results||{}).bindings||[]).map(b=>b.club.value.split('/').pop()))];
-    if(!cls.length){ sem.push(a.nome); log(`${i}/${rows.length} ${a.nome}: não achei o clube no Wikidata.`); continue; }
-    if(cls.length>1){ sem.push(a.nome); log(`${i}/${rows.length} ${a.nome}: mais de um clube com esse nome no Wikidata, pulei.`); continue; }
+    const cand={}; ((c1.results||{}).bindings||[]).forEach(b=>{ const id=b.club.value.split('/').pop(), o=cand[id]||(cand[id]={id,sl:0,ok:false}); o.sl=Math.max(o.sl,+((b.sl||{}).value||0)); if(b.ok) o.ok=true; });
+    let L1=Object.values(cand); if(L1.some(o=>o.ok)) L1=L1.filter(o=>o.ok); L1.sort((p,q)=>q.sl-p.sl);
+    if(!L1.length){ sem.push(a.nome); log(`${i}/${rows.length} ${a.nome}: não achei o clube no Wikidata.`); continue; }
+    if(L1.length>1&&L1[1].sl*2>L1[0].sl){ sem.push(a.nome); log(`${i}/${rows.length} ${a.nome}: mais de um clube parecido no Wikidata (${L1.slice(0,3).map(o=>o.id).join(', ')}), pulei.`); continue; }
+    const cls=[L1[0].id];
     const q=`SELECT ?p ?nome ?alt ?ini ?fim WHERE { ?p p:P54 ?st . ?st ps:P54 wd:${cls[0]} . ?st pq:P580 ?ini . OPTIONAL { ?st pq:P582 ?fim } OPTIONAL { ?p rdfs:label ?nome FILTER(lang(?nome)="pt") } OPTIONAL { ?p skos:altLabel ?alt FILTER(lang(?alt)="pt") } }`;
     let d=null; try{ d=await wdSparql(q); }catch(e){ log(`${i}/${rows.length} ${a.nome}: ${e.message}`); continue; }
     const B=(d.results&&d.results.bindings)||[];
