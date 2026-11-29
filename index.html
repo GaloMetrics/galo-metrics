@@ -2374,7 +2374,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .elo-jog{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:10px 0;margin:12px 0}.elo-jog:empty{display:none}.elo-n{font-family:Oswald,sans-serif;font-size:34px;font-weight:700;line-height:1}.elo-jog small{flex-basis:100%;color:var(--mute);font-size:12px}.elo-jog .up{color:var(--v)}.elo-jog .dn{color:var(--d)}
 .wd-lista{max-height:520px;overflow:auto;border:1px solid var(--line);margin-top:8px}.wd-l{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}.wd-l input{margin-top:4px}.wd-av{color:var(--d);font-weight:700}.wd-ok{color:var(--v);font-weight:700}.wd-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.wd-jog{margin:8px 0}.wd-jog:empty{display:none}
 </style>
-<link rel="preload" href="data/galo.json?v=20261129115252" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261129115508" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2390,9 +2390,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261129115252';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261129115252"></script>
-<script src="backend-firebase.js?v=20261129115252"></script>
+<script>window.GM_BUILD='20261129115508';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261129115508"></script>
+<script src="backend-firebase.js?v=20261129115508"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -3538,7 +3538,6 @@ function vDono(){
   ${typeof blocoAgendaDono==='function'?blocoAgendaDono():''}
   ${typeof blocoApifDono==='function'?blocoApifDono():''}
   ${typeof blocoClimaDono==='function'?blocoClimaDono():''}
-  ${typeof blocoEloDono==='function'?blocoEloDono():''}
   ${typeof blocoAbertosDono==='function'?blocoAbertosDono():''}
   <a class="capa-breve" href="#dono-falta" style="text-decoration:none;color:inherit;margin-bottom:22px"><span class="kk">★ O que falta</span><span>Escudos de adversários, fotos de jogadores, fichas de jogos e outros dados que ainda faltam na base, em ordem de prioridade →</span></a>
   <a class="capa-breve" href="#dono-listas" style="text-decoration:none;color:inherit;margin-bottom:22px"><span class="kk">★ Listas com datas</span><span>Cole datas (lançamentos de GTA, discos, eleições…) e veja os jogos do Galo ligados a cada uma. Entra na busca.</span></a>
@@ -7979,9 +7978,9 @@ async function climaImporta(log,prog){ await carregaClima(); const M={...CLIMA};
     if(k%40===39){ try{ await grava(); }catch(e){ log('Falhou ao salvar: '+e.message); return; } } }
   try{ await grava(); }catch(e){ log('Falhou ao salvar: '+e.message); return; } st('pronto'); log(`Pronto: ${ok} jogos ganharam clima.`); }
 function blocoClimaDono(){ setTimeout(async()=>{ await carregaClima(); const b=document.getElementById('clima-imp'); if(!b) return; const msg=document.getElementById('clima-msg'), st=document.getElementById('clima-st'), pr=document.getElementById('clima-prog');
-    const atu=()=>{ const A=climaAlvo(), c=A.filter(j=>CLIMA&&CLIMA[j.id]).length; st.innerHTML=`<b>${N(c)} de ${N(A.length)}</b> jogos desde 1940 já têm clima${c<A.length?` · faltam ${N(A.length-c)}`:' · completo ✓'}.`; }; atu();
+    const sec=b.closest('section'); const atu=()=>{ const A=climaAlvo(), c=A.filter(j=>CLIMA&&CLIMA[j.id]).length; if(sec) sec.hidden=c>=A.length&&A.length>0; st.innerHTML=`<b>${N(c)} de ${N(A.length)}</b> jogos desde 1940 já têm clima${c<A.length?` · faltam ${N(A.length-c)}`:' · completo ✓'}.`; }; atu();
     b.onclick=async()=>{ msg.innerHTML=''; b.disabled=true; try{ await climaImporta(t=>{ msg.innerHTML+=esc(t)+'<br>'; },h=>{ pr.innerHTML=h; }); }catch(e){ msg.innerHTML+='Erro: '+esc(e.message); } b.disabled=false; atu(); }; });
-  return `<section class="ag-dono"><div class="kicker">Clima histórico · Open-Meteo (grátis, sem chave)</div><h2 style="margin-top:4px">O tempo no dia de cada jogo</h2>
+  return `<section class="ag-dono" hidden><div class="kicker">Clima histórico · Open-Meteo (grátis, sem chave)</div><h2 style="margin-top:4px">O tempo no dia de cada jogo</h2>
   <p class="count">Máxima, mínima, chuva e condição do dia, na cidade do jogo, para todos os jogos desde 1940 (antes disso não há dados). É a reanálise ERA5: o dia inteiro na região, não o horário exato do jogo.</p>
   <p id="clima-st" class="count"></p><button type="button" class="more" id="clima-imp">Buscar clima dos jogos</button><p id="clima-msg" class="count" role="status"></p><div id="clima-prog" class="count"></div></section>`; }
 /* previsão do tempo para o próximo jogo (Open-Meteo, até 16 dias antes) */
