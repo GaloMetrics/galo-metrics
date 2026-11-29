@@ -2370,6 +2370,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .gm-chuva{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
 .ag-dono{border:2px solid var(--ink);padding:16px 18px;margin:0 0 22px;background:#fff8e6}.ag-pend .ag-c button{margin-top:6px}.ag-conf{flex-basis:100%;font-family:'Courier Prime',monospace;font-size:12px;color:#8C6610;font-weight:700}
 @media (max-width:640px){.ag-l{grid-template-columns:1fr}.ag-c{text-align:left}}</style>
+<link rel="preload" href="data/galo.json?v=20261129110535" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2385,9 +2386,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261129104652';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261129104652"></script>
-<script src="backend-firebase.js?v=20261129104652"></script>
+<script>window.GM_BUILD='20261129110535';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261129110535"></script>
+<script src="backend-firebase.js?v=20261129110535"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -3357,7 +3358,7 @@ const animOn=()=>lsGet(GMA)!=='0' && !(window.matchMedia&&matchMedia('(prefers-r
 function aplicaAnim(){ document.documentElement.classList.toggle('gm-anim', animOn()); }
 
 /* figurinhas: todos os jogadores da base */
-let FIG=null, FIGN={}; let GM_PRONTO=false;
+let FIG=null, FIGN={}; let GM_PRONTO=false; let ESC_OK=false, ESC_P=Promise.resolve();
 function figuras(){
   if(FIG) return FIG;
   const lend=new Set(['Ronaldinho Gaúcho','Hulk']);
@@ -3627,6 +3628,7 @@ async function gmInit(){
   contaBotao();
   if(GDB){ try{ const s=await GDB.doc('site/config').get(); if(s.exists){ aplicaCfg(JSON.parse(s.data().json||'{}')); } }catch(e){} }
   if(DONO&&GDB&&GUID&&CFG.criador!==GUID){ try{ const s=await GDB.doc('site/config').get(); const c=s.exists?JSON.parse(s.data().json||'{}'):{}; c.criador=GUID; await GDB.doc('site/config').set({json:JSON.stringify(c), em:Date.now()}); CFG.criador=GUID; }catch(e){} }
+  try{ await ESC_P; }catch(e){}
   await carregaEdicoes(); await carregaRanking(); try{ await carregaVotos(); }catch(e){} await carregaAval(); try{ await carregaColab(); }catch(e){} try{ await carregaPresentes(); }catch(e){} try{ registraPerfil(); }catch(e){} try{ checaPrimeiros(); }catch(e){} try{ if(GUID) trk('login'); }catch(e){} try{ publicaResumo(); }catch(e){}
   NUVEM = lsGet('gm-nuvem')!=='0' && !!GDB && !!GUID; if(NUVEM){ await nuvemCarrega(); gExtra(); gSave(); }
   try{ aplicaFinal(); }catch(e){}
@@ -4711,6 +4713,7 @@ function route(){
   const raw=(location.hash||'#inicio').slice(1); const [h0,params]=raw.split('?'); const h=decodeURIComponent(h0); let html, sec=h.split('-')[0];
   DIA_JOGO=(h==='desafios'||h.startsWith('desafio-'))?diaArquivo(params):null;
   try{ if(!route.keep) trkPagina(h); }catch(e){}
+  if(!ESC_OK&&h!=='inicio'){ const ap=document.getElementById('app'); if(ap) ap.innerHTML='<p class="count" style="margin:80px 0;text-align:center">Carregando…</p>'; if(!route.wait){ route.wait=true; ESC_P.then(()=>{ route.wait=false; route.keep=true; route(); }); } return; }
   if(h==='inicio') html=vInicio();
   else if(h==='jogos') html=vJogos(params);
   else if(h.startsWith('jogo-')) {html=vJogo(+h.slice(5)); sec='jogos';}
@@ -4796,7 +4799,9 @@ function route(){
 
 const inline=document.getElementById('db');
 (inline&&inline.textContent.trim().length>2 ? Promise.resolve(JSON.parse(inline.textContent)) : fetch('data/galo.json'+(window.GM_BUILD?'?v='+window.GM_BUILD:'')).then(r=>r.json())).then(d=>{
-  D=d; J=d.jogos; ESC=d.escudos||{}; J.forEach(j=>byId[j.id]=j); buildAcc();
+  D=d; J=d.jogos; ESC=d.escudos||{}; J.forEach(j=>{ byId[j.id]=j; if(!j.gols) j.gols=[]; if(j.galo_mandante==null&&j.mando) j.galo_mandante=j.mando==='C'?true:j.mando==='F'?false:undefined; }); buildAcc();
+  // carregamento em partes: as escalações chegam depois, sem travar a abertura
+  ESC_P=new Promise(r=>setTimeout(r,0)).then(()=>fetch('data/esc.json'+(window.GM_BUILD?'?v='+window.GM_BUILD:''))).then(r=>r.ok?r.json():{}).catch(()=>({})).then(m=>{ Object.entries(m||{}).forEach(([id,[eg,ea,gg]])=>{ const j=byId[id]; if(!j) return; if(eg&&!j.escalacao_galo) j.escalacao_galo=eg; if(ea&&!j.escalacao_adv) j.escalacao_adv=ea; if(gg&&gg.length&&!(j.gols&&j.gols.length)) j.gols=gg; }); ESC_OK=true; try{ ADV=null; FIG=null; COMP_INIT=false; }catch(e){} try{ if(/^#?(inicio)?$/.test(location.hash||'')){ route.keep=true; route(); } }catch(e){} });
   const FONTES=[['O Canto do Galo','https://galopedia.blogspot.com'],['RSSSF Brasil','https://www.rsssfbrasil.com'],['Futebol80','https://www.futebol80.com.br'],['Enciclopédia Galo Digital','https://www.galodigital.com.br/enciclopedia/'],['ogol','https://www.ogol.com.br'],['Transfermarkt','https://www.transfermarkt.com.br'],['pesquisas pessoais',null]];
   $('#foot').innerHTML=`Galo Metrics · versão beta · ${N(J.length)} jogos · Atualizado em ${fmtD(d.meta.gerado_em)}<br>Fontes: ${FONTES.map(([n,u])=>u?`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)).join(' · ')}<br><a href="#sugestoes">Sugestões, correções, escudos e fotos</a> · <a href="#colaboradores">Colaboradores</a> · <a href="#apoie">♥ Apoie o Galo Metrics</a>`;
   gLoad(); window.addEventListener('hashchange',route); route(); gmInit();
