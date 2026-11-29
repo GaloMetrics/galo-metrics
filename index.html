@@ -2184,6 +2184,7 @@ header{--ink:#F2EEE3;--ink2:#d6d1c4;--paper:#121212;--mute:#9a958a;--line:#2f2c2
 header .lclaro{display:none!important}header .lescuro{display:inline-block!important}
 </style>
 <style id="mrv100-css">
+#app .mrv .mrv-q.ev-cs{box-shadow:inset 0 0 0 2px #C9962B}
 .rd-r{display:inline-block;min-width:20px;text-align:center;font:700 11px/18px "Courier Prime",monospace;border:1px solid #171714}.rd-V{background:#171714;color:#fff}.rd-E{background:#8e8c86;color:#fff;border-color:#8e8c86}.rd-D{background:#fff;color:#171714}
 .gm-duplas-teaser>img.gm-mrv-img{object-position:center 50%!important;filter:none!important}
 /* Especial 100 jogos na Arena MRV: escopo .mrv. Paleta: preto, branco, cinza, papel; dourado só em detalhe. */
@@ -2378,7 +2379,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .advr-box{border:1px dashed var(--ink);padding:8px 10px;margin:10px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.advr-b{padding:4px 9px!important;font-size:12px!important}.advr-l li{margin:6px 0}
 .tab-graf svg{width:100%;max-width:680px;display:block;margin:8px auto}.tab-cl tr.tab-galo td{background:#111!important;color:#F5F2EA!important;font-weight:700}.tab-cl tr.tab-galo td *{color:#F5F2EA!important}html.dark .tab-cl tr.tab-galo td{background:#F2EEE3!important;color:#111!important}html.dark .tab-cl tr.tab-galo td *{color:#111!important}.tab-cl .tab-g4 td:first-child{box-shadow:inset 4px 0 0 var(--v)}.tab-cl .tab-z4 td:first-child{box-shadow:inset 4px 0 0 var(--d)}.tab-vs{white-space:nowrap}.tab-vs .res{display:inline-block;min-width:34px;width:auto;padding:0 4px;font-size:11px;text-align:center}.tab-nav{display:flex;gap:16px;justify-content:space-between}
 </style>
-<link rel="preload" href="data/galo.json?v=20261129173507" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261129181551" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2394,9 +2395,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261129173507';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261129173507"></script>
-<script src="backend-firebase.js?v=20261129173507"></script>
+<script>window.GM_BUILD='20261129181551';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261129181551"></script>
+<script src="backend-firebase.js?v=20261129181551"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -4620,6 +4621,7 @@ async function desenhaArte(s){
   if(s.t==='nasc') return desenhaArteNasc(s);
   if(s.t==='aniv') return desenhaArteAniv(s);
   if(s.t==='chines') return desenhaArteChines(s);
+  if(s.t==='ev400') return desenhaArteEv400();
   if(s.t==='9x2') return s.p?desenhaCarrossel9x2(s.p):desenhaArte9x2();
   if(s.t==='datas') return desenhaArteDatas(s);
   if(s.t==='lista') return desenhaArteLista(s);
@@ -4741,6 +4743,7 @@ function route(){
   else if(h.startsWith('temporada-')) {html=vTemporada(h.slice(10)); sec='temporadas';}
   else if(h==='tecnicos') html=vTecnicos();
   else if(h==='arena-mrv-100') {html=vArena100(); sec='mrv100';}
+  else if(h==='everson-400') {html=vEverson400(); sec='ev400';}
   else if(h==='9x2') {html=v9x2(); sec='jogos';}
   else if(h==='presidentes') {html=vPresidentes(); sec='presidentes';}
   else if(h.startsWith('presidente-')) {html=vPresidente(h.slice(11)); sec='presidentes';}
@@ -6747,7 +6750,7 @@ function artePlaca(grande,peq,w=640,h=400){ const e=t=>String(t).replace(/&/g,'&
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); }
 function capa9x2(){ const md=hojeStr().slice(5); if(md<'11-25'||md>'12-04') return ''; const h=hojeStr(); let n=+h.slice(0,4)-1927; if(h.slice(5)<'11-27') n--;
   return `<a class="gm-duplas-teaser" href="#9x2" aria-label="Abrir o dossiê dos ${n} anos do 9 x 2"><img class="gm-nx-img" src="assets/9x2/trio-maldito.jpg" alt="Said, Jairo e Mário de Castro, o trio maldito"><span class="gm-duplas-copy"><small>★ NOVIDADE <i>03 · ESPECIAL</i></small><strong>${n} anos do 9x2</strong><span>27/11/1927: Galo 9 x 2 Palestra, a maior goleada do clássico. Jornais da época, gol a gol e o caso Ninão.</span><b>VER O DOSSIÊ ↗︎</b></span></a>`; }
-function capaDuplas(){ const nx=capa9x2(); if(nx) return nx; if(typeof mrv100Ativo==='function'&&mrv100Ativo()){ const L=J.filter(j=>j.estadio==='Arena MRV').sort((a,b)=>a.data<b.data?-1:1), j100=L[99];
+function capaDuplas(){ const ev=typeof capaEv400==='function'?capaEv400():''; if(ev) return ev; const nx=capa9x2(); if(nx) return nx; if(typeof mrv100Ativo==='function'&&mrv100Ativo()){ const L=J.filter(j=>j.estadio==='Arena MRV').sort((a,b)=>a.data<b.data?-1:1), j100=L[99];
     const sub=j100&&j100.resultado?`Jogo 100: Galo ${j100.gp} x ${j100.gc} ${esc(j100.adversario)}. O dossiê completo da casa do Galo.`:`Jogo 100: Galo x ${j100?esc(j100.adversario):''}. O dossiê completo da casa do Galo.`;
     return `<a class="gm-duplas-teaser" href="#arena-mrv-100" aria-label="Abrir o dossiê 100 jogos na Arena MRV"><img class="gm-mrv-img" src="${artePlaca('100','ARENA MRV')}" alt=""><span class="gm-duplas-copy"><small>★ NOVIDADE <i>02 · ESPECIAL</i></small><strong>100 jogos na Arena MRV</strong><span>${sub}</span><b>VER O DOSSIÊ ↗︎</b></span></a>`.replace(/^/,nx); }
   return `<a class="gm-duplas-teaser" href="#duplas" aria-label="Abrir Duplas e Trios"><img src="${artePlaca('2+3','DUPLAS E TRIOS')}" alt=""><span class="gm-duplas-copy"><small>★ NOVIDADE <i>01 · ESPECIAL</i></small><strong>Duplas e trios</strong><span>Quem mais jogou junto pelo Galo? Descubra as parcerias que marcaram época.</span><b>EXPLORAR A SEÇÃO ↗︎</b></span></a>`; }
@@ -8725,7 +8728,7 @@ function rdAbertos(n){ n=String(n);
   const a=cand[0]; if(!a) return null; if(a.i!==1&&a.i!==5&&!temReg) return null;
   const L=R.filter(j=>{ const g=geo2(j.cidade); return g&&g[a.i]===a.nome; }), r=rec(L); if(!L.length) return h(a.nome,'Nenhum jogo do Galo nessa região.','');
   return h(`Jogos ${a.i===5?'na ':a.i===1?'na mesorregião ':'na '+a.lbl+' de '}${a.i===1||a.i===5?a.nome:a.nome}`,`${PJ(r.n)} em ${porCid(L).length===1?'1 cidade':porCid(L).length+' cidades'}: ${r.V} vitórias, ${r.E} empates e ${r.D} derrotas, ${aprov(r)} de aproveitamento.`,tabCid(L)+ult(L)+`<p class="count">Divisão regional do IBGE (${a.lbl}).</p>`); }
-const RD_NATIVO=new Set(['contr','clima-x','anos','idade','elenco','elenco-rank','aniv','9x2','mrv100','estadio']);
+const RD_NATIVO=new Set(['ev400','contr','clima-x','anos','idade','elenco','elenco-rank','aniv','9x2','mrv100','estadio']);
 function respostaDireta(q){ const r0=respostaDireta0(q); if(r0&&RD_NATIVO.has(r0.k)) return r0;
   let PQ=null; try{ PQ=parsePer(q); }catch(e){} const per=PQ&&PQ.per?PQ.per:null;
   // competição: "da Libertadores", "no Brasileirão", "pela Copa do Brasil"
@@ -8789,6 +8792,8 @@ function respostaDireta0(q){
     return {k:'aprov-'+quem, html:h(`${tit} (${N(min)}+ jogos)`, `${esc(L[0].nome)}: ${aprov(L[0].r)} em ${N(L[0].r.n)} jogos.`, rdRank(L.map(o=>({nome:o.nome, href:o.href, obs:`${N(o.r.n)} jogos · ${o.r.V}V ${o.r.E}E ${o.r.D}D${o.per?' · '+esc(o.per):''}`, v:aprov(o.r)})))+`<p class="count">Só ${quem==='pres'?'presidentes':'técnicos'} com pelo menos ${N(min)} jogos. Mude o número na busca, por exemplo "${quem==='pres'?'presidentes':'técnicos'} com ${pior?'menor':'maior'} aproveitamento com pelo menos 100 jogos". Aproveitamento com 3 pontos por vitória.</p>`)}; }
   // dossiê 9 x 2
   if(/^(o )?9 ?x ?2$|9 ?x ?2 (de 1927|no palestra|no cruzeiro|galo|atletico)|galo 9 ?x ?2|maior goleada do classico/.test(n)) return {k:'9x2', html:h('9 x 2 no Palestra (27/11/1927)','A maior goleada da história do clássico, com jornais da época, gol a gol e o caso Ninão.','<p><a class="btn" href="#9x2">Abrir o dossiê do 9 x 2</a> <a class="ghost" href="#jogo-319">Ficha do jogo</a></p>')};
+  // dossiê Everson 400
+  if(/\beverson\b/.test(n)&&/\b(400|quatrocentos|dossie|especial|marca)\b/.test(n)){ const B=evBase(); return {k:'ev400', html:h(B.n>=400?'400 jogos de Everson':'Everson rumo aos 400 jogos', rdRes(rec(B.R))+'.', `<p><a class="btn" href="#everson-400">Abrir o dossiê de Everson</a></p>`)}; }
   // dossiê Arena MRV
   if(/arena mrv|\bmrv\b/.test(n)&&/\b(100|cem|dossie|especial|primeiros)\b/.test(n)){ const L=R.filter(j=>/arena mrv/i.test(j.estadio||'')).sort((a,b)=>a.data<b.data?-1:1).slice(0,100);
     return {k:'mrv100', html:h('100 jogos na Arena MRV', L.length?rdRes(rec(L))+'.':'', `<p><a class="btn" href="#arena-mrv-100">Abrir o dossiê completo dos 100 jogos</a></p>`)}; }
@@ -8964,6 +8969,127 @@ function respostaDireta0(q){
   if(/(com|jogando com) (um|1|dois|2) (a|jogador(es)?) (a )?menos|expuls/.test(n)&&!/quem/.test(n)) return {k:'sem-dado', html:`<p class="note">As expulsões só estão registradas em parte dos jogos, e sem o minuto na maioria deles. Por isso ainda não dá para montar a lista de jogos com um a menos.</p>`};
   return null;
 }
+
+/* ---------- Dossiê: 400 jogos de Everson ---------- */
+const EV400_ATE='2026-12-31', EV_NOME='Everson';
+const ev400Ativo=()=>hojeStr()<=EV400_ATE;
+function evBase(){ const L=J.filter(j=>jogouOuMarcou(j,EV_NOME)&&j.escalacao_galo).sort((a,b)=>a.data<b.data?-1:1), R=L.filter(j=>j.resultado);
+  const prox=J.filter(j=>!j.resultado&&j.data>=hojeStr()).sort((a,b)=>a.data<b.data?-1:1)[0]||null;
+  return {L,R,prox,n:L.length}; }
+const evJogos=nome=>{ const a=(ACC.p[nome]||{}).jogos; if(a) return a.v+(a.dataAte?jogosApos(nome,a.dataAte):0); const p=D.jogadores.find(x=>x.nome===nome); return p?p.jogos:0; };
+function evTitulos(R){ const ids=new Set(R.map(j=>j.id)), temps=new Set(R.map(j=>j.temporada)), T=[], F=[];
+  (D.finais_mineiro||[]).forEach(f=>{ if(!f.ids.some(i=>ids.has(i))) return; const o={comp:'Campeonato Mineiro', ano:f.ano, adversario:f.adversario, ids:f.ids.filter(i=>ids.has(i))}; (f.titulo?T:F).push(o); });
+  (D.finais_outras||[]).forEach(f=>{ const jogou=f.sem_final?temps.has(f.ano)&&R.some(j=>j.temporada===f.ano&&/^Brasileiro/.test(j.competicao||'')):f.ids.some(i=>ids.has(i)); if(!jogou) return; const o={comp:f.comp, ano:f.ano, adversario:f.adversario, ids:(f.ids||[]).filter(i=>ids.has(i)), nota:f.nota, sem_final:f.sem_final}; (f.res==='titulo'?T:F).push(o); });
+  const o=(a,b)=>a.ano-b.ano||a.comp.localeCompare(b.comp); return {T:T.sort(o), F:F.sort(o)}; }
+function vEverson400(){
+  const {L,R,prox,n}=evBase(); if(!L.length) return '<p class="empty">Sem jogos.</p>';
+  const r=rec(R), num=new Map(L.map((j,i)=>[j.id,i+1])), j400=L[399]||null;
+  const pl=j=>j.galo_mandante===false?`${esc(j.adversario)} ${j.resultado?j.gc+' x '+j.gp:'x'} Galo`:`Galo ${j.resultado?j.gp+' x '+j.gc:'x'} ${esc(j.adversario)}`;
+  const jl=j=>`<a href="#jogo-${j.id}">${fmtD(j.data)} · ${pl(j)}</a>`;
+  const lk=nm=>D.jogadores.some(x=>x.nome===nm)?`<a href="#jogador-${slug(nm)}">${esc(nomeV(nm))}</a>`:esc(nm);
+  const ol=(arr,max,fmt)=>`<ol class="rank">${arr.slice(0,max).map((x,i)=>`<li><span class="rank-n">${i+1}</span>${fmt(x)}</li>`).join('')}</ol>`;
+  const pct=(a,b)=>b?Math.round(100*a/b)+'%':'–', dec=v=>v.toFixed(2).replace('.',',');
+  const cs=R.filter(j=>j.gc===0), gs=R.reduce((s,j)=>s+j.gc,0), pr=penResumo(EV_NOME), TF=evTitulos(R);
+  const cab=`<thead><tr><th></th><th class="n">Jogos</th><th class="n hide-s">V</th><th class="n hide-s">E</th><th class="n hide-s">D</th><th class="n hide-s">Gols sofridos</th><th class="n">Sem sofrer gol</th><th class="n">Aprov.</th></tr></thead>`;
+  const linha=(k,l)=>{ const x=rec(l), c=l.filter(j=>j.resultado&&j.gc===0).length; return `<tr><td>${k}</td><td class="n">${x.n}</td><td class="n hide-s">${x.V}</td><td class="n hide-s">${x.E}</td><td class="n hide-s">${x.D}</td><td class="n hide-s">${x.gc}</td><td class="n">${c} <small class="uf">${pct(c,x.n)}</small></td><td class="n">${aprov(x)}</td></tr>`; };
+  const grp=f=>{ const o={}; R.forEach(j=>{ const k=f(j); if(k!=null&&k!=='') (o[k] ||= []).push(j); }); return o; };
+  const tabG=(o,ord,lab)=>`<table>${cab}<tbody>${(ord||Object.keys(o).sort((a,b)=>o[b].length-o[a].length||a.localeCompare(b))).filter(k=>o[k]).map(k=>linha(lab?lab(k,o[k]):esc(k),o[k])).join('')}</tbody></table>`;
+  // sequências
+  const seqs=ok=>{ let c=0,m=0,f=null; R.forEach(j=>{ if(ok(j)){ c++; if(c>m){m=c;f=j;} } else c=0; }); return {m,f,atual:c}; };
+  const ini=(f,k)=>R[R.indexOf(f)-k+1];
+  const S=[['Jogos seguidos sem sofrer gol',j=>j.gc===0],['Invencibilidade',j=>j.resultado!=='D'],['Vitórias seguidas',j=>j.resultado==='V'],['Jogos seguidos sofrendo no máximo 1 gol',j=>j.gc<=1]];
+  const sCS=seqs(S[0][1]);
+  // marcos
+  const v1=R.find(j=>j.resultado==='V'), c1=cs[0], c100=cs[99], c150=cs[149];
+  const mv=R.filter(j=>j.resultado==='V').sort((a,b)=>(b.gp-b.gc)-(a.gp-a.gc)||b.gp-a.gp)[0];
+  const marcos=[['Estreia',jl(L[0])],['Primeira vitória',v1?jl(v1):'–'],['Primeiro jogo sem sofrer gol',c1?jl(c1):'–'],
+    ...[50,100,150,200,250,300,350].filter(k=>L[k-1]).map(k=>[`Jogo ${k}`,jl(L[k-1])]),
+    ['Jogo 400',j400?jl(j400):prox?`o próximo, se ele entrar em campo: ${fmtD(prox.data)} · ${pl(prox)}`:'–'],
+    ['100º jogo sem sofrer gol',c100?`${jl(c100)} <small class="uf">jogo ${num.get(c100.id)}</small>`:'–'],['150º jogo sem sofrer gol',c150?`${jl(c150)} <small class="uf">jogo ${num.get(c150.id)}</small>`:'–'],
+    ['Maior vitória',mv?jl(mv):'–'],['Mais jogos seguidos sem sofrer gol',sCS.f?`${sCS.m} (${fmtD(ini(sCS.f,sCS.m).data)} a ${fmtD(sCS.f.data)})`:'–']];
+  // ranking
+  const todos=D.jogadores.map(p=>({nome:p.nome,n:evJogos(p.nome)})).filter(o=>o.n).sort((a,b)=>b.n-a.n||a.nome.localeCompare(b.nome));
+  const posEv=todos.findIndex(o=>o.nome===EV_NOME), meuN=evJogos(EV_NOME);
+  const GKS=D.jogadores.filter(p=>p.posicao==='Goleiro'||ACC.p[p.nome]&&['João Leite','Kafunga','Victor'].includes(p.nome)).map(p=>({nome:p.nome,n:evJogos(p.nome),p})).filter(o=>o.n).sort((a,b)=>b.n-a.n).filter((o,i,a)=>a.findIndex(x=>x.nome===o.nome)===i);
+  const alvos=todos.filter(o=>o.n>meuN).sort((a,b)=>a.n-b.n).slice(0,6);
+  const destaque=o=>o.nome===EV_NOME?`<b>${lk(o.nome)}</b>`:lk(o.nome);
+  const janela=todos.slice(0,Math.max(15,posEv+3));
+  // comparativo: os 400 primeiros jogos de cada goleiro
+  const prim=nome=>J.filter(j=>j.resultado&&noGol(j,nome)===1).sort((a,b)=>a.data<b.data?-1:1).slice(0,400);
+  const CMP=['João Leite','Kafunga','Victor',EV_NOME].map(nm=>[nm,prim(nm)]).filter(x=>x[1].length>=100);
+  const cmpRow=(nm,l)=>{ const x=rec(l), c=l.filter(j=>j.gc===0).length; return `<tr${nm===EV_NOME?' class="mrv-marco"':''}><td>${lk(nm)} <small class="uf">${fmtD(l[0].data).slice(-4)} a ${fmtD(l[l.length-1].data).slice(-4)}</small></td><td class="n">${x.n}</td><td class="n hide-s">${x.V}</td><td class="n hide-s">${x.E}</td><td class="n hide-s">${x.D}</td><td class="n">${dec(x.gc/x.n)}</td><td class="n">${pct(c,x.n)}</td><td class="n">${aprov(x)}</td></tr>`; };
+  // adversários
+  const adv=grp(j=>j.adversario_id||j.adversario), advNome=k=>adv[k][0].adversario;
+  const csAdv=Object.entries(adv).map(([k,l])=>[k,l.filter(j=>j.gc===0).length,l]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||a[2].length-b[2].length);
+  const cl=(id,t)=>adv[id]?linha(`<a href="#adversario-${slug(id)}">${t}</a>`,adv[id]):'';
+  const tg=grp(j=>j.tecnico_galo), ord=Object.keys(tg).sort((a,b)=>tg[a][0].data<tg[b][0].data?-1:1);
+  const temp=grp(j=>j.temporada), comp=grp(j=>j.grupo||j.competicao), est=grp(j=>j.estadio);
+  // pênaltis
+  const penL=(()=>{ const g=[]; pr.l.forEach(o=>{ const k=o.j.id+o.x.tipo, last=g[g.length-1]; if(last&&last.k===k){ last.n++; if(o.x.cobrador) last.c.push(o.x.cobrador); } else g.push({k,j:o.j,t:o.x.tipo,n:1,c:o.x.cobrador?[o.x.cobrador]:[]}); }); return g; })();
+  // curiosidades
+  const cur=[];
+  cur.push(`Em ${N(cs.length)} dos ${N(r.n)} jogos, Everson saiu de campo sem sofrer gol: ${pct(cs.length,r.n)} das partidas.`);
+  cur.push(`Foram ${N(gs)} gols sofridos, média de ${dec(gs/r.n)} por jogo.`);
+  { const mc=csAdv[0]; if(mc) cur.push(`O adversário que mais passou em branco contra ele foi o ${esc(advNome(mc[0]))}: ${mc[1]} jogos sem gol em ${mc[2].length}.`); }
+  { const ma=Object.entries(adv).sort((a,b)=>b[1].length-a[1].length)[0]; if(ma) cur.push(`O adversário que ele mais enfrentou foi o ${esc(advNome(ma[0]))}, com ${ma[1].length} jogos.`); }
+  { const e=Object.entries(est).sort((a,b)=>b[1].length-a[1].length)[0]; if(e) cur.push(`O estádio onde mais jogou foi ${esc(e[0])}, com ${e[1].length} jogos.`); }
+  if(TF.T.length) cur.push(`Ganhou ${TF.T.length} títulos pelo Galo: ${TF.T.map(t=>`${t.comp} ${t.ano}`).join(', ')}.`);
+  { const sub=L.filter(j=>noGol(j,EV_NOME)!==1).length; if(sub) cur.push(`Em ${sub} ${sub===1?'jogo':'jogos'}, entrou durante a partida.`); }
+  // seções
+  const SUM=[['ev-marcos','Marcos'],['ev-linha','Linha do tempo'],['ev-rank','No ranking do Galo'],['ev-gol','Debaixo das traves'],['ev-seq','Sequências'],['ev-pen','Pênaltis defendidos'],['ev-tit','Títulos e finais'],['ev-temp','Por temporada'],['ev-comp','Por competição'],['ev-cmp','Os 400 primeiros jogos'],['ev-adv','Adversários'],['ev-tec','Técnicos'],['ev-est','Estádios'],['ev-cur','Curiosidades'],['ev-todos','Todos os jogos']];
+  const nn=id=>String(SUM.findIndex(x=>x[0]===id)+1).padStart(2,'0');
+  const wrap=(id,body,nota)=>{ const t=SUM.find(x=>x[0]===id)[1]; return `<section class="mrv-sec" id="${id}"><div class="mrv-sh"><span class="mrv-sh-n">${nn(id)}</span><div><div class="mrv-sh-t" role="heading" aria-level="2">${t}</div></div></div>${nota?`<p class="mrv-sh-nota">${nota}</p>`:''}${body}</section>`; };
+  const res=j=>j.resultado?`<b class="mrv-r mrv-r-${j.resultado}">${j.resultado}</b>`:'<small class="uf">a jogar</small>';
+  const marcoN=new Set([1,50,100,150,200,250,300,350,400]);
+  const fach=[[N(r.n),'Jogos'],[N(r.V),'Vitórias'],[N(r.E),'Empates'],[N(r.D),'Derrotas'],[aprov(r),'Aproveitamento'],[N(cs.length),'Sem sofrer gol'],[dec(gs/r.n),'Gols sofridos por jogo'],[N(TF.T.length),'Títulos']];
+  const placar=j400?`<div class="mrv-placar"><span class="mrv-placar-k">Jogo 400 · ${fmtD(j400.data)} · ${esc(j400.competicao||'')}</span><a href="#jogo-${j400.id}" class="mrv-placar-j">${j400.galo_mandante===false?`<b>${esc(j400.adversario)}</b><strong>${j400.resultado?j400.gc+' x '+j400.gp:'x'}</strong><b>Galo</b>`:`<b>Galo</b><strong>${j400.resultado?j400.gp+' x '+j400.gc:'x'}</strong><b>${esc(j400.adversario)}</b>`}</a><span class="mrv-placar-k">${j400.gc===0&&j400.resultado?'Sem sofrer gol':esc(j400.estadio||'')}</span></div>`
+    :prox&&n===399?`<div class="mrv-placar"><span class="mrv-placar-k">Jogo 400 · ${fmtD(prox.data)}${prox.hora?' · '+esc(prox.hora):''}</span><a href="#jogo-${prox.id}" class="mrv-placar-j">${prox.galo_mandante===false?`<b>${esc(prox.adversario)}</b><strong>x</strong><b>Galo</b>`:`<b>Galo</b><strong>x</strong><b>${esc(prox.adversario)}</b>`}</a><span class="mrv-placar-k">${esc(prox.competicao||'')} · se ele entrar em campo</span></div>`:'';
+  const titulo=n>=400?['400 jogos','de Everson']:['Everson','rumo aos 400'];
+  return `<div class="mrv">
+  <div class="mrv-capa"><div class="mrv-capa-txt">
+    <div class="mrv-k">Galo Metrics · Edição especial · Dossiê</div>
+    <h1 class="mrv-t1"><span>${titulo[0]}</span><span>${titulo[1]}</span></h1>
+    <p class="mrv-deck">${n>=400?`Everson chegou aos 400 jogos pelo Galo em ${fmtD(j400.data)}.`:`Everson tem ${n} jogos pelo Galo; o próximo é o de número 400.`} O dossiê completo do goleiro desde a estreia, em ${fmtD(L[0].data)}: marcos, ranking, jogos sem sofrer gol, sequências, pênaltis defendidos, títulos, cada temporada, comparativo com os maiores goleiros da história e todos os jogos.</p>
+    <div class="mrv-capa-pe"><span>Goleiro · camisa 22</span><span>${L[0].data.slice(0,4)}–${L[L.length-1].data.slice(0,4)}</span></div>
+  </div><figure class="mrv-capa-foto"><img src="${artePlaca(n>=400?'400':String(n),'EVERSON',640,640)}" alt=""></figure></div>
+  <div class="mrv-fachada" aria-label="Números de Everson">${fach.map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>
+  ${placar}
+  <p style="margin:14px 0">${artBtn({t:'ev400'}).replace('Baixar arte','Arte dos 400 jogos')} <a class="ghost" href="#jogador-${slug(EV_NOME)}">Perfil completo</a> <a class="ghost" href="${linkJogos({jog:EV_NOME})}">Jogos com filtros</a></p>
+  <div class="mrv-indice" role="navigation" aria-label="Índice do dossiê"><div class="mrv-indice-t">Índice</div><ol>${SUM.map(([id,t],i)=>`<li><a href="javascript:void 0" onclick="document.getElementById('${id}')?.scrollIntoView({behavior:'smooth'})"><span>${t}</span><i>${String(i+1).padStart(2,'0')}</i></a></li>`).join('')}</ol></div>
+  ${wrap('ev-marcos',`<dl class="mrv-marcos">${marcos.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`)}
+  ${wrap('ev-linha',`<p class="mrv-leg"><span class="mrv-q mrv-q-V"></span> Vitória <span class="mrv-q mrv-q-E"></span> Empate <span class="mrv-q mrv-q-D"></span> Derrota. Com borda dourada: jogo sem sofrer gol. Cada quadro é um jogo, em ordem; toque para abrir.</p><div class="mrv-lt">${L.map(j=>`<a href="#jogo-${j.id}" class="mrv-q${j.resultado?' mrv-q-'+j.resultado:''}${j.resultado&&j.gc===0?' ev-cs':''}" title="${num.get(j.id)}. ${fmtD(j.data)} ${pl(j).replace(/<[^>]*>/g,'')}">${num.get(j.id)}</a>`).join('')}</div>`)}
+  ${wrap('ev-rank',`<div class="grid2"><div><h3>Goleiros com mais jogos pelo Galo</h3>${ol(GKS,10,o=>`${destaque(o)}<b>${N(o.n)}</b>`)}</div><div><h3>Os próximos que ele pode alcançar</h3>${ol(alvos,6,o=>`${lk(o.nome)} <small class="uf">faltam ${N(o.n-meuN+1)} para passar</small><b>${N(o.n)}</b>`)}</div></div>
+  <h3>Jogadores com mais jogos pelo Galo</h3><ol class="rank">${janela.map((o,i)=>`<li${o.nome===EV_NOME?' class="mrv-marco"':''}><span class="rank-n">${i+1}</span>${destaque(o)}<b>${N(o.n)}</b></li>`).join('')}</ol>`,`Everson é o ${todos.filter(o=>o.n>meuN).length+1}º jogador com mais jogos na história do Galo${(()=>{ const e=todos.filter(o=>o.n===meuN&&o.nome!==EV_NOME); return e.length?`, empatado com ${e.map(o=>esc(nomeV(o.nome))).join(' e ')}`:''; })()}, e o ${GKS.findIndex(o=>o.nome===EV_NOME)+1}º goleiro. Para João Leite, Kafunga e Victor, valem os números aceitos (Itatiaia e Lance!); para os demais, a contagem da base.`)}
+  ${wrap('ev-gol',`<div class="tiles"><div class="tile"><b>${N(cs.length)}</b><span>Jogos sem sofrer gol</span></div><div class="tile"><b>${pct(cs.length,r.n)}</b><span>Dos jogos sem sofrer gol</span></div><div class="tile"><b>${N(gs)}</b><span>Gols sofridos</span></div><div class="tile"><b>${dec(gs/r.n)}</b><span>Gols sofridos por jogo</span></div><div class="tile"><b>${R.filter(j=>j.gc<=1).length}</b><span>Jogos sofrendo no máximo 1 gol</span></div><div class="tile"><b>${pr.l.length}</b><span>Pênaltis defendidos</span></div></div>
+  <h3>Jogos sem sofrer gol por temporada</h3><table><thead><tr><th>Temporada</th><th class="n">Jogos</th><th class="n">Sem sofrer gol</th><th class="n">%</th><th class="n hide-s">Gols sofridos</th><th class="n">Por jogo</th></tr></thead><tbody>${Object.keys(temp).sort().map(k=>{ const l=temp[k], c=l.filter(j=>j.gc===0).length, g=l.reduce((s,j)=>s+j.gc,0); return `<tr><td><a href="#temporada-${k}">${k}</a></td><td class="n">${l.length}</td><td class="n">${c}</td><td class="n">${pct(c,l.length)}</td><td class="n hide-s">${g}</td><td class="n">${dec(g/l.length)}</td></tr>`; }).join('')}</tbody></table>`,`Contagem da base Galo Metrics, jogo a jogo, com ${N(r.n)} jogos com resultado.`)}
+  ${wrap('ev-seq',`<table><thead><tr><th></th><th class="n">Recorde</th><th>Período</th><th class="n">Atual</th></tr></thead><tbody>${S.map(([t,f])=>{ const s=seqs(f); return `<tr><td>${t}</td><td class="n">${s.m}</td><td class="mono">${s.f?fmtD(ini(s.f,s.m).data)+' a '+fmtD(s.f.data):'–'}</td><td class="n">${s.atual}</td></tr>`; }).join('')}</tbody></table>`)}
+  ${wrap('ev-pen',penL.length?`<table><thead><tr><th>Data</th><th>Partida</th><th>Situação</th><th class="hide-s">Cobrador</th></tr></thead><tbody>${penL.map(o=>`<tr class="click" onclick="location.hash='jogo-${o.j.id}'"><td class="mono">${fmtD(o.j.data)}</td><td>${pl(o.j)}</td><td>${o.t==='jogo'?'No jogo':'Disputa de pênaltis'}${o.n>1?` · <b>${o.n} defesas</b>`:''}</td><td class="hide-s">${esc(o.c.join(', ')||'–')}</td></tr>`).join('')}</tbody></table>`:'<p class="count">Nenhum registrado.</p>',`${pr.l.length} pênaltis defendidos: ${pr.jogo} durante os jogos e ${pr.disputa} em disputas de pênaltis. Levantado das fichas e conferido com a Galo Digital.`)}
+  ${wrap('ev-tit',`<div class="grid2"><div><h3>Títulos (${TF.T.length})</h3>${ol(TF.T,20,t=>`${esc(t.comp)} ${t.ano}${t.sem_final?' <small class="uf">pontos corridos</small>':t.ids.length?` · ${t.ids.map(i=>byId[i]?`<a href="#jogo-${i}">${pl(byId[i])}</a>`:'').join(', ')}`:''}${t.nota&&!t.sem_final?` <small class="uf">${esc(t.nota)}</small>`:''}`)}</div><div><h3>Outras finais (${TF.F.length})</h3>${TF.F.length?ol(TF.F,20,t=>`${esc(t.comp)} ${t.ano} · ${t.ids.map(i=>byId[i]?`<a href="#jogo-${i}">${pl(byId[i])}</a>`:'').join(', ')}${t.nota?` <small class="uf">${esc(t.nota)}</small>`:''}`):'<p class="count">Nenhuma.</p>'}</div></div>`,`Finais com Everson em campo. No Brasileiro de 2021, em pontos corridos, conta a campanha.`)}
+  ${wrap('ev-temp',tabG(temp,Object.keys(temp).sort(),k=>`<a href="#temporada-${k}">${k}</a>`))}
+  ${wrap('ev-comp',tabG(comp))}
+  ${wrap('ev-cmp',`<table><thead><tr><th>Goleiro</th><th class="n">Jogos</th><th class="n hide-s">V</th><th class="n hide-s">E</th><th class="n hide-s">D</th><th class="n">Gols sofridos por jogo</th><th class="n">Sem sofrer gol</th><th class="n">Aprov.</th></tr></thead><tbody>${CMP.map(([nm,l])=>cmpRow(nm,l)).join('')}</tbody></table>`,`Os primeiros 400 jogos de cada um como goleiro titular, pela base Galo Metrics (para Everson, os ${Math.min(400,CMP.find(x=>x[0]===EV_NOME)?.[1].length||0)} jogos como titular até agora). Os números da base podem diferir das contagens aceitas para os goleiros de outras épocas.`)}
+  ${wrap('ev-adv',`<table>${cab}<tbody>${cl('cruzeiro mg','Clássico contra o Cruzeiro')}${cl('america mg','Clássico contra o América')}</tbody></table>
+  <div class="grid2"><div><h3>Adversários mais enfrentados</h3>${ol(Object.entries(adv).sort((a,b)=>b[1].length-a[1].length),12,([k,l])=>`<a href="#adversario-${slug(k)}">${esc(advNome(k))}</a><b>${l.length}</b>`)}</div><div><h3>Mais jogos sem sofrer gol contra</h3>${ol(csAdv,12,([k,c,l])=>`<a href="#adversario-${slug(k)}">${esc(advNome(k))}</a> <small class="uf">em ${l.length}</small><b>${c}</b>`)}</div></div>`)}
+  ${wrap('ev-tec',tabG(tg,ord,(k,l)=>`<a href="${tecHref(k)}">${esc(k)}</a> <small class="uf">${fmtD(l[0].data)} a ${fmtD(l[l.length-1].data)}</small>`))}
+  ${wrap('ev-est',tabG(est,Object.keys(est).sort((a,b)=>est[b].length-est[a].length).slice(0,12),k=>`<a href="${estHref(k)}">${esc(k)}</a>`))}
+  ${wrap('ev-cur',`<ul class="lista-cur">${cur.map(c=>`<li style="margin:6px 0">${c}</li>`).join('')}</ul>`)}
+  ${wrap('ev-todos',`<table class="mrv-todos"><thead><tr><th class="n">Nº</th><th>Data</th><th class="hide-s">Competição</th><th>Jogo</th><th class="n hide-s">Sem gol</th><th class="n"></th></tr></thead><tbody>${L.slice().reverse().map(j=>`<tr${marcoN.has(num.get(j.id))?' class="mrv-marco"':''}><td class="n mono">${num.get(j.id)}</td><td class="mono">${fmtD(j.data)}</td><td class="hide-s">${esc(j.competicao||'')}</td><td><a href="#jogo-${j.id}">${pl(j)}</a></td><td class="n hide-s">${j.resultado&&j.gc===0?'●':''}</td><td class="n">${res(j)}</td></tr>`).join('')}</tbody></table>`)}
+  <div class="mrv-fim"><a href="#jogador-${slug(EV_NOME)}">Perfil de Everson</a><a href="#jogadores">Todos os jogadores</a><a href="${linkJogos({jog:EV_NOME})}">Jogos de Everson com filtros</a></div>
+  </div>`;
+}
+async function desenhaArteEv400(){ const A=await arteDossie(); const {cv,x,W,H,P,PAP,CZ2,OURO,font,mono,txt,fit,kicker,fachada,rodape,cas,wrap}=A;
+  const {L,R,n}=evBase(), r=rec(R), cs=R.filter(j=>j.gc===0).length, TF=evTitulos(R), pr=penResumo(EV_NOME);
+  const GKS=['João Leite','Kafunga','Victor',EV_NOME].map(nm=>[nm,evJogos(nm)]).sort((a,b)=>b[1]-a[1]);
+  kicker(`Galo Metrics · Dossiê · ${n>=400?fmtD(L[399].data):'Rumo ao jogo 400'}`,78);
+  font(900,400); txt(n>=400?'400':String(n),P,440,PAP);
+  font(900,96); txt('JOGOS DE EVERSON',P,545,OURO);
+  let y=600; fachada([[N(cs),'Sem sofrer gol'],[aprov(r),'Aproveitamento'],[String(TF.T.length),'Títulos'],[String(pr.l.length),'Pênaltis defendidos']],y,150); y+=150+70;
+  mono(18,4); txt('GOLEIROS COM MAIS JOGOS PELO GALO',P,y,OURO); y+=20;
+  GKS.forEach(([nm,v],i)=>{ y+=62; const ev=nm===EV_NOME; font(900,50); txt(`${i+1}. ${nm.toUpperCase()}`,P,y,ev?OURO:PAP); txt(N(v),W-P,y,ev?OURO:PAP,'right'); x.fillStyle='#4a4844'; x.fillRect(P,y+16,W-2*P,1); });
+  rodape(`Estreou em ${fmtD(L[0].data)}. ${N(r.V)} vitórias e ${N(cs)} jogos sem sofrer gol.`,'Leia o dossiê completo'); return cv; }
+function capaEv400(){ if(!ev400Ativo()) return ''; const {L,n,prox}=evBase(); const j=L[399];
+  const sub=j&&j.resultado?`Jogo 400: ${j.galo_mandante===false?`${esc(j.adversario)} ${j.gc} x ${j.gp} Galo`:`Galo ${j.gp} x ${j.gc} ${esc(j.adversario)}`}. Ranking, jogos sem sofrer gol, títulos e todos os jogos.`:n===399&&prox?`O jogo 400 pode ser ${prox.galo_mandante===false?`${esc(prox.adversario)} x Galo`:`Galo x ${esc(prox.adversario)}`}, em ${fmtD(prox.data)}. Ranking, jogos sem sofrer gol, títulos e todos os jogos.`:'Ranking, jogos sem sofrer gol, títulos e todos os jogos.';
+  return `<a class="gm-duplas-teaser" href="#everson-400" aria-label="Abrir o dossiê dos 400 jogos de Everson"><img class="gm-mrv-img" src="${artePlaca('400','EVERSON')}" alt=""><span class="gm-duplas-copy"><small>★ NOVIDADE <i>04 · ESPECIAL</i></small><strong>400 jogos de Everson</strong><span>${sub}</span><b>VER O DOSSIÊ ↗︎</b></span></a>`; }
 
 </script>
 </body>
