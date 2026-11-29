@@ -2383,9 +2383,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261128211105';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261128211105"></script>
-<script src="backend-firebase.js?v=20261128211105"></script>
+<script>window.GM_BUILD='20261128211143';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261128211143"></script>
+<script src="backend-firebase.js?v=20261128211143"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -7823,13 +7823,14 @@ async function agDetalhes(e){ const id=String(e.id).replace('tsdb',''), K='gm_ag
 
 /* ---------- API-Football (chave grátis do dono, guardada só no navegador dele) ---------- */
 const APIF={base:'https://v3.football.api-sports.io/'};
+const apifAnos=()=>{ try{ return (localStorage.getItem('gm_apif_anos')||'2022-2024').split('-').map(Number); }catch(e){ return [2022,2024]; } };
 const apifKey=()=>{ try{ return localStorage.getItem('gm_apif_key')||''; }catch(e){ return ''; } };
 let APIF_RESTA=null;
 async function apifGet(path){ const k=apifKey(); if(!k) throw new Error('sem chave');
   const r=await fetch(APIF.base+path,{headers:{'x-apisports-key':k}}); const j=await r.json().catch(()=>null);
   try{ const h=r.headers.get('x-ratelimit-requests-remaining'); if(h!=null) APIF_RESTA=+h; }catch(e){}
   if(!r.ok||!j) throw new Error('HTTP '+r.status);
-  const er=j.errors&&(Array.isArray(j.errors)?j.errors.join(' '):Object.values(j.errors).join(' ')); if(er) throw new Error(er);
+  const er=j.errors&&(Array.isArray(j.errors)?j.errors.join(' '):Object.values(j.errors).join(' ')); if(er){ const m=String(er).match(/from (\d{4}) to (\d{4})/); if(m){ try{ localStorage.setItem('gm_apif_anos',m[1]+'-'+m[2]); }catch(e){} } throw new Error(/do not have access to this season/i.test(er)&&m?`O plano grátis só libera as temporadas de ${m[1]} a ${m[2]}.`:er); }
   return j.response||[]; }
 async function apifTime(){ try{ const c=localStorage.getItem('gm_apif_team'); if(c) return +c; }catch(e){}
   const L=await apifGet('teams?search=Atletico'); const t=L.find(x=>/brazil/i.test(x.team.country||'')&&(/mineiro|-mg\b|\bmg$/i.test(x.team.name)||/belo horizonte/i.test((x.venue||{}).city||'')));
@@ -7878,9 +7879,9 @@ async function apifImportaTemporada(ano, log){ const TID=await apifTime(); log(`
 function blocoApifDono(){ setTimeout(()=>{ const f=document.getElementById('apif-form'); if(!f) return; const msg=document.getElementById('apif-msg'); const log=t=>{ msg.innerHTML+=esc(t)+'<br>'; };
     f.onsubmit=ev=>{ ev.preventDefault(); const k=f.elements.k.value.trim(); try{ if(k) localStorage.setItem('gm_apif_key',k); else localStorage.removeItem('gm_apif_key'); }catch(e){} msg.innerHTML=k?'Chave salva só neste navegador.<br>':'Chave apagada.<br>'; };
     document.getElementById('apif-imp').onclick=async()=>{ const a=+f.elements.ano.value; if(!apifKey()){ msg.textContent='Cole a chave primeiro.'; return; } msg.innerHTML=''; try{ await apifImportaTemporada(a,log); }catch(e){ log('Erro: '+e.message); } }; });
-  const anos=[]; for(let y=new Date().getFullYear(); y>=2010; y--) anos.push(y);
+  const [aA,aB]=apifAnos(); const anos=[]; for(let y=aB; y>=aA; y--) anos.push(y);
   return `<section class="ag-dono"><div class="kicker">Estatísticas · API-Football (plano grátis)</div><h2 style="margin-top:4px">Números dos jogadores</h2>
-  <p class="count">A chave fica salva só neste navegador e nunca vai para o site público. Com ela, "Conferir e aprovar" já traz finalizações, passes, assistências e nota de cada jogador, e você pode importar temporadas inteiras para os jogos que já estão na base (cerca de 5 requisições por temporada, de 100 por dia).</p>
+  <p class="count">A chave fica salva só neste navegador e nunca vai para o site público. Com ela, "Conferir e aprovar" já traz finalizações, passes, assistências e nota de cada jogador, e você pode importar temporadas inteiras para os jogos que já estão na base (cerca de 5 requisições por temporada, de 100 por dia).</p><p class="count"><b>Plano grátis: só as temporadas de ${aA} a ${aB}.</b> Jogos de outros anos seguem com a TheSportsDB ao aprovar. Números por jogador dos jogos atuais, só no plano pago.</p>
   <form id="apif-form" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label style="flex:1;min-width:240px">Chave da API-Football<input name="k" type="password" value="${esc(apifKey())}" autocomplete="off"></label><button class="more" type="submit">Salvar chave</button>
   <label>Temporada<select name="ano">${anos.map(y=>`<option>${y}</option>`).join('')}</select></label><button type="button" class="ghost" id="apif-imp">Importar temporada</button></form><p id="apif-msg" class="count" role="status"></p></section>`; }
 /* tabela de números dos jogadores na ficha do jogo */
@@ -7913,7 +7914,8 @@ function agPendentes(c){ if(!c) return []; const lim=new Date(Date.now()-60*864e
   }); return out.sort((a,b)=>b.e.ts-a.e.ts); }
 async function agConfere(k){ const p=(window._AGP||[]).find(x=>x.k===k); if(!p) return; toast('Buscando gols e escalações na TheSportsDB…');
   let d=null; const base0=p.id?byId[p.id]:null; const pool=base0&&base0.escalacao_galo?[...(base0.escalacao_galo.titulares||[])]:[];
-  if(apifKey()){ try{ d=await apifDetalhesData(p.e.data,pool); }catch(err){ toast('API-Football: '+err.message); } }
+  const [aA,aB]=apifAnos(), anoJ=+p.e.data.slice(0,4);
+  if(apifKey()&&anoJ>=aA&&anoJ<=aB){ try{ d=await apifDetalhesData(p.e.data,pool); }catch(err){ toast('API-Football: '+err.message); } }
   if(!d||!d.fontes.length){ try{ d=await agDetalhes(p.e); }catch(_){} }
   const c={...p.c}, base=p.id?byId[p.id]:null, vazio=v=>v==null||v===''||(Array.isArray(v)&&!v.length);
   if(d){ if(d.gols.length&&(!base||vazio(base.gols))) c.gols=d.gols; const semEsc=e=>!e||!e.titulares||!e.titulares.length; if(d.esc&&(!base||semEsc(base.escalacao_galo))) c.escalacao_galo=d.esc; if(d.escA&&(!base||semEsc(base.escalacao_adv))) c.escalacao_adv=d.escA;
