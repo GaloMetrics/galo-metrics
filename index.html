@@ -2374,7 +2374,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .wk-box{display:flex;gap:18px;align-items:flex-start;border-top:2px solid var(--ink);padding:14px 0;margin:10px 0}.wk-box p{margin:6px 0}.wk-foto{margin:0;flex:0 0 120px}.wk-foto img{width:120px;height:150px;object-fit:cover;filter:grayscale(.15);border:2px solid var(--ink)}.wk-foto figcaption{font-size:11px;color:#6b6862;margin-top:3px}@media(max-width:560px){.wk-box{flex-direction:column}}
 .ag-dono{border:2px solid var(--ink);padding:16px 18px;margin:0 0 22px;background:#fff8e6}.ag-pend .ag-c button{margin-top:6px}.ag-conf{flex-basis:100%;font-family:'Courier Prime',monospace;font-size:12px;color:#8C6610;font-weight:700}
 @media (max-width:640px){.ag-l{grid-template-columns:1fr}.ag-c{text-align:left}}</style>
-<link rel="preload" href="data/galo.json?v=20261129112119" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261129112344" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2390,9 +2390,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261129112119';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261129112119"></script>
-<script src="backend-firebase.js?v=20261129112119"></script>
+<script>window.GM_BUILD='20261129112344';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261129112344"></script>
+<script src="backend-firebase.js?v=20261129112344"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -8147,7 +8147,7 @@ function fotoWikiJog(nome){ const ch=slug(nome), X=JOGX[ch]||{}, dec=X.fotoWiki;
   if(!DONO) return '';   // visitante só vê foto da Wikipédia aprovada pelo dono
   const id='wf-'+Math.random().toString(36).slice(2,8);
   setTimeout(async()=>{ if(!document.getElementById(id)) return; const v=await wikiAcha(nome,'jog'); const el=document.getElementById(id); if(!el) return; if(!v||!v.foto){ el.remove(); return; }
-    const src=v.foto.replace(/\/(\d+)px-/,(m,w)=>+w<480?'/480px-':m);
+    const src=v.foto;
     el.innerHTML=html(src,v.url,`<span class="jog-foto-ap"><b>Só você vê.</b> Confira a camisa antes de aprovar.<br><button type="button" class="more" data-ok>Usar esta foto</button> <button type="button" class="ghost" data-no>Não usar</button> <label class="ghost fw-sub">Substituir foto<input type="file" accept="image/*" hidden data-sub></label></span>`); el.hidden=false; el.classList.add('pendente');
     const grava=async val=>{ try{ const r=GDB.doc('jogadoresx/'+ch); const sn=await r.get(); const o={...(sn.exists?sn.data():{}), fotoWiki:val, em:Date.now()}; await r.set(o); JOGX[ch]=o; toast(val==='nao'?'Foto recusada.':'Foto aprovada. Agora todo mundo vê.'); route.keep=true; route(); }catch(e){ toast('Não consegui salvar: '+e.message); } };
     el.querySelector('[data-ok]').onclick=()=>grava({src,url:v.url}); el.querySelector('[data-no]').onclick=()=>grava('nao');
@@ -8158,17 +8158,22 @@ let _FWQ=null, _FWi=0, FW_MOT={};
 async function subFotoJog(ch,f){ const A=window.claude&&window.claude.use?await window.claude.use('assets'):null; if(!A) throw new Error('upload indisponível'); const up=await A.upload(f);
   const r=GDB.doc('jogadoresx/'+ch); const sn=await r.get(); const o={...(sn.exists?sn.data():{}), foto:up.url, fotoDe:'Galo Metrics', fotoWiki:'nao', em:Date.now()}; await r.set(o); JOGX[ch]=o; }
 function fwFila(){ return D.jogadores.filter(p=>!p.soAceito&&(p.jogos||0)>=5&&!fotoJog(p.nome)&&!((JOGX[slug(p.nome)]||{}).fotoWiki)).sort((a,b)=>(b.jogos||0)-(a.jogos||0)); }
-async function fwCarrega(n){ const g=document.getElementById('fw-grade'), st=document.getElementById('fw-st'); if(!g) return; if(!_FWQ){ _FWQ=fwFila(); _FWi=0; }
-  let achou=0; st.textContent='Buscando fotos na Wikipédia…';
-  while(achou<n&&_FWi<_FWQ.length){ const p=_FWQ[_FWi++]; let v=null; try{ v=await wikiAcha(p.nome,'jog'); }catch(e){} if(!document.getElementById('fw-grade')) return;
-    if(!v||!v.foto){ const mo=WIKI_MOT[p.nome]||(v?'verbete sem foto':'sem verbete (guardado)'); FW_MOT[mo]=(FW_MOT[mo]||0)+1; continue; } achou++; const src=v.foto.replace(/\/(\d+)px-/,(m,w)=>+w<480?'/480px-':m), ch=slug(p.nome);
-    const d=document.createElement('div'); d.className='fw-card'; d.innerHTML=`<img src="${esc(src)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.closest('.fw-card').remove()"><b><a href="#jogador-${ch}">${esc(nomeV(p.nome))}</a></b><span class="count">${N(p.jogos)} jogos · ${String(p.primeiro||'').slice(0,4)}–${String(p.ultimo||'').slice(0,4)}</span><a class="count" href="${esc(v.url)}" target="_blank" rel="noopener">ver verbete ↗</a><div><button type="button" class="more" data-ok>Usar</button> <button type="button" class="ghost" data-no>Não usar</button></div><label class="ghost fw-sub">Substituir foto<input type="file" accept="image/*" hidden data-sub></label>`;
+async function fwCarrega(n){ const g=document.getElementById('fw-grade'), st=document.getElementById('fw-st'); if(!g||fwCarrega.ativo) return; if(!_FWQ){ _FWQ=fwFila(); _FWi=0; }
+  fwCarrega.ativo=true; const mb0=document.getElementById('fw-mais'); if(mb0) mb0.disabled=true;
+  let achou=0;
+  const um=async p=>{ let v=null; try{ v=await wikiAcha(p.nome,'jog'); }catch(e){} if(!document.getElementById('fw-grade')) return;
+    if(!v||!v.foto){ const mo=WIKI_MOT[p.nome]||(v?'verbete sem foto':'sem verbete (guardado)'); FW_MOT[mo]=(FW_MOT[mo]||0)+1; return; }
+    const ok=await new Promise(res=>{ const im=new Image(); im.referrerPolicy='no-referrer'; im.onload=()=>res(true); im.onerror=()=>res(false); im.src=v.foto; });   // só mostra se a imagem carrega
+    if(!ok){ FW_MOT['imagem não carregou']=(FW_MOT['imagem não carregou']||0)+1; return; }
+    achou++; const src=v.foto, ch=slug(p.nome);
+    const d=document.createElement('div'); d.className='fw-card'; d.innerHTML=`<img src="${esc(src)}" alt="" referrerpolicy="no-referrer"><b><a href="#jogador-${ch}">${esc(nomeV(p.nome))}</a></b><span class="count">${N(p.jogos)} jogos · ${String(p.primeiro||'').slice(0,4)}–${String(p.ultimo||'').slice(0,4)}</span><a class="count" href="${esc(v.url)}" target="_blank" rel="noopener">ver verbete ↗</a><div><button type="button" class="more" data-ok>Usar</button> <button type="button" class="ghost" data-no>Não usar</button></div><label class="ghost fw-sub">Substituir foto<input type="file" accept="image/*" hidden data-sub></label>`;
     const grava=async val=>{ d.style.opacity=.4; try{ const r=GDB.doc('jogadoresx/'+ch); const sn=await r.get(); const o={...(sn.exists?sn.data():{}), fotoWiki:val, em:Date.now()}; await r.set(o); JOGX[ch]=o; d.remove(); fwConta(); }catch(e){ d.style.opacity=1; toast('Não consegui salvar: '+e.message); } };
     d.querySelector('[data-ok]').onclick=()=>grava({src,url:v.url}); d.querySelector('[data-no]').onclick=()=>grava('nao');
     d.querySelector('[data-sub]').onchange=async ev=>{ const f=ev.target.files[0]; if(!f) return; d.style.opacity=.4; try{ await subFotoJog(ch,f); d.remove(); fwConta(); toast('Foto própria colocada em '+nomeV(p.nome)+'.'); }catch(e){ d.style.opacity=1; toast('Não consegui enviar: '+(e.message||'tente outra imagem')); } };
-    g.appendChild(d); fwConta(); await new Promise(r=>setTimeout(r,150)); }
-  st.textContent=(_FWi>=_FWQ.length?'Todos os jogadores com 5 jogos ou mais já foram verificados.':`Verificados ${_FWi} de ${_FWQ.length} jogadores sem foto (do que mais jogou para o que menos jogou).`)+(Object.keys(FW_MOT).length?' Sem foto achada: '+Object.entries(FW_MOT).map(([k,v])=>`${v} ${k}`).join(', ')+'.':'');
-  const mb=document.getElementById('fw-mais'); if(mb) mb.hidden=_FWi>=_FWQ.length; }
+    g.appendChild(d); fwConta(); };
+  const msg=()=>{ st.textContent=(_FWi>=_FWQ.length?'Todos os jogadores com 5 jogos ou mais já foram verificados.':`Verificados ${_FWi} de ${_FWQ.length} jogadores sem foto (do que mais jogou para o que menos jogou).`)+(Object.keys(FW_MOT).length?' Sem foto achada: '+Object.entries(FW_MOT).map(([k,v])=>`${v} ${k}`).join(', ')+'.':''); };
+  try{ while(achou<n&&_FWi<_FWQ.length&&document.getElementById('fw-grade')){ const lote=_FWQ.slice(_FWi,_FWi+6); _FWi+=lote.length; st.textContent=`Buscando fotos na Wikipédia… (${_FWi} de ${_FWQ.length})`; await Promise.all(lote.map(um)); } }
+  finally{ fwCarrega.ativo=false; if(document.getElementById('fw-st')) msg(); const mb=document.getElementById('fw-mais'); if(mb){ mb.disabled=false; mb.hidden=_FWi>=_FWQ.length; } } }
 function fwConta(){ const c=document.getElementById('fw-n'), g=document.getElementById('fw-grade'); if(c&&g) c.textContent=g.children.length?`${g.children.length} esperando sua decisão`:''; }
 function blocoFotosWikiDono(){ if(!DONO) return ''; _FWQ=null; setTimeout(()=>{ const b=document.getElementById('fw-ini'), m=document.getElementById('fw-mais'); if(b) b.onclick=()=>{ b.hidden=true; fwCarrega(12); }; if(m) m.onclick=()=>fwCarrega(12); });
   const ap=Object.values(JOGX).filter(x=>x&&x.fotoWiki&&x.fotoWiki.src).length, rc=Object.values(JOGX).filter(x=>x&&x.fotoWiki==='nao').length;
