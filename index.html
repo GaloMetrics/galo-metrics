@@ -2377,7 +2377,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .aviso-prev{display:inline-block;background:var(--ink);color:var(--paper);font:700 12px Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;margin:0 0 12px}.advj-busca input{width:100%;max-width:480px;margin:6px 0 10px}.advj-clube{margin:22px 0}
 .advr-box{border:1px dashed var(--ink);padding:8px 10px;margin:10px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.advr-b{padding:4px 9px!important;font-size:12px!important}.advr-l li{margin:6px 0}
 </style>
-<link rel="preload" href="data/galo.json?v=20261129134529" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261129134905" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2393,9 +2393,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261129134529';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261129134529"></script>
-<script src="backend-firebase.js?v=20261129134529"></script>
+<script>window.GM_BUILD='20261129134905';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261129134905"></script>
+<script src="backend-firebase.js?v=20261129134905"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -8270,7 +8270,7 @@ async function advWdImporta(log,nClubes){ const rows=advRows().map(a=>({a, n:a.j
  { SELECT DISTINCT ?club WHERE { VALUES ?l { "${nm}"@pt "${nm}"@en } { ?club rdfs:label ?l } UNION { ?club skos:altLabel ?l } ?club wdt:P31/wdt:P279* wd:Q476028 . ${uf.length===2?'?club wdt:P17 wd:Q155 .':''} } LIMIT 4 }
  ?p p:P54 ?st . ?st ps:P54 ?club . ?p wdt:P31 wd:Q5 . ?st pq:P580 ?ini . OPTIONAL { ?st pq:P582 ?fim }
  OPTIONAL { ?p rdfs:label ?nome FILTER(lang(?nome)="pt") } OPTIONAL { ?p skos:altLabel ?alt FILTER(lang(?alt)="pt" || lang(?alt)="en") } }`;
-    let d=null; try{ d=await abJson('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(q),90000); }catch(e){ log(`${i}/${rows.length} ${a.nome}: ${e.message}`); await new Promise(r=>setTimeout(r,3000)); continue; }
+    log(`${i}/${rows.length} ${a.nome}…`); let d=null; try{ d=await abJson('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(q),90000); }catch(e){ log(`${i}/${rows.length} ${a.nome}: ${e.message}`); await new Promise(r=>setTimeout(r,3000)); continue; }
     const B=(d.results&&d.results.bindings)||[]; const clubs=new Set(B.map(b=>b.club.value)); if(!B.length){ sem.push(a.nome); log(`${i}/${rows.length} ${a.nome}: não achei o clube no Wikidata.`); continue; }
     if(clubs.size>1){ sem.push(a.nome); log(`${i}/${rows.length} ${a.nome}: mais de um clube com esse nome no Wikidata, pulei.`); continue; }
     const P={}; B.forEach(b=>{ const v=k=>b[k]?b[k].value:null, qid=v('p').split('/').pop(); const x=P[qid]||(P[qid]={n:new Set(),st:new Set()}); [v('nome'),v('alt')].filter(Boolean).forEach(s=>x.n.add(nk(s))); const y0=v('ini')&&+v('ini').slice(0,4), y1=v('fim')&&+v('fim').slice(0,4); if(y0) x.st.add(y0+'-'+(y1||'')); });
@@ -8278,6 +8278,11 @@ async function advWdImporta(log,nClubes){ const rows=advRows().map(a=>({a, n:a.j
     log(`${i}/${rows.length} ${a.nome}: ${Object.keys(P).length} jogadores no Wikidata, ${k} com nome que aparece nas escalações.`); await new Promise(r=>setTimeout(r,window.__wdFast?0:1500)); }
   await GDB.doc('site/advjwd').set({s:JSON.stringify(out), t:Date.now()}); ADVWD=out; ADVJ=null;
   log(`Pronto: ${Object.keys(out).length} jogadores do Wikidata ligados às escalações.${sem.length?' Clubes sem resultado: '+sem.join(', ')+'.':''}`); }
+let _advwdRodando=false;
+document.addEventListener('click',async e=>{ const b=e.target.closest&&e.target.closest('#advwd-b'); if(!b||!DONO) return; e.preventDefault(); if(_advwdRodando) return; _advwdRodando=true;
+  const m=document.getElementById('advwd-msg'); const log=t=>{ const mm=document.getElementById('advwd-msg'); if(mm) mm.innerHTML+=esc(t)+'<br>'; };
+  if(m) m.innerHTML=''; b.disabled=true; b.textContent='Buscando…'; log('Começou. Cada clube leva alguns segundos; não feche a página.');
+  try{ await advWdImporta(log); route.keep=true; route(); }catch(err){ log('Erro: '+err.message); b.disabled=false; b.textContent='Tentar de novo'; } _advwdRodando=false; });
 /* regras do dono: carregam antes de montar; botões só na prévia do dono */
 function advjPrep(){ if(DONO&&!_advrP) carregaAdvR().then(()=>{ if(!ADVJ&&/^#(advj|adversario-)/.test(location.hash)){ route.keep=true; route(); } }); }
 document.addEventListener('click',async e=>{ const b=e.target.closest&&e.target.closest('[data-advr]'); if(!b||!DONO) return; e.preventDefault(); let o; try{ o=JSON.parse(b.dataset.advr); }catch(_){ return; }
@@ -8289,7 +8294,7 @@ function advjDonoFicha(c){ if(!DONO) return ''; const b=[];
   if(c.cs.length>1) b.push(advrBtn('Separar as passagens',{t:'nj', pares:c.cs.slice(1).map((z,i)=>[c.cs[i].id,z.id]), volta:'advj'}));
   c.cs.forEach(z=>{ const ys=[...new Set(z.l.map(o=>+o.j.data.slice(0,4)))]; if(ys.length<2) return; let bg=0, by=null; for(let i=1;i<ys.length;i++){ if(ys[i]-ys[i-1]>bg){ bg=ys[i]-ys[i-1]; by=ys[i]; } } if(by&&ys[ys.length-1]-ys[0]>=8) b.push(advrBtn(`Separar ${esc(c.clN[c.clubes.indexOf(z.club)]||z.club)} a partir de ${by}`,{t:'sep', nk:z.nk, club:z.club, y:by, volta:'advj'})); });
   return b.length?`<div class="advr-box"><b>Ajustes (só você vê):</b> ${b.join(' ')}</div>`:''; }
-function vAdvRevisao(){ if(!DONO) return vEmBreve(); advjPrep(); setTimeout(()=>{ const b=document.getElementById('advwd-b'); if(!b) return; b.onclick=async()=>{ const m=document.getElementById('advwd-msg'); m.innerHTML=''; b.disabled=true; try{ await advWdImporta(t=>{ m.innerHTML+=esc(t)+'<br>'; }); route.keep=true; route(); }catch(e){ m.innerHTML+='Erro: '+esc(e.message); b.disabled=false; } }; },0); const {L}=advjMonta(); const sp=c=>+c.b.slice(0,4)-+c.a.slice(0,4);
+function vAdvRevisao(){ if(!DONO) return vEmBreve(); advjPrep(); const {L}=advjMonta(); const sp=c=>+c.b.slice(0,4)-+c.a.slice(0,4);
   const longos=L.filter(c=>c.clubes.length===1&&sp(c)>=15&&c.n>=8).sort((a,b)=>b.n-a.n).slice(0,40);
   const auto=L.filter(c=>c.auto).sort((a,b)=>b.n-a.n).slice(0,60);
   const prov=L.filter(c=>c.galo&&!c.galoF).sort((a,b)=>b.n-a.n).slice(0,60), conf=L.filter(c=>c.galoF).length;
