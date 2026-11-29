@@ -2185,6 +2185,7 @@ header .lclaro{display:none!important}header .lescuro{display:inline-block!impor
 </style>
 <style id="mrv100-css">
 #app .mrv .mrv-q.ev-cs{box-shadow:inset 0 0 0 2px #C9962B}
+#app .mrv .rank .ev-it{flex:1;min-width:0}#app .mrv .rank .ev-me a,#app .mrv .rank .ev-me{font-weight:800}#app .mrv .rank li.mrv-marco{background:rgba(201,150,43,.14)}#app .mrv .rank li.ev-gap{justify-content:center;color:var(--mg);padding:2px}
 .rd-r{display:inline-block;min-width:20px;text-align:center;font:700 11px/18px "Courier Prime",monospace;border:1px solid #171714}.rd-V{background:#171714;color:#fff}.rd-E{background:#8e8c86;color:#fff;border-color:#8e8c86}.rd-D{background:#fff;color:#171714}
 .gm-duplas-teaser>img.gm-mrv-img{object-position:center 50%!important;filter:none!important}
 /* Especial 100 jogos na Arena MRV: escopo .mrv. Paleta: preto, branco, cinza, papel; dourado só em detalhe. */
@@ -2379,7 +2380,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .advr-box{border:1px dashed var(--ink);padding:8px 10px;margin:10px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.advr-b{padding:4px 9px!important;font-size:12px!important}.advr-l li{margin:6px 0}
 .tab-graf svg{width:100%;max-width:680px;display:block;margin:8px auto}.tab-cl tr.tab-galo td{background:#111!important;color:#F5F2EA!important;font-weight:700}.tab-cl tr.tab-galo td *{color:#F5F2EA!important}html.dark .tab-cl tr.tab-galo td{background:#F2EEE3!important;color:#111!important}html.dark .tab-cl tr.tab-galo td *{color:#111!important}.tab-cl .tab-g4 td:first-child{box-shadow:inset 4px 0 0 var(--v)}.tab-cl .tab-z4 td:first-child{box-shadow:inset 4px 0 0 var(--d)}.tab-vs{white-space:nowrap}.tab-vs .res{display:inline-block;min-width:34px;width:auto;padding:0 4px;font-size:11px;text-align:center}.tab-nav{display:flex;gap:16px;justify-content:space-between}
 </style>
-<link rel="preload" href="data/galo.json?v=20261129181551" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261129182152" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2395,9 +2396,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261129181551';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261129181551"></script>
-<script src="backend-firebase.js?v=20261129181551"></script>
+<script>window.GM_BUILD='20261129182152';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261129182152"></script>
+<script src="backend-firebase.js?v=20261129182152"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -8987,7 +8988,8 @@ function vEverson400(){
   const pl=j=>j.galo_mandante===false?`${esc(j.adversario)} ${j.resultado?j.gc+' x '+j.gp:'x'} Galo`:`Galo ${j.resultado?j.gp+' x '+j.gc:'x'} ${esc(j.adversario)}`;
   const jl=j=>`<a href="#jogo-${j.id}">${fmtD(j.data)} · ${pl(j)}</a>`;
   const lk=nm=>D.jogadores.some(x=>x.nome===nm)?`<a href="#jogador-${slug(nm)}">${esc(nomeV(nm))}</a>`:esc(nm);
-  const ol=(arr,max,fmt)=>`<ol class="rank">${arr.slice(0,max).map((x,i)=>`<li><span class="rank-n">${i+1}</span>${fmt(x)}</li>`).join('')}</ol>`;
+  const liEv=(h,k,me)=>{ const m=h.match(/^(.*?)(<b>[^<]*<\/b>)?$/s); return `<li${me?' class="mrv-marco"':''}><span class="rank-n">${k}</span><span class="ev-it">${m[1]}</span>${m[2]||''}</li>`; };
+  const ol=(arr,max,fmt)=>`<ol class="rank">${arr.slice(0,max).map((x,i)=>liEv(fmt(x),i+1,x&&x.nome===EV_NOME)).join('')}</ol>`;
   const pct=(a,b)=>b?Math.round(100*a/b)+'%':'–', dec=v=>v.toFixed(2).replace('.',',');
   const cs=R.filter(j=>j.gc===0), gs=R.reduce((s,j)=>s+j.gc,0), pr=penResumo(EV_NOME), TF=evTitulos(R);
   const cab=`<thead><tr><th></th><th class="n">Jogos</th><th class="n hide-s">V</th><th class="n hide-s">E</th><th class="n hide-s">D</th><th class="n hide-s">Gols sofridos</th><th class="n">Sem sofrer gol</th><th class="n">Aprov.</th></tr></thead>`;
@@ -9012,7 +9014,7 @@ function vEverson400(){
   const posEv=todos.findIndex(o=>o.nome===EV_NOME), meuN=evJogos(EV_NOME);
   const GKS=D.jogadores.filter(p=>p.posicao==='Goleiro'||ACC.p[p.nome]&&['João Leite','Kafunga','Victor'].includes(p.nome)).map(p=>({nome:p.nome,n:evJogos(p.nome),p})).filter(o=>o.n).sort((a,b)=>b.n-a.n).filter((o,i,a)=>a.findIndex(x=>x.nome===o.nome)===i);
   const alvos=todos.filter(o=>o.n>meuN).sort((a,b)=>a.n-b.n).slice(0,6);
-  const destaque=o=>o.nome===EV_NOME?`<b>${lk(o.nome)}</b>`:lk(o.nome);
+  const destaque=o=>o.nome===EV_NOME?`<strong class="ev-me">${lk(o.nome)}</strong>`:lk(o.nome);
   const janela=todos.slice(0,Math.max(15,posEv+3));
   // comparativo: os 400 primeiros jogos de cada goleiro
   const prim=nome=>J.filter(j=>j.resultado&&noGol(j,nome)===1).sort((a,b)=>a.data<b.data?-1:1).slice(0,400);
@@ -9026,6 +9028,23 @@ function vEverson400(){
   const temp=grp(j=>j.temporada), comp=grp(j=>j.grupo||j.competicao), est=grp(j=>j.estadio);
   // pênaltis
   const penL=(()=>{ const g=[]; pr.l.forEach(o=>{ const k=o.j.id+o.x.tipo, last=g[g.length-1]; if(last&&last.k===k){ last.n++; if(o.x.cobrador) last.c.push(o.x.cobrador); } else g.push({k,j:o.j,t:o.x.tipo,n:1,c:o.x.cobrador?[o.x.cobrador]:[]}); }); return g; })();
+  // goleiros: rankings na base
+  const GKJ={}; J.forEach(j=>{ if(!j.resultado||j.gp==null) return; const e=j.escalacao_galo; if(!e||!e.titulares||!e.titulares.length) return; const g=e.titulares[0]; (GKJ[g] ||= []).push(j); });
+  const gkL=Object.entries(GKJ).filter(([nm,l])=>{ const p=D.jogadores.find(x=>x.nome===nm); return l.length>=20&&(!p||p.posicao==='Goleiro'||!p.posicao); }).map(([nm,l])=>({nome:nm,n:l.length,cs:l.filter(j=>j.gc===0).length,gc:l.reduce((s,j)=>s+j.gc,0),l}));
+  const rkCS=gkL.slice().sort((a,b)=>b.cs-a.cs||a.n-b.n), rkMed=gkL.filter(o=>o.n>=100).sort((a,b)=>a.gc/a.n-b.gc/b.n), rkPct=gkL.filter(o=>o.n>=100).sort((a,b)=>b.cs/b.n-a.cs/a.n);
+  const comEv=(arr,max,fmt)=>{ const k=arr.findIndex(o=>o.nome===EV_NOME), top=arr.slice(0,max).map((o,i)=>liEv(fmt(o),i+1,o.nome===EV_NOME)).join(''); return `<ol class="rank">${top}${k>=max?`<li class="ev-gap">…</li>`+liEv(fmt(arr[k]),k+1,true):''}</ol>`; };
+  const posTxt=(arr)=>{ const k=arr.findIndex(o=>o.nome===EV_NOME); return k<0?'–':(k+1)+'º'; };
+  // jogos com e sem Everson
+  const desde=L[0].data, outros=J.filter(j=>j.resultado&&j.gp!=null&&j.data>=desde&&!L.includes(j)&&j.escalacao_galo);
+  const csLin=(t,l)=>{ const x=rec(l), c=l.filter(j=>j.gc===0).length; return `<tr><td>${t}</td><td class="n">${x.n}</td><td class="n hide-s">${x.V}</td><td class="n hide-s">${x.E}</td><td class="n hide-s">${x.D}</td><td class="n">${aprov(x)}</td><td class="n">${x.n?dec(x.gc/x.n):'–'}</td><td class="n">${pct(c,x.n)}</td></tr>`; };
+  const subs={}; outros.forEach(j=>{ const g=(j.escalacao_galo.titulares||[])[0]; if(g) (subs[g] ||= []).push(j); });
+  // rankings por competição
+  const CATS=[['Todas as competições',j=>true],['Campeonato Brasileiro',j=>j.grupo==='Campeonato Brasileiro'],['Copa do Brasil',j=>j.grupo==='Copa do Brasil'],['Campeonato Mineiro',j=>j.grupo==='Campeonato Mineiro'],['Libertadores',j=>j.grupo==='Libertadores'],['Sul-Americana',j=>j.grupo==='Sul-Americana'],['Competições nacionais',j=>['Campeonato Brasileiro','Copa do Brasil','Brasileiro Série B'].includes(j.grupo)],['Competições internacionais',j=>['Libertadores','Sul-Americana','Outras Conmebol'].includes(j.grupo)]];
+  const catRk=f=>{ const jg={}, cs={}; J.forEach(j=>{ if(!j.resultado||!f(j)) return; const e=j.escalacao_galo; if(!e) return; new Set([...(e.titulares||[]),...(e.substituicoes||[]).map(x=>x.entrou)].filter(Boolean)).forEach(nm=>{ jg[nm]=(jg[nm]||0)+1; }); const g=(e.titulares||[])[0]; if(g&&j.gp!=null&&j.gc===0) cs[g]=(cs[g]||0)+1; });
+    const ord=o=>Object.entries(o).map(([nome,n])=>({nome,n})).sort((a,b)=>b.n-a.n||a.nome.localeCompare(b.nome)); return {jg:ord(jg), cs:ord(cs).filter(o=>{ const p=D.jogadores.find(x=>x.nome===o.nome); return !p||p.posicao==='Goleiro'; })}; };
+  const CR=CATS.map(([t,f])=>[t,catRk(f)]);
+  const evRk=`<table><thead><tr><th>Competição</th><th class="n">Jogos de Everson</th><th class="n">Posição em jogos</th><th class="n">Sem sofrer gol</th><th class="n">Posição entre goleiros</th></tr></thead><tbody>${CR.map(([t,o])=>{ const a=o.jg.find(x=>x.nome===EV_NOME), b=o.cs.find(x=>x.nome===EV_NOME); return `<tr><td>${t}</td><td class="n">${a?N(a.n):'–'}</td><td class="n"><b>${posTxt(o.jg)}</b></td><td class="n">${b?N(b.n):'–'}</td><td class="n"><b>${posTxt(o.cs)}</b></td></tr>`; }).join('')}</tbody></table>
+  ${CR.slice(1).map(([t,o])=>`<h3>${t}</h3><div class="grid2"><div><p class="count">Mais jogos pelo Galo</p>${comEv(o.jg,5,x=>`${destaque(x)}<b>${N(x.n)}</b>`)}</div><div><p class="count">Goleiros com mais jogos sem sofrer gol</p>${comEv(o.cs,5,x=>`${destaque(x)}<b>${N(x.n)}</b>`)}</div></div>`).join('')}`;
   // curiosidades
   const cur=[];
   cur.push(`Em ${N(cs.length)} dos ${N(r.n)} jogos, Everson saiu de campo sem sofrer gol: ${pct(cs.length,r.n)} das partidas.`);
@@ -9036,7 +9055,7 @@ function vEverson400(){
   if(TF.T.length) cur.push(`Ganhou ${TF.T.length} títulos pelo Galo: ${TF.T.map(t=>`${t.comp} ${t.ano}`).join(', ')}.`);
   { const sub=L.filter(j=>noGol(j,EV_NOME)!==1).length; if(sub) cur.push(`Em ${sub} ${sub===1?'jogo':'jogos'}, entrou durante a partida.`); }
   // seções
-  const SUM=[['ev-marcos','Marcos'],['ev-linha','Linha do tempo'],['ev-rank','No ranking do Galo'],['ev-gol','Debaixo das traves'],['ev-seq','Sequências'],['ev-pen','Pênaltis defendidos'],['ev-tit','Títulos e finais'],['ev-temp','Por temporada'],['ev-comp','Por competição'],['ev-cmp','Os 400 primeiros jogos'],['ev-adv','Adversários'],['ev-tec','Técnicos'],['ev-est','Estádios'],['ev-cur','Curiosidades'],['ev-todos','Todos os jogos']];
+  const SUM=[['ev-marcos','Marcos'],['ev-linha','Linha do tempo'],['ev-rank','No ranking do Galo'],['ev-gks','Ranking dos goleiros'],['ev-rkc','Rankings por competição'],['ev-comsem','Com e sem Everson'],['ev-gol','Debaixo das traves'],['ev-seq','Sequências'],['ev-pen','Pênaltis defendidos'],['ev-tit','Títulos e finais'],['ev-temp','Por temporada'],['ev-comp','Por competição'],['ev-cmp','Os 400 primeiros jogos'],['ev-adv','Adversários'],['ev-tec','Técnicos'],['ev-est','Estádios'],['ev-cur','Curiosidades'],['ev-todos','Todos os jogos']];
   const nn=id=>String(SUM.findIndex(x=>x[0]===id)+1).padStart(2,'0');
   const wrap=(id,body,nota)=>{ const t=SUM.find(x=>x[0]===id)[1]; return `<section class="mrv-sec" id="${id}"><div class="mrv-sh"><span class="mrv-sh-n">${nn(id)}</span><div><div class="mrv-sh-t" role="heading" aria-level="2">${t}</div></div></div>${nota?`<p class="mrv-sh-nota">${nota}</p>`:''}${body}</section>`; };
   const res=j=>j.resultado?`<b class="mrv-r mrv-r-${j.resultado}">${j.resultado}</b>`:'<small class="uf">a jogar</small>';
@@ -9059,7 +9078,12 @@ function vEverson400(){
   ${wrap('ev-marcos',`<dl class="mrv-marcos">${marcos.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`)}
   ${wrap('ev-linha',`<p class="mrv-leg"><span class="mrv-q mrv-q-V"></span> Vitória <span class="mrv-q mrv-q-E"></span> Empate <span class="mrv-q mrv-q-D"></span> Derrota. Com borda dourada: jogo sem sofrer gol. Cada quadro é um jogo, em ordem; toque para abrir.</p><div class="mrv-lt">${L.map(j=>`<a href="#jogo-${j.id}" class="mrv-q${j.resultado?' mrv-q-'+j.resultado:''}${j.resultado&&j.gc===0?' ev-cs':''}" title="${num.get(j.id)}. ${fmtD(j.data)} ${pl(j).replace(/<[^>]*>/g,'')}">${num.get(j.id)}</a>`).join('')}</div>`)}
   ${wrap('ev-rank',`<div class="grid2"><div><h3>Goleiros com mais jogos pelo Galo</h3>${ol(GKS,10,o=>`${destaque(o)}<b>${N(o.n)}</b>`)}</div><div><h3>Os próximos que ele pode alcançar</h3>${ol(alvos,6,o=>`${lk(o.nome)} <small class="uf">faltam ${N(o.n-meuN+1)} para passar</small><b>${N(o.n)}</b>`)}</div></div>
-  <h3>Jogadores com mais jogos pelo Galo</h3><ol class="rank">${janela.map((o,i)=>`<li${o.nome===EV_NOME?' class="mrv-marco"':''}><span class="rank-n">${i+1}</span>${destaque(o)}<b>${N(o.n)}</b></li>`).join('')}</ol>`,`Everson é o ${todos.filter(o=>o.n>meuN).length+1}º jogador com mais jogos na história do Galo${(()=>{ const e=todos.filter(o=>o.n===meuN&&o.nome!==EV_NOME); return e.length?`, empatado com ${e.map(o=>esc(nomeV(o.nome))).join(' e ')}`:''; })()}, e o ${GKS.findIndex(o=>o.nome===EV_NOME)+1}º goleiro. Para João Leite, Kafunga e Victor, valem os números aceitos (Itatiaia e Lance!); para os demais, a contagem da base.`)}
+  <h3>Jogadores com mais jogos pelo Galo</h3><ol class="rank">${janela.map((o,i)=>liEv(`${destaque(o)}<b>${N(o.n)}</b>`,i+1,o.nome===EV_NOME)).join('')}</ol>`,`Everson é o ${todos.filter(o=>o.n>meuN).length+1}º jogador com mais jogos na história do Galo${(()=>{ const e=todos.filter(o=>o.n===meuN&&o.nome!==EV_NOME); return e.length?`, empatado com ${e.map(o=>esc(nomeV(o.nome))).join(' e ')}`:''; })()}, e o ${GKS.findIndex(o=>o.nome===EV_NOME)+1}º goleiro. Para João Leite, Kafunga e Victor, valem os números aceitos (Itatiaia e Lance!); para os demais, a contagem da base.`)}
+  ${wrap('ev-gks',`<div class="grid2"><div><h3>Mais jogos sem sofrer gol</h3>${comEv(rkCS,10,o=>`${destaque(o)} <small class="uf">em ${N(o.n)}</small><b>${N(o.cs)}</b>`)}</div><div><h3>Menor média de gols sofridos (mín. 100 jogos)</h3>${comEv(rkMed,10,o=>`${destaque(o)} <small class="uf">${N(o.gc)} em ${N(o.n)}</small><b>${dec(o.gc/o.n)}</b>`)}</div></div>
+  <h3>Maior percentual de jogos sem sofrer gol (mín. 100 jogos)</h3>${comEv(rkPct,10,o=>`${destaque(o)} <small class="uf">${N(o.cs)} em ${N(o.n)}</small><b>${pct(o.cs,o.n)}</b>`)}`,`Jogos como goleiro titular, pela base Galo Metrics, que tem escalações desde ${fmtD(D.meta.escalacoes_desde)}. Para goleiros mais antigos, a base pode ter menos jogos do que as contagens aceitas.`)}
+  ${wrap('ev-rkc',evRk,`Posição de Everson em cada competição, pela base Galo Metrics: em jogos (entre todos os jogadores do Galo) e em jogos sem sofrer gol (entre os goleiros). Quando ele não está entre os cinco primeiros, a linha dele aparece no fim.`)}
+  ${wrap('ev-comsem',`<table><thead><tr><th></th><th class="n">Jogos</th><th class="n hide-s">V</th><th class="n hide-s">E</th><th class="n hide-s">D</th><th class="n">Aprov.</th><th class="n">Gols sofridos por jogo</th><th class="n">Sem sofrer gol</th></tr></thead><tbody>${csLin('Com Everson em campo',R)}${csLin('Sem Everson',outros)}</tbody></table>
+  ${Object.keys(subs).length?`<h3>Quem foi o goleiro quando ele não jogou</h3>${ol(Object.entries(subs).sort((a,b)=>b[1].length-a[1].length).map(([nome,l])=>({nome,l})),10,o=>`${lk(o.nome)} <small class="uf">${aprov(rec(o.l))} de aproveitamento</small><b>${o.l.length}</b>`)}`:''}`,`Jogos do Galo desde a estreia de Everson, em ${fmtD(desde)}.`)}
   ${wrap('ev-gol',`<div class="tiles"><div class="tile"><b>${N(cs.length)}</b><span>Jogos sem sofrer gol</span></div><div class="tile"><b>${pct(cs.length,r.n)}</b><span>Dos jogos sem sofrer gol</span></div><div class="tile"><b>${N(gs)}</b><span>Gols sofridos</span></div><div class="tile"><b>${dec(gs/r.n)}</b><span>Gols sofridos por jogo</span></div><div class="tile"><b>${R.filter(j=>j.gc<=1).length}</b><span>Jogos sofrendo no máximo 1 gol</span></div><div class="tile"><b>${pr.l.length}</b><span>Pênaltis defendidos</span></div></div>
   <h3>Jogos sem sofrer gol por temporada</h3><table><thead><tr><th>Temporada</th><th class="n">Jogos</th><th class="n">Sem sofrer gol</th><th class="n">%</th><th class="n hide-s">Gols sofridos</th><th class="n">Por jogo</th></tr></thead><tbody>${Object.keys(temp).sort().map(k=>{ const l=temp[k], c=l.filter(j=>j.gc===0).length, g=l.reduce((s,j)=>s+j.gc,0); return `<tr><td><a href="#temporada-${k}">${k}</a></td><td class="n">${l.length}</td><td class="n">${c}</td><td class="n">${pct(c,l.length)}</td><td class="n hide-s">${g}</td><td class="n">${dec(g/l.length)}</td></tr>`; }).join('')}</tbody></table>`,`Contagem da base Galo Metrics, jogo a jogo, com ${N(r.n)} jogos com resultado.`)}
   ${wrap('ev-seq',`<table><thead><tr><th></th><th class="n">Recorde</th><th>Período</th><th class="n">Atual</th></tr></thead><tbody>${S.map(([t,f])=>{ const s=seqs(f); return `<tr><td>${t}</td><td class="n">${s.m}</td><td class="mono">${s.f?fmtD(ini(s.f,s.m).data)+' a '+fmtD(s.f.data):'–'}</td><td class="n">${s.atual}</td></tr>`; }).join('')}</tbody></table>`)}
@@ -9087,7 +9111,7 @@ async function desenhaArteEv400(){ const A=await arteDossie(); const {cv,x,W,H,P
   mono(18,4); txt('GOLEIROS COM MAIS JOGOS PELO GALO',P,y,OURO); y+=20;
   GKS.forEach(([nm,v],i)=>{ y+=62; const ev=nm===EV_NOME; font(900,50); txt(`${i+1}. ${nm.toUpperCase()}`,P,y,ev?OURO:PAP); txt(N(v),W-P,y,ev?OURO:PAP,'right'); x.fillStyle='#4a4844'; x.fillRect(P,y+16,W-2*P,1); });
   rodape(`Estreou em ${fmtD(L[0].data)}. ${N(r.V)} vitórias e ${N(cs)} jogos sem sofrer gol.`,'Leia o dossiê completo'); return cv; }
-function capaEv400(){ if(!ev400Ativo()) return ''; const {L,n,prox}=evBase(); const j=L[399];
+function capaEv400(){ if(!ev400Ativo()) return ''; const {L,n,prox}=evBase(); const j=L[399]; if(!j||!j.resultado) return '';
   const sub=j&&j.resultado?`Jogo 400: ${j.galo_mandante===false?`${esc(j.adversario)} ${j.gc} x ${j.gp} Galo`:`Galo ${j.gp} x ${j.gc} ${esc(j.adversario)}`}. Ranking, jogos sem sofrer gol, títulos e todos os jogos.`:n===399&&prox?`O jogo 400 pode ser ${prox.galo_mandante===false?`${esc(prox.adversario)} x Galo`:`Galo x ${esc(prox.adversario)}`}, em ${fmtD(prox.data)}. Ranking, jogos sem sofrer gol, títulos e todos os jogos.`:'Ranking, jogos sem sofrer gol, títulos e todos os jogos.';
   return `<a class="gm-duplas-teaser" href="#everson-400" aria-label="Abrir o dossiê dos 400 jogos de Everson"><img class="gm-mrv-img" src="${artePlaca('400','EVERSON')}" alt=""><span class="gm-duplas-copy"><small>★ NOVIDADE <i>04 · ESPECIAL</i></small><strong>400 jogos de Everson</strong><span>${sub}</span><b>VER O DOSSIÊ ↗︎</b></span></a>`; }
 
