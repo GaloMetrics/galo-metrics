@@ -2374,7 +2374,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .elo-jog{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:10px 0;margin:12px 0}.elo-jog:empty{display:none}.elo-n{font-family:Oswald,sans-serif;font-size:34px;font-weight:700;line-height:1}.elo-jog small{flex-basis:100%;color:var(--mute);font-size:12px}.elo-jog .up{color:var(--v)}.elo-jog .dn{color:var(--d)}
 .wd-lista{max-height:520px;overflow:auto;border:1px solid var(--line);margin-top:8px}.wd-l{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}.wd-l input{margin-top:4px}.wd-av{color:var(--d);font-weight:700}.wd-ok{color:var(--v);font-weight:700}.wd-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.wd-jog{margin:8px 0}.wd-jog:empty{display:none}
 </style>
-<link rel="preload" href="data/galo.json?v=20261129115508" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261129120334" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2390,9 +2390,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261129115508';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261129115508"></script>
-<script src="backend-firebase.js?v=20261129115508"></script>
+<script>window.GM_BUILD='20261129120334';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261129120334"></script>
+<script src="backend-firebase.js?v=20261129120334"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -8351,7 +8351,8 @@ async function geo2Importa(log){ const C=(D.geo||{}).cidades||{}, nomes=Object.k
   try{ M=await abJson(`https://servicodados.ibge.gov.br/api/v1/localidades/estados/${ufs.join('|')}/municipios`,60000); }catch(e){ log('IBGE municípios: '+e.message); }
   let RM={}; try{ const L=await abJson('https://servicodados.ibge.gov.br/api/v1/localidades/regioes-metropolitanas',60000); (L||[]).forEach(r=>(r.municipios||[]).forEach(m=>{ if(!RM[m.id]) RM[m.id]=r.nome; })); }catch(e){ log('IBGE regiões metropolitanas: '+e.message); }
   const idx={}; (M||[]).forEach(m=>{ const mi=m.microrregiao||null, me=mi&&mi.mesorregiao, ri=m['regiao-imediata']||null, rt=ri&&(ri['regiao-intermediaria']||ri['regiao-intermediara']), uf=(me&&me.UF&&me.UF.sigla)||(rt&&rt.UF&&rt.UF.sigla)||''; idx[nrmC(m.nome)+'|'+uf]=[me&&me.nome||null, mi&&mi.nome||null, ri&&ri.nome||null, rt&&rt.nome||null, RM[m.id]||null]; });
-  const sem=[]; let okR=0; br.forEach(c=>{ const nm=c.split(',')[0], k=nrmC(nm)+'|'+C[c].uf, v=idx[k]; if(v){ out[c].splice(1,5,...v); okR++; } else sem.push(c); });
+  const IB_ALI={'campos|RJ':'campos dos goytacazes','gama|DF':'brasilia','taguatinga|DF':'brasilia','sobradinho|DF':'brasilia','planaltina|DF':'brasilia','ceilandia|DF':'brasilia','guara|DF':'brasilia','samambaia|DF':'brasilia','brazlandia|DF':'brasilia'};
+  const sem=[]; let okR=0; br.forEach(c=>{ const nm=c.split(',')[0], k0=nrmC(nm)+'|'+C[c].uf, k=IB_ALI[k0]?IB_ALI[k0]+'|'+C[c].uf:k0, v=idx[k]; if(v){ out[c].splice(1,5,...v); okR++; } else sem.push(c); });
   log(`Regiões: ${okR} de ${br.length} cidades${sem.length?`. Sem par no IBGE (nome antigo ou grafia diferente): ${sem.slice(0,12).join('; ')}${sem.length>12?'…':''}`:''}.`);
   if(!okA&&!okR) throw new Error('nada para salvar');
   Object.keys(out).forEach(c=>{ const v=out[c]; while(v.length&&v[v.length-1]==null) v.pop(); if(!v.length) delete out[c]; });
@@ -8379,7 +8380,7 @@ async function wdBusca(log){ log('Consultando o Wikidata…'); const d=await abJ
     const ano=s=>s?+String(s).slice(0,4):null; const plaus=p=>{ if(!w.nasc) return true; const i=ano(p.primeiro)-ano(w.nasc); return i>=14&&i<=42; }; C=C.filter(plaus); if(!C.length) return;
     const per=p=>w.ini&&p.primeiro?(w.ini<=ano(p.ultimo)+1&&(w.fim||9999)>=ano(p.primeiro)-1):null; if(C.length>1){ const c2=C.filter(p=>per(p)); if(c2.length) C=c2; }
     C.forEach(p=>{ const B=bios[p.nome]||{}, ja=WD&&WD.j[slug(p.nome)]; if(ja&&ja[3]===w.q) return; let forte=false, aviso='';
-      if(B.nascimento&&w.nasc){ if(B.nascimento===w.nasc) forte=true; else aviso=`Canto do Galo diz ${fmtD(B.nascimento)}`; }
+      if(B.nascimento&&w.nasc){ if(B.nascimento===w.nasc) forte=true; else aviso=Math.abs(+B.nascimento.slice(0,4)-+w.nasc.slice(0,4))>1?`outra pessoa? a ficha do Galo diz ${fmtD(B.nascimento)}`:`${(D.datasConf||{})[p.nome]?'data conferida':'a ficha do Galo diz'} ${fmtD(B.nascimento)}`; }
       if(B.nome_completo&&[...w.nomes].some(s=>nrmC(s)===nrmC(B.nome_completo))) forte=true; if(per(p)) forte=true;
       cand.push({w,p,ok:!aviso&&C.length===1&&(forte||(!B.nascimento&&plaus(p))), forte, aviso, dup:C.length>1}); }); });
   cand.sort((a,b)=>(b.ok-a.ok)||(b.p.jogos||0)-(a.p.jogos||0)); WD_CAND=cand; return cand; }
@@ -8403,8 +8404,10 @@ function blocoAbertosDono(){ setTimeout(async()=>{ const b=document.getElementBy
   <p id="ab-st" class="count"></p><button type="button" class="more" id="ab-geo">Buscar altitude e regiões</button>
   <p class="count" style="margin-top:14px">Do Wikidata vêm só fatos (data e cidade de nascimento, altura), sem foto e sem texto. Nada aparece no site sem a sua aprovação: confira cada par, principalmente os marcados com ⚠.</p>
   <button type="button" class="ghost" id="ab-wd">Buscar jogadores no Wikidata</button><p id="ab-msg" class="count" role="status"></p><div id="ab-wdl"></div></section>`; }
+/* perfil: altura e nascimento (Wikidata, aprovados). Se a data do Wikidata for de outro ano que a da ficha, é outra pessoa: nada é usado. */
+function wdDe(nome){ const x=WD&&WD.j[slug(nome)]; if(!x) return null; const B=(D.bios&&D.bios.jogadores||{})[nome]||{}; if(B.nascimento&&x[0]&&Math.abs(+B.nascimento.slice(0,4)-+x[0].slice(0,4))>1) return null; return x; }
 /* perfil: altura e nascimento (Wikidata, aprovados) */
-function blocoWdJog(p){ const id='wd-'+slug(p.nome); setTimeout(async()=>{ await carregaAbertos(); const el=document.getElementById(id); if(!el) return; const x=WD&&WD.j[slug(p.nome)]; if(!x){ el.remove(); return; }
+function blocoWdJog(p){ const id='wd-'+slug(p.nome); setTimeout(async()=>{ await carregaAbertos(); const el=document.getElementById(id); if(!el) return; const x=wdDe(p.nome); if(!x){ el.remove(); return; }
     const B=(D.bios&&D.bios.jogadores||{})[p.nome]||{}; const t=[]; if(x[2]) t.push(`<b>${(x[2]/100).toFixed(2).replace('.',',')} m</b> de altura`); if(x[0]&&!B.nascimento) t.push(`nasceu em ${fmtD(x[0])}${x[1]&&!B.naturalidade?', em '+esc(x[1]):''}`); else if(x[1]&&!B.naturalidade) t.push(`nasceu em ${esc(x[1])}`);
     if(!t.length){ el.remove(); return; } el.innerHTML=`${t.join(' · ')}. <span class="count">Fonte: <a href="https://www.wikidata.org/wiki/${esc(x[3])}" target="_blank" rel="noopener">Wikidata</a>.</span>`; },0);
   return `<p class="count wd-jog" id="${id}"></p>`; }
@@ -8421,7 +8424,7 @@ function rdAbertos(n){ n=String(n);
   const tabCid=(L,vf)=>rdRank(porCid(L).map(([c,l])=>{ const r=rec(l); return {nome:c, obs:`${r.V}V ${r.E}E ${r.D}D · ${aprov(r)}${vf?' · '+vf(c):''}`, v:PJ(r.n)}; }),40);
   const ult=L=>`<h3>Últimos jogos</h3>${rdTabJogos(L.slice().sort((a,b)=>a.data<b.data?1:-1).slice(0,15),j=>(j.cidade||'').split(',')[0])}`;
   const h=(t,l,b)=>({k:'abertos',html:`<h2>${esc(t)}</h2>${l?`<p class="lede">${l}</p>`:''}${b}`});
-  if(alturaJ){ const W=WD?WD.j:{}; const L=D.jogadores.filter(p=>W[slug(p.nome)]&&W[slug(p.nome)][2]).map(p=>({p,h:W[slug(p.nome)][2]})); if(!L.length) return h('Altura dos jogadores','Ainda não há alturas aprovadas. Elas vêm do Wikidata, pelo painel do dono.','');
+  if(alturaJ){ const W=WD?WD.j:{}; const L=D.jogadores.map(p=>({p,x:wdDe(p.nome)})).filter(o=>o.x&&o.x[2]).map(o=>({p:o.p,h:o.x[2]})); if(!L.length) return h('Altura dos jogadores','Ainda não há alturas aprovadas. Elas vêm do Wikidata, pelo painel do dono.','');
     const baixo=/mais baixos?/.test(n); let F=L; const pos=n.match(/\b(goleiros?|zagueiros?|atacantes?)\b/); if(pos&&typeof posicaoDe==='function'){ const re={g:/goleir/i,z:/zagueir/i,a:/atacant|centroavant|ponta/i}[pos[1][0]]; F=L.filter(x=>{ const ps=(posDet(x.p.nome)||((posicaoDe(x.p.nome)||{}).pos)||''); return re.test(ps); }); }
     if(!F.length) return h(`Altura dos ${pos?pos[1]:'jogadores'}`,'Ainda não há alturas aprovadas nesse grupo.',''); const med=F.reduce((s,x)=>s+x.h,0)/F.length; F.sort((a,b)=>baixo?a.h-b.h:b.h-a.h);
     return h(`Jogadores ${baixo?'mais baixos':'mais altos'}${pos?' ('+pos[1]+')':''} da história do Galo`,`Altura média: ${(med/100).toFixed(2).replace('.',',')} m, entre ${N(F.length)} jogadores com altura conhecida.`,rdRank(F.map(x=>({nome:x.p.nome, href:'#jogador-'+slug(x.p.nome), obs:`${N(x.p.jogos||0)} jogos · ${(x.p.primeiro||'').slice(0,4)} a ${(x.p.ultimo||'').slice(0,4)}`, v:(x.h/100).toFixed(2).replace('.',',')+' m'})),30)+`<p class="count">Alturas do Wikidata, conferidas e aprovadas uma a uma. A lista cresce conforme novos jogadores são aprovados.</p>`); }
