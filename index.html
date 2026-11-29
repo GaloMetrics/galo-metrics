@@ -2375,7 +2375,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .wd-lista{max-height:520px;overflow:auto;border:1px solid var(--line);margin-top:8px}.wd-l{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}.wd-l input{margin-top:4px}.wd-av{color:var(--d);font-weight:700}.wd-ok{color:var(--v);font-weight:700}.wd-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.wd-jog{margin:8px 0}.wd-jog:empty{display:none}
 .mapa-reg{margin:14px 0 18px}.mapa-reg svg{width:100%;max-width:640px;height:auto;display:block;margin:0 auto}.mapa-reg .mr-n text{font-family:Oswald,sans-serif;font-weight:700;pointer-events:none}.mr-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 11px Oswald,sans-serif;margin-right:4px}.mapa-reg .mr-rot{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:.6px;stroke-linejoin:round;pointer-events:none}.mapa-reg .mr-ap{font-weight:500;fill:var(--goldt,#8C6610)}.mapa-reg figcaption{text-align:center;margin-top:6px}.mr-lg{display:inline-flex;align-items:center;gap:5px;margin-right:12px}.mr-lg i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink)}
 </style>
-<link rel="preload" href="data/galo.json?v=20261129121318" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261129121814" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2391,9 +2391,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261129121318';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261129121318"></script>
-<script src="backend-firebase.js?v=20261129121318"></script>
+<script>window.GM_BUILD='20261129121814';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261129121814"></script>
+<script src="backend-firebase.js?v=20261129121814"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -4785,6 +4785,7 @@ function route(){
   $('#app').innerHTML=notaPagina(h)+html;
   try{ if(document.getElementById('gm-agenda')&&typeof agendaHome==='function') agendaHome(); }catch(e){}
   try{ if(typeof eloHome==='function') setTimeout(eloHome,0); }catch(e){}
+  try{ if(typeof carregaAbertos==='function'&&/aniv/.test($('#app').innerHTML)) setTimeout(carregaAbertos,0); }catch(e){}
   try{ const bl=document.querySelector('.gm-baloes'); if(bl) bl.remove(); if(h.startsWith('jogador-')&&typeof anivPerfil==='function') anivPerfil(h.slice(8)); else if(h.startsWith('tecnico-')&&typeof anivPerfilOutro==='function') anivPerfilOutro('tec',h.slice(8)); else if(h.startsWith('presidente-')&&typeof anivPerfilOutro==='function') anivPerfilOutro('pres',h.slice(11)); if(h==='jogo-319'){ const a=document.getElementById('app'), t=a.querySelector('h1'); const d=document.createElement('a'); d.className='gm-nx-banner'; d.href='#9x2'; d.innerHTML='<b>9 x 2</b><span>Dossiê completo deste jogo: jornais da época, gol a gol e o caso Ninão →</span>'; if(t&&t.parentNode) t.parentNode.insertBefore(d,t.nextSibling); } }catch(e){}
   const paginaInicio = h==='inicio';
   const secaoGM = ({jogos:'JOGOS E RESULTADOS',jogo:'FICHA DA PARTIDA',jogadores:'PERSONAGENS',jogador:'PERFIL DE JOGADOR',adversarios:'ADVERSÁRIOS',adversario:'HISTÓRICO DO CONFRONTO',temporadas:'LINHA DO TEMPO',temporada:'TEMPORADA',recordes:'OS GRANDES FEITOS',tecnicos:'COMANDO ALVINEGRO',competicoes:'COMPETIÇÕES',competicao:'CADERNO DE COMPETIÇÕES',mapa:'O GALO PELO MUNDO',cidades:'CIDADES E ESTÁDIOS',cidade:'ARQUIVO DE CIDADES',comparar:'DUELO DE PERSONAGENS',duplas:'PARCERIAS',busca:'PESQUISA NO ARQUIVO',perfil:'MEU CADERNO',album:'ÁLBUM ALVINEGRO',desafios:'DESAFIOS',ranking:'RANKING',diario:'DIÁRIO ALVINEGRO',pergunte:'PESQUISA NO ARQUIVO'})[h.split('?')[0].replace(/-.*$/,'')] || 'ARQUIVO HISTÓRICO';
@@ -8335,8 +8336,9 @@ const rdPeriodoLimpa=n=>n.replace(/\b((neste|nesse|deste|desse|no|do) )?seculo( 
 /* ---------- Dados abertos: altitude (Open-Meteo), regiões (IBGE) e jogadores (Wikidata) ---------- */
 let GEO2=null, WD=null, _abP=null;
 function carregaAbertos(){ if(_abP) return _abP; _abP=(async()=>{ for(let i=0;i<40&&!GDB;i++) await new Promise(r=>setTimeout(r,250)); if(!GDB){ _abP=null; return; }
-    try{ const [a,b]=await Promise.all([GDB.doc('site/geo2').get(),GDB.doc('site/wd').get()]); GEO2=a.exists?JSON.parse(a.data().s||'{}'):{}; const w=b.exists?b.data():{}; WD={j:JSON.parse(w.s||'{}'), rej:JSON.parse(w.rej||'[]'), t:w.t||0}; }catch(e){ _abP=null; return; }
+    try{ const [a,b]=await Promise.all([GDB.doc('site/geo2').get(),GDB.doc('site/wd').get()]); GEO2=a.exists?JSON.parse(a.data().s||'{}'):{}; const w=b.exists?b.data():{}; WD={j:JSON.parse(w.s||'{}'), rej:JSON.parse(w.rej||'[]'), t:w.t||0}; if(wdMescla()&&!/^#(busca|pergunte)/.test(location.hash)&&/aniv/.test((document.getElementById('app')||{}).innerHTML||'')){ route.keep=true; route(); } }catch(e){ _abP=null; return; }
     if(/^#(busca|pergunte)/.test(location.hash)&&(Object.keys(GEO2).length||Object.keys(WD.j).length)){ route.keep=true; route(); } })(); return _abP; }
+function wdMescla(){ if(!WD||!D.bios||!D.bios.jogadores) return 0; let k=0; const B=D.bios.jogadores; D.jogadores.forEach(p=>{ const x=wdDe(p.nome); if(x&&x[4]&&B[p.nome]&&!B[p.nome].falecimento){ B[p.nome].falecimento=x[4]; B[p.nome]._falWd=1; k++; } }); return k; }
 const geo2=c=>GEO2&&c?GEO2[c]:null;
 const altC=c=>{ const g=geo2(c); if(g&&g[0]!=null) return g[0]; return c?ALTITUDE[c.split(',')[0].trim()]:undefined; };
 const IBGE_UF={RO:11,AC:12,AM:13,RR:14,PA:15,AP:16,TO:17,MA:21,PI:22,CE:23,RN:24,PB:25,PE:26,AL:27,SE:28,BA:29,MG:31,ES:32,RJ:33,SP:35,PR:41,SC:42,RS:43,MS:50,MT:51,GO:52,DF:53};
@@ -8359,20 +8361,20 @@ async function geo2Importa(log){ const C=(D.geo||{}).cidades||{}, nomes=Object.k
   Object.keys(out).forEach(c=>{ const v=out[c]; while(v.length&&v[v.length-1]==null) v.pop(); if(!v.length) delete out[c]; });
   await GDB.doc('site/geo2').set({s:JSON.stringify(out), t:Date.now()}); GEO2=out; log('Salvo. As buscas de altitude e de regiões já usam esses dados.'); }
 /* Wikidata: jogadores do Galo com nascimento, cidade natal e altura */
-const WD_Q=`SELECT DISTINCT ?p ?nome ?nomeEn ?alt ?nasc ?locNome ?paisNome ?h ?ini ?fim WHERE {
+const WD_Q=`SELECT DISTINCT ?p ?nome ?nomeEn ?alt ?nasc ?morte ?locNome ?paisNome ?h ?ini ?fim WHERE {
  VALUES ?lab { "Clube Atlético Mineiro"@pt "Clube Atlético Mineiro"@en }
  ?club rdfs:label ?lab . ?p p:P54 ?st . ?st ps:P54 ?club . ?p wdt:P31 wd:Q5 .
  OPTIONAL { ?st pq:P580 ?ini } OPTIONAL { ?st pq:P582 ?fim }
  OPTIONAL { ?p rdfs:label ?nome FILTER(lang(?nome)="pt") } OPTIONAL { ?p rdfs:label ?nomeEn FILTER(lang(?nomeEn)="en") }
  OPTIONAL { ?p skos:altLabel ?alt FILTER(lang(?alt)="pt" || lang(?alt)="en") }
- OPTIONAL { ?p wdt:P569 ?nasc }
+ OPTIONAL { ?p wdt:P569 ?nasc } OPTIONAL { ?p wdt:P570 ?morte }
  OPTIONAL { ?p wdt:P19 ?loc . OPTIONAL { ?loc rdfs:label ?locNome FILTER(lang(?locNome)="pt") } OPTIONAL { ?loc wdt:P17 ?pais . ?pais rdfs:label ?paisNome FILTER(lang(?paisNome)="pt") } }
  OPTIONAL { ?p p:P2048/psn:P2048/wikibase:quantityAmount ?h }
 }`;
-let WD_CAND=null;
+let WD_CAND=null, WD_UPD=false;
 async function wdBusca(log){ log('Consultando o Wikidata…'); const d=await abJson('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(WD_Q),90000);
-  const P={}; (d.results&&d.results.bindings||[]).forEach(b=>{ const v=k=>b[k]?b[k].value:null; const q=v('p').split('/').pop(); const x=P[q]||(P[q]={q,nomes:new Set(),nasc:null,loc:null,pais:null,h:null,ini:null,fim:null});
-    [v('nome'),v('nomeEn'),v('alt')].filter(Boolean).forEach(s=>x.nomes.add(s)); if(v('nasc')) x.nasc=v('nasc').slice(0,10); if(v('locNome')) x.loc=v('locNome'); if(v('paisNome')) x.pais=v('paisNome');
+  const P={}; (d.results&&d.results.bindings||[]).forEach(b=>{ const v=k=>b[k]?b[k].value:null; const q=v('p').split('/').pop(); const x=P[q]||(P[q]={q,nomes:new Set(),nasc:null,morte:null,loc:null,pais:null,h:null,ini:null,fim:null});
+    [v('nome'),v('nomeEn'),v('alt')].filter(Boolean).forEach(s=>x.nomes.add(s)); if(v('nasc')) x.nasc=v('nasc').slice(0,10); if(v('morte')&&/^\d{4}-\d\d-\d\d/.test(v('morte'))) x.morte=v('morte').slice(0,10); if(v('locNome')) x.loc=v('locNome'); if(v('paisNome')) x.pais=v('paisNome');
     if(v('h')){ const h=+v('h'); if(h>1.4&&h<2.2) x.h=Math.round(h*100); }
     const yi=v('ini')&&+v('ini').slice(0,4), yf=v('fim')&&+v('fim').slice(0,4); if(yi&&(!x.ini||yi<x.ini)) x.ini=yi; if(yf&&(!x.fim||yf>x.fim)) x.fim=yf; });
   const L=Object.values(P); log(`Wikidata: ${L.length} pessoas ligadas ao Galo.`);
@@ -8380,15 +8382,17 @@ async function wdBusca(log){ log('Consultando o Wikidata…'); const d=await abJ
   const cand=[]; L.forEach(w=>{ if(WD&&WD.rej.includes(w.q)) return; const ps=new Set(); [...w.nomes].forEach(s=>(porNome[nrmC(s)]||[]).forEach(p=>ps.add(p))); let C=[...ps]; if(!C.length) return;
     const ano=s=>s?+String(s).slice(0,4):null; const plaus=p=>{ if(!w.nasc) return true; const i=ano(p.primeiro)-ano(w.nasc); return i>=14&&i<=42; }; C=C.filter(plaus); if(!C.length) return;
     const per=p=>w.ini&&p.primeiro?(w.ini<=ano(p.ultimo)+1&&(w.fim||9999)>=ano(p.primeiro)-1):null; if(C.length>1){ const c2=C.filter(p=>per(p)); if(c2.length) C=c2; }
-    C.forEach(p=>{ const B=bios[p.nome]||{}, ja=WD&&WD.j[slug(p.nome)]; if(ja&&ja[3]===w.q) return; let forte=false, aviso='';
+    C.forEach(p=>{ const B=bios[p.nome]||{}, ja=WD&&WD.j[slug(p.nome)]; if(ja&&ja[3]===w.q){ if(w.morte&&!ja[4]){ ja[4]=w.morte; WD_UPD=true; } return; } let forte=false, aviso='';
       if(B.nascimento&&w.nasc){ if(B.nascimento===w.nasc) forte=true; else aviso=Math.abs(+B.nascimento.slice(0,4)-+w.nasc.slice(0,4))>1?`outra pessoa? a ficha do Galo diz ${fmtD(B.nascimento)}`:`${(D.datasConf||{})[p.nome]?'data conferida':'a ficha do Galo diz'} ${fmtD(B.nascimento)}`; }
       if(B.nome_completo&&[...w.nomes].some(s=>nrmC(s)===nrmC(B.nome_completo))) forte=true; if(per(p)) forte=true;
       cand.push({w,p,ok:!aviso&&C.length===1&&(forte||(!B.nascimento&&plaus(p))), forte, aviso, dup:C.length>1}); }); });
-  cand.sort((a,b)=>(b.ok-a.ok)||(b.p.jogos||0)-(a.p.jogos||0)); WD_CAND=cand; return cand; }
-function wdLinhas(){ return (WD_CAND||[]).map((c,i)=>{ const w=c.w, x=[w.nasc?fmtD(w.nasc):'',w.loc?w.loc+(w.pais&&w.pais!=='Brasil'?' ('+w.pais+')':''):'',w.h?(w.h/100).toFixed(2).replace('.',',')+' m':''].filter(Boolean).join(' · ');
-  return `<label class="wd-l"><input type="checkbox" data-i="${i}"${c.ok?' checked':''}><span><b>${esc(c.p.nome)}</b> <span class="count">${N(c.p.jogos||0)} jogos, ${(c.p.primeiro||'').slice(0,4)} a ${(c.p.ultimo||'').slice(0,4)}</span><br>Wikidata: ${esc([...w.nomes][0]||w.q)} · ${esc(x||'sem dados')}${w.ini?` · no Galo desde ${w.ini}`:''} <a href="https://www.wikidata.org/wiki/${esc(w.q)}" target="_blank" rel="noopener">${esc(w.q)}</a>${c.aviso?` <b class="wd-av">⚠ ${esc(c.aviso)}</b>`:''}${c.dup?' <b class="wd-av">⚠ mais de um jogador com esse nome</b>':''}${c.forte?' <span class="wd-ok">✓ confere</span>':''}</span></label>`; }).join(''); }
-async function wdSalva(aprov,rej){ await carregaAbertos(); const W=WD||{j:{},rej:[]}; aprov.forEach(c=>{ W.j[slug(c.p.nome)]=[c.w.nasc||null, c.w.loc?c.w.loc+(c.w.pais&&c.w.pais!=='Brasil'?', '+c.w.pais:''):null, c.w.h||null, c.w.q]; }); rej.forEach(c=>{ if(!W.rej.includes(c.w.q)) W.rej.push(c.w.q); });
-  await GDB.doc('site/wd').set({s:JSON.stringify(W.j), rej:JSON.stringify(W.rej), t:Date.now()}); WD={...W,t:Date.now()}; }
+  cand.sort((a,b)=>(b.ok-a.ok)||(b.p.jogos||0)-(a.p.jogos||0)); WD_CAND=cand;
+  if(WD_UPD){ WD_UPD=false; try{ await GDB.doc('site/wd').set({s:JSON.stringify(WD.j), rej:JSON.stringify(WD.rej), t:Date.now()}); wdMescla(); log('Datas de falecimento completadas nos jogadores já aprovados.'); }catch(e){} }
+  return cand; }
+function wdLinhas(){ return (WD_CAND||[]).map((c,i)=>{ const w=c.w, x=[w.nasc?fmtD(w.nasc):'',w.morte?'† '+fmtD(w.morte):'',w.loc?w.loc+(w.pais&&w.pais!=='Brasil'?' ('+w.pais+')':''):'',w.h?(w.h/100).toFixed(2).replace('.',',')+' m':''].filter(Boolean).join(' · ');
+  return `<label class="wd-l"><input type="checkbox" data-i="${i}"${c.ok?' checked':''}><span><b>${esc(c.p.nome)}</b> <span class="count">${N(c.p.jogos||0)} jogos, ${(c.p.primeiro||'').slice(0,4)} a ${(c.p.ultimo||'').slice(0,4)}</span><br>Wikidata: ${esc([...w.nomes][0]||w.q)} · ${esc(x||'sem dados')}${w.ini?` · no Galo desde ${w.ini}`:''} <a href="https://www.wikidata.org/wiki/${esc(w.q)}" target="_blank" rel="noopener">${esc(w.q)}</a>${c.aviso?` <b class="wd-av">⚠ ${esc(c.aviso)}</b>`:''}${c.dup?' <b class="wd-av">⚠ mais de um jogador com esse nome</b>':''}${c.forte&&!c.aviso&&!c.dup?' <span class="wd-ok">✓ confere</span>':''}</span></label>`; }).join(''); }
+async function wdSalva(aprov,rej){ await carregaAbertos(); const W=WD||{j:{},rej:[]}; aprov.forEach(c=>{ W.j[slug(c.p.nome)]=[c.w.nasc||null, c.w.loc?c.w.loc+(c.w.pais&&c.w.pais!=='Brasil'?', '+c.w.pais:''):null, c.w.h||null, c.w.q, c.w.morte||null]; }); rej.forEach(c=>{ if(!W.rej.includes(c.w.q)) W.rej.push(c.w.q); });
+  await GDB.doc('site/wd').set({s:JSON.stringify(W.j), rej:JSON.stringify(W.rej), t:Date.now()}); WD={...W,t:Date.now()}; wdMescla(); }
 function blocoAbertosDono(){ setTimeout(async()=>{ const b=document.getElementById('ab-geo'); if(!b) return; await carregaAbertos(); const st=document.getElementById('ab-st'), msg=document.getElementById('ab-msg'), log=t=>{ msg.innerHTML+=esc(t)+'<br>'; };
     const atu=()=>{ const nc=Object.keys((D.geo||{}).cidades||{}).length, g=GEO2?Object.values(GEO2):[]; st.innerHTML=`Altitude: <b>${N(g.filter(v=>v[0]!=null).length)} de ${N(nc)}</b> cidades · regiões do IBGE: <b>${N(g.filter(v=>v[1]||v[3]).length)}</b> cidades · Wikidata: <b>${N(WD?Object.keys(WD.j).length:0)}</b> jogadores aprovados.`; }; atu();
     b.onclick=async()=>{ msg.innerHTML=''; b.disabled=true; try{ await geo2Importa(log); }catch(e){ log('Erro: '+e.message); } b.disabled=false; atu(); };
