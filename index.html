@@ -2377,7 +2377,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .aviso-prev{display:inline-block;background:var(--ink);color:var(--paper);font:700 12px Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;margin:0 0 12px}.advj-busca input{width:100%;max-width:480px;margin:6px 0 10px}.advj-clube{margin:22px 0}
 .advr-box{border:1px dashed var(--ink);padding:8px 10px;margin:10px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.advr-b{padding:4px 9px!important;font-size:12px!important}.advr-l li{margin:6px 0}
 </style>
-<link rel="preload" href="data/galo.json?v=20261129135958" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261129140401" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2393,9 +2393,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261129135958';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261129135958"></script>
-<script src="backend-firebase.js?v=20261129135958"></script>
+<script>window.GM_BUILD='20261129140401';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261129140401"></script>
+<script src="backend-firebase.js?v=20261129140401"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -8212,6 +8212,7 @@ function blocoEloJog(p){ const id='elo-'+slug(p.nome); setTimeout(async()=>{ con
 /* ---------- Jogadores adversários (PRÉVIA: só o dono vê até o lançamento) ----------
    Um "jogador" é o mesmo nome no mesmo clube, sem intervalo de mais de 6 anos entre os jogos.
    Passagens por clubes diferentes só se juntam quando o nome é raro (até 3 passagens no total) e uma vem logo depois da outra. */
+const ADVJ_CLUBE={'athletico pr':'atletico pr'}, ADVJ_NOME={'atletico pr':'Athletico Paranaense','atletico go':'Atlético Goianiense','atletico ac':'Atlético Acreano'};
 let ADVJ=null, ADVR={sep:[],nj:[],ng:[],jn:[]}, _advrP=null;
 const ADVJ_LANCADO=false;
 const advjVe=()=>ADVJ_LANCADO||DONO;
@@ -8223,10 +8224,10 @@ function advjMonta(){ if(ADVJ) return ADVJ; const ano=d=>+String(d).slice(0,4), 
   const G={}; J.filter(j=>j.resultado).forEach(j=>{ const ns=new Set(elenco(j.escalacao_adv).map(s=>String(s).trim())), gl={};
     (j.gols||[]).forEach(g=>{ if(g.lado!=='galo'&&g.jogador&&g.jogador!=='Não identificado'&&!nrm(g.tipo||'').includes('contra')){ gl[g.jogador]=(gl[g.jogador]||0)+1; ns.add(g.jogador); } });
     const tit=new Set((j.escalacao_adv&&j.escalacao_adv.titulares)||[]);
-    ns.forEach(n=>{ if(!n||n.length<2) return; const k=nk(n)+'|'+j.adversario_id; (G[k]=G[k]||[]).push({j,g:gl[n]||0,tit:tit.has(n),nome:n}); }); });
+    const cid=ADVJ_CLUBE[j.adversario_id]||j.adversario_id; ns.forEach(n=>{ if(!n||n.length<2) return; const k=nk(n)+'|'+cid; (G[k]=G[k]||[]).push({j,g:gl[n]||0,tit:tit.has(n),nome:n}); }); });
   // 2. separa por clube quando há intervalo de mais de 6 anos, regra do dono, ou dois jogadores diferentes no Wikidata
   const sepR={}; ADVR.sep.forEach(([n,c,y])=>{ (sepR[n+'|'+c]=sepR[n+'|'+c]||new Set()).add(+y); });
-  const WDI={}; Object.entries(ADVWD||{}).forEach(([q,o])=>o.n.forEach(n=>o.st.forEach(([c,y0,y1])=>{ (WDI[n+'|'+c]=WDI[n+'|'+c]||[]).push({q,y0,y1:y1||y0+3}); })));
+  const WDI={}; Object.entries(ADVWD||{}).forEach(([q,o])=>o.n.forEach(n=>o.st.forEach(([c0,y0,y1])=>{ const c=ADVJ_CLUBE[c0]||c0; (WDI[n+'|'+c]=WDI[n+'|'+c]||[]).push({q,y0,y1:y1||y0+3}); })));
   const AC=D.advjConf||{}, CNI={}; advRows().forEach(a=>{ CNI[nrm(a.nome)]=CNI[nrm(a.nome)]||[]; CNI[nrm(a.nome)].push(a.id); });
   const confMC=new Set(); (AC.mesmo_clube||[]).forEach(([n,cl])=>(CNI[nrm(cl)]||[]).forEach(id=>confMC.add(nk(n)+'|'+id))); const confJ=new Set((AC.juntos||[]).map(nk));
   Object.entries(WDI).forEach(([k,st])=>{ if(!G[k]||confMC.has(k)) return; const qs=[...new Set(st.map(s=>s.q))]; if(qs.length<2) return; const ss=st.slice().sort((a,b)=>a.y0-b.y0); for(let i=1;i<ss.length;i++){ if(ss[i].q!==ss[i-1].q&&ss[i].y0>ss[i-1].y1-1) (sepR[k]=sepR[k]||new Set()).add(ss[i].y0); } });
@@ -8235,30 +8236,34 @@ function advjMonta(){ if(ADVJ) return ADVJ; const ano=d=>+String(d).slice(0,4), 
   CL.forEach((c,i)=>{ c.i=i; c.y0=ano(c.l[0].j.data); c.y1=ano(c.l[c.l.length-1].j.data); c.id=c.nk+'|'+c.club+'|'+c.y0; });
   const porNk={}; CL.forEach(c=>{ (porNk[c.nk]=porNk[c.nk]||[]).push(c); });
   const njS0=new Set(ADVR.nj.map(x=>x.join('#')));
+  const sepA=(D.advjConf||{}).separar||[], CNI2={}; advRows().forEach(a=>{ (CNI2[nrm(a.nome)]=CNI2[nrm(a.nome)]||[]).push(ADVJ_CLUBE[a.id]||a.id); });
+  const blk=new Set(); sepA.forEach(([n,a,b])=>(CNI2[nrm(a)]||[]).forEach(ia=>(CNI2[nrm(b)]||[]).forEach(ib=>{ blk.add(nk(n)+'|'+ia+'#'+ib); blk.add(nk(n)+'|'+ib+'#'+ia); })));
+  const bloq=(a,b)=>blk.has(a.nk+'|'+a.club+'#'+b.club);
   const pai=CL.map((_,i)=>i), raiz=i=>pai[i]===i?i:(pai[i]=raiz(pai[i])), une=(a,b)=>{ a=raiz(a); b=raiz(b); if(a!==b) pai[b]=a; };
   const byId={}; CL.forEach(c=>{ byId[c.id]=c; });
   CL.forEach(c=>{ const st=(WDI[c.nk+'|'+c.club]||[]).filter(s=>s.y0-1<=c.y1&&s.y1+1>=c.y0); const qs=[...new Set(st.map(s=>s.q))]; if(qs.length===1) c.wd=qs[0]; });
-  { const porQ={}; CL.forEach(c=>{ if(c.wd) (porQ[c.wd]=porQ[c.wd]||[]).push(c); }); Object.values(porQ).forEach(cs=>cs.slice(1).forEach(c=>{ if(!njS0.has(cs[0].id+'#'+c.id)&&!njS0.has(c.id+'#'+cs[0].id)) une(cs[0].i,c.i); })); }
+  { const porQ={}; CL.forEach(c=>{ if(c.wd) (porQ[c.wd]=porQ[c.wd]||[]).push(c); }); Object.values(porQ).forEach(cs=>cs.slice(1).forEach(c=>{ if(!njS0.has(cs[0].id+'#'+c.id)&&!njS0.has(c.id+'#'+cs[0].id)&&!bloq(cs[0],c)) une(cs[0].i,c.i); })); }
   // 3. ex-jogadores do Galo: a ficha lista os clubes; confirma e junta as passagens
   const bios=(D.bios&&D.bios.jogadores)||{}, ngS=new Set(ADVR.ng), galoN={};
-  D.jogadores.filter(p=>p.jogos&&p.primeiro).forEach(p=>{ const B=bios[p.nome]||{}; const cls=new Set((B.clubes||[]).map(advClubeId).filter(Boolean)); [nomeV(p.nome),B.conhecido].filter(Boolean).forEach(s=>{ const k=nk(s); (galoN[k]=galoN[k]||[]).push({p,cls}); }); });
+  D.jogadores.filter(p=>p.jogos&&p.primeiro).forEach(p=>{ const B=bios[p.nome]||{}; const cls=new Set((B.clubes||[]).map(advClubeId).filter(Boolean).map(id=>ADVJ_CLUBE[id]||id)); [nomeV(p.nome),B.conhecido].filter(Boolean).forEach(s=>{ const k=nk(s); (galoN[k]=galoN[k]||[]).push({p,cls}); }); });
   const dono={}; CL.forEach(c=>{ const cand=(galoN[c.nk]||[]).filter(x=>x.cls.size&&x.cls.has(c.club)&&c.y0>=ano(x.p.primeiro)-12&&c.y1<=ano(x.p.ultimo)+12&&!ngS.has(c.id+'|'+x.p.nome)); const u=[...new Set(cand.map(x=>x.p.nome))]; if(u.length===1){ c.galo=u[0]; c.galoF=true; (dono[u[0]]=dono[u[0]]||[]).push(c); } });
   Object.values(dono).forEach(cs=>cs.slice(1).forEach(c=>une(cs[0].i,c.i)));
   // 4. juntar à mão (regras do dono)
   ADVR.jn.forEach(([a,b])=>{ if(byId[a]&&byId[b]) une(byId[a].i,byId[b].i); });
   // 5. nomes raros (até 3 passagens): passagens seguidas por clubes diferentes viram a mesma pessoa
   const njS=new Set(ADVR.nj.map(x=>x.join('#')));
-  Object.values(porNk).forEach(cs=>{ if(cs.length>3) return; cs=cs.filter(c=>!c.galoF).sort((a,b)=>a.y0-b.y0); for(let i=1;i<cs.length;i++){ const a=cs[i-1], b=cs[i]; if(a.club!==b.club&&b.y0-a.y1<=3&&b.y0>=a.y1-1&&!njS.has(a.id+'#'+b.id)&&!njS.has(b.id+'#'+a.id)&&!(a.wd&&b.wd&&a.wd!==b.wd)){ une(a.i,b.i); b.auto=a.auto=true; } } });
+  Object.values(porNk).forEach(cs=>{ if(cs.length>3) return; cs=cs.filter(c=>!c.galoF).sort((a,b)=>a.y0-b.y0); for(let i=1;i<cs.length;i++){ const a=cs[i-1], b=cs[i]; if(a.club!==b.club&&b.y0-a.y1<=3&&b.y0>=a.y1-1&&!njS.has(a.id+'#'+b.id)&&!njS.has(b.id+'#'+a.id)&&!(a.wd&&b.wd&&a.wd!==b.wd)&&!bloq(a,b)){ une(a.i,b.i); b.auto=a.auto=true; } } });
   // 6. pessoas
   const grp={}; CL.forEach(c=>{ (grp[raiz(c.i)]=grp[raiz(c.i)]||[]).push(c); });
-  const CNM={}; advRows().forEach(a=>{ CNM[a.id]=a.nome; });
+  const CNM={}; advRows().forEach(a=>{ CNM[a.id]=a.nome; }); Object.assign(CNM,ADVJ_NOME);
   const out=Object.values(grp).map(cs=>{ cs.sort((a,b)=>a.y0-b.y0); const l=cs.flatMap(c=>c.l).sort((a,b)=>a.j.data<b.j.data?-1:1); const js=l.map(o=>o.j);
     const gr={}; l.forEach(o=>{ gr[o.nome]=(gr[o.nome]||0)+1; }); const nome=Object.entries(gr).sort((a,b)=>b[1]-a[1])[0][0];
     const clubes=[...new Set(cs.map(c=>c.club))]; const gl=cs.find(c=>c.galo);
     return {nome, nk:cs[0].nk, cs, l, clubes, clN:clubes.map(id=>CNM[id]||id), r:rec(js), n:js.length, gols:l.reduce((s,o)=>s+o.g,0), a:js[0].data, b:js[js.length-1].data, tit:l.filter(o=>o.tit).length,
-      conf:(cs.length===1&&confMC.has(cs[0].nk+'|'+cs[0].club))||(cs.length>1&&confJ.has(cs[0].nk)), galo:gl?gl.galo:null, galoF:!!gl, wd:(cs.find(z=>z.wd)||{}).wd||null, junto:cs.length>1, auto:cs.some(c=>c.auto)&&cs.length>1, hom:(porNk[cs[0].nk]||[]).length, grafias:Object.keys(gr)}; });
+      conf:(cs.length>1&&confJ.has(cs[0].nk)), mc:cs.length===1&&confMC.has(cs[0].nk+'|'+cs[0].club), galo:gl?gl.galo:null, galoF:!!gl, wd:(cs.find(z=>z.wd)||{}).wd||null, junto:cs.length>1, auto:cs.some(c=>c.auto)&&cs.length>1, hom:(porNk[cs[0].nk]||[]).length, grafias:Object.keys(gr)}; });
   // 7. ligação provável com o Galo (sem ficha com clubes para confirmar)
   out.forEach(c=>{ if(c.galo||c.hom>3) return; const ps=(galoN[c.nk]||[]).filter(x=>!x.cls.size&&ano(x.p.primeiro)-8<=ano(c.b)&&ano(x.p.ultimo)+8>=ano(c.a)&&!c.cs.some(z=>ngS.has(z.id+'|'+x.p.nome))); const u=[...new Set(ps.map(x=>x.p.nome))]; if(u.length===1) c.galo=u[0]; });
+  { const best={}; out.forEach(c=>{ if(!c.mc) return; const k=c.nk+'|'+c.clubes[0]; if(!best[k]||c.n>best[k].n) best[k]=c; }); Object.values(best).forEach(c=>{ c.conf=true; }); }
   out.forEach(c=>{ c.key=slug(c.nome)+'-'+ano(c.a)+'-'+slug(c.clubes[0]); }); const vistos={}; out.forEach(c=>{ while(vistos[c.key]) c.key+='x'; vistos[c.key]=1; });
   ADVJ={L:out, por:Object.fromEntries(out.map(c=>[c.key,c]))}; return ADVJ; }
 /* consulta ao Wikidata por POST, com até duas novas tentativas */
