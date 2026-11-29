@@ -2385,9 +2385,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261128234530';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261128234530"></script>
-<script src="backend-firebase.js?v=20261128234530"></script>
+<script>window.GM_BUILD='20261128234827';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261128234827"></script>
+<script src="backend-firebase.js?v=20261128234827"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -7931,7 +7931,9 @@ function rdJogst(n){ const R=J.filter(j=>j.jogst&&Object.keys(j.jogst).length); 
 /* ---------- Clima histórico (Open-Meteo, reanálise ERA5, desde 1940) ---------- */
 let CLIMA=null, _climaP=null;
 const WMO=c=>c==null?'':c===0?'céu limpo':c<=2?'poucas nuvens':c===3?'nublado':c<=48?'neblina':c<=57?'garoa':c<=67?'chuva':c<=77?'neve':c<=82?'pancadas de chuva':c<=99?'trovoadas':'';
-function carregaClima(){ if(_climaP) return _climaP; _climaP=(async()=>{ if(!GDB){ CLIMA={}; return CLIMA; } try{ const s=await GDB.doc('site/clima').get(); CLIMA=s.exists?(s.data().m||{}):{}; }catch(e){ CLIMA={}; } return CLIMA; })(); return _climaP; }
+const climaDec=d=>{ if(!d) return {}; if(typeof d.s==='string'){ const M={}; d.s.split(';').forEach(t=>{ const [id,v]=t.split(':'); if(!id||!v) return; const a=v.split(',').map(x=>x===''?null:+x); M[id]=a; }); return M; } return d.m||{}; };
+const climaEnc=M=>Object.entries(M).map(([id,a])=>id+':'+a.map(x=>x==null?'':x).join(',')).join(';');
+function carregaClima(){ if(_climaP) return _climaP; if(!GDB) return Promise.resolve(CLIMA||{}); _climaP=(async()=>{ try{ const s=await GDB.doc('site/clima').get(); CLIMA=s.exists?climaDec(s.data()):{}; }catch(e){ _climaP=null; CLIMA=CLIMA||null; return {}; } return CLIMA; })(); return _climaP; }
 const climaDe=j=>CLIMA&&CLIMA[j.id]?{max:CLIMA[j.id][0],min:CLIMA[j.id][1],mm:CLIMA[j.id][2],cod:CLIMA[j.id][3]}:null;
 const climaChuva=c=>c.mm>=10?'forte':c.mm>=1?'fraca':'seco';
 function climaLinha(j){ const c=climaDe(j); if(!c) return ''; const ch=c.mm>=1?` · ${String(c.mm).replace('.',',')} mm de chuva no dia${c.mm>=10?' (dia de chuva forte)':''}`:' · sem chuva no dia';
@@ -7943,7 +7945,7 @@ async function climaImporta(log,prog){ await carregaClima(); const M={...CLIMA};
   const grp={}; L.forEach(j=>{ (grp[j.cidade+'|'+j.data.slice(0,4)] ||= []).push(j); }); const T=[];
   Object.values(grp).forEach(l=>{ l.sort((a,b)=>a.data<b.data?-1:1); if(l.length>=27) T.push(l); else l.forEach(j=>T.push([j])); });
   log(`${n} jogos sem clima, em ${T.length} consultas. Deixe a página aberta; se parar, é só clicar de novo que continua.`);
-  let ok=0, feitos=0, ult=0; const grava=async()=>{ await GDB.doc('site/clima').set({m:M, em:Date.now()}); CLIMA=M; };
+  let ok=0, feitos=0, ult=0; const grava=async()=>{ await GDB.doc('site/clima').set({s:climaEnc(M), em:Date.now()}); CLIMA=M; };
   const st=(t,x)=>prog&&prog(`<div class="apif-bar"><i style="width:${Math.round(100*feitos/n)}%"></i></div><b>${feitos} de ${n} jogos</b> · ${ok} com clima · ${t}${x?'<br>'+x:''}`);
   const espera=async(ms,why)=>{ for(let s2=Math.ceil(ms/1000);s2>0;s2--){ st(why,`retomando em ${s2} s`); await new Promise(z=>setTimeout(z,1000)); } };
   for(let k=0;k<T.length;k++){ const l=T[k], j0=l[0], g=geoC(j0.cidade), d0=l[0].data, d1=l[l.length-1].data;
@@ -8019,7 +8021,7 @@ async function desenhaArteClima(s){ await carregaClima(); const r=respostaDireta
 /* busca: chuva, frio, calor */
 function rdClima(n){ n=String(n); const PJ=x=>N(x)+(x===1?' jogo':' jogos'); if(!/(chuv|chov|\btemporal\b|\bfrio\b|\bfrios\b|gelad|\bcalor\b|quente|\d+\s*(graus|°)|\bclima\b|\bsol\b x|x (o |com )?sol\b)/.test(n)) return null;
   if(!/\b(jogo|jogos|aproveitamento|galo|partida|partidas|mais|retrospecto|com|sob|debaixo|no|na|em|x|vs|versus)\b/.test(n)) return null;
-  if(!CLIMA){ carregaClima().then(()=>{ if(/^#busca/.test(location.hash)){ route.keep=true; route(); } }); return {k:'clima',html:'<h2>O tempo nos jogos</h2><p class="lede">Carregando os dados de clima…</p>'}; }
+  if(!CLIMA||!Object.keys(CLIMA).length){ const tenta=(k)=>carregaClima().then(M=>{ if(M&&Object.keys(M).length){ if(/^#(busca|pergunte)/.test(location.hash)){ route.keep=true; route(); } } else if(k<6) setTimeout(()=>tenta(k+1),1500); }); tenta(0); if(!CLIMA) return {k:'clima',html:'<h2>O tempo nos jogos</h2><p class="lede">Carregando os dados de clima…</p>'}; }
   // filtros extras: dia da semana, adversário, estádio, cidade
   const F=[], FT=[]; const DS=[['domingo',0],['segunda',1],['terca',2],['quarta',3],['quinta',4],['sexta',5],['sabado',6]];
   const dsm=n.match(/\b(domingo|segunda|terca|quarta|quinta|sexta|sabado)s?(?:[- ]feiras?)?\b/); if(dsm){ const d=DS.find(x=>x[0]===dsm[1])[1]; F.push(j=>new Date(j.data+'T12:00').getDay()===d); FT.push(['em','às','às','às','às','às','aos'][d]+' '+['domingos','segundas','terças','quartas','quintas','sextas','sábados'][d]); n=n.replace(dsm[0],' '); }
