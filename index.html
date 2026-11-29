@@ -2374,8 +2374,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .elo-jog{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:10px 0;margin:12px 0}.elo-jog:empty{display:none}.elo-n{font-family:Oswald,sans-serif;font-size:34px;font-weight:700;line-height:1}.elo-jog small{flex-basis:100%;color:var(--mute);font-size:12px}.elo-jog .up{color:var(--v)}.elo-jog .dn{color:var(--d)}
 .wd-lista{max-height:520px;overflow:auto;border:1px solid var(--line);margin-top:8px}.wd-l{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}.wd-l input{margin-top:4px;width:18px!important;height:18px;min-width:0;flex:0 0 18px;padding:0;border:0;box-shadow:none;background:none;appearance:auto;-webkit-appearance:checkbox;accent-color:var(--ink)}.wd-nota{color:var(--mute);font-style:italic}.wd-av{color:var(--d);font-weight:700}.wd-ok{color:var(--v);font-weight:700}.wd-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.wd-jog{margin:8px 0}.wd-jog:empty{display:none}
 .mapa-reg{margin:14px 0 18px}.mapa-reg svg{width:100%;max-width:640px;height:auto;display:block;margin:0 auto}.mapa-reg .mr-n text{font-family:Oswald,sans-serif;font-weight:700;pointer-events:none}.mr-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 11px Oswald,sans-serif;margin-right:4px}.mapa-reg .mr-rot{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:.6px;stroke-linejoin:round;pointer-events:none}.mapa-reg .mr-ap{font-weight:500;fill:var(--goldt,#8C6610)}.mapa-reg figcaption{text-align:center;margin-top:6px}.mr-lg{display:inline-flex;align-items:center;gap:5px;margin-right:12px}.mr-lg i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink)}
+.aviso-prev{display:inline-block;background:var(--ink);color:var(--paper);font:700 12px Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;margin:0 0 12px}.advj-busca input{width:100%;max-width:480px;margin:6px 0 10px}.advj-clube{margin:22px 0}
 </style>
-<link rel="preload" href="data/galo.json?v=20261129122850" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261129124104" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2391,9 +2392,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261129122850';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261129122850"></script>
-<script src="backend-firebase.js?v=20261129122850"></script>
+<script>window.GM_BUILD='20261129124104';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261129124104"></script>
+<script src="backend-firebase.js?v=20261129124104"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -2833,7 +2834,7 @@ function vAdversario(s){
   ${worst&&worst.resultado==='D'?`<div class="note">Pior derrota: <a href="#jogo-${worst.id}">${linha(worst)}</a> (${fmtD(worst.data)})</div>`:''}</div>
   <div><h2>Artilheiros do Galo no confronto</h2>${tops.length?`<table><tbody>${tops.map(r=>`<tr class="click" onclick="location.hash='jogador-${slug(r.n)}'"><td>${esc(r.n)}</td><td class="n">${r.best}</td></tr>`).join('')}</tbody></table>${fonteVS?`<p class="count">Gols pelo número aceito (${fonteLink(fonteVS)}) quando existe; os demais, pela base.</p>`:''}`:'<p class="empty">Sem gols registrados.</p>'}</div></div>
   <h2>Sequência</h2><div class="spark">${a.jogos.map(j=>j.resultado?`<a href="#jogo-${j.id}" class="res ${j.resultado}" title="${fmtD(j.data)}"></a>`:'').join('')}</div>
-  <h2>Todos os jogos</h2><p class="count"><a href="${linkJogos({adv:a.id})}">Abrir no arquivo de jogos, com filtros →</a></p>${matchTable([...a.jogos].reverse())}`;
+  ${typeof blocoAdvjClube==='function'?blocoAdvjClube(a):''}<h2>Todos os jogos</h2><p class="count"><a href="${linkJogos({adv:a.id})}">Abrir no arquivo de jogos, com filtros →</a></p>${matchTable([...a.jogos].reverse())}`;
 }
 
 /* ---------- Temporadas ---------- */
@@ -4727,6 +4728,8 @@ function route(){
   else if(h==='jogadores') html=vJogadores();
   else if(h.startsWith('jogador-')) {html=vJogador(h.slice(8)); sec='jogadores';}
   else if(h==='adversarios') html=vAdversarios(params);
+  else if(h==='advj') {html=vAdvJogadores(); sec='adversarios';}
+  else if(h.startsWith('advj-')) {html=vAdvJogador(h.slice(5)); sec='adversarios';}
   else if(h.startsWith('adversario-')) {html=vAdversario(h.slice(11)); sec='adversarios';}
   else if(h==='temporadas') html=vTemporadas(params);
   else if(h==='duplas') html=vDuplas(params);
@@ -5476,7 +5479,7 @@ const BREVE=[
 function vEmBreve(){
   return `<div class="kicker">Galo Metrics · próximas edições</div><h1>Em breve</h1>
   <p class="lede">O que está sendo preparado para as próximas edições do Galo Metrics. Tem alguma ideia ou quer ver uma dessas antes? <a href="#sugestoes?tipo=sugestao">Mande sua sugestão</a>.</p>
-  <div class="breve-grid">${BREVE.map(([t,s,p,l])=>`<article class="breve"><span class="sel">Em breve</span><div class="kicker" style="margin:0">${esc(s)}</div><h3>${esc(t)}</h3><p>${esc(p)}</p><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div>`;
+  <div class="breve-grid">${BREVE.map(([t,s,p,l])=>`<article class="breve"><span class="sel">Em breve</span><div class="kicker" style="margin:0">${esc(s)}</div><h3>${esc(t)}</h3><p>${esc(p)}</p><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${t==='Jogadores adversários'&&DONO?'<p><a class="more" href="#advj">Ver a prévia (só você)</a></p>':''}</article>`).join('')}</div>`;
 }
 function blocoBreve(){
   return `<a class="capa-breve" href="#embreve" style="text-decoration:none;color:inherit"><span class="kk">★ Em breve</span><span><b>Monte seu Galo da história</b>, <b>time com figurinhas</b> e <b>campeonato com os amigos</b>. Veja o que vem por aí →</span></a>`;
@@ -8204,6 +8207,69 @@ function blocoEloJog(p){ const id='elo-'+slug(p.nome); setTimeout(async()=>{ con
     if(!x||Date.now()-E.t>60*864e5){ el.remove(); return; } const dif=x[2]!=null?x[0]-x[2]:null;
     el.innerHTML=`<span class="elo-n">${N(x[0])}</span><span>nota Elo atual${x[1]?` · ${N(x[1])}º no ranking mundial da PlayerElo`:''}${dif?` · <b class="${dif>0?'up':'dn'}">${dif>0?'+':''}${N(dif)}</b> desde ${eloDt(E.ta)}`:''}</span><small>Nota calculada pela PlayerElo a partir dos jogos e do nível dos adversários. Atualizada em ${eloDt(E.t)}.</small>`; },0);
   return `<div class="elo-jog" id="${id}"></div>`; }
+/* ---------- Jogadores adversários (PRÉVIA: só o dono vê até o lançamento) ----------
+   Um "jogador" é o mesmo nome no mesmo clube, sem intervalo de mais de 6 anos entre os jogos.
+   Passagens por clubes diferentes só se juntam quando o nome é raro (até 3 passagens no total) e uma vem logo depois da outra. */
+let ADVJ=null;
+const ADVJ_LANCADO=false;
+const advjVe=()=>ADVJ_LANCADO||DONO;
+function advjMonta(){ if(ADVJ) return ADVJ; const ano=d=>+String(d).slice(0,4), G={};
+  J.filter(j=>j.resultado).forEach(j=>{ const ns=new Set(elenco(j.escalacao_adv)), gl={};
+    (j.gols||[]).forEach(g=>{ if(g.lado!=='galo'&&g.jogador&&g.jogador!=='Não identificado'&&!nrm(g.tipo||'').includes('contra')){ gl[g.jogador]=(gl[g.jogador]||0)+1; ns.add(g.jogador); } });
+    ns.forEach(n=>{ n=String(n).trim(); if(!n||n.length<2) return; const k=n+'|'+j.adversario_id; (G[k]=G[k]||[]).push({j,g:gl[n]||0, tit:(j.escalacao_adv&&(j.escalacao_adv.titulares||[]).includes(n))}); }); });
+  let C=[]; Object.entries(G).forEach(([k,l])=>{ const [nome,cid]=k.split('|'); l.sort((a,b)=>a.j.data<b.j.data?-1:1); let cur=null;
+    l.forEach(o=>{ if(!cur||ano(o.j.data)-ano(cur.l[cur.l.length-1].j.data)>6){ cur={nome, clubes:[cid], l:[]}; C.push(cur); } cur.l.push(o); }); });
+  const porNome={}; C.forEach(c=>{ (porNome[c.nome]=porNome[c.nome]||[]).push(c); });
+  const out=[]; Object.values(porNome).forEach(cs=>{ cs.sort((a,b)=>a.l[0].j.data<b.l[0].j.data?-1:1);
+    if(cs.length<=3){ let acc=null; cs.forEach(c=>{ if(acc){ const fim=ano(acc.l[acc.l.length-1].j.data), ini=ano(c.l[0].j.data); if(ini-fim<=3&&ini>=fim-1&&!acc.clubes.includes(c.clubes[0])){ acc.clubes.push(c.clubes[0]); acc.l=acc.l.concat(c.l).sort((a,b)=>a.j.data<b.j.data?-1:1); acc.junto=true; return; } } acc=c; out.push(c); }); }
+    else cs.forEach(c=>out.push(c)); cs.forEach(c=>{ c.hom=cs.length; }); });
+  const CNM={}; advRows().forEach(a=>{ CNM[a.id]=a.nome; }); const nomeClube=id=>CNM[id]||id;
+  out.forEach(c=>{ const js=c.l.map(o=>o.j); c.r=rec(js); c.n=js.length; c.gols=c.l.reduce((s,o)=>s+o.g,0); c.a=js[0].data; c.b=js[js.length-1].data; c.tit=c.l.filter(o=>o.tit).length;
+    c.clN=c.clubes.map(nomeClube); c.key=slug(c.nome)+'-'+ano(c.a)+'-'+slug(c.clubes[0]); });
+  const vistos={}; out.forEach(c=>{ while(vistos[c.key]) c.key+='x'; vistos[c.key]=1; });
+  // também jogaram no Galo (provável: mesmo nome, nome raro e épocas próximas)
+  const galo={}; D.jogadores.filter(p=>p.jogos).forEach(p=>{ (galo[nrm(nomeV(p.nome))]=galo[nrm(nomeV(p.nome))]||[]).push(p); });
+  out.forEach(c=>{ if(c.hom>3) return; const ps=(galo[nrm(c.nome)]||[]).filter(p=>p.primeiro&&ano(p.primeiro)-8<=ano(c.b)&&ano(p.ultimo)+8>=ano(c.a)); if(ps.length===1) c.galo=ps[0].nome; });
+  ADVJ={L:out, por:Object.fromEntries(out.map(c=>[c.key,c]))}; return ADVJ; }
+const advjNo=(c,id)=>{ const l=c.l.filter(o=>o.j.adversario_id===id); return {c, nome:c.nome, n:l.length, gols:l.reduce((s,o)=>s+o.g,0), a:l.length?l[0].j.data:c.a, b:l.length?l[l.length-1].j.data:c.b}; };
+const advjPer=c=>{ const a=c.a.slice(0,4), b=c.b.slice(0,4); return a===b?a:a+' a '+b; };
+const advjLink=c=>`#advj-${c.key}`;
+function advjAviso(){ return ADVJ_LANCADO?'':`<p class="aviso-prev">Prévia: só você vê esta página. Os visitantes continuam vendo "Em breve".</p>`; }
+function vAdvJogadores(){ if(!advjVe()) return vEmBreve(); const {L}=advjMonta(); const top=(f,n)=>L.slice().sort(f).slice(0,n||30);
+  const it=(c,v,obs)=>({nome:c.nome, href:advjLink(c), obs:`${esc(c.clN.join(', '))} · ${advjPer(c)}${obs?' · '+obs:''}`, v});
+  const vit=top((a,b)=>b.r.D-a.r.D||a.n-b.n), gol=top((a,b)=>b.gols-a.gols||a.n-b.n), jog=top((a,b)=>b.n-a.n||b.gols-a.gols);
+  const carr={}; L.forEach(c=>c.clubes.forEach(id=>{ const z=advjNo(c,id); if(z.gols&&(!carr[id]||z.gols>carr[id].gols)) carr[id]=z; }));
+  const carrL=advRows().filter(a=>carr[a.id]&&a.jogos.length>=10).sort((a,b)=>b.jogos.length-a.jogos.length).slice(0,40);
+  const dois=L.filter(c=>c.galo).sort((a,b)=>b.n-a.n).slice(0,40);
+  const totJ=J.filter(j=>j.resultado&&j.escalacao_adv&&(j.escalacao_adv.titulares||[]).length).length;
+  return `${advjAviso()}<div class="kicker">Galo Metrics · adversários</div><h1>Jogadores adversários</h1>
+  <p class="lede">Quem enfrentou o Galo: ${N(L.length)} jogadores em ${N(totJ)} jogos com a escalação do adversário. Jogos, gols, vitórias e derrotas de cada um contra o Galo.</p>
+  <form class="advj-busca" onsubmit="event.preventDefault();advjFiltra(this.q.value)"><input name="q" placeholder="Procure um jogador adversário" autocomplete="off" oninput="advjFiltra(this.value)"></form><div id="advj-res"></div>
+  <div class="grid2"><div><h2>Quem mais enfrentou o Galo</h2>${rdRank(jog.map(c=>it(c,N(c.n)+' jogos',`${c.r.D}V ${c.r.E}E ${c.r.V}D`)))}</div>
+  <div><h2>Quem mais marcou contra o Galo</h2>${rdRank(gol.map(c=>it(c,N(c.gols)+(c.gols===1?' gol':' gols'),N(c.n)+' jogos')))}</div></div>
+  <div class="grid2"><div><h2>Quem mais venceu o Galo</h2>${rdRank(vit.map(c=>it(c,N(c.r.D)+(c.r.D===1?' vitória':' vitórias'),N(c.n)+' jogos')))}</div>
+  <div><h2>O carrasco de cada adversário</h2>${rdRank(carrL.map(a=>{ const c=carr[a.id]; return {nome:a.nome, href:advjLink(c.c), obs:`${esc(c.nome)} · ${advjPer(c)}`, v:N(c.gols)+(c.gols===1?' gol':' gols')}; }))}</div></div>
+  ${dois.length?`<h2>Também vestiram a camisa do Galo</h2><p class="count">Mesmo nome e épocas próximas: provavelmente a mesma pessoa. Conferir antes do lançamento.</p>${rdRank(dois.map(c=>({nome:c.nome, href:advjLink(c), obs:`contra: ${esc(c.clN.join(', '))}, ${advjPer(c)} · no Galo: <a href="#jogador-${slug(c.galo)}">${esc(c.galo)}</a>`, v:N(c.n)+' jogos'})))}`:''}
+  <p class="count">Cada jogador é o mesmo nome no mesmo clube e na mesma época. Nomes muito comuns (Carlinhos, Paulinho) aparecem separados por clube e por época, porque não dá para saber se são a mesma pessoa. A escalação do adversário falta em parte dos jogos antigos.</p>`; }
+function advjFiltra(t){ const el=document.getElementById('advj-res'); if(!el) return; const q=nrm(t||'').trim(); if(q.length<2){ el.innerHTML=''; return; }
+  const L=advjMonta().L.filter(c=>nrm(c.nome).includes(q)).sort((a,b)=>b.n-a.n).slice(0,30);
+  el.innerHTML=L.length?rdRank(L.map(c=>({nome:c.nome, href:advjLink(c), obs:`${esc(c.clN.join(', '))} · ${advjPer(c)} · ${N(c.gols)} gols`, v:N(c.n)+' jogos'}))):'<p class="count">Nenhum jogador adversário com esse nome.</p>'; }
+function vAdvJogador(k){ if(!advjVe()) return vEmBreve(); const c=advjMonta().por[k]; if(!c) return `<p class="empty">Jogador adversário não encontrado.</p><p><a href="#advj">← Jogadores adversários</a></p>`;
+  const js=c.l.map(o=>o.j).slice().reverse(), r=c.r, pl=j=>j.mando==='F'?`${esc(j.adversario)} ${j.gc} x ${j.gp} Atlético`:`Atlético ${j.gp} x ${j.gc} ${esc(j.adversario)}`;
+  const melhor=c.l.map(o=>o.j).filter(j=>j.resultado==='D').sort((a,b)=>(b.gc-b.gp)-(a.gc-a.gp))[0];
+  const gm={}; c.l.forEach(o=>{ gm[o.j.id]=o.g; });
+  const homs=advjMonta().L.filter(x=>x!==c&&x.nome===c.nome).sort((a,b)=>b.n-a.n).slice(0,8);
+  return `${advjAviso()}<a class="back" href="#advj">← Jogadores adversários</a><div class="kicker">Jogador adversário · ${esc(c.clN.join(', '))} · ${advjPer(c)}</div><h1>${esc(c.nome)}</h1>
+  <div class="tiles"><div class="tile"><b>${N(c.n)}</b><span>Jogos contra o Galo</span></div><div class="tile"><b>${N(c.gols)}</b><span>Gols no Galo</span></div><div class="tile"><b>${r.D}</b><span>Vitórias sobre o Galo</span></div><div class="tile"><b>${r.E}</b><span>Empates</span></div><div class="tile"><b>${r.V}</b><span>Derrotas para o Galo</span></div></div>
+  ${c.galo?`<p class="count">Também jogou pelo Galo: <a href="#jogador-${slug(c.galo)}">${esc(c.galo)}</a> (mesmo nome e época; provável).</p>`:''}
+  ${c.junto?`<p class="count">Passagens por ${esc(c.clN.join(' e '))} juntadas pelo nome e pela época.</p>`:''}
+  ${melhor?`<p>Maior vitória sobre o Galo: <a href="#jogo-${melhor.id}">${pl(melhor)}</a>, em ${fmtD(melhor.data)}.</p>`:''}
+  <h2>Os jogos contra o Galo</h2><table><thead><tr><th>Data</th><th>Jogo</th><th>Competição</th><th class="n">Gols dele</th></tr></thead><tbody>${js.map(j=>`<tr class="click" onclick="location.hash='jogo-${j.id}'"><td>${fmtD(j.data)}</td><td><span class="res ${j.resultado}" style="margin-right:6px">${j.resultado}</span>${pl(j)}</td><td>${esc(j.competicao||'')}</td><td class="n">${gm[j.id]||''}</td></tr>`).join('')}</tbody></table>
+  ${homs.length?`<p class="count">Outros com o mesmo nome: ${homs.map(x=>`<a href="${advjLink(x)}">${esc(x.nome)} (${esc(x.clN[0])}, ${advjPer(x)})</a>`).join(' · ')}.</p>`:''}`; }
+function blocoAdvjClube(a){ if(!advjVe()) return ''; const L=advjMonta().L.filter(c=>c.clubes.includes(a.id)).map(c=>advjNo(c,a.id)); if(!L.length) return '';
+  const jog=L.slice().sort((x,y)=>y.n-x.n).slice(0,10), gol=L.filter(c=>c.gols).sort((x,y)=>y.gols-x.gols).slice(0,10);
+  const it=(c,v)=>({nome:c.nome, href:advjLink(c.c), obs:advjPer(c), v});
+  return `<section class="advj-clube">${ADVJ_LANCADO?'':'<p class="aviso-prev">Prévia: só você vê este bloco.</p>'}<h2>Jogadores do ${esc(a.nome)} contra o Galo</h2><div class="grid2"><div><h3>Mais jogos</h3>${rdRank(jog.map(c=>it(c,N(c.n)+' jogos')))}</div><div><h3>Mais gols</h3>${gol.length?rdRank(gol.map(c=>it(c,N(c.gols)+(c.gols===1?' gol':' gols')))):'<p class="count">Sem gols registrados.</p>'}</div></div><p class="count"><a href="#advj">Todos os jogadores adversários →</a></p></section>`; }
 /* ---------- Jogos provisórios para o dono conferir (TheSportsDB) ---------- */
 let AG_PRE=null;
 const agIgn=()=>{ try{ return JSON.parse(localStorage.getItem('gm_ag_ign')||'[]'); }catch(e){ return []; } };
