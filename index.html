@@ -2385,9 +2385,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261128234827';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261128234827"></script>
-<script src="backend-firebase.js?v=20261128234827"></script>
+<script>window.GM_BUILD='20261128235329';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261128235329"></script>
+<script src="backend-firebase.js?v=20261128235329"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -8000,7 +8000,7 @@ async function desenhaArteClima(s){ await carregaClima(); const r=respostaDireta
   if(/CHUVA/.test(a.kick)){ x.save(); x.strokeStyle='rgba(23,23,20,.18)'; x.lineWidth=3; x.lineCap='round'; for(let i=0;i<26;i++){ const px=W-P-300+((i*67)%300), py=196+((i*41)%120); x.beginPath(); x.moveTo(px,py); x.lineTo(px+7,py-30); x.stroke(); } x.restore(); }
   galo(W-P-75,262,150);
   T('★ '+a.kick,P,232,'osw',36,GOLD,'left',W-2*P-190);
-  let y=wrap(a.tit,P,310,'abril',50,W-2*P-190,58,INK,'left',3)+18;
+  let y=wrap(a.tit+'*',P,310,'abril',50,W-2*P-190,58,INK,'left',3)+18;
   if(a.lede) y=wrap(a.lede,P,y+30,'cas',26,W-2*P-40,36,CINZA,'left',3)+14;
   y=Math.max(y+8,420); x.fillStyle=INK; x.fillRect(P,y,W-2*P,3); y+=30;
   if(a.tipo==='cmp'){ const cw=(W-2*P)/3; const cx=[P+cw*1.5,P+cw*2.5];
@@ -8008,15 +8008,16 @@ async function desenhaArteClima(s){ await carregaClima(); const r=respostaDireta
     const nL=a.linhas.length, esp=Math.max(64,Math.min(92,Math.floor((A.BOT-110-y)/(nL+.6))));
     a.linhas.forEach(([k,v1,v2],i)=>{ const big=k==='Aproveitamento'; const fs=big?64:38; T(k,P,y,'cas',big?32:28,INK,'left',cw-10);
       [v1,v2].forEach((v,j)=>T(String(v),cx[j],y+(big?10:2),'abril',fs,big&&a.win===j?GOLDD:INK,'center',cw-20)); x.fillStyle=A.LINHA; x.fillRect(P,y+(big?32:22),W-2*P,1); y+=big?esp+24:esp; });
-    if(a.nota) wrap(a.nota,P,Math.min(y+20,A.BOT-40),'cas',22,W-2*P,30,CINZA,'left',2);
+    wrap((a.nota?a.nota+' ':'')+'* Clima do dia inteiro na cidade do jogo (reanálise ERA5, via Open-Meteo), não do horário da partida.',P,A.BOT-50,'cas',20,W-2*P,26,CINZA,'left',3);
     return cv; }
-  // condições: barras de aproveitamento
-  const C=a.cond||[]; const bw=W-2*P-260;
-  C.forEach(c=>{ const ap=parseInt(c.ap)||0; T(c.t,P,y+4,'osw',28,INK,'left',W-2*P-200); T(c.ap,W-P,y+14,'abril',56,GOLDD,'right');
-    T(`${N(c.n)} jogos · ${c.V}V ${c.E}E ${c.D}D`,P,y+40,'cas',22,CINZA,'left',W-2*P-200);
-    x.fillStyle=A.LINHA; x.fillRect(P,y+56,bw,14); x.fillStyle=ap>=60?V:ap>=45?GOLD:R; x.fillRect(P,y+56,Math.round(bw*ap/100),14); y+=112; });
-  if(a.top&&a.top.length&&y<A.BOT-180){ y+=6; T((a.topT||'').toUpperCase(),P,y,'osw',28,GOLD,'left'); y+=42; const lh=Math.max(48,Math.min(64,Math.floor((A.BOT-10-y)/a.top.length)));
-    a.top.forEach((t,i)=>{ if(y>A.BOT-20) return; T(String(i+1),P,y,'abril',30,i<3?GOLD:INK); T(t.nome,P+50,y,'cas',26,INK,'left',W-2*P-260); T(t.sub,P+50,y+26,'cas',18,CINZA,'left',W-2*P-260); T(t.v,W-P,y+4,'abril',34,INK,'right'); x.fillStyle=A.LINHA; x.fillRect(P,y+38,W-2*P,1); y+=lh; }); }
+  // condições: barras de aproveitamento, com o número alinhado ao bloco
+  const C=a.cond||[]; const bw=W-2*P-250; const nota='* Clima do dia inteiro na cidade do jogo (reanálise ERA5, via Open-Meteo), não do horário da partida.';
+  const esp=Math.max(130,Math.min(190,Math.floor((A.BOT-80-y)/Math.max(1,C.length)))); y+=Math.round(esp*.32);
+  C.forEach(c=>{ const ap=parseInt(c.ap)||0; T(c.t,P,y,'osw',34,INK,'left',bw);
+    T(`${N(c.n)} ${c.n===1?'jogo':'jogos'} · ${c.V}V ${c.E}E ${c.D}D`,P,y+36,'cas',24,CINZA,'left',bw);
+    x.fillStyle=A.LINHA; x.fillRect(P,y+54,bw,18); x.fillStyle=ap>=60?V:ap>=45?GOLD:R; x.fillRect(P,y+54,Math.round(bw*ap/100),18);
+    T(c.ap,W-P,y+66,'abril',84,GOLDD,'right',230); y+=esp; });
+  wrap(nota,P,A.BOT-34,'cas',20,W-2*P,26,CINZA,'left',2);
   return cv; }
 /* busca: chuva, frio, calor */
 function rdClima(n){ n=String(n); const PJ=x=>N(x)+(x===1?' jogo':' jogos'); if(!/(chuv|chov|\btemporal\b|\bfrio\b|\bfrios\b|gelad|\bcalor\b|quente|\d+\s*(graus|°)|\bclima\b|\bsol\b x|x (o |com )?sol\b)/.test(n)) return null;
