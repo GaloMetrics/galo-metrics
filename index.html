@@ -2370,8 +2370,10 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .gm-chuva{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
 .jog-foto-cr{display:block;font-size:11px;color:#6b6862;margin-top:8px}.jog-foto-cr a{color:inherit}
 .ag-dono{border:2px solid var(--ink);padding:16px 18px;margin:0 0 22px;background:#fff8e6}.ag-pend .ag-c button{margin-top:6px}.ag-conf{flex-basis:100%;font-family:'Courier Prime',monospace;font-size:12px;color:#8C6610;font-weight:700}
-@media (max-width:640px){.ag-l{grid-template-columns:1fr}.ag-c{text-align:left}}</style>
-<link rel="preload" href="data/galo.json?v=20261129113139" as="fetch" crossorigin>
+@media (max-width:640px){.ag-l{grid-template-columns:1fr}.ag-c{text-align:left}}.elo-prev{margin:18px 0 4px}.elo-prev h3{margin:0 0 6px}
+.elo-jog{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:10px 0;margin:12px 0}.elo-jog:empty{display:none}.elo-n{font-family:Oswald,sans-serif;font-size:34px;font-weight:700;line-height:1}.elo-jog small{flex-basis:100%;color:var(--mute);font-size:12px}.elo-jog .up{color:var(--v)}.elo-jog .dn{color:var(--d)}
+</style>
+<link rel="preload" href="data/galo.json?v=20261129113846" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2387,9 +2389,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261129113139';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261129113139"></script>
-<script src="backend-firebase.js?v=20261129113139"></script>
+<script>window.GM_BUILD='20261129113846';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261129113846"></script>
+<script src="backend-firebase.js?v=20261129113846"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -2751,7 +2753,7 @@ function vJogador(s){
   <div class="tiles">${GK&&!(ag?ag.atual:p.gols)?'':`<div class="tile"><b>${ag?ag.atual:p.gols}</b>${ag&&ag.base!==ag.atual?`<small class="basesm">base ${ag.base}</small>`:''}<span>Gols</span></div>`}${aj&&!p.jogos?`<div class="tile"><b>${N(ajAtual)}</b><small class="basesm">sem escalações na base</small><span>Jogos</span></div>`:''}${p.jogos?`<div class="tile"><b>${aj?N(ajAtual):p.jogos}</b>${aj&&p.jogos!==ajAtual?`<small class="basesm">base ${p.jogos}*</small>`:''}<span>Jogos${aj?'':'*'}</span></div>${GK?`<div class="tile"><b>${N(GK.cs.length)}</b><small class="basesm">${Math.round(100*GK.cs.length/GK.gj.length)}% dos ${GK.gj.length} jogos no gol</small><span>Sem sofrer gols*</span></div><div class="tile"><b>${(GK.sofr/Math.max(1,GK.tit)).toFixed(2).replace('.',',')}</b><span>Gols sofridos por jogo*</span></div>${(()=>{ const pr=penResumo(p.nome); return pr.l.length?`<div class="tile"><b>${pr.l.length}</b><small class="basesm">${pr.jogo} no jogo · ${pr.disputa} em disputas</small><span>Pênaltis defendidos*</span></div>`:''; })()}`:`<div class="tile"><b>${p.gols_penalti}</b><span>De pênalti*</span></div>${(()=>{ const f=golsDeTipo(p.nome,e=>e.falta); return f?`<div class="tile"><b>${f}</b><span>De falta</span></div>`:''; })()}${(()=>{ const d=golsDeTipo(p.nome,e=>e.decisivo); return d?`<div class="tile"><b>${d}</b><span>Gols da vitória</span></div>`:''; })()}`}<div class="tile"><b>${aprov(r)}</b><span>Aproveit. do time*</span></div>`:''}</div>
   ${blocoDonoJogador(p)}
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">${tw(`${nomeV(p.nome)} pelo Galo: ${N(ag?ag.atual:p.gols)} gols${p.jogos?`, ${N(aj?ajAtual:p.jogos)} jogos`:''}, de ${(p.primeiro||'').slice(0,4)} a ${(p.ultimo||'').slice(0,4)}.`)}</div>
-  ${typeof blocoContrJog==='function'?blocoContrJog(p):''}  ${typeof fichaCanto==='function'?fichaCanto(p):''}${cartaArquivo(p)}${notaAcc}${p.jogos&&antes30(p)?`<p class="count">*Na base, a partir de ${fmtD(D.meta.escalacoes_desde)}, período com escalações.</p>`:''}
+  ${typeof blocoEloJog==='function'?blocoEloJog(p):''}${typeof blocoContrJog==='function'?blocoContrJog(p):''}  ${typeof fichaCanto==='function'?fichaCanto(p):''}${cartaArquivo(p)}${notaAcc}${p.jogos&&antes30(p)?`<p class="count">*Na base, a partir de ${fmtD(D.meta.escalacoes_desde)}, período com escalações.</p>`:''}
   ${perfilJogador(p,list,gpj,comps,GK)}
   ${typeof blocoAvalJogador==='function'?blocoAvalJogador(p):''}
   ${typeof blocoParceiros==='function'?blocoParceiros(p):''}
@@ -3535,6 +3537,7 @@ function vDono(){
   ${typeof blocoAgendaDono==='function'?blocoAgendaDono():''}
   ${typeof blocoApifDono==='function'?blocoApifDono():''}
   ${typeof blocoClimaDono==='function'?blocoClimaDono():''}
+  ${typeof blocoEloDono==='function'?blocoEloDono():''}
   <a class="capa-breve" href="#dono-falta" style="text-decoration:none;color:inherit;margin-bottom:22px"><span class="kk">★ O que falta</span><span>Escudos de adversários, fotos de jogadores, fichas de jogos e outros dados que ainda faltam na base, em ordem de prioridade →</span></a>
   <a class="capa-breve" href="#dono-listas" style="text-decoration:none;color:inherit;margin-bottom:22px"><span class="kk">★ Listas com datas</span><span>Cole datas (lançamentos de GTA, discos, eleições…) e veja os jogos do Galo ligados a cada uma. Entra na busca.</span></a>
   <a class="capa-breve" href="#dono-uso" style="text-decoration:none;color:inherit;margin-bottom:22px"><span class="kk">★ Uso do site</span><span>Quantas pessoas entraram (com e sem login), páginas mais abertas, pacotinhos, desafios, amigos e de onde vieram →</span></a>
@@ -4779,6 +4782,7 @@ function route(){
   if(DIA_JOGO&&(h==='desafios'||h.startsWith('desafio-'))) html=html.replace(/href="#desafio(s|-[a-z]+)"/g,(m,x)=>`href="#desafio${x}?dia=${DIA_JOGO}"`);
   $('#app').innerHTML=notaPagina(h)+html;
   try{ if(document.getElementById('gm-agenda')&&typeof agendaHome==='function') agendaHome(); }catch(e){}
+  try{ if(typeof eloHome==='function') setTimeout(eloHome,0); }catch(e){}
   try{ const bl=document.querySelector('.gm-baloes'); if(bl) bl.remove(); if(h.startsWith('jogador-')&&typeof anivPerfil==='function') anivPerfil(h.slice(8)); else if(h.startsWith('tecnico-')&&typeof anivPerfilOutro==='function') anivPerfilOutro('tec',h.slice(8)); else if(h.startsWith('presidente-')&&typeof anivPerfilOutro==='function') anivPerfilOutro('pres',h.slice(11)); if(h==='jogo-319'){ const a=document.getElementById('app'), t=a.querySelector('h1'); const d=document.createElement('a'); d.className='gm-nx-banner'; d.href='#9x2'; d.innerHTML='<b>9 x 2</b><span>Dossiê completo deste jogo: jornais da época, gol a gol e o caso Ninão →</span>'; if(t&&t.parentNode) t.parentNode.insertBefore(d,t.nextSibling); } }catch(e){}
   const paginaInicio = h==='inicio';
   const secaoGM = ({jogos:'JOGOS E RESULTADOS',jogo:'FICHA DA PARTIDA',jogadores:'PERSONAGENS',jogador:'PERFIL DE JOGADOR',adversarios:'ADVERSÁRIOS',adversario:'HISTÓRICO DO CONFRONTO',temporadas:'LINHA DO TEMPO',temporada:'TEMPORADA',recordes:'OS GRANDES FEITOS',tecnicos:'COMANDO ALVINEGRO',competicoes:'COMPETIÇÕES',competicao:'CADERNO DE COMPETIÇÕES',mapa:'O GALO PELO MUNDO',cidades:'CIDADES E ESTÁDIOS',cidade:'ARQUIVO DE CIDADES',comparar:'DUELO DE PERSONAGENS',duplas:'PARCERIAS',busca:'PESQUISA NO ARQUIVO',perfil:'MEU CADERNO',album:'ÁLBUM ALVINEGRO',desafios:'DESAFIOS',ranking:'RANKING',diario:'DIÁRIO ALVINEGRO',pergunte:'PESQUISA NO ARQUIVO'})[h.split('?')[0].replace(/-.*$/,'')] || 'ARQUIVO HISTÓRICO';
@@ -8117,6 +8121,83 @@ function rdContr(n){ const VEN=/\b(vend|saidas?|negociad|negociou|faturou|recebe
   const it=L.map(c=>({nome:c.nome, href:c.jogador?'#jogador-'+slug(c.jogador):'', obs:`${c.temp} · ${W.prep} ${esc(c[W.lado])} · ${esc(c.pos)}, ${c.idade} anos${c.emprestimo&&c.eur?' · empréstimo':''}`, v:vv(c)}));
   return {k:'contr', html:`<h2>${W.tit}${tt.length?' '+esc(tt.join(' ')):''}</h2><p class="lede">${L.length} ${L.length===1?W.um:W.uns}${tot?`, somando ${eurF(tot)}`:''}. A mais cara: ${esc(L[0].nome)}, ${vv(L[0])} em ${L[0].temp}.</p>${rdRank(it,30)}<p class="count">Fonte: Transfermarkt (${SRC.length} maiores ${W.ent}s da história do clube). Valores em euros, na época de cada transferência, sem correção.</p>`}; }
 
+/* ---------- PlayerElo (chave grátis do dono, só no navegador dele; resultado salvo em site/elo para todos) ---------- */
+const PE={base:'https://data-api.playerelo.football/v1/', time:1062};
+const peKey=()=>{ try{ return localStorage.getItem('gm_pe_key')||''; }catch(e){ return ''; } };
+let PE_USO=null, PE_RAW={};
+async function peGet(path){ const k=peKey(); if(!k) throw new Error('sem chave');
+  let r; try{ r=await fetch(PE.base+path,{headers:{Authorization:'Bearer '+k}}); }catch(e){ throw new Error('a PlayerElo não respondeu (rede ou bloqueio do navegador)'); }
+  const j=await r.json().catch(()=>null); PE_RAW[path.split('?')[0]]=j;
+  if(r.status===401||r.status===403) throw new Error('chave recusada pela PlayerElo');
+  if(r.status===429) throw new Error('limite da PlayerElo atingido (10 por minuto ou 500 por mês)');
+  if(!r.ok||!j) throw new Error('HTTP '+r.status+(j&&(j.detail||j.error||j.message)?': '+(j.detail||j.error||j.message):''));
+  return j; }
+/* leitura tolerante: a resposta pode vir como lista ou dentro de data/players/results */
+const peLista=j=>{ if(Array.isArray(j)) return j; if(!j||typeof j!=='object') return []; for(const k of ['data','players','results','items','fixtures','response','squad','predictions']) if(Array.isArray(j[k])) return j[k]; const v=Object.values(j).find(Array.isArray); return v||[]; };
+const peCampo=(o,re,tipo)=>{ const vis=(x,p,d)=>{ if(!x||typeof x!=='object'||d>3) return undefined; for(const [k,v] of Object.entries(x)){ const kk=(p?p+'.':'')+k; if(v!=null&&typeof v!=='object'&&re.test(kk)&&(!tipo||typeof v===tipo||(tipo==='number'&&v!==''&&!isNaN(+v)))) return v; } for(const [k,v] of Object.entries(x)){ if(v&&typeof v==='object'&&!Array.isArray(v)){ const r=vis(v,(p?p+'.':'')+k,d+1); if(r!==undefined) return r; } } return undefined; }; return vis(o,'',0); };
+const peNum=v=>v==null||v===''||isNaN(+v)?null:+v;
+function peJogador(o){ return {id:peCampo(o,/^(player_?id|id)$|player\.id$/i), nome:peCampo(o,/(player_?name|^name$|player\.name$|full_?name)/i,'string'), elo:peNum(peCampo(o,/(^|\.)(elo|rating|player_elo|elo_rating)$/i,'number')), rank:peNum(peCampo(o,/(^|\.)(rank|global_rank|elo_rank|world_rank|position_rank)$/i,'number')), pos:peCampo(o,/(^|\.)(position|pos)$/i,'string')}; }
+/* ids dos times de um jogo (home/away) */
+function peTimes(f){ const out={}; const vis=(x,p,d)=>{ if(!x||typeof x!=='object'||d>3) return; for(const [k,v] of Object.entries(x)){ const kk=(p?p+'_':'')+k; if(v&&typeof v==='object'&&!Array.isArray(v)) vis(v,kk,d+1); else if(/home/i.test(kk)&&/(^|_)(id|team_?id|club_?id)$/i.test(kk)) out.casa=+v; else if(/away/i.test(kk)&&/(^|_)(id|team_?id|club_?id)$/i.test(kk)) out.fora=+v; else if(/home/i.test(kk)&&/name/i.test(kk)&&typeof v==='string') out.casaN=v; else if(/away/i.test(kk)&&/name/i.test(kk)&&typeof v==='string') out.foraN=v; } }; vis(f,'',0); return out; }
+const peFid=f=>peCampo(f,/^(fixture_?id|id)$|fixture\.id$/i);
+const peData=f=>{ const v=peCampo(f,/(date|kick_?off|start|utc)/i,'string'); return v&&/^\d{4}-\d\d-\d\d/.test(v)?v:null; };
+/* probabilidades do ponto de vista do mandante, em % */
+function peProbs(o){ const p=re=>peNum(peCampo(o,re,'number'));
+  let c=p(/(^|[._])(home_?win|p_?home|prob_?home|home_?prob|home)(_prob|_pct|_probability)?$/i), e=p(/(^|[._])(draw|p_?draw|prob_?draw|draw_?prob)(_prob|_pct|_probability)?$/i), f=p(/(^|[._])(away_?win|p_?away|prob_?away|away_?prob|away)(_prob|_pct|_probability)?$/i);
+  if(c==null||e==null||f==null) return null; if(c+e+f<=1.5){ c*=100; e*=100; f*=100; } return {c:Math.round(c),e:Math.round(e),f:Math.round(f)}; }
+function pePlacar(o){ const s=peCampo(o,/(most_?likely|top|best|likely)_?(score|scoreline)|^scoreline$|^score$/i,'string'); if(s&&/^\d+\s*[-x:]\s*\d+$/.test(s.trim())) return s.replace(/\s/g,'').replace(/[x:]/,'-');
+  const L=Object.entries(o||{}).map(([k,v])=>Array.isArray(v)?v:(v&&typeof v==='object'&&/score/i.test(k)?Object.entries(v).map(([s,pr])=>({score:s,p:pr})):null)).filter(Boolean).flat();
+  let m=null; L.forEach(x=>{ if(!x||typeof x!=='object') return; const sc=String(peCampo(x,/score/i)||'').trim(), pr=peNum(peCampo(x,/(prob|probability|p|pct|odds|chance)$/i,'number')); if(/^\d+\s*[-x:]\s*\d+$/.test(sc)&&pr!=null&&(!m||pr>m.p)) m={s:sc.replace(/\s/g,'').replace(/[x:]/,'-'),p:pr}; });
+  return m?m.s:null; }
+/* dados salvos */
+let ELO=null, _eloP=null;
+function carregaElo(){ if(_eloP) return _eloP; if(!GDB) return (async()=>{ for(let i=0;i<40&&!GDB;i++) await new Promise(r=>setTimeout(r,250)); return GDB?carregaElo():ELO; })(); _eloP=(async()=>{ try{ const s=await GDB.doc('site/elo').get(); const d=s.exists?s.data():{}; ELO={t:d.t||0, ta:d.ta||0, j:JSON.parse(d.j||'{}'), p:JSON.parse(d.p||'null'), sem:JSON.parse(d.sem||'[]')}; }catch(e){ _eloP=null; return null; } return ELO; })(); return _eloP; }
+const eloDt=t=>t?new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
+/* elenco atual da base, para casar os nomes */
+const peElencoBase=()=>{ const lim=new Date(Date.now()-400*864e5).toISOString().slice(0,10); return D.jogadores.filter(p=>p.ultimo&&p.ultimo>=lim).map(p=>p.nome); };
+async function peAtualiza(log){ if(!GDB) throw new Error('banco do site indisponível'); const antes=await carregaElo()||{j:{}};
+  const out={j:{}, sem:[], p:null};
+  /* 1) elenco com notas (1 consulta) */
+  log('Buscando o elenco do Galo…'); let L=[]; try{ L=peLista(await peGet(`clubs/${PE.time}/players?limit=100`)); }catch(e){ log('Elenco: '+e.message); }
+  const pool=peElencoBase(); let ok=0;
+  L.map(peJogador).filter(x=>x.nome&&x.elo!=null).forEach(x=>{ const b=apifNome(x.nome,pool); if(!b||!pool.includes(b)){ out.sem.push(x.nome); return; } const ch=slug(b), A=(antes.j||{})[ch]; out.j[ch]=[Math.round(x.elo), x.rank!=null?Math.round(x.rank):null, A?A[0]:null, x.id||null]; ok++; });
+  log(L.length?`Elenco: ${L.length} jogadores na PlayerElo, ${ok} ligados à base${out.sem.length?`, ${out.sem.length} sem par (${out.sem.slice(0,6).join(', ')}${out.sem.length>6?'…':''})`:''}.`:'Elenco: a resposta veio vazia.');
+  /* 2) próximo jogo e previsão (1 ou 2 consultas) */
+  log('Buscando o próximo jogo do Galo…'); let F=[]; try{ F=peLista(await peGet('fixtures')); }catch(e){ log('Jogos: '+e.message); }
+  const meu=F.map(f=>({f,t:peTimes(f),d:peData(f)})).filter(x=>x.t.casa===PE.time||x.t.fora===PE.time||/atl[eé]tico[- ]?(mg|mineiro)/i.test((x.t.casaN||'')+' '+(x.t.foraN||''))).sort((a,b)=>(a.d||'')<(b.d||'')?-1:1)[0];
+  if(!meu) log(F.length?`Nenhum jogo do Galo entre os ${F.length} das próximas duas semanas.`:'Lista de jogos vazia.');
+  else { const casa=meu.t.casa===PE.time||(meu.t.casa==null&&/atl[eé]tico/i.test(meu.t.casaN||'')); let pr=peProbs(meu.f), pl=pePlacar(meu.f), fonte='provisória';
+    const fid=peFid(meu.f); if(fid!=null){ try{ const P=await peGet(`fixtures/${fid}/prediction`); const p2=peProbs(P); if(p2){ pr=p2; fonte='prevista'; } pl=pePlacar(P)||pl; }catch(e){ log('Previsão detalhada: '+e.message); } }
+    if(!pr) log('Achei o jogo, mas não consegui ler as chances na resposta. Confira o bloco "Resposta da API" abaixo e me mande uma print.');
+    else { let plG=null; if(pl){ const [a,b]=pl.split('-').map(Number); plG=casa?`${a}-${b}`:`${b}-${a}`; }
+      out.p={data:(meu.d||'').slice(0,10), casa, adv:casa?meu.t.foraN:meu.t.casaN, v:casa?pr.c:pr.f, e:pr.e, d:casa?pr.f:pr.c, pl:plG, fonte};
+      log(`Previsão: ${out.p.data} contra ${out.p.adv||'?'} · vitória ${out.p.v}%, empate ${out.p.e}%, derrota ${out.p.d}%${plG?` · placar mais provável ${plG.replace('-',' x ')} (Galo primeiro)`:''}.`); } }
+  if(!Object.keys(out.j).length&&!out.p) throw new Error('nada para salvar');
+  const doc={t:Date.now(), ta:antes.t||0, j:JSON.stringify(Object.keys(out.j).length?out.j:(antes.j||{})), p:JSON.stringify(out.p||antes.p||null), sem:JSON.stringify(out.sem.slice(0,60))};
+  await GDB.doc('site/elo').set(doc); _eloP=null; ELO=null; await carregaElo();
+  try{ const u=await peGet('usage'); const usado=peNum(peCampo(u,/used/i,'number')), cap=peNum(peCampo(u,/(cap|limit|quota)/i,'number')); if(usado!=null) PE_USO=`${usado}${cap?' de '+cap:''} consultas usadas neste mês`; }catch(e){}
+  log('Salvo. Já aparece para todos os visitantes.'+(PE_USO?' '+PE_USO+'.':'')); }
+function blocoEloDono(){ setTimeout(async()=>{ const f=document.getElementById('pe-form'); if(!f) return; const msg=document.getElementById('pe-msg'), st=document.getElementById('pe-st'), raw=document.getElementById('pe-raw'); const log=t=>{ msg.innerHTML+=esc(t)+'<br>'; };
+    const atu=async()=>{ const E=await carregaElo(); st.innerHTML=E&&E.t?`Última atualização: <b>${eloDt(E.t)}</b> · ${N(Object.keys(E.j).length)} jogadores com nota${E.p?` · previsão do jogo de ${fmtD(E.p.data)}`:''}${(Date.now()-E.t)>7*864e5?' · <b>já passou uma semana, vale atualizar</b>':''}.`:'Ainda não foi atualizado.'; }; atu();
+    f.onsubmit=ev=>{ ev.preventDefault(); const k=f.elements.k.value.trim(); try{ if(k) localStorage.setItem('gm_pe_key',k); else localStorage.removeItem('gm_pe_key'); }catch(e){} msg.innerHTML=k?'Chave salva só neste navegador.<br>':'Chave apagada.<br>'; };
+    document.getElementById('pe-at').onclick=async ev=>{ const b=ev.target; if(!peKey()){ msg.textContent='Cole a chave primeiro.'; return; } msg.innerHTML=''; b.disabled=true; PE_RAW={};
+      try{ await peAtualiza(log); }catch(e){ log('Erro: '+e.message); } b.disabled=false; atu();
+      raw.innerHTML=Object.keys(PE_RAW).length?`<details><summary>Resposta da API (para conferência)</summary><pre style="white-space:pre-wrap;font-size:11px;max-height:260px;overflow:auto">${esc(Object.entries(PE_RAW).map(([k,v])=>k+'\n'+JSON.stringify(Array.isArray(v)?v.slice(0,2):(v&&peLista(v).length?{...v,[Object.keys(v).find(x=>Array.isArray(v[x]))]:peLista(v).slice(0,2)}:v),null,1).slice(0,1500)).join('\n\n'))}</pre></details>`:''; }; });
+  return `<section class="ag-dono"><div class="kicker">Notas Elo e previsão · PlayerElo (plano grátis)</div><h2 style="margin-top:4px">Nota dos jogadores e chance no próximo jogo</h2>
+  <p class="count">A chave fica salva só neste navegador. Cada atualização gasta 3 ou 4 consultas (elenco, jogos das próximas duas semanas, previsão do jogo do Galo), de 500 por mês. Atualize uma vez por semana e, se quiser, de novo na véspera do jogo. O resultado fica salvo no site e os visitantes não gastam nada.</p>
+  <form id="pe-form" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label style="flex:1;min-width:240px">Chave da PlayerElo<input name="k" type="password" value="${esc(peKey())}" autocomplete="off"></label><button class="more" type="submit">Salvar chave</button><button type="button" class="ghost" id="pe-at">Atualizar notas e previsão</button></form>
+  <p id="pe-st" class="count"></p><p id="pe-msg" class="count" role="status"></p><div id="pe-raw"></div></section>`; }
+/* home: chances no cartão do próximo jogo */
+async function eloHome(){ const E=await carregaElo(); if(!E||!E.p) return; const hoje=hojeStr(), pj=J.filter(j=>!j.resultado&&j.data>=hoje).sort((a,b)=>a.data<b.data?-1:1)[0]; if(!pj) return;
+  if(!E.p.data||Math.abs(Date.parse(E.p.data)-Date.parse(pj.data))>864e5*1.5) return;
+  const mt=document.querySelector('.gm-next .meta'); if(!mt||document.querySelector('.gm-next .elo-prev')) return; const P=E.p;
+  const pl=P.pl?P.pl.split('-'):null;
+  mt.insertAdjacentHTML('afterend',`<div class="elo-prev"><h3>Chances neste jogo, pela PlayerElo</h3><p class="classico-num"><b>${P.v}%</b> vitória · ${P.e}% empate · ${P.d}% derrota</p><div class="bar" role="img" aria-label="Vitória ${P.v}%, empate ${P.e}%, derrota ${P.d}%"><div style="width:${P.v}%;background:var(--v)"></div><div style="width:${P.e}%;background:var(--e)"></div><div style="width:${P.d}%;background:var(--d)"></div></div>${pl?`<p class="count">Placar mais provável: Atlético ${pl[0]} x ${pl[1]} ${esc(pj.adversario)}.</p>`:''}<p class="count">Modelo de notas Elo da PlayerElo, atualizado em ${eloDt(E.t)}.</p></div>`); }
+/* perfil: nota Elo do jogador do elenco atual */
+function blocoEloJog(p){ const id='elo-'+slug(p.nome); setTimeout(async()=>{ const E=await carregaElo(); const el=document.getElementById(id); if(!el) return; const x=E&&E.j[slug(p.nome)];
+    if(!x||Date.now()-E.t>60*864e5){ el.remove(); return; } const dif=x[2]!=null?x[0]-x[2]:null;
+    el.innerHTML=`<span class="elo-n">${N(x[0])}</span><span>nota Elo atual${x[1]?` · ${N(x[1])}º no ranking mundial da PlayerElo`:''}${dif?` · <b class="${dif>0?'up':'dn'}">${dif>0?'+':''}${N(dif)}</b> desde ${eloDt(E.ta)}`:''}</span><small>Nota calculada pela PlayerElo a partir dos jogos e do nível dos adversários. Atualizada em ${eloDt(E.t)}.</small>`; },0);
+  return `<div class="elo-jog" id="${id}"></div>`; }
 /* ---------- Jogos provisórios para o dono conferir (TheSportsDB) ---------- */
 let AG_PRE=null;
 const agIgn=()=>{ try{ return JSON.parse(localStorage.getItem('gm_ag_ign')||'[]'); }catch(e){ return []; } };
