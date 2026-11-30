@@ -2380,7 +2380,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .advr-box{border:1px dashed var(--ink);padding:8px 10px;margin:10px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.advr-b{padding:4px 9px!important;font-size:12px!important}.advr-l li{margin:6px 0}
 .tab-graf svg{width:100%;max-width:680px;display:block;margin:8px auto}.tab-cl tr.tab-galo td{background:#111!important;color:#F5F2EA!important;font-weight:700}.tab-cl tr.tab-galo td *{color:#F5F2EA!important}html.dark .tab-cl tr.tab-galo td{background:#F2EEE3!important;color:#111!important}html.dark .tab-cl tr.tab-galo td *{color:#111!important}.tab-cl .tab-g4 td:first-child{box-shadow:inset 4px 0 0 var(--v)}.tab-cl .tab-z4 td:first-child{box-shadow:inset 4px 0 0 var(--d)}.tab-vs{white-space:nowrap}.tab-vs .res{display:inline-block;min-width:34px;width:auto;padding:0 4px;font-size:11px;text-align:center}.tab-nav{display:flex;gap:16px;justify-content:space-between}
 </style>
-<link rel="preload" href="data/galo.json?v=20261129220747" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261129222059" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2396,9 +2396,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261129220747';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261129220747"></script>
-<script src="backend-firebase.js?v=20261129220747"></script>
+<script>window.GM_BUILD='20261129222059';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261129222059"></script>
+<script src="backend-firebase.js?v=20261129222059"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -9074,7 +9074,7 @@ function vEverson400(){
     <h1 class="mrv-t1"><span>${titulo[0]}</span><span>${titulo[1]}</span></h1>
     <p class="mrv-deck">${n>=400?`Everson chegou aos 400 jogos pelo Galo em ${fmtD(j400.data)}.`:`Everson tem ${n} jogos pelo Galo; o próximo é o de número 400.`} O dossiê completo do goleiro desde a estreia, em ${fmtD(L[0].data)}: marcos, ranking, jogos sem sofrer gol, sequências, pênaltis defendidos, títulos, cada temporada, comparativo com os maiores goleiros da história e todos os jogos.</p>
     <div class="mrv-capa-pe"><span>Goleiro · camisa 22</span><span>${L[0].data.slice(0,4)}–${L[L.length-1].data.slice(0,4)}</span></div>
-  </div><figure class="mrv-capa-foto"><img src="${artePlaca(n>=400?'400':String(n),'EVERSON',640,640)}" alt=""></figure></div>
+  </div><figure class="mrv-capa-foto"><img src="assets/everson-400.jpg" alt="Everson" style="object-position:50% 25%"></figure></div>
   <div class="mrv-fachada" aria-label="Números de Everson">${fach.map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>
   ${placar}
   <p style="margin:14px 0">${artBtn({t:'ev400'}).replace('Baixar arte','Arte dos 400 jogos')} <a class="ghost" href="#jogador-${slug(EV_NOME)}">Perfil completo</a> <a class="ghost" href="${linkJogos({jog:EV_NOME})}">Jogos com filtros</a></p>
@@ -9121,7 +9121,7 @@ async function desenhaArteEv400(){ const A=await arteDossie(); const {cv,x,W,H,P
   rodape(`Estreou em ${fmtD(L[0].data)}. ${N(r.V)} vitórias e ${N(cs)} jogos sem sofrer gol.`,'Leia o dossiê completo'); return cv; }
 function capaEv400(){ if(!ev400Ativo()) return ''; const {L,n,prox}=evBase(); const j=L[399]; if(!j||!j.resultado) return '';
   const sub=j&&j.resultado?`Everson chegou aos 400 jogos pelo Galo. Ranking dos goleiros, jogos sem sofrer gol, pênaltis, títulos e todos os jogos.`:n===399&&prox?`O jogo 400 pode ser ${prox.galo_mandante===false?`${esc(prox.adversario)} x Galo`:`Galo x ${esc(prox.adversario)}`}, em ${fmtD(prox.data)}. Ranking, jogos sem sofrer gol, títulos e todos os jogos.`:'Ranking, jogos sem sofrer gol, títulos e todos os jogos.';
-  return `<a class="gm-duplas-teaser" href="#everson-400" aria-label="Abrir o dossiê dos 400 jogos de Everson"><img class="gm-mrv-img" src="${artePlaca('400','EVERSON')}" alt=""><span class="gm-duplas-copy"><small>★ NOVIDADE <i>04 · ESPECIAL</i></small><strong>400 jogos de Everson</strong><span>${sub}</span><b>VER O DOSSIÊ ↗︎</b></span></a>`; }
+  return `<a class="gm-duplas-teaser" href="#everson-400" aria-label="Abrir o dossiê dos 400 jogos de Everson"><img class="gm-mrv-img" src="assets/everson-400.jpg" alt="Everson" style="object-position:50% 22%!important"><span class="gm-duplas-copy"><small>★ NOVIDADE <i>04 · ESPECIAL</i></small><strong>400 jogos de Everson</strong><span>${sub}</span><b>VER O DOSSIÊ ↗︎</b></span></a>`; }
 
 </script>
 </body>
