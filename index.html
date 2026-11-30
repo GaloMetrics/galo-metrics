@@ -2182,6 +2182,24 @@ header #tema{display:none!important}
 /* Cabeçalho escuro permanente, sem escurecer o conteúdo das páginas */
 header{--ink:#F2EEE3;--ink2:#d6d1c4;--paper:#121212;--mute:#9a958a;--line:#2f2c27;--soft:#1c1b18;--goldt:#D9AE52;color-scheme:dark}
 header .lclaro{display:none!important}header .lescuro{display:inline-block!important}
+
+/* campinho: gramado com linhas */
+.campo{position:relative;overflow:hidden;background:repeating-linear-gradient(180deg,#2f4a2c 0 9%,#355431 9% 18%)!important;border:3px solid var(--ink);box-shadow:inset 0 0 0 10px #2f4a2c,inset 0 0 0 12px rgba(255,255,255,.55);padding:46px 18px 26px!important;gap:26px!important;border-radius:2px}
+html.dark .campo{background:repeating-linear-gradient(180deg,#24391f 0 9%,#2a4225 9% 18%)!important;box-shadow:inset 0 0 0 10px #24391f,inset 0 0 0 12px rgba(255,255,255,.45)}
+.campo .cl{position:absolute;pointer-events:none;border:2px solid rgba(255,255,255,.55)}
+.campo .cl-cc{width:170px;height:170px;border-radius:50%;left:50%;top:-85px;transform:translateX(-50%)}
+.campo .cl-pa{left:22%;right:22%;bottom:12px;height:23%;border-bottom:0}
+.campo .cl-ga{left:37%;right:37%;bottom:12px;height:9%;border-bottom:0}
+.campo .cl-arc{width:96px;height:96px;border-radius:50%;left:50%;bottom:calc(12px + 23% - 48px);transform:translateX(-50%);clip-path:inset(0 0 50% 0);border-color:rgba(255,255,255,.55)}
+.campo::before{content:"";position:absolute;left:12px;right:12px;top:12px;border-top:2px solid rgba(255,255,255,.55)}
+.campo-l{position:relative;z-index:1}
+.campo-dot{width:40px!important;height:40px!important;border:2px solid #f4f1ea!important;box-shadow:0 3px 8px rgba(0,0,0,.45)!important;background:repeating-linear-gradient(90deg,#111 0 6px,#f4f1ea 6px 12px)!important;color:#111!important;font-weight:700}
+.campo-l.gk .campo-dot{background:#e8c93a!important}
+.campo-p.craque .campo-dot{box-shadow:0 0 0 3px var(--gold),0 3px 8px rgba(0,0,0,.45)!important}
+.campo-p a{background:rgba(17,17,14,.86);color:#f4f1ea!important;padding:2px 7px;border-radius:2px;font-size:12px!important;letter-spacing:.02em;white-space:nowrap}
+.campo-n{background:var(--gold);color:#111!important;padding:0 5px;border-radius:2px}
+.campo-g{filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+@media(max-width:620px){.campo{padding:40px 6px 28px!important;gap:20px!important}.campo-dot{width:32px!important;height:32px!important}.campo-p{min-width:0!important}.campo-p a{font-size:10px!important;padding:1px 4px}.campo .cl-cc{width:120px;height:120px;top:-60px}.campo .cl-arc{width:64px;height:64px;bottom:calc(12px + 23% - 32px)}}
 </style>
 <style id="mrv100-css">
 #app .mrv .mrv-q.ev-cs{box-shadow:inset 0 0 0 2px #C9962B}
@@ -2380,7 +2398,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .advr-box{border:1px dashed var(--ink);padding:8px 10px;margin:10px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.advr-b{padding:4px 9px!important;font-size:12px!important}.advr-l li{margin:6px 0}
 .tab-graf svg{width:100%;max-width:680px;display:block;margin:8px auto}.tab-cl tr.tab-galo td{background:#111!important;color:#F5F2EA!important;font-weight:700}.tab-cl tr.tab-galo td *{color:#F5F2EA!important}html.dark .tab-cl tr.tab-galo td{background:#F2EEE3!important;color:#111!important}html.dark .tab-cl tr.tab-galo td *{color:#111!important}.tab-cl .tab-g4 td:first-child{box-shadow:inset 4px 0 0 var(--v)}.tab-cl .tab-z4 td:first-child{box-shadow:inset 4px 0 0 var(--d)}.tab-vs{white-space:nowrap}.tab-vs .res{display:inline-block;min-width:34px;width:auto;padding:0 4px;font-size:11px;text-align:center}.tab-nav{display:flex;gap:16px;justify-content:space-between}
 </style>
-<link rel="preload" href="data/galo.json?v=20261129222059" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261129222529" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2396,9 +2414,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261129222059';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261129222059"></script>
-<script src="backend-firebase.js?v=20261129222059"></script>
+<script>window.GM_BUILD='20261129222529';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261129222529"></script>
+<script src="backend-firebase.js?v=20261129222529"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -4495,7 +4513,7 @@ function linhasCampo(tit, form){
 function campoHTML(tit, extra={}){
   const ls=linhasCampo(tit, extra.form);
   const nL=ls.length;
-  return `<div class="campo" role="img" aria-label="Escalação em campo: ${esc(tit.map(nomeV).join(', '))}">${ls.slice().reverse().map((l,ri)=>`<div class="campo-l${extra.form==='4-2-2-2'&&nL-1-ri===2?' pontas-altas':''}${extra.form==='4-2-2-2'&&nL-1-ri===3?' dupla-centro':''}">${l.filter(Boolean).map(n=>{ const g=(extra.gols||{})[n]||0, nt=(extra.notas||{})[n];
+  return `<div class="campo" role="img" aria-label="Escalação em campo: ${esc(tit.map(nomeV).join(', '))}"><i class="cl cl-cc" aria-hidden="true"></i><i class="cl cl-pa" aria-hidden="true"></i><i class="cl cl-ga" aria-hidden="true"></i><i class="cl cl-arc" aria-hidden="true"></i>${ls.slice().reverse().map((l,ri)=>`<div class="campo-l${ri===nL-1?' gk':''}${extra.form==='4-2-2-2'&&nL-1-ri===2?' pontas-altas':''}${extra.form==='4-2-2-2'&&nL-1-ri===3?' dupla-centro':''}">${l.filter(Boolean).map(n=>{ const g=(extra.gols||{})[n]||0, nt=(extra.notas||{})[n];
     return `<div class="campo-p${extra.craque===n?' craque':''}"><span class="campo-dot" aria-hidden="true">${extra.craque===n?'★':''}</span><a href="#jogador-${slug(n)}">${esc(nomeV(n))}</a>${g?`<span class="campo-g">${'⚽'.repeat(Math.min(g,4))}</span>`:''}${nt!=null?`<span class="campo-n">${String(nt).replace('.',',')}</span>`:''}</div>`; }).join('')}</div>`).join('')}</div>`;
 }
 
