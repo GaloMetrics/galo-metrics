@@ -2402,7 +2402,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .advr-box{border:1px dashed var(--ink);padding:8px 10px;margin:10px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.advr-b{padding:4px 9px!important;font-size:12px!important}.advr-l li{margin:6px 0}
 .tab-graf svg{width:100%;max-width:680px;display:block;margin:8px auto}.tab-cl tr.tab-galo td{background:#111!important;color:#F5F2EA!important;font-weight:700}.tab-cl tr.tab-galo td *{color:#F5F2EA!important}html.dark .tab-cl tr.tab-galo td{background:#F2EEE3!important;color:#111!important}html.dark .tab-cl tr.tab-galo td *{color:#111!important}.tab-cl .tab-g4 td:first-child{box-shadow:inset 4px 0 0 var(--v)}.tab-cl .tab-z4 td:first-child{box-shadow:inset 4px 0 0 var(--d)}.tab-vs{white-space:nowrap}.tab-vs .res{display:inline-block;min-width:34px;width:auto;padding:0 4px;font-size:11px;text-align:center}.tab-nav{display:flex;gap:16px;justify-content:space-between}
 </style>
-<link rel="preload" href="data/galo.json?v=20261129222921" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261201121515" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2418,9 +2418,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261129222921';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261129222921"></script>
-<script src="backend-firebase.js?v=20261129222921"></script>
+<script>window.GM_BUILD='20261201121515';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261201121515"></script>
+<script src="backend-firebase.js?v=20261201121515"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -6691,7 +6691,7 @@ function vDuplas(params){
   const B=duplasBase(); const pares=B.pares, trios=B.trios;
   const maisJ=pares.slice().sort((a,b)=>b.n-a.n).slice(0,20);
   const ataque=pares.filter(o=>o.ambos>0).sort((a,b)=>b.ambos-a.ambos||b.gols-a.gols).slice(0,20);
-  const golsJ=pares.filter(todosMarcaram).sort((a,b)=>b.gols-a.gols).slice(0,20);
+  const golsJ=pares.filter(todosMarcaram).sort(porMenor).slice(0,20);
   const apD=pares.filter(o=>o.n>=80).sort((a,b)=>b.ap-a.ap||b.n-a.n).slice(0,20);
   const maldito=!q?`<div class="dupla-card"><div class="kicker">O Trio Maldito</div><p>Said, Jairo e Mário de Castro, o ataque do Galo nos anos 1920 e 1930. <a href="#duplas?j=trio%20maldito">Ver os números do trio →</a></p></div>`:'';
   const triosV=trios.slice().sort((a,b)=>b.V-a.V).slice(0,15);
@@ -6707,10 +6707,10 @@ function vDuplas(params){
   ${parc}
   <h2>Duplas que mais jogaram juntas</h2>${tabDup(maisJ,[DUP_COLS.J,DUP_COLS.VED,DUP_COLS.AP])}
   <h2>Duplas de ataque: os dois marcaram no mesmo jogo</h2>${tabDup(ataque,[DUP_COLS.AMB,DUP_COLS.G,DUP_COLS.J])}
-  <h2>Duplas com mais gols nos jogos juntos</h2>${tabDup(golsJ,[DUP_COLS.G,DUP_COLS.GI,DUP_COLS.J,DUP_COLS.AP])}
+  <h2>Duplas de gol: os dois marcaram muito juntos</h2><p class="count">A ordem é pelos gols de quem menos marcou na dupla, para que um artilheiro sozinho não carregue o parceiro. Empate: soma dos dois.</p>${tabDup(golsJ,[['Gols do que menos marcou',o=>`<b>${menorG(o)}</b>`],DUP_COLS.GI,DUP_COLS.G,DUP_COLS.J])}
   <h2>Duplas com melhor aproveitamento (80+ jogos juntos)</h2>${tabDup(apD,[DUP_COLS.AP,DUP_COLS.J,DUP_COLS.VED])}
   <h2>Trios que mais venceram</h2><p class="count">Trios de titulares.</p>${tabDup(triosV,[['Vitórias',o=>o.V],DUP_COLS.J,DUP_COLS.AP])}
-  <h2>Trios com mais gols nos jogos juntos</h2><p class="count">Soma dos gols dos três nos jogos em que foram titulares juntos.</p>${tabDup(trios.filter(todosMarcaram).sort((a,b)=>b.gols-a.gols).slice(0,15),[['Gols juntos',o=>o.gols],DUP_COLS.GI,['Jogos em que os três marcaram',o=>o.ambos],DUP_COLS.J])}
+  <h2>Trios de gol: os três marcaram muito juntos</h2><p class="count">Gols dos três nos jogos em que foram titulares juntos. A ordem é pelos gols de quem menos marcou no trio; empate pela soma.</p>${tabDup(trios.filter(todosMarcaram).sort(porMenor).slice(0,15),[['Gols do que menos marcou',o=>`<b>${menorG(o)}</b>`],DUP_COLS.GI,['Gols juntos',o=>o.gols],['Jogos em que os três marcaram',o=>o.ambos],DUP_COLS.J])}
   <h2>Trios com melhor aproveitamento (50+ jogos juntos)</h2>${tabDup(triosAp,[DUP_COLS.AP,DUP_COLS.J,DUP_COLS.VED])}
   <p class="count">Só entram jogadores com 25 jogos ou mais pelo Galo (trios: 60 ou mais).</p>`;
 }
@@ -6719,8 +6719,8 @@ function blocoParceiros(p){ try{ const B=duplasBase(); const L=B.pares.filter(o=
 (function(){ const add=(id,t,u,fn,sin)=>{ LISTAS.push(['Jogadores',id,t,u,fn]); LISTA_SIN[id]=sin; };
   add('duplas','Duplas que mais jogaram juntas','jogos juntos',()=>duplasBase().pares.slice().sort((a,b)=>b.n-a.n).map(o=>({nome:o.nomes.map(nomeV).join(' + '), href:'#duplas', v:o.n})),'dupla duplas parceria parcerias juntos junto jogaram ao lado parceiro parceiros');
   add('duplas-gols','Duplas em que os dois marcaram no mesmo jogo','jogos',()=>duplasBase().pares.filter(o=>o.ambos).sort((a,b)=>b.ambos-a.ambos||b.gols-a.gols).map(o=>({nome:o.nomes.map(nomeV).join(' + '), href:'#duplas', v:o.ambos})),'dupla duplas ataque gols marcaram juntos mesmo jogo parceria');
-  add('duplas-gj','Duplas com mais gols nos jogos juntos','gols',()=>duplasBase().pares.filter(todosMarcaram).sort((a,b)=>b.gols-a.gols).map(o=>({nome:nomeGols(o), href:'#duplas', v:o.gols})),'dupla duplas gols mais gols juntos parceria ataque');
-  add('trios-gols','Trios com mais gols nos jogos juntos','gols',()=>duplasBase().trios.filter(todosMarcaram).sort((a,b)=>b.gols-a.gols).map(o=>({nome:nomeGols(o), href:'#duplas', v:o.gols})),'trio trios gols mais gols juntos ataque');
+  add('duplas-gj','Duplas de gol: os dois marcaram muito juntos','gols do que menos marcou',()=>duplasBase().pares.filter(todosMarcaram).sort(porMenor).map(o=>({nome:nomeGols(o), href:'#duplas', v:menorG(o)})),'dupla duplas gols mais gols juntos parceria ataque');
+  add('trios-gols','Trios de gol: os três marcaram muito juntos','gols do que menos marcou',()=>duplasBase().trios.filter(todosMarcaram).sort(porMenor).map(o=>({nome:nomeGols(o), href:'#duplas', v:menorG(o)})),'trio trios gols mais gols juntos ataque');
   add('trios','Trios que mais venceram juntos','vitórias',()=>duplasBase().trios.slice().sort((a,b)=>b.V-a.V).map(o=>({nome:o.nomes.map(nomeV).join(' + '), href:'#duplas', v:o.V})),'trio trios juntos venceram vitorias');
 })();
 
@@ -6795,6 +6795,7 @@ async function desenhaArteAnuncioDuplas(s){ const B=duplasBase(); const d1=B.par
   return cv; }
 
 const todosMarcaram=o=>o.gi&&o.gi.every(v=>v>0);
+const menorG=o=>o.gi?Math.min(...o.gi):0, porMenor=(a,b)=>menorG(b)-menorG(a)||b.gols-a.gols;
 const nomeGols=o=>o.nomes.map((n,i)=>`${nomeV(n)} (${o.gi?o.gi[i]:0})`).join(' + ');
 
 /* Arte de lista para Reels (1080×1920), com top 3 ou top 5 em destaque */
