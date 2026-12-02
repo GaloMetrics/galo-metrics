@@ -2402,7 +2402,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .advr-box{border:1px dashed var(--ink);padding:8px 10px;margin:10px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.advr-b{padding:4px 9px!important;font-size:12px!important}.advr-l li{margin:6px 0}
 .tab-graf svg{width:100%;max-width:680px;display:block;margin:8px auto}.tab-cl tr.tab-galo td{background:#111!important;color:#F5F2EA!important;font-weight:700}.tab-cl tr.tab-galo td *{color:#F5F2EA!important}html.dark .tab-cl tr.tab-galo td{background:#F2EEE3!important;color:#111!important}html.dark .tab-cl tr.tab-galo td *{color:#111!important}.tab-cl .tab-g4 td:first-child{box-shadow:inset 4px 0 0 var(--v)}.tab-cl .tab-z4 td:first-child{box-shadow:inset 4px 0 0 var(--d)}.tab-vs{white-space:nowrap}.tab-vs .res{display:inline-block;min-width:34px;width:auto;padding:0 4px;font-size:11px;text-align:center}.tab-nav{display:flex;gap:16px;justify-content:space-between}
 </style>
-<link rel="preload" href="data/galo.json?v=20261201121515" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261202113035" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2418,9 +2418,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261201121515';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261201121515"></script>
-<script src="backend-firebase.js?v=20261201121515"></script>
+<script>window.GM_BUILD='20261202113035';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261202113035"></script>
+<script src="backend-firebase.js?v=20261202113035"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -8752,7 +8752,7 @@ function rdAbertos(n){ n=String(n);
   const a=cand[0]; if(!a) return null; if(a.i!==1&&a.i!==5&&!temReg) return null;
   const L=R.filter(j=>{ const g=geo2(j.cidade); return g&&g[a.i]===a.nome; }), r=rec(L); if(!L.length) return h(a.nome,'Nenhum jogo do Galo nessa região.','');
   return h(`Jogos ${a.i===5?'na ':a.i===1?'na mesorregião ':'na '+a.lbl+' de '}${a.i===1||a.i===5?a.nome:a.nome}`,`${PJ(r.n)} em ${porCid(L).length===1?'1 cidade':porCid(L).length+' cidades'}: ${r.V} vitórias, ${r.E} empates e ${r.D} derrotas, ${aprov(r)} de aproveitamento.`,tabCid(L)+ult(L)+`<p class="count">Divisão regional do IBGE (${a.lbl}).</p>`); }
-const RD_NATIVO=new Set(['ev400','contr','clima-x','anos','idade','elenco','elenco-rank','aniv','9x2','mrv100','estadio']);
+const RD_NATIVO=new Set(['rodada','ev400','contr','clima-x','anos','idade','elenco','elenco-rank','aniv','9x2','mrv100','estadio']);
 function respostaDireta(q){ const r0=respostaDireta0(q); if(r0&&RD_NATIVO.has(r0.k)) return r0;
   let PQ=null; try{ PQ=parsePer(q); }catch(e){} const per=PQ&&PQ.per?PQ.per:null;
   // competição: "da Libertadores", "no Brasileirão", "pela Copa do Brasil"
@@ -8765,8 +8765,30 @@ function respostaDireta(q){ const r0=respostaDireta0(q); if(r0&&RD_NATIVO.has(r0
   if(!r||RD_NATIVO.has(r.k)) return r0||r; const txt=[comp?(/^(Libertadores|Copa do Brasil|Sul-Americana|Série B)$/.test(comp.nome)?'na ':'no ')+comp.nome:'', per?per.txt||'':''].filter(Boolean).join(' ');
   r.html=r.html.replace(/<h2>([\s\S]*?)<\/h2>/,(m,t)=>`<h2>${t}${txt?' '+esc(txt):''}</h2>`); if(r.arte&&txt) r.arte.tit+=' '+txt; r.k+='+per'; return r; }
 let _RDSET=null; const advJ=a=>_RDSET?a.jogos.filter(j=>_RDSET.has(j.id)):a.jogos;
+
+/* Rodada dos pontos corridos (contada pela ordem dos jogos do Galo na edição) */
+function rdRodada(n){ let m=n.match(/\b(\d{1,2})\s*(?:a|o|ª|º)?\s*rodada\b/), alvo=null, ult=false, pri=false;
+  if(m) alvo=+m[1]; else if(/\b(ultima|derradeira)\s+rodada\b/.test(n)) ult=true; else if(/\bprimeira\s+rodada\b/.test(n)) pri=true; else return null;
+  if(alvo!=null&&(alvo<1||alvo>46)) return null;
+  if(/\b(mineiro|copa|libertadores|sul-americana|sulamericana|serie b)\b/.test(n)) return null;
+  const T={}; J.filter(j=>j.grupo==='Campeonato Brasileiro'&&j.data>='2003-03').forEach(j=>(T[j.temporada] ||= []).push(j));
+  const anos=Object.keys(T).sort(), L=[];
+  anos.forEach(a=>{ const l=T[a].sort((x,y)=>x.data<y.data?-1:1); const k=ult?l.length:pri?1:alvo; if(l[k-1]) L.push({j:l[k-1],ano:a,tot:l.length,k}); });
+  if(!L.length) return null;
+  const nome=ult?'última rodada':pri?'1ª rodada':`${alvo}ª rodada`;
+  let A=null; { const cm=n.match(/\b(?:enfrentou|enfrentamos|pegou|jogou contra|jogou com|contra|x|vs)\s+(?:o |a |os |as )?(.+?)(?=\s+(?:na|no|em|nas|nos|pela|pelo)\b|$)/); if(cm) A=rdAdv(cm[1].trim()); if(!A){ const m2=n.match(/\b(?:galo|atletico)\s+(?:e|x|contra)\s+(?:o |a )?(.+?)(?=\s+(?:na|no|em|nas|nos)\b|$)/); if(m2) A=rdAdv(m2[1].trim()); } }
+  const h=(tit,lede,body)=>`<h2>${esc(tit)}</h2>${lede?`<p class="lede">${lede}</p>`:''}${body||''}`;
+  const nota=`<p class="count">Rodada contada pela ordem dos jogos do Galo em cada Brasileirão por pontos corridos, de 2003 a ${anos[anos.length-1]} (em 2006 o Galo estava na Série B).${alvo&&alvo<=46&&alvo!==38?'':''}${!ult&&!pri&&alvo>=38?' Em 2003 e 2004 foram 46 rodadas, e em 2005, 42: nesses anos a '+alvo+'ª não foi a última.':''}${ult?' A última rodada de 2003 e 2004 foi a 46ª, e a de 2005, a 42ª.':''} Jogos adiados podem trocar a ordem de alguma rodada no meio do campeonato; a última rodada é sempre o último jogo.</p>`;
+  const Ls=L.map(o=>o.j), R=Ls.filter(j=>j.resultado);
+  if(A){ const G=Ls.filter(j=>j.adversario_id===A.id), Rg=G.filter(j=>j.resultado);
+    return {k:'rodada', html:h(`Galo x ${A.nome} na ${nome} dos pontos corridos`, G.length?(Rg.length?`${Rg.length===1?'Uma vez':N(Rg.length)+' vezes'}: ${Rg.map(j=>j.temporada).join(', ')}. ${rdRes(rec(Rg))}.`:'Nenhuma vez até agora.')+G.filter(j=>!j.resultado).map(j=>` O próximo é em ${fmtD(j.data)}${j.data===hojeStr()?' (hoje)':''}.`).join(''):`Nenhuma vez: o Galo nunca enfrentou o ${esc(A.nome)} na ${nome} do Brasileirão por pontos corridos.`, (G.length?rdTabJogos(G):'')+nota)}; }
+  const C={}; Ls.forEach(j=>{ const k=j.adversario_id||j.adversario; (C[k] ||= {nome:j.adversario,id:j.adversario_id,L:[]}).L.push(j); });
+  const rk=Object.values(C).sort((a,b)=>b.L.length-a.L.length||a.nome.localeCompare(b.nome)).map(o=>({nome:o.nome, href:o.id?'#adversario-'+slug(o.id):null, obs:o.L.map(j=>j.temporada).join(', '), v:o.L.length}));
+  const pend=Ls.filter(j=>!j.resultado);
+  return {k:'rodada', html:h(`Galo na ${nome} dos pontos corridos`, rdRes(rec(R))+'.'+(pend.length?` Fora da conta: ${pend.map(j=>`${j.galo_mandante===false?esc(j.adversario)+' x Galo':'Galo x '+esc(j.adversario)}, em ${fmtD(j.data)}${j.data===hojeStr()?' (hoje)':''}`).join('; ')}.`:''), `<h3>Clubes que o Galo mais enfrentou na ${nome}</h3>${rdRank(rk)}<h3>Todos os jogos</h3>${rdTabJogos(Ls.slice().reverse(),j=>j.temporada)}`+nota)}; }
 function respostaDireta0(q){
   const n=nrm(q).replace(/[?!.]+$/,'').trim(); let m;
+  { const rr=rdRodada(n); if(rr) return rr; }
   { const rk=rdContr(n); if(rk) return rk; }
   { const rj=rdJogst(n); if(rj) return rj; }
   { const rc=rdClima(n); if(rc) return rc; }
