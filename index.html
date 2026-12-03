@@ -2405,7 +2405,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .advr-box{border:1px dashed var(--ink);padding:8px 10px;margin:10px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.advr-b{padding:4px 9px!important;font-size:12px!important}.advr-l li{margin:6px 0}
 .tab-graf svg{width:100%;max-width:680px;display:block;margin:8px auto}.tab-cl tr.tab-galo td{background:#111!important;color:#F5F2EA!important;font-weight:700}.tab-cl tr.tab-galo td *{color:#F5F2EA!important}html.dark .tab-cl tr.tab-galo td{background:#F2EEE3!important;color:#111!important}html.dark .tab-cl tr.tab-galo td *{color:#111!important}.tab-cl .tab-g4 td:first-child{box-shadow:inset 4px 0 0 var(--v)}.tab-cl .tab-z4 td:first-child{box-shadow:inset 4px 0 0 var(--d)}.tab-vs{white-space:nowrap}.tab-vs .res{display:inline-block;min-width:34px;width:auto;padding:0 4px;font-size:11px;text-align:center}.tab-nav{display:flex;gap:16px;justify-content:space-between}
 </style>
-<link rel="preload" href="data/galo.json?v=20261203001238" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261203001501" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2421,9 +2421,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261203001238';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261203001238"></script>
-<script src="backend-firebase.js?v=20261203001238"></script>
+<script>window.GM_BUILD='20261203001501';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261203001501"></script>
+<script src="backend-firebase.js?v=20261203001501"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -5033,7 +5033,7 @@ const filtroDesde=(id,d)=>{ const anos=[...new Set(J.map(j=>j.temporada))].sort(
 const filtroPer=(id,pr,dia,ent)=>{ const anos=[...new Set(J.map(j=>j.temporada))].sort((a,b)=>a-b); const de=pr&&pr.de?+pr.de.slice(0,4):'', ate=pr&&pr.ate?+pr.ate.slice(0,4):'';
   const go=`(()=>{ const d=document.getElementById('perde').value, a=document.getElementById('perate').value; location.hash='pergunte?lista=${id}'+(d?'&de='+d+'-01-01':'')+(a?'&ate='+a+'-12-31':'')${pr&&(pr.grupo||pr.loc||pr.mando)?`+'${perQS({grupo:pr.grupo,loc:pr.loc,mando:pr.mando})}'`:''}${dia?`+'&dia=${dia}'`:''}${ent?`+'&ent=${encodeURIComponent(ent)}'`:''}; })()`;
   return `<p class="count per-f">Período: de <select id="perde" onchange="${go}"><option value="">1908</option>${anos.map(a=>`<option ${a===de?'selected':''}>${a}</option>`).join('')}</select> até <select id="perate" onchange="${go}"><option value="">hoje</option>${anos.slice().reverse().map(a=>`<option ${a===ate?'selected':''}>${a}</option>`).join('')}</select></p>`; };
-const liLista=(x,i)=>`<li${x.dest?' class="rank-dest"':''}><span class="rank-n">${i+1}</span>${x.href?`<a href="${x.href}">${esc(x.nome)}</a>`:esc(x.nome)}${x.obs?`<small class="rank-obs">* ${esc(x.obs)}</small>`:''}${x.txt?`<b class="rank-t ${x.cls||''}">${esc(x.txt)}</b>`:`<b>${N(x.v)}</b>`}</li>`;
+const liLista=(x,i)=>`<li><span class="rank-n">${i+1}</span>${x.href?`<a href="${x.href}">${esc(x.nome)}</a>`:esc(x.nome)}${x.obs?`<small class="rank-obs">* ${esc(x.obs)}</small>`:''}${x.txt?`<b class="rank-t ${x.cls||''}">${esc(x.txt)}</b>`:`<b>${N(x.v)}</b>`}</li>`;
 let NQ=null, RDQ=null;
 function vPergunte(params){
   try{ garantePaisesMM(); }catch(e){}
@@ -6297,17 +6297,19 @@ const dmTxt=md=>md.slice(3)+'/'+md.slice(0,2);
   LISTA_SIN['dia-art']='artilheiro artilheiros gols gol marcou marcaram fez fizeram goleador neste dia data historia'; })();
 
 /* Arte de qualquer lista da busca */
+const ART_LISTA_CFG={'t-media-menos':{k:'A SAF É DONA DOS PIORES ATAQUES DA HISTÓRIA', ate:r=>/^2024\b/.test(r.nome)}};
 async function desenhaArteLista(s){
   try{ garantePaisesMM(); }catch(e){}
   const L0=LISTAS.find(x=>x[1]===s.id); if(!L0) throw new Error('lista'); const [grupo,id,tit0,unid,fn,tipo,res]=L0;
   const prA=(s.de||s.ate||s.grupo||s.loc||s.mando)?{de:s.de||null,ate:s.ate||null,grupo:s.grupo||null,loc:s.loc||null,mando:s.mando||null,txt:s.txt}:(s.desde?{de:s.desde+'-01-01',ate:null}:null);
-  const rows=comPer(prA,()=>fn({desde:0, dia:s.dia||null, ent:s.ent||null})).filter(x=>x.v>0);
+  let rows=comPer(prA,()=>fn({desde:0, dia:s.dia||null, ent:s.ent||null})).filter(x=>x.v>0);
+  const cfgA=ART_LISTA_CFG[id]||{}; if(cfgA.ate){ const k=rows.findIndex(cfgA.ate); if(k>=0) rows=rows.slice(0,k+1); }
   const tit=prA?comSufixo(tituloLista(id,tit0,{dia:s.dia,ent:s.ent}),prA):tituloLista(id,tit0,{dia:s.dia,ent:s.ent});
   if(s.fmt==='reels') return desenhaArteListaReels(s,rows,tit,unid,tipo,res,id);
   const A=await arteBase('/busca?lista='+id); const {cv,x,W,H,P,T,wrap,galo,INK,GOLD,GOLDD,V,R,CINZA}=A;
   galo(W-P-75,262,150);
-  T('★ '+(s.k||'VOCÊ SABIA?'),P,232,'osw',36,GOLD,'left',W-2*P-190);
-  let y=wrap(s.f||tit,P,310,'abril',52,W-2*P-180,60,INK,'left',3)+20;
+  const kic='★ '+(s.k||cfgA.k||'VOCÊ SABIA?'); let yT=310; if(kic.length>34){ yT=wrap(kic,P,226,'osw',40,W-2*P-190,48,GOLD,'left',2)+78; } else T(kic,P,232,'osw',36,GOLD,'left',W-2*P-190);
+  let y=wrap(s.f||tit,P,yT,'abril',52,W-2*P-180,60,INK,'left',3)+20;
   let resumo=''; try{ resumo=tipo==='mm'?resumoMM(rows,id==='mm-fin'||/^mf-/.test(id)):res?res(rows):''; }catch(e){}
   if(resumo){ y=wrap(resumo,P,y+24,'cas',26,W-2*P-180,36,CINZA,'left',4)+14; }
   y=Math.max(y+10,370); x.fillStyle=INK; x.fillRect(P,y,W-2*P,3); y+=56;
