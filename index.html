@@ -2204,6 +2204,9 @@ html.dark .campo{border-color:#3a3934}
 .campo-n{background:var(--gold);color:#111!important;padding:0 5px;border-radius:2px}
 .campo-g{filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
 @media(max-width:620px){.campo{padding:40px 6px 28px!important;gap:20px!important}.campo-dot{width:32px!important;height:32px!important}.campo-p{min-width:0!important}.campo-p a{font-size:10px!important;padding:1px 4px}.campo .cl-cc{width:120px;height:120px;top:-60px}.campo .cl-arc{width:64px;height:64px;bottom:calc(12px + 23% - 32px)}}
+
+#app .rank li.rank-dest{background:rgba(212,160,23,.18);box-shadow:inset 5px 0 0 var(--gold)}#app .rank li.rank-dest a{font-weight:700}#app .rank li.rank-dest .rank-t{color:var(--goldt)!important;font-weight:700}
+#app .rank:has(.rank-dest) li:not(.rank-dest) .rank-t{color:var(--ink)!important}
 </style>
 <style id="mrv100-css">
 #app .mrv .mrv-q.ev-cs{box-shadow:inset 0 0 0 2px #C9962B}
@@ -2402,7 +2405,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .advr-box{border:1px dashed var(--ink);padding:8px 10px;margin:10px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.advr-b{padding:4px 9px!important;font-size:12px!important}.advr-l li{margin:6px 0}
 .tab-graf svg{width:100%;max-width:680px;display:block;margin:8px auto}.tab-cl tr.tab-galo td{background:#111!important;color:#F5F2EA!important;font-weight:700}.tab-cl tr.tab-galo td *{color:#F5F2EA!important}html.dark .tab-cl tr.tab-galo td{background:#F2EEE3!important;color:#111!important}html.dark .tab-cl tr.tab-galo td *{color:#111!important}.tab-cl .tab-g4 td:first-child{box-shadow:inset 4px 0 0 var(--v)}.tab-cl .tab-z4 td:first-child{box-shadow:inset 4px 0 0 var(--d)}.tab-vs{white-space:nowrap}.tab-vs .res{display:inline-block;min-width:34px;width:auto;padding:0 4px;font-size:11px;text-align:center}.tab-nav{display:flex;gap:16px;justify-content:space-between}
 </style>
-<link rel="preload" href="data/galo.json?v=20261203001047" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261203001238" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2418,9 +2421,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261203001047';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261203001047"></script>
-<script src="backend-firebase.js?v=20261203001047"></script>
+<script>window.GM_BUILD='20261203001238';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261203001238"></script>
+<script src="backend-firebase.js?v=20261203001238"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -5030,7 +5033,7 @@ const filtroDesde=(id,d)=>{ const anos=[...new Set(J.map(j=>j.temporada))].sort(
 const filtroPer=(id,pr,dia,ent)=>{ const anos=[...new Set(J.map(j=>j.temporada))].sort((a,b)=>a-b); const de=pr&&pr.de?+pr.de.slice(0,4):'', ate=pr&&pr.ate?+pr.ate.slice(0,4):'';
   const go=`(()=>{ const d=document.getElementById('perde').value, a=document.getElementById('perate').value; location.hash='pergunte?lista=${id}'+(d?'&de='+d+'-01-01':'')+(a?'&ate='+a+'-12-31':'')${pr&&(pr.grupo||pr.loc||pr.mando)?`+'${perQS({grupo:pr.grupo,loc:pr.loc,mando:pr.mando})}'`:''}${dia?`+'&dia=${dia}'`:''}${ent?`+'&ent=${encodeURIComponent(ent)}'`:''}; })()`;
   return `<p class="count per-f">Período: de <select id="perde" onchange="${go}"><option value="">1908</option>${anos.map(a=>`<option ${a===de?'selected':''}>${a}</option>`).join('')}</select> até <select id="perate" onchange="${go}"><option value="">hoje</option>${anos.slice().reverse().map(a=>`<option ${a===ate?'selected':''}>${a}</option>`).join('')}</select></p>`; };
-const liLista=(x,i)=>`<li><span class="rank-n">${i+1}</span>${x.href?`<a href="${x.href}">${esc(x.nome)}</a>`:esc(x.nome)}${x.obs?`<small class="rank-obs">* ${esc(x.obs)}</small>`:''}${x.txt?`<b class="rank-t ${x.cls||''}">${esc(x.txt)}</b>`:`<b>${N(x.v)}</b>`}</li>`;
+const liLista=(x,i)=>`<li${x.dest?' class="rank-dest"':''}><span class="rank-n">${i+1}</span>${x.href?`<a href="${x.href}">${esc(x.nome)}</a>`:esc(x.nome)}${x.obs?`<small class="rank-obs">* ${esc(x.obs)}</small>`:''}${x.txt?`<b class="rank-t ${x.cls||''}">${esc(x.txt)}</b>`:`<b>${N(x.v)}</b>`}</li>`;
 let NQ=null, RDQ=null;
 function vPergunte(params){
   try{ garantePaisesMM(); }catch(e){}
@@ -6310,11 +6313,13 @@ async function desenhaArteLista(s){
   y=Math.max(y+10,370); x.fillStyle=INK; x.fillRect(P,y,W-2*P,3); y+=56;
   if(/^des-(mes|tri|sem)$/.test(id)&&rows.length&&rows.every(r=>r.r)){ desenhaGradeCal(A,rows,id,y-30); return cv; }
   const max=Math.min(rows.length, 14), lh=Math.max(40,Math.min(62,Math.floor((A.BOT-20-y)/Math.max(1,max))));
+  const temDest=rows.some(r=>r.dest);
   rows.slice(0,max).forEach((r,i)=>{ const fs=Math.min(30,lh-14);
+    if(r.dest){ x.fillStyle='rgba(212,160,23,.22)'; x.fillRect(P-10,y-fs-4,W-2*P+20,fs+16); x.fillStyle=GOLD; x.fillRect(P-10,y-fs-4,6,fs+16); }
     if(!r.txt) T(String(i+1),P,y,'abril',fs+6,i<3?GOLD:INK);
-    else { const c=r.cls==='v'?V:r.cls==='d'?R:GOLD; x.fillStyle=c; A.rr(P,y-fs+2,12,fs,3); x.fill(); }
+    else { const c=r.cls==='v'?V:r.cls==='d'?R:temDest&&!r.dest?CINZA:GOLD; x.fillStyle=c; A.rr(P,y-fs+2,12,fs,3); x.fill(); }
     T(r.nome,P+60,y,'cas',fs,INK,'left',r.txt?W-2*P-60-330:W-2*P-60-170);
-    if(r.txt) T(r.txt,W-P,y,'osw',fs-6,r.cls==='v'?V:r.cls==='d'?R:GOLDD,'right',320); else T(N(r.v),W-P,y,'abril',fs+6,i<3?GOLD:INK,'right');
+    if(r.txt) T(r.txt,W-P,y,'osw',fs-6,r.cls==='v'?V:r.cls==='d'?R:temDest&&!r.dest?INK:GOLDD,'right',320); else T(N(r.v),W-P,y,'abril',fs+6,i<3?GOLD:INK,'right');
     x.fillStyle=A.LINHA; x.fillRect(P,y+Math.round(lh*0.35),W-2*P,1); y+=lh; });
   if(rows.length>max) T(`E mais ${rows.length-max} na lista completa em galometrics.com.br`,P,Math.min(y+4,A.BOT+2),'cas',20,CINZA,'left',W-2*P);
   return cv;
@@ -6661,7 +6666,7 @@ function advPerD(){ const m={}; JP().filter(j=>j.resultado).forEach(j=>{ const o
   add('t-gc-mais','Temporadas com mais gols sofridos','gols sofridos',()=>tempStats().sort((a,b)=>(b.gc-a.gc)||b.ano-a.ano).map(o=>lin(o,o.gc)),'mais gols sofridos sofreu levou tomou defesa vazada');
   add('t-gc-menos','Temporadas com menos gols sofridos (20+ jogos)','gols sofridos',()=>tempStats().filter(o=>ok(o)).sort((a,b)=>(a.gc-b.gc)||b.ano-a.ano).map(o=>lin(o,o.gc)),'menos gols sofridos sofreu levou tomou defesa');
   add('t-media','Melhor média de gols por jogo numa temporada (20+ jogos)','gols por jogo',()=>tempStats().filter(o=>o.n>=20).sort((a,b)=>(b.gp/b.n-a.gp/a.n)||b.ano-a.ano).map(o=>lin(o,1,(o.gp/o.n).toFixed(2).replace('.',',')+' por jogo')),'media gols por jogo melhor media');
-  add('t-media-menos','Pior média de gols marcados por jogo numa temporada','gols por jogo',()=>tempStats().sort((a,b)=>(a.gp/a.n-b.gp/b.n)||b.ano-a.ano).map(o=>lin(o,1,`${(o.gp/o.n).toFixed(2).replace('.',',')} por jogo · ${o.gp} gols`)),'menor media pior media media de gols gols por jogo pior ataque ataque mais fraco menos gols por jogo');
+  add('t-media-menos','Pior média de gols marcados por jogo numa temporada','gols por jogo',()=>tempStats().sort((a,b)=>(a.gp/a.n-b.gp/b.n)||b.ano-a.ano).map(o=>({...lin(o,1,`${(o.gp/o.n).toFixed(2).replace('.',',')} por jogo · ${o.gp} gols`),dest:o.ano>=2023})),'menor media pior media media de gols gols por jogo pior ataque ataque mais fraco menos gols por jogo');
   add('t-gc-media-mais','Pior média de gols sofridos por jogo numa temporada','gols sofridos por jogo',()=>tempStats().sort((a,b)=>(b.gc/b.n-a.gc/a.n)||b.ano-a.ano).map(o=>lin(o,1,`${(o.gc/o.n).toFixed(2).replace('.',',')} por jogo · ${o.gc} sofridos`)),'maior media de gols sofridos pior defesa defesa mais vazada sofridos por jogo');
   add('t-saldo','Maior saldo de gols numa temporada','de saldo',()=>tempStats().sort((a,b)=>(b.gp-b.gc)-(a.gp-a.gc)).map(o=>lin(o,o.gp-o.gc)),'saldo saldo de gols maior saldo');
   add('t-v-mais','Temporadas com mais vitórias','vitórias',()=>tempStats().sort((a,b)=>(b.V-a.V)||b.ano-a.ano).map(o=>lin(o,o.V)),'mais vitorias venceu ganhou');
