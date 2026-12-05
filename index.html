@@ -2283,15 +2283,16 @@ html.dark .campo{border-color:#3a3934}
 .gl-q-pl{font:900 22px Archivo,sans-serif;text-transform:uppercase;padding:10px 14px;background:#171714;color:#fff}
 @media(max-width:600px){.gl-jogo{grid-template-columns:36px 1fr}.gl-jogo-n{font-size:20px}.gl-jogo-t span{min-width:0;flex:1 1 30%;padding:5px 7px}.gl-jogo-t b{font-size:14px}}
 
+.gl-page .mrv-fachada{grid-template-columns:repeat(8,minmax(0,1fr))!important}.gl-page .mrv-fachada>div b{white-space:nowrap;font-size:clamp(22px,2.7vw,40px)!important}.gl-page .mrv-fachada>div b.gl-long{font-size:clamp(18px,2.1vw,30px)!important}@media(min-width:601px) and (max-width:980px){.gl-page .mrv-fachada{grid-template-columns:repeat(4,minmax(0,1fr))!important}.gl-page .mrv-fachada>div b{font-size:34px!important}.gl-page .mrv-fachada>div b.gl-long{font-size:28px!important}}
 .gl-graf-wrap{overflow-x:auto}.gl-deleg{width:100%!important;table-layout:auto;display:table!important}
 .gl-dica{display:none;font:700 11px 'Courier Prime',monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin:4px 0}
 @media(max-width:600px){
  .gl-capa .mrv-t1{font-size:clamp(38px,14.5vw,64px)!important;line-height:.92;word-break:keep-all;overflow-wrap:normal;hyphens:none}
  .gl-capa .mrv-deck{font-size:15px}
- .gl-page .mrv-fachada{grid-template-columns:repeat(3,1fr)!important}
+ .gl-page .mrv-fachada{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  .gl-page .mrv-fachada>div{padding:10px 8px!important;min-height:92px}
- .gl-page .mrv-fachada>div b{font-size:22px!important;line-height:1}
- .gl-page .mrv-fachada>div span{font-size:8.5px!important;letter-spacing:.06em}
+ .gl-page .mrv-fachada>div b,.gl-page .mrv-fachada>div b.gl-long{font-size:30px!important;line-height:1}
+ .gl-page .mrv-fachada>div span{font-size:9.5px!important;letter-spacing:.06em}
  .gl-graf{min-width:720px}
  .gl-dica{display:block}
  .gl-deleg .hide-s{display:table-cell!important}.gl-deleg th:nth-child(2),.gl-deleg td:nth-child(2),.gl-deleg th:nth-child(4),.gl-deleg td:nth-child(4){display:none!important}.gl-deleg td,.gl-deleg th{padding:7px 5px!important;font-size:12px}.gl-deleg td:nth-child(6){white-space:nowrap}
@@ -2500,7 +2501,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .advr-box{border:1px dashed var(--ink);padding:8px 10px;margin:10px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.advr-b{padding:4px 9px!important;font-size:12px!important}.advr-l li{margin:6px 0}
 .tab-graf svg{width:100%;max-width:680px;display:block;margin:8px auto}.tab-cl tr.tab-galo td{background:#111!important;color:#F5F2EA!important;font-weight:700}.tab-cl tr.tab-galo td *{color:#F5F2EA!important}html.dark .tab-cl tr.tab-galo td{background:#F2EEE3!important;color:#111!important}html.dark .tab-cl tr.tab-galo td *{color:#111!important}.tab-cl .tab-g4 td:first-child{box-shadow:inset 4px 0 0 var(--v)}.tab-cl .tab-z4 td:first-child{box-shadow:inset 4px 0 0 var(--d)}.tab-vs{white-space:nowrap}.tab-vs .res{display:inline-block;min-width:34px;width:auto;padding:0 4px;font-size:11px;text-align:center}.tab-nav{display:flex;gap:16px;justify-content:space-between}
 </style>
-<link rel="preload" href="data/galo.json?v=20261205123146" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261205123505" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2516,9 +2517,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261205123146';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261205123146"></script>
-<script src="backend-firebase.js?v=20261205123146"></script>
+<script>window.GM_BUILD='20261205123505';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261205123505"></script>
+<script src="backend-firebase.js?v=20261205123505"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -9386,7 +9387,7 @@ function vGelo(){ const {L,r,elenco,gl,pub,npub}=geloBase(); if(!L.length) retur
   const wrap=(id,body,nota)=>{ const t=SUM.find(x=>x[0]===id)[1]; return `<section class="mrv-sec" id="${id}"><div class="mrv-sh"><span class="mrv-sh-n">${nn(id)}</span><div><div class="mrv-sh-t" role="heading" aria-level="2">${t}</div></div></div>${nota?`<p class="mrv-sh-nota">${nota}</p>`:''}${body}</section>`; };
   const P=t=>`<p class="gl-p">${t}</p>`;
   const ini=L[0].data, fim=L[L.length-1].data, dias=Math.round((new Date(fim)-new Date(ini))/864e5)+1;
-  const fach=[[String(r.n),'Jogos'],[`${r.V}V ${r.E}E ${r.D}D`,'Campanha'],[String(r.gp),'Gols marcados'],['−7,7 °C','Mínima em Luxemburgo, no dia do jogo'],['6','Territórios'],['4','Países inéditos para um clube brasileiro'],[String(dias),'Dias de jogos'],['57','Dias de viagem'],[Math.round(pub/1000)+' mil','Torcedores']];
+  const fach=[[String(r.n),'Jogos'],[`${r.V}V ${r.E}E ${r.D}D`,'Campanha'],[String(r.gp),'Gols marcados'],['−7,7 °C','Mínima em Luxemburgo, no dia do jogo'],['6','Territórios'],['4','Países inéditos para um clube brasileiro'],['57','Dias de viagem'],[Math.round(pub/1000)+' mil','Torcedores']];
   const art=Object.entries(gl).sort((a,b)=>b[1]-a[1]);
   const jgVava=L.filter(j=>jogouOuMarcou(j,'Vavá'));
   const linha=[['16/07/1950','Maracanazo: Uruguai 2 x 1 Brasil, no Maracanã. A Copa em casa termina em trauma.'],['Setembro/1950','A FIFA readmite a federação alemã (DFB), afastada desde a guerra.'],['23/10/1950','A delegação sai da Pampulha às 16h20 rumo ao Rio.'],['24/10','Rio, Recife e, à noite, Dacar, na África. Calor de uns 40 graus, lembrava Vavá.'],['25/10','Lisboa, Zurique e Frankfurt. A primeira neve da vida da maioria.'],['26/10','Chegada a Munique. Cinco dias depois, a estreia.'],['01/11 a 07/12','Dez jogos em cinco países e no Sarre.'],['22/11/1950','A Alemanha Ocidental faz em Stuttgart seu primeiro jogo depois da guerra. O Galo já tinha jogado quatro vezes na Alemanha e uma no Sarre.'],['11 e 16/12','A delegação volta de Paris dividida em dois grupos.'],['18/12/1950','Festa em Belo Horizonte: carro de bombeiros, desfile e recepção no Palácio da Liberdade.']];
@@ -9399,7 +9400,7 @@ function vGelo(){ const {L,r,elenco,gl,pub,npub}=geloBase(); if(!L.length) retur
     <div class="mrv-capa-pe"><span>Excursão à Europa</span><span>${fmtD(ini)} a ${fmtD(fim)}</span></div>
   </div><figure class="mrv-capa-foto gl-foto"><img src="assets/gelo-1950.jpg" alt="Jogadores do Atlético acenam sob a faixa 'Salve os atleticanos', na volta da Europa em 1950"></figure></div>
   <div class="gl-pingentes" aria-hidden="true"></div>
-  <div class="mrv-fachada" aria-label="Números da excursão">${fach.map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>
+  <div class="mrv-fachada" aria-label="Números da excursão">${fach.map(([v,t])=>`<div><b${v.length>7?' class="gl-long"':''}>${v}</b><span>${t}</span></div>`).join('')}</div>
   <p style="margin:14px 0">${artBtn({t:'gelo'}).replace('Baixar arte','Arte da homenagem')} <a class="ghost" href="#jogador-${slug('Vavá')}">Perfil de Vavá</a></p>
   <div class="mrv-indice" role="navigation" aria-label="Índice do dossiê"><div class="mrv-indice-t">Índice</div><ol>${SUM.map(([id,t],i)=>`<li><a href="javascript:void 0" onclick="document.getElementById('${id}')?.scrollIntoView({behavior:'smooth'})"><span>${t}</span><i>${String(i+1).padStart(2,'0')}</i></a></li>`).join('')}</ol></div>
   ${wrap('gl-vava',`<dl class="mrv-marcos">
