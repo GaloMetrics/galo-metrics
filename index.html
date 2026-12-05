@@ -2207,6 +2207,26 @@ html.dark .campo{border-color:#3a3934}
 
 #app .rank li.rank-dest{background:rgba(212,160,23,.18);box-shadow:inset 5px 0 0 var(--gold)}#app .rank li.rank-dest a{font-weight:700}#app .rank li.rank-dest .rank-t{color:var(--goldt)!important;font-weight:700}
 #app .rank:has(.rank-dest) li:not(.rank-dest) .rank-t{color:var(--ink)!important}
+
+.gl-p{max-width:760px;line-height:1.6;margin:0 0 12px}
+.gl-foto img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.gl-foto figcaption,.gl-mapa figcaption{font:11px/1.4 'Courier Prime',monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin-top:6px}
+.gl-mapa{margin:16px 0}.gl-mapa img{width:100%;height:auto;display:block;border:1px solid var(--line,#3a3834)}
+.gl-mapa-voo{max-width:560px}
+.gl-linha{list-style:none;padding:0;margin:16px 0;border-left:3px solid #c9a54a}
+.gl-linha li{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:8px 0 8px 14px;border-bottom:1px solid rgba(128,128,128,.25)}
+.gl-linha b{font-family:'Courier Prime',monospace;font-size:13px}
+.gl-jogos{display:grid;gap:12px}
+.gl-jogo{display:grid;grid-template-columns:56px 1fr;border:1px solid rgba(128,128,128,.35)}
+.gl-jogo-n{background:#171714;color:#c9a54a;font:900 28px/56px Archivo,sans-serif;text-align:center}
+.gl-jogo-c{padding:10px 14px}.gl-jogo-c p{margin:8px 0 4px;line-height:1.5}
+.gl-jogo-h{display:flex;justify-content:space-between;gap:8px;font-size:12px;opacity:.85}
+.gl-jogo-pl{display:block;font:800 20px/1.25 Archivo,sans-serif;margin:4px 0 8px}
+.gl-jogo-t{display:flex;flex-wrap:wrap;gap:8px}
+.gl-jogo-t span{background:#171714;color:#f4f1ea;padding:6px 10px;display:flex;flex-direction:column;min-width:120px}
+.gl-jogo-t i{font:normal 10px 'Courier Prime',monospace;letter-spacing:.1em;text-transform:uppercase;color:#c9a54a}
+.gl-jogo-t b{font:800 18px Archivo,sans-serif}
+@media(max-width:600px){.gl-linha li{grid-template-columns:1fr;gap:2px}}
 </style>
 <style id="mrv100-css">
 #app .mrv .mrv-q.ev-cs{box-shadow:inset 0 0 0 2px #C9962B}
@@ -2405,7 +2425,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .advr-box{border:1px dashed var(--ink);padding:8px 10px;margin:10px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.advr-b{padding:4px 9px!important;font-size:12px!important}.advr-l li{margin:6px 0}
 .tab-graf svg{width:100%;max-width:680px;display:block;margin:8px auto}.tab-cl tr.tab-galo td{background:#111!important;color:#F5F2EA!important;font-weight:700}.tab-cl tr.tab-galo td *{color:#F5F2EA!important}html.dark .tab-cl tr.tab-galo td{background:#F2EEE3!important;color:#111!important}html.dark .tab-cl tr.tab-galo td *{color:#111!important}.tab-cl .tab-g4 td:first-child{box-shadow:inset 4px 0 0 var(--v)}.tab-cl .tab-z4 td:first-child{box-shadow:inset 4px 0 0 var(--d)}.tab-vs{white-space:nowrap}.tab-vs .res{display:inline-block;min-width:34px;width:auto;padding:0 4px;font-size:11px;text-align:center}.tab-nav{display:flex;gap:16px;justify-content:space-between}
 </style>
-<link rel="preload" href="data/galo.json?v=20261205114641" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261205115750" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2421,16 +2441,16 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261205114641';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261205114641"></script>
-<script src="backend-firebase.js?v=20261205114641"></script>
+<script>window.GM_BUILD='20261205115750';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261205115750"></script>
+<script src="backend-firebase.js?v=20261205115750"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slug = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const fmtD = (d, aprox) => { if(!d) return '–'; const [y,m,dd]=d.split('-'); return aprox ? `${m}/${y}` : `${dd}/${m}/${y}`; };
+const fmtD = (d, aprox) => { if(!d) return '–'; if(/^\d{4}$/.test(d)) return d; const [y,m,dd]=d.split('-'); return aprox ? `${m}/${y}` : `${dd}/${m}/${y}`; };
 const isGoal = g => g.lado==='galo' && !(g.tipo||'').includes('contra') && g.jogador!=='Não identificado';
 const aprov = r => { const n=r.V+r.E+r.D; return n ? Math.round(100*(3*r.V+r.E)/(3*n)) + '%' : '–'; };
 const resBox = j => j.resultado ? `<span class="res ${j.resultado}">${j.resultado}</span>` : `<span class="res A" title="Sem resultado">·</span>`;
@@ -9193,42 +9213,84 @@ function geloBase(){ const L=GELO_IDS.map(i=>byId[i]).filter(Boolean).sort((a,b)
   const pub=L.reduce((s,j)=>s+(j.publico||0),0), npub=L.filter(j=>j.publico).length;
   return {L,r,elenco,gl,paises,pub,npub}; }
 const geloBio=n=>((D.bios||{}).jogadores||{})[n]||{};
-function vGelo(){ const {L,r,elenco,gl,paises,pub,npub}=geloBase(); if(!L.length) return '<p class="empty">Sem jogos.</p>';
+const GELO_INFO={
+ 1164:{c:'Munique, Alemanha',lat:48.137,lon:11.575,t:'−4 °C',cond:'Neve na véspera. A delegação chegou de avião sem roupa de frio e comprou agasalhos na cidade; Vavá conta que o time entrou "duro" em campo.'},
+ 1165:{lat:53.551,lon:9.993,cond:'Estádio lotado e gramado em ótimo estado. Nívio jogou com roupa reforçada por baixo da camisa por causa do frio.'},
+ 1167:{lat:53.079,lon:8.802,cond:'Um dia depois de Hamburgo, sem descanso. Nevou e o campo virou um lamaçal: Kafunga chegou a atolar na área.'},
+ 1169:{lat:51.517,lon:7.086,cond:'Estádio pequeno e campo de terra, sem grama. Depois de uma semana de descanso, uma das melhores atuações da viagem.'},
+ 1170:{lat:48.208,lon:16.373,cond:'Na viagem de trem, um vagão foi desengatado e os goleiros Kafunga e Mão de Onça ficaram para trás. Chegaram pouco antes do jogo.'},
+ 1172:{c:'Saarbrücken, Sarre',lat:49.240,lon:6.997,cond:'Jogo no Sarre, território sob controle francês, com federação própria na FIFA. Dois dias depois, a seleção do Sarre fez sua estreia na mesma cidade.'},
+ 1173:{lat:50.850,lon:4.352,cond:'O primeiro jogo noturno da excursão.'},
+ 1174:{c:'Braunschweig, Alemanha',lat:52.269,lon:10.521,cond:'Frio intenso e desgaste das viagens. Segundo Vavá, o grupo já sentia saudade de casa.'},
+ 1175:{c:'Luxemburgo',lat:49.611,lon:6.130,cond:'Time cansado, quase seis semanas depois da chegada.'},
+ 1176:{lat:48.857,lon:2.352,t:'−6 °C',cond:'O jogo mais frio dos relatos. Barbatana teve hipotermia, caiu em campo e precisou de banho quente para se recuperar. Estudantes brasileiros levaram batucada ao Parc des Princes.'}};
+const GELO_PAISES=[['Alemanha Ocidental',[1164,1165,1167,1169,1174]],['Sarre (protetorado francês, hoje Alemanha)',[1172]],['Áustria',[1170]],['Bélgica',[1173]],['Luxemburgo',[1175]],['França',[1176]]];
+async function geloClima(){ const els=[...document.querySelectorAll('[data-era5]')]; if(!els.length) return;
+  for(const el of els){ const id=+el.dataset.era5, g=GELO_INFO[id], j=byId[id]; if(!g||!j) continue; const k='gm_era5_'+id; let v=null;
+    try{ v=JSON.parse(localStorage.getItem(k)||'null'); }catch(e){}
+    if(!v){ try{ const r=await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${g.lat}&longitude=${g.lon}&start_date=${j.data}&end_date=${j.data}&daily=temperature_2m_min,temperature_2m_max,snowfall_sum&timezone=auto`); const d=(await r.json()).daily; v={mn:d.temperature_2m_min[0],mx:d.temperature_2m_max[0],sn:d.snowfall_sum[0]}; try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }catch(e){ v=null; } }
+    if(v&&v.mn!=null){ const f=x=>(Math.round(x)+'').replace('-','−')+' °C'; el.textContent=`${f(v.mn)} a ${f(v.mx)}${v.sn>0?' · neve':''}`; } else el.textContent='–'; } }
+function vGelo(){ const {L,r,elenco,gl,pub,npub}=geloBase(); if(!L.length) return '<p class="empty">Sem jogos.</p>';
+  setTimeout(geloClima,60);
   const B=geloBio('Vavá'), pv=D.jogadores.find(x=>x.nome==='Vavá')||{};
   const pl=j=>j.galo_mandante===false?`${esc(j.adversario)} ${j.gc} x ${j.gp} Galo`:`Galo ${j.gp} x ${j.gc} ${esc(j.adversario)}`;
   const lk=nm=>D.jogadores.some(x=>x.nome===nm)?`<a href="#jogador-${slug(nm)}">${esc(nomeV(nm))}</a>`:esc(nomeV(nm));
   const cruz=nm=>geloBio(nm).falecimento?' <small class="uf">†</small>':'';
-  const SUM=[['gl-vava','Vavá'],['gl-jogos','Jogo a jogo'],['gl-elenco','O elenco'],['gl-art','Artilheiros'],['gl-numeros','Os números']];
+  const golsJ=j=>{ const c={}; j.gols.filter(g=>g.lado==='galo').forEach(g=>c[g.jogador]=(c[g.jogador]||0)+1); return Object.entries(c).map(([n,k])=>esc(nomeV(n))+(k>1?` (${k})`:'')).join(', ')||'–'; };
+  const SUM=[['gl-vava','Vavá, o último Campeão do Gelo'],['gl-antes','Antes: o Brasil do Maracanazo e a Alemanha do pós-guerra'],['gl-convite','O convite e a viagem'],['gl-mapa','O mapa: 6 territórios, 10 cidades'],['gl-jogos','Jogo a jogo, com o termômetro'],['gl-elenco','A delegação'],['gl-art','Artilheiros'],['gl-volta','A volta'],['gl-depois','Depois: o gelo no hino'],['gl-registros','Os registros'],['gl-numeros','Os números']];
   const nn=id=>String(SUM.findIndex(x=>x[0]===id)+1).padStart(2,'0');
   const wrap=(id,body,nota)=>{ const t=SUM.find(x=>x[0]===id)[1]; return `<section class="mrv-sec" id="${id}"><div class="mrv-sh"><span class="mrv-sh-n">${nn(id)}</span><div><div class="mrv-sh-t" role="heading" aria-level="2">${t}</div></div></div>${nota?`<p class="mrv-sh-nota">${nota}</p>`:''}${body}</section>`; };
+  const P=t=>`<p class="gl-p">${t}</p>`;
   const ini=L[0].data, fim=L[L.length-1].data, dias=Math.round((new Date(fim)-new Date(ini))/864e5)+1;
-  const fach=[[String(r.n),'Jogos'],[String(r.V),'Vitórias'],[String(r.E),'Empates'],[String(r.D),'Derrotas'],[String(r.gp),'Gols marcados'],[String(r.gc),'Gols sofridos'],[String(paises.length),'Países'],[String(dias),'Dias']];
+  const fach=[[String(r.n),'Jogos'],[`${r.V}V ${r.E}E ${r.D}D`,'Campanha'],[String(r.gp),'Gols marcados'],['−6 °C','Menor temperatura relatada'],['6','Territórios'],[String(dias),'Dias de jogos'],['57','Dias de viagem'],[Math.round(pub/1000)+' mil','Torcedores']];
   const art=Object.entries(gl).sort((a,b)=>b[1]-a[1]);
   const jgVava=L.filter(j=>jogouOuMarcou(j,'Vavá'));
+  const linha=[['16/07/1950','Maracanazo: Uruguai 2 x 1 Brasil, no Maracanã. A Copa em casa termina em trauma.'],['Setembro/1950','A FIFA readmite a federação alemã (DFB), afastada desde a guerra.'],['23/10/1950','A delegação sai da Pampulha às 16h20 rumo ao Rio.'],['24/10','Rio, Recife e, à noite, Dacar, na África. Calor de uns 40 graus, lembrava Vavá.'],['25/10','Lisboa, Zurique e Frankfurt. A primeira neve da vida da maioria.'],['26/10','Chegada a Munique. Cinco dias depois, a estreia.'],['01/11 a 07/12','Dez jogos em cinco países e no Sarre.'],['22/11/1950','A Alemanha Ocidental faz em Stuttgart seu primeiro jogo depois da guerra. O Galo já tinha jogado quatro vezes na Alemanha e uma no Sarre.'],['11 e 16/12','A delegação volta de Paris dividida em dois grupos.'],['18/12/1950','Festa em Belo Horizonte: carro de bombeiros, desfile e recepção no Palácio da Liberdade.']];
+  const DIV=[['Campanha','5V 3E 2D, 24 a 19 (Anderlecht 2 x 2)','6V 2E 2D, 24 a 18 (Anderlecht 2 x 1), na Enciclopédia Galo Digital e no Superesportes'],['Artilharia','Lucas e Vaguinho 6, Nívio 5','Lucas, Nívio e Vaguinho com 6 cada (Galo Digital)'],['Público em Viena','35.000','60.000 (Superesportes)'],['Público em Luxemburgo','sem registro','1.800 (Superesportes)'],['Vavá pelo Galo',`${pv.jogos||127} jogos e ${pv.gols||59} gols`,'118 jogos e 58 gols na imprensa de 05/12/2026'],['Nascimento de Vavá','05/04/1929','04/04/1929 em uma das matérias'],['Torneio','Amistosos','Há quem fale em "Taça de Inverno"; a maioria das fontes trata "Campeão do Gelo" como título simbólico, criado pela imprensa']];
   return `<div class="mrv">
   <div class="mrv-capa"><div class="mrv-capa-txt">
     <div class="mrv-k">Galo Metrics · Homenagem · Dossiê</div>
     <h1 class="mrv-t1"><span>Campeões</span><span>do Gelo</span></h1>
-    <p class="mrv-deck">Em novembro e dezembro de 1950, o Galo atravessou o inverno europeu: ${r.n} jogos em ${dias} dias, na Alemanha, na Áustria, na Bélgica, em Luxemburgo e na França, com neve e campos congelados. Voltou com o apelido que nunca mais perdeu. Este dossiê homenageia Vavá, que morreu em ${fmtD('2026-12-05')}, aos 97 anos, e todos os Campeões do Gelo.</p>
+    <p class="mrv-deck">Quatro meses depois do Maracanazo, um clube mineiro atravessou o Atlântico e foi jogar o fim do outono europeu na Alemanha que acabava de voltar ao futebol. Foram ${r.n} jogos em ${dias} dias, com neve, lama, campo de terra e até 6 graus negativos. Este dossiê homenageia Vavá, que morreu em ${fmtD('2026-12-05')}, aos 97 anos, o último daquela delegação.</p>
     <div class="mrv-capa-pe"><span>Excursão à Europa</span><span>${fmtD(ini)} a ${fmtD(fim)}</span></div>
-  </div><figure class="mrv-capa-foto"><img src="${artePlaca('1950','GELO',640,640)}" alt=""></figure></div>
+  </div><figure class="mrv-capa-foto gl-foto"><img src="assets/gelo-1950.jpg" alt="Jogadores do Atlético acenam sob a faixa 'Salve os atleticanos', na volta da Europa em 1950"></figure></div>
   <div class="mrv-fachada" aria-label="Números da excursão">${fach.map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>
   <p style="margin:14px 0">${artBtn({t:'gelo'}).replace('Baixar arte','Arte da homenagem')} <a class="ghost" href="#jogador-${slug('Vavá')}">Perfil de Vavá</a></p>
   <div class="mrv-indice" role="navigation" aria-label="Índice do dossiê"><div class="mrv-indice-t">Índice</div><ol>${SUM.map(([id,t],i)=>`<li><a href="javascript:void 0" onclick="document.getElementById('${id}')?.scrollIntoView({behavior:'smooth'})"><span>${t}</span><i>${String(i+1).padStart(2,'0')}</i></a></li>`).join('')}</ol></div>
   ${wrap('gl-vava',`<dl class="mrv-marcos">
     <dt>Nome</dt><dd>${esc(B.nome_completo||'Walter José Pereira')}</dd>
     <dt>Nascimento</dt><dd>${B.nascimento?fmtD(B.nascimento):'–'}${B.naturalidade?', em '+esc(B.naturalidade):''}</dd>
-    <dt>Morte</dt><dd>${fmtD('2026-12-05')}, aos 97 anos</dd>
+    <dt>Morte</dt><dd>${fmtD('2026-12-05')}, aos 97 anos, em Belo Horizonte</dd>
     <dt>Pelo Galo</dt><dd>${pv.jogos||'–'} jogos e ${pv.gols||'–'} gols, de ${pv.primeiro?fmtD(pv.primeiro):'–'} a ${pv.ultimo?fmtD(pv.ultimo):'–'}</dd>
-    <dt>Na excursão</dt><dd>${jgVava.length} jogos: ${jgVava.map(j=>`<a href="#jogo-${j.id}">${esc(j.adversario)}</a>`).join(', ')}</dd>
+    <dt>Na excursão</dt><dd>${jgVava.length} jogos, sempre saindo do banco: ${jgVava.map(j=>`<a href="#jogo-${j.id}">${esc(j.adversario)}</a>`).join(', ')}</dd>
+    <dt>Fim de carreira</dt><dd>Em janeiro de 1954, exames de pré-temporada apontaram um problema no coração, e ele parou de jogar aos 24 anos</dd>
     <dt>Depois de parar</dt><dd>Diretor de futebol do clube, um dos fundadores do Centro Atleticano de Memória e presença nos encontros do Clube dos Imortais e nas ações do Instituto Galo</dd>
-  </dl>`,`Atacante, parou de jogar cedo por um problema no coração, mas nunca deixou o Galo. Números da base Galo Metrics; trajetória fora de campo segundo o Instituto Galo.`)}
-  ${wrap('gl-jogos',`<table class="mrv-todos"><thead><tr><th>Data</th><th class="hide-s">Cidade</th><th>Jogo</th><th class="hide-s">Gols do Galo</th><th class="n hide-s">Público</th><th class="n"></th></tr></thead><tbody>${L.map(j=>`<tr><td class="mono">${fmtD(j.data)}</td><td class="hide-s">${esc(j.cidade||'')}</td><td><a href="#jogo-${j.id}">${pl(j)}</a></td><td class="hide-s">${(()=>{ const c={}; j.gols.filter(g=>g.lado==='galo').forEach(g=>c[g.jogador]=(c[g.jogador]||0)+1); return Object.entries(c).map(([n,k])=>esc(nomeV(n))+(k>1?` (${k})`:'')).join(', ')||'–'; })()}</td><td class="n hide-s">${j.publico?N(j.publico):'–'}</td><td class="n"><b class="mrv-r mrv-r-${j.resultado}">${j.resultado}</b></td></tr>`).join('')}</tbody></table>`,`Técnico: ${esc(L[0].tecnico_galo||'')}. Público somado: ${N(pub)} pessoas em ${npub} jogos com público registrado.`)}
-  ${wrap('gl-elenco',`<ol class="rank">${elenco.map((o,i)=>`<li${o.nome==='Vavá'?' class="mrv-marco"':''}><span class="rank-n">${i+1}</span><span class="ev-it">${lk(o.nome)}${cruz(o.nome)}${o.g?` <small class="uf">${o.g} ${o.g===1?'gol':'gols'}</small>`:''}</span><b>${o.j}</b></li>`).join('')}</ol>`,`Os ${elenco.length} jogadores que entraram em campo na Europa, por número de jogos na excursão. † falecido, segundo os registros da base.`)}
+  </dl>${P('Atacante que jogava em qualquer posição do ataque, Vavá chegou ao Galo em 1949 e entrou na lista da Europa ainda garoto, com 21 anos. Foi ele quem guardou e contou, por mais de 70 anos, as histórias que estão nesta página: o calor de Dacar, a neve de Munique, o trem que deixou os goleiros para trás.')}`)}
+  ${wrap('gl-antes',`${P('Em 16 de julho de 1950, o Brasil perdeu a Copa do Mundo em casa: Uruguai 2 x 1, diante de quase 200 mil pessoas no Maracanã. O futebol brasileiro saiu da Copa desacreditado. Dois dias antes, em 14 de julho, o Galo tinha assinado o contrato da excursão.')}
+  ${P('Do outro lado do oceano, a Alemanha ainda vivia o pós-guerra. A federação alemã ficou fora da FIFA e da Copa de 1950 e só foi readmitida em setembro daquele ano. Quando o Galo desembarcou, em outubro, a seleção alemã ainda não tinha voltado a jogar. A reestreia foi em 22 de novembro, contra a Suíça, em Stuttgart. A essa altura o Galo já tinha enfrentado 1860 München, Hamburger, Werder Bremen e Schalke 04.')}
+  ${P('O Sarre, onde fica Saarbrücken, era território separado, sob controle francês, com federação própria na FIFA desde junho de 1950. Por isso, a rigor, a excursão passou por seis territórios, e não cinco países.')}
+  ${P('Clubes brasileiros já tinham ido à Europa antes: o Paulistano em 1925 e o Vasco em 1931. O Galo foi o primeiro clube mineiro a fazer a viagem.')}
+  <ol class="gl-linha">${linha.map(([d,t])=>`<li><b>${d}</b><span>${t}</span></li>`).join('')}</ol>`)}
+  ${wrap('gl-convite',`${P('O convite veio da Alemanha, para uma série de amistosos contra os principais clubes do país e de vizinhos. A viagem foi organizada por um empresário alemão, Kaltenecker, que depois deixou o clube sem as passagens de volta. Boa parte da imprensa mineira foi contra a ida: temia um vexame no frio.')}
+  ${P('A delegação tinha 19 jogadores e poucos acompanhantes: o técnico uruguaio Ricardo Diez, o médico Abdo Arges, o chefe da delegação Domingos Dângelo, uma intérprete e dois jornalistas. Não foram massagista nem roupeiro. Ubaldo ficou no Brasil porque prestava serviço militar.')}
+  ${P('Foram três dias de avião, num quadrimotor da Scandinavian Airlines: Belo Horizonte, Rio, Recife, Dacar, Lisboa, Zurique, Frankfurt e, por fim, Munique. No aeroporto de Zurique, os jogadores encheram as malas de balas e chocolates, e os funcionários deram de presente.')}
+  <figure class="gl-mapa gl-mapa-voo"><img src="assets/gelo-mapa-voo.svg" alt="Mapa da rota de avião de Belo Horizonte a Munique, com escalas no Rio, Recife, Dacar, Lisboa, Zurique e Frankfurt" loading="lazy"><figcaption>A ida: de Belo Horizonte a Munique, de 23 a 26 de outubro de 1950.</figcaption></figure>`)}
+  ${wrap('gl-mapa',`<figure class="gl-mapa"><img src="assets/gelo-mapa-europa.svg" alt="Mapa da excursão pela Europa com as dez cidades numeradas na ordem dos jogos" loading="lazy"><figcaption>A ordem dos jogos, de Munique a Paris. Em dourado, os países visitados.</figcaption></figure>
+  <table class="mrv-todos"><thead><tr><th>Território</th><th class="n">Jogos</th><th>Campanha</th><th class="hide-s">Cidades</th></tr></thead><tbody>${GELO_PAISES.map(([p,ids])=>{ const LL=ids.map(i=>byId[i]).filter(Boolean), x=rec(LL); return `<tr><td>${esc(p)}</td><td class="n">${LL.length}</td><td>${x.V}V ${x.E}E ${x.D}D · ${x.gp} a ${x.gc}</td><td class="hide-s">${LL.map(j=>esc(((GELO_INFO[j.id]||{}).c||j.cidade||'').split(',')[0])).join(', ')}</td></tr>`; }).join('')}</tbody></table>`)}
+  ${wrap('gl-jogos',`<div class="gl-jogos">${L.map((j,i)=>{ const g=GELO_INFO[j.id]||{}; return `<article class="gl-jogo"><div class="gl-jogo-n">${i+1}</div><div class="gl-jogo-c"><div class="gl-jogo-h"><span class="mono">${fmtD(j.data)} · ${esc(g.c||j.cidade||'')}</span><b class="mrv-r mrv-r-${j.resultado}">${j.resultado}</b></div><a class="gl-jogo-pl" href="#jogo-${j.id}">${pl(j)}</a><div class="gl-jogo-t"><span><i>Relato</i>${g.t?`<b>${g.t}</b>`:'<b>–</b>'}</span><span><i>Reanálise do dia</i><b data-era5="${j.id}">…</b></span><span><i>Público</i><b>${j.publico?N(j.publico):'–'}</b></span></div><p>${esc(g.cond||'')}</p><small>Gols do Galo: ${golsJ(j)}</small></div></article>`; }).join('')}</div>`,`<b>Relato</b>: temperatura citada por quem contou a história (Futebola RJ para Munique, Galo na Memória para Paris). <b>Reanálise do dia</b>: mínima e máxima estimadas para a cidade, calculadas pelo modelo climático ERA5 (Copernicus, via Open-Meteo). É uma estimativa da média da região, não a medição no estádio, e o frio da hora do jogo podia ser maior.`)}
+  ${wrap('gl-elenco',`<ol class="rank">${elenco.map((o,i)=>`<li${o.nome==='Vavá'?' class="mrv-marco"':''}><span class="rank-n">${i+1}</span><span class="ev-it">${lk(o.nome)}${cruz(o.nome)}${o.g?` <small class="uf">${o.g} ${o.g===1?'gol':'gols'}</small>`:''}</span><b>${o.j}</b></li>`).join('')}</ol>
+  ${P('Comissão: Ricardo Diez (técnico), Dr. Abdo Arges (médico), Dr. Domingos Dângelo (chefe da delegação), Teodora Breitkopf (intérprete) e os jornalistas Alvares da Silva e Francisco Américo.')}`,`Os ${elenco.length} jogadores que entraram em campo na Europa, por número de jogos na excursão. † morte registrada.`)}
   ${wrap('gl-art',`<ol class="rank">${art.map(([n,g],i)=>`<li><span class="rank-n">${i+1}</span><span class="ev-it">${lk(n)}</span><b>${g}</b></li>`).join('')}</ol>`)}
-  ${wrap('gl-numeros',`<div class="tiles"><div class="tile"><b>${aprov(r)}</b><span>Aproveitamento</span></div><div class="tile"><b>${(r.gp/r.n).toFixed(1).replace('.',',')}</b><span>Gols por jogo</span></div><div class="tile"><b>${L.filter(j=>/Alemanha/.test(j.cidade||'')).length}</b><span>Jogos na Alemanha</span></div><div class="tile"><b>${(()=>{ const x=rec(L.filter(j=>/Alemanha/.test(j.cidade||''))); return x.V+'V '+x.E+'E '+x.D+'D'; })()}</b><span>Contra os alemães</span></div></div>`,`Contagem da base Galo Metrics, jogo a jogo. Relatos da época e de outras fontes podem trazer números diferentes.`)}
+  ${wrap('gl-volta',`${P('O empresário queria esticar a viagem com jogos na Inglaterra e na Itália. Os jogadores recusaram. Sem as passagens de volta, a delegação saiu de Paris em dois grupos, em 11 e 16 de dezembro, e o governo de Minas pagou o retorno.')}
+  ${P('Em 16 de dezembro, antes de América x Olaria, os primeiros a chegar desfilaram e foram aplaudidos. Em 18 de dezembro veio a festa completa em Belo Horizonte: carro de bombeiros, mais de 50 mil pessoas nas ruas, segundo a Enciclopédia Galo Digital, e recepção no Palácio da Liberdade.')}`)}
+  ${wrap('gl-depois',`${P('A imprensa chamou o time de "Campeão do Gelo", e o apelido virou título simbólico. Em 1969, Vicente Motta escreveu o hino que o clube canta até hoje, e a excursão entrou nele: "Nós somos campeões do gelo".')}
+  ${P('A excursão abriu caminho: o Galo voltou muitas vezes à Europa nas décadas seguintes, e a geração de 1950 seguiu ganhando em Minas. Barbatana, que caiu de hipotermia em Paris, virou o técnico do vice invicto de 1977.')}`)}
+  ${wrap('gl-registros',`<table class="mrv-todos"><thead><tr><th>Item</th><th>Base Galo Metrics</th><th>Outras fontes</th></tr></thead><tbody>${DIV.map(([a,b,c])=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`).join('')}</tbody></table>`,`Os números desta página são os da base Galo Metrics, jogo a jogo. Onde outras fontes contam diferente, está aqui.`)}
+  ${wrap('gl-numeros',`<div class="tiles"><div class="tile"><b>${aprov(r)}</b><span>Aproveitamento</span></div><div class="tile"><b>${(r.gp/r.n).toFixed(1).replace('.',',')}</b><span>Gols por jogo</span></div><div class="tile"><b>${N(Math.round(pub/npub))}</b><span>Público médio</span></div><div class="tile"><b>${(()=>{ const x=rec(L.filter(j=>/Alemanha/.test(j.cidade||''))); return x.V+'V '+x.E+'E '+x.D+'D'; })()}</b><span>Em solo alemão e no Sarre</span></div></div>`)}
+  <p class="mrv-sh-nota">Fontes: Instituto Galo; Enciclopédia Galo Digital; Superesportes (entrevista de Vavá, 2020); Brasileirão.com.br e Rede 98 (05/12/2026); Futebola RJ; Galo na Memória; Imortais do Futebol; FIFA e DFB (readmissão alemã e jogo de 22/11/1950); Open-Meteo/ERA5.</p>
   <div class="mrv-fim"><a href="#jogador-${slug('Vavá')}">Perfil de Vavá</a><a href="#temporada-1950">Temporada de 1950</a><a href="#jogadores">Todos os jogadores</a></div>
   </div>`; }
+
 async function desenhaArteGelo(){ const A=await arteDossie(); const {cv,x,W,H,P,PAP,CZ,CZ2,OURO,LIN,font,mono,txt,fit,kicker,rodape,cas,wrap}=A;
   const {L,r,paises}=geloBase();
   kicker('Galo Metrics · Homenagem · 1950',78);
@@ -9241,7 +9303,7 @@ async function desenhaArteGelo(){ const A=await arteDossie(); const {cv,x,W,H,P,
     font(900,40); txt(`${j.gp} x ${j.gc}`,W-P,yy,j.resultado==='V'?OURO:PAP,'right'); });
   rodape('','Campeões do Gelo'); return cv; }
 function capaGelo(){ if(!geloAtivo()) return ''; const {r}=geloBase();
-  return `<a class="gm-duplas-teaser" href="#campeoes-do-gelo" aria-label="Abrir o dossiê Campeões do Gelo"><img class="gm-mrv-img" src="${artePlaca('1950','GELO')}" alt=""><span class="gm-duplas-copy"><small>★ HOMENAGEM <i>EM MEMÓRIA DE VAVÁ</i></small><strong>Campeões do Gelo</strong><span>${r.n} jogos na Europa em 1950: ${r.V} vitórias, ${r.E} empates e ${r.D} derrotas. O dossiê da excursão e a história de Vavá (1929–2026).</span><b>VER O DOSSIÊ ↗︎</b></span></a>`; }
+  return `<a class="gm-duplas-teaser" href="#campeoes-do-gelo" aria-label="Abrir o dossiê Campeões do Gelo"><img class="gm-mrv-img" src="assets/gelo-1950.jpg" alt=""><span class="gm-duplas-copy"><small>★ HOMENAGEM <i>EM MEMÓRIA DE VAVÁ</i></small><strong>Campeões do Gelo</strong><span>${r.n} jogos na Europa em 1950: ${r.V} vitórias, ${r.E} empates e ${r.D} derrotas. Quatro meses depois do Maracanazo, na Alemanha do pós-guerra. A história, o mapa, o frio e Vavá (1929–2026).</span><b>VER O DOSSIÊ ↗︎</b></span></a>`; }
 
 </script>
 </body>
