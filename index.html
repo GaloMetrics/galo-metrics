@@ -2273,6 +2273,8 @@ html.dark .campo{border-color:#3a3934}
 .gl-d-gelo em{color:#171714;text-shadow:0 0 4px #fff}
 .gl-d-tp-leg{background:repeating-linear-gradient(45deg,#fff 0 3px,#bdbcb7 3px 5px);border:1px solid #bdbcb7}
 .gl-mapa img{box-shadow:0 0 0 1px #fff,0 10px 30px -18px rgba(0,0,0,.6)}
+.gl-d-xx::after{content:"";position:absolute;right:0;bottom:0;border:0 solid transparent;border-width:0 0 12px 12px;border-bottom-color:#a63227;z-index:2}
+.gl-vava{margin:18px 0;max-width:760px;position:relative}.gl-vava img{width:100%;display:block;filter:grayscale(.15);box-shadow:0 0 0 1px #fff,0 12px 30px -18px rgba(0,0,0,.6)}.gl-vava::after{content:"";position:absolute;inset:0 0 28px;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(255,255,255,.5) 100%)}.gl-vava figcaption{font:11px/1.4 'Courier Prime',monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.75;margin-top:6px}
 </style>
 <style id="mrv100-css">
 #app .mrv .mrv-q.ev-cs{box-shadow:inset 0 0 0 2px #C9962B}
@@ -2471,7 +2473,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .advr-box{border:1px dashed var(--ink);padding:8px 10px;margin:10px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.advr-b{padding:4px 9px!important;font-size:12px!important}.advr-l li{margin:6px 0}
 .tab-graf svg{width:100%;max-width:680px;display:block;margin:8px auto}.tab-cl tr.tab-galo td{background:#111!important;color:#F5F2EA!important;font-weight:700}.tab-cl tr.tab-galo td *{color:#F5F2EA!important}html.dark .tab-cl tr.tab-galo td{background:#F2EEE3!important;color:#111!important}html.dark .tab-cl tr.tab-galo td *{color:#111!important}.tab-cl .tab-g4 td:first-child{box-shadow:inset 4px 0 0 var(--v)}.tab-cl .tab-z4 td:first-child{box-shadow:inset 4px 0 0 var(--d)}.tab-vs{white-space:nowrap}.tab-vs .res{display:inline-block;min-width:34px;width:auto;padding:0 4px;font-size:11px;text-align:center}.tab-nav{display:flex;gap:16px;justify-content:space-between}
 </style>
-<link rel="preload" href="data/galo.json?v=20261205121515" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261205121857" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2487,9 +2489,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261205121515';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261205121515"></script>
-<script src="backend-firebase.js?v=20261205121515"></script>
+<script>window.GM_BUILD='20261205121857';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261205121857"></script>
+<script src="backend-firebase.js?v=20261205121857"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -9296,7 +9298,7 @@ function geloGridHTML(modo){ const ini=new Date('1950-10-23T12:00:00Z'), fim=new
   const jogo=Object.fromEntries(GELO_IDS.map(i=>byId[i]).filter(Boolean).map((j,k)=>[j.data,[j,k+1]]));
   const cel=ds=>{ const jj=jogo[ds], ev=GELO_EV[ds], t=GELO_TEMP[ds]; const cls=jj?'gl-d-j gl-d-'+jj[0].resultado:ev?'gl-d-'+ev[0]:'';
     const v=t?(modo==='mx'?t.mx:t.mn):null; const tt=v==null?null:Math.round(v); const h=v==null?0:Math.max(3,Math.min(52,(12-v)*2.6));
-    return `<button class="gl-d ${cls}${v!=null&&v<=0?' gl-d-gelo':''}" data-d="${ds}" onclick="geloDia('${ds}')" aria-label="${fmtD(ds)}"><i class="gl-d-tp" style="height:${h}px"></i><em>${tt==null?'':(tt+'').replace('-','−')}</em><b>${jj?jj[1]:''}</b><span>${+ds.slice(8)}</span></button>`; };
+    return `<button class="gl-d ${cls}${jj&&ev&&ev[0]==='x'?' gl-d-xx':''}${v!=null&&v<=0?' gl-d-gelo':''}" data-d="${ds}" onclick="geloDia('${ds}')" aria-label="${fmtD(ds)}"><i class="gl-d-tp" style="height:${h}px"></i><em>${tt==null?'':(tt+'').replace('-','−')}</em><b>${jj?jj[1]:''}</b><span>${+ds.slice(8)}</span></button>`; };
   let mes=''; const meses=dias.map((ds,i)=>{ const m=ds.slice(5,7); if(m===mes) return ''; mes=m; return `<span class="gl-mes" style="grid-column:${i+1}">${{10:'OUT',11:'NOV',12:'DEZ'}[+m]}</span>`; }).join('');
   return `<div class="gl-tl" style="grid-template-columns:repeat(${dias.length},minmax(18px,1fr))">${meses}${dias.map(cel).join('')}</div>`; }
 function geloModo(m){ window.GELO_MODO=m; const box=document.getElementById('gl-tl-box'); if(box) box.innerHTML=geloGridHTML(m); document.querySelectorAll('.gl-modo button').forEach(b=>b.classList.toggle('on',b.dataset.m===m)); const on=document.querySelector('.gl-d.on'); }
@@ -9304,7 +9306,7 @@ function geloLinhaHTML(){ const m=window.GELO_MODO||'mn';
   return `<div class="gl-antes">${GELO_ANTES.map(([a,b])=>`<span><b>${a}</b>${b}</span>`).join('<i>→</i>')}</div>
   <div class="gl-modo" role="group" aria-label="Temperatura mostrada"><span>Termômetro:</span><button data-m="mn" class="${m==='mn'?'on':''}" onclick="geloModo('mn')">Mínima do dia</button><button data-m="mx" class="${m==='mx'?'on':''}" onclick="geloModo('mx')">Máxima do dia</button></div>
   <div class="gl-tl-wrap" id="gl-tl-box">${geloGridHTML(m)}</div>
-  <div class="gl-leg"><span><i class="gl-d-v"></i>Viagem</span><span><i class="gl-d-j gl-d-V"></i>Vitória</span><span><i class="gl-d-j gl-d-E"></i>Empate</span><span><i class="gl-d-j gl-d-D"></i>Derrota</span><span><i class="gl-d-x"></i>Fato histórico</span><span><i class="gl-d-f"></i>Festa</span><span><i class="gl-d-tp-leg"></i>Quanto maior a geada, mais frio (°C da reanálise ERA5)</span></div>
+  <div class="gl-leg"><span><i class="gl-d-v"></i>Viagem</span><span><i class="gl-d-j gl-d-V"></i>Vitória</span><span><i class="gl-d-j gl-d-E"></i>Empate</span><span><i class="gl-d-j gl-d-D"></i>Derrota</span><span><i class="gl-d-x"></i>Fato histórico no mesmo dia</span><span><i class="gl-d-f"></i>Festa</span><span><i class="gl-d-tp-leg"></i>Quanto maior a geada, mais frio (°C da reanálise ERA5)</span></div>
   <div class="gl-tl-det" id="gl-tl-det"><b>Toque em um dia</b><span>A barra mostra o dia a dia da viagem, de 23 de outubro a 18 de dezembro de 1950.</span></div>`; }
 function geloDia(ds){ const el=document.getElementById('gl-tl-det'); if(!el) return; document.querySelectorAll('.gl-d.on').forEach(x=>x.classList.remove('on')); document.querySelector(`.gl-d[data-d="${ds}"]`)?.classList.add('on');
   const j=GELO_IDS.map(i=>byId[i]).find(x=>x&&x.data===ds), ev=GELO_EV[ds], t=(window.GELO_TEMP||{})[ds], g=j?GELO_INFO[j.id]:null;
@@ -9353,7 +9355,7 @@ function vGelo(){ const {L,r,elenco,gl,pub,npub}=geloBase(); if(!L.length) retur
     <dt>Na excursão</dt><dd>${jgVava.length} jogos, sempre saindo do banco: ${jgVava.map(j=>`<a href="#jogo-${j.id}">${esc(j.adversario)}</a>`).join(', ')}</dd>
     <dt>Fim de carreira</dt><dd>Em janeiro de 1954, exames de pré-temporada apontaram um problema no coração, e ele parou de jogar aos 24 anos</dd>
     <dt>Depois de parar</dt><dd>Diretor de futebol do clube, um dos fundadores do Centro Atleticano de Memória e presença nos encontros do Clube dos Imortais e nas ações do Instituto Galo</dd>
-  </dl>${P('Atacante que jogava em qualquer posição do ataque, Vavá chegou ao Galo em 1949 e entrou na lista da Europa ainda garoto, com 21 anos. Foi ele quem guardou e contou, por mais de 70 anos, as histórias que estão nesta página: o calor de Dacar, a neve de Munique, o trem que deixou os goleiros para trás.')}`)}
+  </dl><figure class="gl-vava"><img src="assets/gelo-vava-trofeu.jpg" alt="Vavá, de camisa branca do Galo, ao lado do troféu do TSV 1860 München" loading="lazy"><figcaption>Vavá com o troféu do TSV 1860 München, que o Galo trouxe da estreia da excursão, em 1950.</figcaption></figure>${P('Atacante que jogava em qualquer posição do ataque, Vavá chegou ao Galo em 1949 e entrou na lista da Europa ainda garoto, com 21 anos. Foi ele quem guardou e contou, por mais de 70 anos, as histórias que estão nesta página: o calor de Dacar, a neve de Munique, o trem que deixou os goleiros para trás.')}`)}
   ${wrap('gl-antes',`${P('Em 16 de julho de 1950, o Brasil perdeu a Copa do Mundo em casa: Uruguai 2 x 1, diante de quase 200 mil pessoas no Maracanã. O futebol brasileiro saiu da Copa desacreditado. Dois dias antes, em 14 de julho, o Galo tinha assinado o contrato da excursão.')}
   ${P('Do outro lado do oceano, a Alemanha ainda vivia o pós-guerra. A federação alemã ficou fora da FIFA e da Copa de 1950 e só foi readmitida em setembro daquele ano. Quando o Galo desembarcou, em outubro, a seleção alemã ainda não tinha voltado a jogar. A reestreia foi em 22 de novembro, contra a Suíça, em Stuttgart. A essa altura o Galo já tinha enfrentado 1860 München, Hamburger, Werder Bremen e Schalke 04.')}
   ${P('O Sarre, onde fica Saarbrücken, era território separado, sob controle francês, com federação própria na FIFA desde junho de 1950. Por isso, a rigor, a excursão passou por seis territórios, e não cinco países.')}
