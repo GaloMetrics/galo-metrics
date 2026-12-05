@@ -2405,7 +2405,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .advr-box{border:1px dashed var(--ink);padding:8px 10px;margin:10px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.advr-b{padding:4px 9px!important;font-size:12px!important}.advr-l li{margin:6px 0}
 .tab-graf svg{width:100%;max-width:680px;display:block;margin:8px auto}.tab-cl tr.tab-galo td{background:#111!important;color:#F5F2EA!important;font-weight:700}.tab-cl tr.tab-galo td *{color:#F5F2EA!important}html.dark .tab-cl tr.tab-galo td{background:#F2EEE3!important;color:#111!important}html.dark .tab-cl tr.tab-galo td *{color:#111!important}.tab-cl .tab-g4 td:first-child{box-shadow:inset 4px 0 0 var(--v)}.tab-cl .tab-z4 td:first-child{box-shadow:inset 4px 0 0 var(--d)}.tab-vs{white-space:nowrap}.tab-vs .res{display:inline-block;min-width:34px;width:auto;padding:0 4px;font-size:11px;text-align:center}.tab-nav{display:flex;gap:16px;justify-content:space-between}
 </style>
-<link rel="preload" href="data/galo.json?v=20261203002243" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261205114641" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2421,9 +2421,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261203002243';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261203002243"></script>
-<script src="backend-firebase.js?v=20261203002243"></script>
+<script>window.GM_BUILD='20261205114641';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261205114641"></script>
+<script src="backend-firebase.js?v=20261205114641"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -4648,6 +4648,7 @@ async function desenhaArte(s){
   if(s.t==='aniv') return desenhaArteAniv(s);
   if(s.t==='chines') return desenhaArteChines(s);
   if(s.t==='ev400') return desenhaArteEv400();
+  if(s.t==='gelo') return desenhaArteGelo();
   if(s.t==='9x2') return s.p?desenhaCarrossel9x2(s.p):desenhaArte9x2();
   if(s.t==='datas') return desenhaArteDatas(s);
   if(s.t==='lista') return desenhaArteLista(s);
@@ -4770,6 +4771,7 @@ function route(){
   else if(h==='tecnicos') html=vTecnicos();
   else if(h==='arena-mrv-100') {html=vArena100(); sec='mrv100';}
   else if(h==='everson-400') {html=vEverson400(); sec='ev400';}
+  else if(h==='campeoes-do-gelo') {html=vGelo(); sec='gelo';}
   else if(h==='9x2') {html=v9x2(); sec='jogos';}
   else if(h==='presidentes') {html=vPresidentes(); sec='presidentes';}
   else if(h.startsWith('presidente-')) {html=vPresidente(h.slice(11)); sec='presidentes';}
@@ -6784,7 +6786,7 @@ function artePlaca(grande,peq,w=640,h=400){ const e=t=>String(t).replace(/&/g,'&
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); }
 function capa9x2(){ const md=hojeStr().slice(5); if(md<'11-25'||md>'12-04') return ''; const h=hojeStr(); let n=+h.slice(0,4)-1927; if(h.slice(5)<'11-27') n--;
   return `<a class="gm-duplas-teaser" href="#9x2" aria-label="Abrir o dossiê dos ${n} anos do 9 x 2"><img class="gm-nx-img" src="assets/9x2/trio-maldito.jpg" alt="Said, Jairo e Mário de Castro, o trio maldito"><span class="gm-duplas-copy"><small>★ NOVIDADE <i>03 · ESPECIAL</i></small><strong>${n} anos do 9x2</strong><span>27/11/1927: Galo 9 x 2 Palestra, a maior goleada do clássico. Jornais da época, gol a gol e o caso Ninão.</span><b>VER O DOSSIÊ ↗︎</b></span></a>`; }
-function capaDuplas(){ const ev=typeof capaEv400==='function'?capaEv400():''; if(ev) return ev; const nx=capa9x2(); if(nx) return nx; if(typeof mrv100Ativo==='function'&&mrv100Ativo()){ const L=J.filter(j=>j.estadio==='Arena MRV').sort((a,b)=>a.data<b.data?-1:1), j100=L[99];
+function capaDuplas(){ const ge=typeof capaGelo==='function'?capaGelo():''; if(ge) return ge; const ev=typeof capaEv400==='function'?capaEv400():''; if(ev) return ev; const nx=capa9x2(); if(nx) return nx; if(typeof mrv100Ativo==='function'&&mrv100Ativo()){ const L=J.filter(j=>j.estadio==='Arena MRV').sort((a,b)=>a.data<b.data?-1:1), j100=L[99];
     const sub=j100&&j100.resultado?`Jogo 100: Galo ${j100.gp} x ${j100.gc} ${esc(j100.adversario)}. O dossiê completo da casa do Galo.`:`Jogo 100: Galo x ${j100?esc(j100.adversario):''}. O dossiê completo da casa do Galo.`;
     return `<a class="gm-duplas-teaser" href="#arena-mrv-100" aria-label="Abrir o dossiê 100 jogos na Arena MRV"><img class="gm-mrv-img" src="${artePlaca('100','ARENA MRV')}" alt=""><span class="gm-duplas-copy"><small>★ NOVIDADE <i>02 · ESPECIAL</i></small><strong>100 jogos na Arena MRV</strong><span>${sub}</span><b>VER O DOSSIÊ ↗︎</b></span></a>`.replace(/^/,nx); }
   return `<a class="gm-duplas-teaser" href="#duplas" aria-label="Abrir Duplas e Trios"><img src="${artePlaca('2+3','DUPLAS E TRIOS')}" alt=""><span class="gm-duplas-copy"><small>★ NOVIDADE <i>01 · ESPECIAL</i></small><strong>Duplas e trios</strong><span>Quem mais jogou junto pelo Galo? Descubra as parcerias que marcaram época.</span><b>EXPLORAR A SEÇÃO ↗︎</b></span></a>`; }
@@ -8763,7 +8765,7 @@ function rdAbertos(n){ n=String(n);
   const a=cand[0]; if(!a) return null; if(a.i!==1&&a.i!==5&&!temReg) return null;
   const L=R.filter(j=>{ const g=geo2(j.cidade); return g&&g[a.i]===a.nome; }), r=rec(L); if(!L.length) return h(a.nome,'Nenhum jogo do Galo nessa região.','');
   return h(`Jogos ${a.i===5?'na ':a.i===1?'na mesorregião ':'na '+a.lbl+' de '}${a.i===1||a.i===5?a.nome:a.nome}`,`${PJ(r.n)} em ${porCid(L).length===1?'1 cidade':porCid(L).length+' cidades'}: ${r.V} vitórias, ${r.E} empates e ${r.D} derrotas, ${aprov(r)} de aproveitamento.`,tabCid(L)+ult(L)+`<p class="count">Divisão regional do IBGE (${a.lbl}).</p>`); }
-const RD_NATIVO=new Set(['rodada','ev400','contr','clima-x','anos','idade','elenco','elenco-rank','aniv','9x2','mrv100','estadio']);
+const RD_NATIVO=new Set(['gelo','rodada','ev400','contr','clima-x','anos','idade','elenco','elenco-rank','aniv','9x2','mrv100','estadio']);
 function respostaDireta(q){ const r0=respostaDireta0(q); if(r0&&RD_NATIVO.has(r0.k)) return r0;
   let PQ=null; try{ PQ=parsePer(q); }catch(e){} const per=PQ&&PQ.per?PQ.per:null;
   // competição: "da Libertadores", "no Brasileirão", "pela Copa do Brasil"
@@ -8849,6 +8851,8 @@ function respostaDireta0(q){
     return {k:'aprov-'+quem, html:h(`${tit} (${N(min)}+ jogos)`, `${esc(L[0].nome)}: ${aprov(L[0].r)} em ${N(L[0].r.n)} jogos.`, rdRank(L.map(o=>({nome:o.nome, href:o.href, obs:`${N(o.r.n)} jogos · ${o.r.V}V ${o.r.E}E ${o.r.D}D${o.per?' · '+esc(o.per):''}`, v:aprov(o.r)})))+`<p class="count">Só ${quem==='pres'?'presidentes':'técnicos'} com pelo menos ${N(min)} jogos. Mude o número na busca, por exemplo "${quem==='pres'?'presidentes':'técnicos'} com ${pior?'menor':'maior'} aproveitamento com pelo menos 100 jogos". Aproveitamento com 3 pontos por vitória.</p>`)}; }
   // dossiê 9 x 2
   if(/^(o )?9 ?x ?2$|9 ?x ?2 (de 1927|no palestra|no cruzeiro|galo|atletico)|galo 9 ?x ?2|maior goleada do classico/.test(n)) return {k:'9x2', html:h('9 x 2 no Palestra (27/11/1927)','A maior goleada da história do clássico, com jornais da época, gol a gol e o caso Ninão.','<p><a class="btn" href="#9x2">Abrir o dossiê do 9 x 2</a> <a class="ghost" href="#jogo-319">Ficha do jogo</a></p>')};
+  // dossiê Campeões do Gelo
+  if(/\bgelo\b/.test(n)||/\bexcursao\b.*\b1950\b|\b1950\b.*\b(europa|excursao)\b/.test(n)){ const G=geloBase(); return {k:'gelo', html:h('Campeões do Gelo (1950)', rdRes(G.r)+'.', `<p><a class="btn" href="#campeoes-do-gelo">Abrir o dossiê</a></p>`)}; }
   // dossiê Everson 400
   if(/\beverson\b/.test(n)&&/\b(400|quatrocentos|dossie|especial|marca)\b/.test(n)){ const B=evBase(); return {k:'ev400', html:h(B.n>=400?'400 jogos de Everson':'Everson rumo aos 400 jogos', rdRes(rec(B.R))+'.', `<p><a class="btn" href="#everson-400">Abrir o dossiê de Everson</a></p>`)}; }
   // dossiê Arena MRV
@@ -9178,6 +9182,66 @@ async function desenhaArteEv400(){ const A=await arteDossie(); const {cv,x,W,H,P
 function capaEv400(){ if(!ev400Ativo()) return ''; const {L,n,prox}=evBase(); const j=L[399]; if(!j||!j.resultado) return '';
   const sub=j&&j.resultado?`Everson chegou aos 400 jogos pelo Galo. Ranking dos goleiros, jogos sem sofrer gol, pênaltis, títulos e todos os jogos.`:n===399&&prox?`O jogo 400 pode ser ${prox.galo_mandante===false?`${esc(prox.adversario)} x Galo`:`Galo x ${esc(prox.adversario)}`}, em ${fmtD(prox.data)}. Ranking, jogos sem sofrer gol, títulos e todos os jogos.`:'Ranking, jogos sem sofrer gol, títulos e todos os jogos.';
   return `<a class="gm-duplas-teaser" href="#everson-400" aria-label="Abrir o dossiê dos 400 jogos de Everson"><img class="gm-mrv-img" src="assets/everson-400.jpg" alt="Everson" style="object-position:50% 22%!important"><span class="gm-duplas-copy"><small>★ NOVIDADE <i>04 · ESPECIAL</i></small><strong>400 jogos de Everson</strong><span>${sub}</span><b>VER O DOSSIÊ ↗︎</b></span></a>`; }
+
+/* ---------- Dossiê: Campeões do Gelo (excursão à Europa, 1950) ---------- */
+const GELO_IDS=[1164,1165,1167,1169,1170,1172,1173,1174,1175,1176], GELO_ATE='2026-12-20';
+const geloAtivo=()=>hojeStr()<=GELO_ATE;
+function geloBase(){ const L=GELO_IDS.map(i=>byId[i]).filter(Boolean).sort((a,b)=>a.data<b.data?-1:1); const r=rec(L);
+  const jg={}, gl={}; L.forEach(j=>{ const e=j.escalacao_galo||{}; new Set([...(e.titulares||[]),...(e.substituicoes||[]).map(s=>s.entrou)].filter(Boolean)).forEach(n=>{ jg[n]=(jg[n]||0)+1; }); (j.gols||[]).forEach(g=>{ if(g.lado==='galo'&&g.jogador) gl[g.jogador]=(gl[g.jogador]||0)+1; }); });
+  const elenco=Object.keys(jg).map(n=>({nome:n,j:jg[n],g:gl[n]||0})).sort((a,b)=>b.j-a.j||b.g-a.g||a.nome.localeCompare(b.nome));
+  const paises=[...new Set(L.map(j=>(j.cidade||'').split(', ').pop()).filter(Boolean))];
+  const pub=L.reduce((s,j)=>s+(j.publico||0),0), npub=L.filter(j=>j.publico).length;
+  return {L,r,elenco,gl,paises,pub,npub}; }
+const geloBio=n=>((D.bios||{}).jogadores||{})[n]||{};
+function vGelo(){ const {L,r,elenco,gl,paises,pub,npub}=geloBase(); if(!L.length) return '<p class="empty">Sem jogos.</p>';
+  const B=geloBio('Vavá'), pv=D.jogadores.find(x=>x.nome==='Vavá')||{};
+  const pl=j=>j.galo_mandante===false?`${esc(j.adversario)} ${j.gc} x ${j.gp} Galo`:`Galo ${j.gp} x ${j.gc} ${esc(j.adversario)}`;
+  const lk=nm=>D.jogadores.some(x=>x.nome===nm)?`<a href="#jogador-${slug(nm)}">${esc(nomeV(nm))}</a>`:esc(nomeV(nm));
+  const cruz=nm=>geloBio(nm).falecimento?' <small class="uf">†</small>':'';
+  const SUM=[['gl-vava','Vavá'],['gl-jogos','Jogo a jogo'],['gl-elenco','O elenco'],['gl-art','Artilheiros'],['gl-numeros','Os números']];
+  const nn=id=>String(SUM.findIndex(x=>x[0]===id)+1).padStart(2,'0');
+  const wrap=(id,body,nota)=>{ const t=SUM.find(x=>x[0]===id)[1]; return `<section class="mrv-sec" id="${id}"><div class="mrv-sh"><span class="mrv-sh-n">${nn(id)}</span><div><div class="mrv-sh-t" role="heading" aria-level="2">${t}</div></div></div>${nota?`<p class="mrv-sh-nota">${nota}</p>`:''}${body}</section>`; };
+  const ini=L[0].data, fim=L[L.length-1].data, dias=Math.round((new Date(fim)-new Date(ini))/864e5)+1;
+  const fach=[[String(r.n),'Jogos'],[String(r.V),'Vitórias'],[String(r.E),'Empates'],[String(r.D),'Derrotas'],[String(r.gp),'Gols marcados'],[String(r.gc),'Gols sofridos'],[String(paises.length),'Países'],[String(dias),'Dias']];
+  const art=Object.entries(gl).sort((a,b)=>b[1]-a[1]);
+  const jgVava=L.filter(j=>jogouOuMarcou(j,'Vavá'));
+  return `<div class="mrv">
+  <div class="mrv-capa"><div class="mrv-capa-txt">
+    <div class="mrv-k">Galo Metrics · Homenagem · Dossiê</div>
+    <h1 class="mrv-t1"><span>Campeões</span><span>do Gelo</span></h1>
+    <p class="mrv-deck">Em novembro e dezembro de 1950, o Galo atravessou o inverno europeu: ${r.n} jogos em ${dias} dias, na Alemanha, na Áustria, na Bélgica, em Luxemburgo e na França, com neve e campos congelados. Voltou com o apelido que nunca mais perdeu. Este dossiê homenageia Vavá, que morreu em ${fmtD('2026-12-05')}, aos 97 anos, e todos os Campeões do Gelo.</p>
+    <div class="mrv-capa-pe"><span>Excursão à Europa</span><span>${fmtD(ini)} a ${fmtD(fim)}</span></div>
+  </div><figure class="mrv-capa-foto"><img src="${artePlaca('1950','GELO',640,640)}" alt=""></figure></div>
+  <div class="mrv-fachada" aria-label="Números da excursão">${fach.map(([v,t])=>`<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>
+  <p style="margin:14px 0">${artBtn({t:'gelo'}).replace('Baixar arte','Arte da homenagem')} <a class="ghost" href="#jogador-${slug('Vavá')}">Perfil de Vavá</a></p>
+  <div class="mrv-indice" role="navigation" aria-label="Índice do dossiê"><div class="mrv-indice-t">Índice</div><ol>${SUM.map(([id,t],i)=>`<li><a href="javascript:void 0" onclick="document.getElementById('${id}')?.scrollIntoView({behavior:'smooth'})"><span>${t}</span><i>${String(i+1).padStart(2,'0')}</i></a></li>`).join('')}</ol></div>
+  ${wrap('gl-vava',`<dl class="mrv-marcos">
+    <dt>Nome</dt><dd>${esc(B.nome_completo||'Walter José Pereira')}</dd>
+    <dt>Nascimento</dt><dd>${B.nascimento?fmtD(B.nascimento):'–'}${B.naturalidade?', em '+esc(B.naturalidade):''}</dd>
+    <dt>Morte</dt><dd>${fmtD('2026-12-05')}, aos 97 anos</dd>
+    <dt>Pelo Galo</dt><dd>${pv.jogos||'–'} jogos e ${pv.gols||'–'} gols, de ${pv.primeiro?fmtD(pv.primeiro):'–'} a ${pv.ultimo?fmtD(pv.ultimo):'–'}</dd>
+    <dt>Na excursão</dt><dd>${jgVava.length} jogos: ${jgVava.map(j=>`<a href="#jogo-${j.id}">${esc(j.adversario)}</a>`).join(', ')}</dd>
+    <dt>Depois de parar</dt><dd>Diretor de futebol do clube, um dos fundadores do Centro Atleticano de Memória e presença nos encontros do Clube dos Imortais e nas ações do Instituto Galo</dd>
+  </dl>`,`Atacante, parou de jogar cedo por um problema no coração, mas nunca deixou o Galo. Números da base Galo Metrics; trajetória fora de campo segundo o Instituto Galo.`)}
+  ${wrap('gl-jogos',`<table class="mrv-todos"><thead><tr><th>Data</th><th class="hide-s">Cidade</th><th>Jogo</th><th class="hide-s">Gols do Galo</th><th class="n hide-s">Público</th><th class="n"></th></tr></thead><tbody>${L.map(j=>`<tr><td class="mono">${fmtD(j.data)}</td><td class="hide-s">${esc(j.cidade||'')}</td><td><a href="#jogo-${j.id}">${pl(j)}</a></td><td class="hide-s">${(()=>{ const c={}; j.gols.filter(g=>g.lado==='galo').forEach(g=>c[g.jogador]=(c[g.jogador]||0)+1); return Object.entries(c).map(([n,k])=>esc(nomeV(n))+(k>1?` (${k})`:'')).join(', ')||'–'; })()}</td><td class="n hide-s">${j.publico?N(j.publico):'–'}</td><td class="n"><b class="mrv-r mrv-r-${j.resultado}">${j.resultado}</b></td></tr>`).join('')}</tbody></table>`,`Técnico: ${esc(L[0].tecnico_galo||'')}. Público somado: ${N(pub)} pessoas em ${npub} jogos com público registrado.`)}
+  ${wrap('gl-elenco',`<ol class="rank">${elenco.map((o,i)=>`<li${o.nome==='Vavá'?' class="mrv-marco"':''}><span class="rank-n">${i+1}</span><span class="ev-it">${lk(o.nome)}${cruz(o.nome)}${o.g?` <small class="uf">${o.g} ${o.g===1?'gol':'gols'}</small>`:''}</span><b>${o.j}</b></li>`).join('')}</ol>`,`Os ${elenco.length} jogadores que entraram em campo na Europa, por número de jogos na excursão. † falecido, segundo os registros da base.`)}
+  ${wrap('gl-art',`<ol class="rank">${art.map(([n,g],i)=>`<li><span class="rank-n">${i+1}</span><span class="ev-it">${lk(n)}</span><b>${g}</b></li>`).join('')}</ol>`)}
+  ${wrap('gl-numeros',`<div class="tiles"><div class="tile"><b>${aprov(r)}</b><span>Aproveitamento</span></div><div class="tile"><b>${(r.gp/r.n).toFixed(1).replace('.',',')}</b><span>Gols por jogo</span></div><div class="tile"><b>${L.filter(j=>/Alemanha/.test(j.cidade||'')).length}</b><span>Jogos na Alemanha</span></div><div class="tile"><b>${(()=>{ const x=rec(L.filter(j=>/Alemanha/.test(j.cidade||''))); return x.V+'V '+x.E+'E '+x.D+'D'; })()}</b><span>Contra os alemães</span></div></div>`,`Contagem da base Galo Metrics, jogo a jogo. Relatos da época e de outras fontes podem trazer números diferentes.`)}
+  <div class="mrv-fim"><a href="#jogador-${slug('Vavá')}">Perfil de Vavá</a><a href="#temporada-1950">Temporada de 1950</a><a href="#jogadores">Todos os jogadores</a></div>
+  </div>`; }
+async function desenhaArteGelo(){ const A=await arteDossie(); const {cv,x,W,H,P,PAP,CZ,CZ2,OURO,LIN,font,mono,txt,fit,kicker,rodape,cas,wrap}=A;
+  const {L,r,paises}=geloBase();
+  kicker('Galo Metrics · Homenagem · 1950',78);
+  font(900,150); txt('CAMPEÕES',P,230,PAP); txt('DO GELO',P,370,OURO);
+  cas(27); wrap(`Em memória de Vavá (1929–2026), que nos deixou aos 97 anos, e de todos os que atravessaram o inverno europeu com a camisa do Galo.`,P,428,W-2*P,37,CZ2);
+  let y=540; mono(15,3); txt(`A EXCURSÃO · ${r.n} JOGOS · ${r.V}V ${r.E}E ${r.D}D · ${r.gp} GOLS · ${paises.length} PAÍSES`,P,y,OURO); y+=14;
+  L.forEach((j,i)=>{ const yy=y+(i+1)*58; x.fillStyle=LIN; x.fillRect(P,yy+16,W-2*P,1);
+    mono(14,1); txt(fmtD(j.data).slice(0,5),P,yy-2,CZ); font(900,36); const wN=txt(j.adversario.toUpperCase(),P+110,yy,PAP);
+    cas(19); txt((j.cidade||'').split(',').pop().trim(),P+110+wN+16,yy-2,CZ2);
+    font(900,40); txt(`${j.gp} x ${j.gc}`,W-P,yy,j.resultado==='V'?OURO:PAP,'right'); });
+  rodape('','Campeões do Gelo'); return cv; }
+function capaGelo(){ if(!geloAtivo()) return ''; const {r}=geloBase();
+  return `<a class="gm-duplas-teaser" href="#campeoes-do-gelo" aria-label="Abrir o dossiê Campeões do Gelo"><img class="gm-mrv-img" src="${artePlaca('1950','GELO')}" alt=""><span class="gm-duplas-copy"><small>★ HOMENAGEM <i>EM MEMÓRIA DE VAVÁ</i></small><strong>Campeões do Gelo</strong><span>${r.n} jogos na Europa em 1950: ${r.V} vitórias, ${r.E} empates e ${r.D} derrotas. O dossiê da excursão e a história de Vavá (1929–2026).</span><b>VER O DOSSIÊ ↗︎</b></span></a>`; }
 
 </script>
 </body>
