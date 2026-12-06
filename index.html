@@ -2502,7 +2502,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .advr-box{border:1px dashed var(--ink);padding:8px 10px;margin:10px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.advr-b{padding:4px 9px!important;font-size:12px!important}.advr-l li{margin:6px 0}
 .tab-graf svg{width:100%;max-width:680px;display:block;margin:8px auto}.tab-cl tr.tab-galo td{background:#111!important;color:#F5F2EA!important;font-weight:700}.tab-cl tr.tab-galo td *{color:#F5F2EA!important}html.dark .tab-cl tr.tab-galo td{background:#F2EEE3!important;color:#111!important}html.dark .tab-cl tr.tab-galo td *{color:#111!important}.tab-cl .tab-g4 td:first-child{box-shadow:inset 4px 0 0 var(--v)}.tab-cl .tab-z4 td:first-child{box-shadow:inset 4px 0 0 var(--d)}.tab-vs{white-space:nowrap}.tab-vs .res{display:inline-block;min-width:34px;width:auto;padding:0 4px;font-size:11px;text-align:center}.tab-nav{display:flex;gap:16px;justify-content:space-between}
 </style>
-<link rel="preload" href="data/galo.json?v=20261205141449" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261206165130" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2518,9 +2518,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261205141449';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261205141449"></script>
-<script src="backend-firebase.js?v=20261205141449"></script>
+<script>window.GM_BUILD='20261206165130';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261206165130"></script>
+<script src="backend-firebase.js?v=20261206165130"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -2564,7 +2564,8 @@ function matchTable(list, limit=200, opts={}){
 function sortable(id, cols, rows, initial, max=300){
   let st = {k: initial, dir: -1};
   const draw = () => {
-    const r = [...rows].sort((a,b)=>{ const x=a[st.k], y=b[st.k]; return ((typeof x==='string' ? x.localeCompare(y) : (x-y)) * st.dir) || ((b._tb||0)-(a._tb||0)); }).slice(0,max);
+    const dk=v=>typeof v==='string'&&/^\d\d\/\d\d\/\d{4}/.test(v)?v.slice(6,10)+v.slice(3,5)+v.slice(0,2)+v.slice(10):v;
+    const r = [...rows].sort((a,b)=>{ const x=dk(a[st.k]), y=dk(b[st.k]); return ((typeof x==='string' ? x.localeCompare(y) : (x-y)) * st.dir) || ((b._tb||0)-(a._tb||0)); }).slice(0,max);
     $('#'+id).innerHTML = `<table><thead><tr>${cols.map(c=>`<th class="s ${c.n?'n':''}" data-k="${c.k}">${c.t}${st.k===c.k?(st.dir<0?' ↓':' ↑'):''}</th>`).join('')}</tr></thead><tbody>${
       r.map(o=>`<tr class="${o._href?'click':''}" ${o._href?`onclick="location.hash='${o._href}'"`:''}>${cols.map(c=>`<td class="${c.n?'n':''}">${c.f?c.f(o):esc(o[c.k])}</td>`).join('')}</tr>`).join('')}</tbody></table>
       ${rows.length>max?`<p class="count">Mostrando os ${max} primeiros de ${N(rows.length)}. Use a busca para achar os demais.</p>`:''}`;
