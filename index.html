@@ -2310,7 +2310,7 @@ html.dark .campo{border-color:#3a3934}
 .fr-nota{font:italic 14px/1.45 'Libre Caslon Text',Georgia,serif;color:#57534b;margin:10px 0}
 .fr-wrap{overflow-x:auto;border:2px solid #171714;background:#171714;box-shadow:6px 6px 0 #e5b52f}.fr-svg{display:block;width:100%;min-width:900px;height:auto}
 .fr-ax{font:700 13px 'Courier Prime',monospace;fill:#8e8c86}.fr-q{font:900 17px Archivo,sans-serif;font-stretch:70%;letter-spacing:1.5px}
-.fr-n{font:800 15px Archivo,sans-serif;font-stretch:85%;fill:#f4f1ea;text-transform:uppercase}.fr-s{font:700 11px 'Courier Prime',monospace}.fr-s.v{fill:#e5b52f}.fr-s.d{fill:#ff7b6e}.fr-s.e{fill:#bdbab2}.fr-ld{stroke:#6d6b66;stroke-width:1}
+.fr-n{font:800 15px Archivo,sans-serif;font-stretch:85%;fill:#f4f1ea;text-transform:uppercase}.fr-s{font:700 11px 'Courier Prime',monospace}.fr-s.v{fill:#e5b52f}.fr-s.d{fill:#ff7b6e}.fr-s.e{fill:#bdbab2}.fr-ld{stroke:#9a978f;stroke-width:1.3}
 .fr-pt{stroke:#171714;stroke-width:2.5;cursor:pointer}.fr-pt.v{fill:#e5b52f}.fr-pt.d{fill:#d33b3b}.fr-pt.e{fill:#bdbab2}.fr-pt:hover{stroke:#fff}
 .fr-info{border:2px solid #171714;border-left:8px solid #e5b52f;background:#f7f5ef;color:#171714;padding:12px 16px;display:flex;flex-direction:column;gap:6px;margin:22px 0 8px}.fr-info b{font:900 24px Archivo,sans-serif;font-stretch:62%;text-transform:uppercase}.fr-info a{font-weight:700}
 .fr-dica{display:none;font:700 11px 'Courier Prime',monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.7;margin:0 0 6px}@media(max-width:900px){.fr-dica{display:block}}
@@ -9561,11 +9561,11 @@ function frRotulos(){ const svg=document.querySelector('.fr-svg'); if(!svg||!win
     const t1=document.createElementNS(NS,'text'); t1.setAttribute('class','fr-n'); t1.textContent=grp.map(q=>q.o.n).join(' e '); gg.appendChild(t1);
     const t2=document.createElementNS(NS,'text'); t2.setAttribute('class','fr-s '+(o.s>0?'v':o.s<0?'d':'e')); t2.textContent=grp.length>1?grp.map(q=>sgn(q.o.s)).join(' e '):`${o.V}V ${o.E}E ${o.D}D · ${sgn(o.s)}`; gg.appendChild(t2);
     const w2=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength()), w1=t1.getComputedTextLength(), C=[];
-    for(const [w,h,cur] of [[w2,40,0],[w1,22,1]]) for(const r of [3,8,14,22,32,46,62]) for(let k=0;k<24;k++){ const an=k/24*2*Math.PI, dx=Math.cos(an), dy=Math.sin(an), cx=p.x+dx*(r+9), cy=p.y+dy*(r*0.6+9);
+    for(const [w,h,cur] of [[w2,40,0]]) for(const r of [16,24,34,46,62,80,100,124]) for(let k=0;k<24;k++){ const an=k/24*2*Math.PI, dx=Math.cos(an), dy=Math.sin(an), cx=p.x+dx*(r+9), cy=p.y+dy*(r*0.6+9);
       const c={x:dx>0.3?cx:dx<-0.3?cx-w:cx-w/2, y:dy>0.3?cy:dy<-0.3?cy-h:cy-h/2, w, h, cur};
       if(c.x<X0+3||c.x+c.w>X1-3||c.y<Y0+3||c.y+c.h>Y1-3) continue; if((p.y<y0)!==(c.y+c.h/2<y0)) continue; if(fixos.some(f=>ov(c,f))) continue;
-      const e=ponta(p,c), d0=Math.hypot(e.x-p.x,e.y-p.y); let viz=0; for(const q of P){ if(q===p||junto.get(q)===p) continue; const f=ponta(q,c); if(Math.hypot(f.x-q.x,f.y-q.y)<d0+4) viz++; } if(viz) continue;
-      c.d=d0*14+Math.abs(c.y+c.h/2-p.y)*2+cur*120; c.e=e; C.push(c); }
+      const e=ponta(p,c), d0=Math.hypot(e.x-p.x,e.y-p.y); let viz=0; for(const q of P){ if(q===p||junto.get(q)===p) continue; const f=ponta(q,c); if(Math.hypot(f.x-q.x,f.y-q.y)<d0+4) viz++; } if(viz>2) continue;
+      c.d=d0*14+Math.abs(c.y+c.h/2-p.y)*2+cur*120+viz*500; c.e=e; C.push(c); }
     return {p,gg,t1,t2,C,c:null}; });
   const custo=(l,c)=>{ let k=c.d; const cy=c.y+c.h/2, ld=Math.hypot(c.e.x-l.p.x,c.e.y-l.p.y)>22;
     for(const m of L){ if(m===l||!m.c) continue; const mc=m.c;
@@ -9576,7 +9576,7 @@ function frRotulos(){ const svg=document.querySelector('.fr-svg'); if(!svg||!win
       if(ld&&mld&&cruza(l.p,c.e,m.p,mc.e)) k+=900;
       if(ld&&Math.hypot(m.p.x-(l.p.x+c.e.x)/2,m.p.y-(l.p.y+c.e.y)/2)<10) k+=600; }
     return k; };
-  const ordem=[...L].sort((a,b)=>(Math.abs(b.p.o.s)*2+b.p.o.j)-(Math.abs(a.p.o.s)*2+a.p.o.j));
+  const ordem=[...L].sort((a,b)=>((b.p.o.s<0)-(a.p.o.s<0))||(Math.abs(b.p.o.s)*2+b.p.o.j)-(Math.abs(a.p.o.s)*2+a.p.o.j));
   const melhor=l=>{ let b=null,bv=Infinity; for(const c of l.C){ const v=custo(l,c); if(v<bv){bv=v;b=c;} } return b; };
   ordem.forEach(l=>{ l.c=melhor(l); });
   const bate=(c,mc)=>c.x<mc.x+mc.w+12&&mc.x<c.x+c.w+12&&c.y<mc.y+mc.h+2&&mc.y<c.y+c.h+2;
@@ -9585,7 +9585,7 @@ function frRotulos(){ const svg=document.querySelector('.fr-svg'); if(!svg||!win
   let fora=0;
   L.forEach(l=>{ const b=l.c; if(!b){ l.gg.remove(); fora++; return; }
     l.t1.setAttribute('x',b.x); l.t1.setAttribute('y',b.y+17); if(b.cur) l.t2.remove(); else { l.t2.setAttribute('x',b.x); l.t2.setAttribute('y',b.y+35); }
-    if(Math.hypot(b.e.x-l.p.x,b.e.y-l.p.y)>22){ const ln=document.createElementNS(NS,'line'); ln.setAttribute('x1',l.p.x); ln.setAttribute('y1',l.p.y); ln.setAttribute('x2',b.e.x); ln.setAttribute('y2',b.e.y); ln.setAttribute('class','fr-ld'); l.gg.appendChild(ln); } });
+    const dl=Math.hypot(b.e.x-l.p.x,b.e.y-l.p.y); if(dl>11){ const ux=(b.e.x-l.p.x)/dl, uy=(b.e.y-l.p.y)/dl; const ln=document.createElementNS(NS,'line'); ln.setAttribute('x1',l.p.x+ux*9); ln.setAttribute('y1',l.p.y+uy*9); ln.setAttribute('x2',b.e.x-ux*2); ln.setAttribute('y2',b.e.y-uy*2); ln.setAttribute('class','fr-ld'); l.gg.insertBefore(ln,l.gg.firstChild); } });
   const dz=document.querySelector('.fr-sem'); if(dz) dz.textContent=fora?`${fora} ${fora===1?'ponto ficou':'pontos ficaram'} sem nome para não embolar: toque neles para ver quem é.`:''; }
 function frInfo(i){ const p=(window.FR_PTS||[])[i]; const el=document.getElementById('fr-info'); if(!p||!el) return; const o=p.o, r=o.j?Math.round((o.V*3+o.E)/(o.j*3)*100):0;
   el.innerHTML=`<b>${esc(o.n)}</b><span>${o.j} jogos · ${o.V} vitórias, ${o.E} empates, ${o.D} derrotas · saldo ${o.s>0?'+':''}${String(o.s).replace('-','−')} · ${r}% de aproveitamento</span><a href="#adversario-${slug(o.id)}">Ver o confronto completo →</a>`; }
