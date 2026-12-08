@@ -2304,6 +2304,13 @@ html.dark .campo{border-color:#3a3934}
  .gl-vava::after{inset:0 0 40px}
 }
 .gl-adv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gl-adv-c{background:rgba(255,255,255,.65);border:1px solid #fff;padding:14px 16px;box-shadow:inset 0 3px 0 #171714}.gl-adv-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.gl-adv-h b{font:900 22px Archivo,sans-serif;text-transform:uppercase}.gl-adv-pl{font:900 20px Archivo,sans-serif;background:#171714;color:#fff!important;padding:2px 8px;text-decoration:none}.gl-adv-tag{display:inline-block;font:700 11px 'Courier Prime',monospace;letter-spacing:.1em;text-transform:uppercase;background:#e9e8e5;padding:3px 8px;margin:6px 0 4px}.gl-adv-c p{margin:6px 0 0;line-height:1.5;font-size:15px}.gl-adv-c i{display:block;font:normal 10px 'Courier Prime',monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.6}@media(max-width:700px){.gl-adv{grid-template-columns:1fr}}
+.fr-f{display:flex;flex-wrap:wrap;gap:10px 16px;margin:12px 0}.fr-f label{font:700 11px 'Courier Prime',monospace;letter-spacing:.08em;text-transform:uppercase;display:flex;flex-direction:column;gap:4px}.fr-f select{font:600 15px Archivo,sans-serif;padding:6px 8px;border:1px solid #171714;background:#fff;color:#171714}
+.fr-wrap{overflow-x:auto;border:1px solid rgba(128,128,128,.35);background:#f2efe8}.fr-svg{display:block;width:100%;min-width:900px;height:auto}
+.fr-ax{font:700 13px 'Courier Prime',monospace;fill:#6f6d68}.fr-q{font:900 24px Archivo,sans-serif;font-stretch:70%;letter-spacing:1px;opacity:.55}
+.fr-n{font:800 15px Archivo,sans-serif;fill:#171714}.fr-s{font:700 11px 'Courier Prime',monospace}.fr-s.v{fill:#8a6a1f}.fr-s.d{fill:#a63227}.fr-s.e{fill:#6f6d68}.fr-ld{stroke:#8e8c86;stroke-width:1}
+.fr-pt{stroke:#171714;stroke-width:2;cursor:pointer}.fr-pt.v{fill:#c9a54a}.fr-pt.d{fill:#a63227}.fr-pt.e{fill:#8e8c86}.fr-pt:hover{stroke-width:4}
+.fr-info{border-left:4px solid #c9a54a;background:#171714;color:#f4f1ea;padding:12px 16px;display:flex;flex-direction:column;gap:6px;margin:10px 0 18px}.fr-info b{font:800 18px Archivo,sans-serif;color:#c9a54a}.fr-info a{color:#f4f1ea!important;font-weight:700}
+.fr-dica{display:none;font:700 11px 'Courier Prime',monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.7}@media(max-width:900px){.fr-dica{display:block}}
 </style>
 <style id="mrv100-css">
 #app .mrv .mrv-q.ev-cs{box-shadow:inset 0 0 0 2px #C9962B}
@@ -2502,7 +2509,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .advr-box{border:1px dashed var(--ink);padding:8px 10px;margin:10px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.advr-b{padding:4px 9px!important;font-size:12px!important}.advr-l li{margin:6px 0}
 .tab-graf svg{width:100%;max-width:680px;display:block;margin:8px auto}.tab-cl tr.tab-galo td{background:#111!important;color:#F5F2EA!important;font-weight:700}.tab-cl tr.tab-galo td *{color:#F5F2EA!important}html.dark .tab-cl tr.tab-galo td{background:#F2EEE3!important;color:#111!important}html.dark .tab-cl tr.tab-galo td *{color:#111!important}.tab-cl .tab-g4 td:first-child{box-shadow:inset 4px 0 0 var(--v)}.tab-cl .tab-z4 td:first-child{box-shadow:inset 4px 0 0 var(--d)}.tab-vs{white-space:nowrap}.tab-vs .res{display:inline-block;min-width:34px;width:auto;padding:0 4px;font-size:11px;text-align:center}.tab-nav{display:flex;gap:16px;justify-content:space-between}
 </style>
-<link rel="preload" href="data/galo.json?v=20261206170333" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261208161051" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2510,7 +2517,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
   <span class="topbtns"><form id="hq" class="hq" role="search"><input type="search" id="hqi" placeholder="Jogador, clube ou nascidos em + sua cidade" aria-label="Buscar no Galo Metrics"></form><a id="gmchip" href="#perfil" class="gmchip">★ Perfil</a><span id="gmconta" class="gmconta" hidden><button id="gmlogin" type="button" aria-haspopup="true"></button><span id="gmmenu" class="gmmenu" hidden></span></span><button id="navbtn" type="button" aria-label="Abrir menu" aria-expanded="false" onclick="var o=document.body.classList.toggle('navopen');this.setAttribute('aria-expanded',o)"><span class="hb"></span>Menu</button></span></div>
   <nav id="nav" aria-label="Principal">
     <a href="#inicio">Início</a><a href="#jogos">Jogos</a><a href="#jogadores">Jogadores</a><a href="#adversarios">Adversários</a><a href="#competicoes">Competições</a><a href="#mapa">Mapa</a><a href="#pergunte">Busca</a><a href="#embreve" class="nav-breve">Em breve</a>
-    <details class="menu"><summary>Mais história</summary><div class="menu-p"><a href="#duplas">Duplas e trios <b class="novo">novo</b></a><a href="#temporadas">Temporadas</a><a href="#tecnicos">Técnicos</a><a href="#presidentes">Presidentes <b class="novo">novo</b></a><a href="#estadios">Estádios <b class="novo">novo</b></a><a href="#arena-mrv-100">100 jogos na Arena MRV</a><a href="#recordes">Recordes</a><a href="#cidades">Cidades</a><a href="#viradas">Viradas</a><a href="#comparar">Comparar jogadores</a></div></details>
+    <details class="menu"><summary>Mais história</summary><div class="menu-p"><a href="#duplas">Duplas e trios <b class="novo">novo</b></a><a href="#temporadas">Temporadas</a><a href="#tecnicos">Técnicos</a><a href="#presidentes">Presidentes <b class="novo">novo</b></a><a href="#estadios">Estádios <b class="novo">novo</b></a><a href="#arena-mrv-100">100 jogos na Arena MRV</a><a href="#recordes">Recordes</a><a href="#cidades">Cidades</a><a href="#fregues-ou-carrasco">Freguês ou carrasco? <b class="novo">novo</b></a><a href="#viradas">Viradas</a><a href="#comparar">Comparar jogadores</a></div></details>
     <span class="nav-sep" aria-hidden="true"></span>
     <details class="menu jogar"><summary>★ Jogar</summary><div class="menu-p"><a href="#desafios">Desafios do dia</a><a href="#palpites">Palpites</a><a href="#album">Álbum de figurinhas</a><a href="#ranking">Ranking da semana</a></div></details>
     <details class="menu area"><summary>Meu perfil</summary><div class="menu-p"><a href="#perfil">Perfil e conquistas</a><a href="#torcedores">Amigos</a><a href="#diario">Meu diário</a><a href="#sugestoes">Sugestões e correções</a><a href="#colaboradores">Colaboradores</a><a href="#apoie">♥ Apoie</a><a href="#dono" id="navdono" hidden>Página do dono</a></div></details>
@@ -2518,9 +2525,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261206170333';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261206170333"></script>
-<script src="backend-firebase.js?v=20261206170333"></script>
+<script>window.GM_BUILD='20261208161051';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261208161051"></script>
+<script src="backend-firebase.js?v=20261208161051"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -4871,6 +4878,7 @@ function route(){
   else if(h==='tecnicos') html=vTecnicos();
   else if(h==='arena-mrv-100') {html=vArena100(); sec='mrv100';}
   else if(h==='everson-400') {html=vEverson400(); sec='ev400';}
+  else if(h==='fregues-ou-carrasco') {html=vFregues(); sec='adversarios';}
   else if(h==='campeoes-do-gelo') {html=vGelo(); sec='gelo';}
   else if(h==='9x2') {html=v9x2(); sec='jogos';}
   else if(h==='presidentes') {html=vPresidentes(); sec='presidentes';}
@@ -8865,7 +8873,7 @@ function rdAbertos(n){ n=String(n);
   const a=cand[0]; if(!a) return null; if(a.i!==1&&a.i!==5&&!temReg) return null;
   const L=R.filter(j=>{ const g=geo2(j.cidade); return g&&g[a.i]===a.nome; }), r=rec(L); if(!L.length) return h(a.nome,'Nenhum jogo do Galo nessa região.','');
   return h(`Jogos ${a.i===5?'na ':a.i===1?'na mesorregião ':'na '+a.lbl+' de '}${a.i===1||a.i===5?a.nome:a.nome}`,`${PJ(r.n)} em ${porCid(L).length===1?'1 cidade':porCid(L).length+' cidades'}: ${r.V} vitórias, ${r.E} empates e ${r.D} derrotas, ${aprov(r)} de aproveitamento.`,tabCid(L)+ult(L)+`<p class="count">Divisão regional do IBGE (${a.lbl}).</p>`); }
-const RD_NATIVO=new Set(['gelo','rodada','ev400','contr','clima-x','anos','idade','elenco','elenco-rank','aniv','9x2','mrv100','estadio']);
+const RD_NATIVO=new Set(['fregues','gelo','rodada','ev400','contr','clima-x','anos','idade','elenco','elenco-rank','aniv','9x2','mrv100','estadio']);
 function respostaDireta(q){ const r0=respostaDireta0(q); if(r0&&RD_NATIVO.has(r0.k)) return r0;
   let PQ=null; try{ PQ=parsePer(q); }catch(e){} const per=PQ&&PQ.per?PQ.per:null;
   // competição: "da Libertadores", "no Brasileirão", "pela Copa do Brasil"
@@ -8951,6 +8959,7 @@ function respostaDireta0(q){
     return {k:'aprov-'+quem, html:h(`${tit} (${N(min)}+ jogos)`, `${esc(L[0].nome)}: ${aprov(L[0].r)} em ${N(L[0].r.n)} jogos.`, rdRank(L.map(o=>({nome:o.nome, href:o.href, obs:`${N(o.r.n)} jogos · ${o.r.V}V ${o.r.E}E ${o.r.D}D${o.per?' · '+esc(o.per):''}`, v:aprov(o.r)})))+`<p class="count">Só ${quem==='pres'?'presidentes':'técnicos'} com pelo menos ${N(min)} jogos. Mude o número na busca, por exemplo "${quem==='pres'?'presidentes':'técnicos'} com ${pior?'menor':'maior'} aproveitamento com pelo menos 100 jogos". Aproveitamento com 3 pontos por vitória.</p>`)}; }
   // dossiê 9 x 2
   if(/^(o )?9 ?x ?2$|9 ?x ?2 (de 1927|no palestra|no cruzeiro|galo|atletico)|galo 9 ?x ?2|maior goleada do classico/.test(n)) return {k:'9x2', html:h('9 x 2 no Palestra (27/11/1927)','A maior goleada da história do clássico, com jornais da época, gol a gol e o caso Ninão.','<p><a class="btn" href="#9x2">Abrir o dossiê do 9 x 2</a> <a class="ghost" href="#jogo-319">Ficha do jogo</a></p>')};
+  if(/\bfregue(s|ses)\b.*\bcarrasco|\bfregues ou carrasco\b|^carrascos?\b|maiores fregueses/.test(n)) return {k:'fregues', html:h('Freguês ou carrasco?', 'O gráfico de todos os confrontos do Galo, com filtro de período e competição.', `<p><a class="btn" href="#fregues-ou-carrasco">Abrir o gráfico</a></p>`)};
   // dossiê Campeões do Gelo
   if(/\bgelo\b/.test(n)||/\bexcursao\b.*\b1950\b|\b1950\b.*\b(europa|excursao)\b/.test(n)){ const G=geloBase(); return {k:'gelo', html:h('Campeões do Gelo (1950)', rdRes(G.r)+'.', `<p><a class="btn" href="#campeoes-do-gelo">Abrir o dossiê</a></p>`)}; }
   // dossiê Everson 400
@@ -9495,6 +9504,78 @@ async function desenhaArteGelo(){ const A=await arteDossie(); const {cv,x,W,H,P,
   rodape('','Campeões do Gelo'); return cv; }
 function capaGelo(){ if(!geloAtivo()) return ''; const {r}=geloBase();
   return `<a class="gm-duplas-teaser" href="#campeoes-do-gelo" aria-label="Abrir o dossiê Campeões do Gelo"><img class="gm-mrv-img" src="assets/gelo-1950.jpg" alt=""><span class="gm-duplas-copy"><small>★ HOMENAGEM <i>EM MEMÓRIA DE VAVÁ</i></small><strong>Campeões do Gelo</strong><span>${r.n} jogos na Europa em 1950: ${r.V} vitórias, ${r.E} empates e ${r.D} derrotas. Quatro meses depois do Maracanazo, na Alemanha do pós-guerra. A história, o mapa, o frio e Vavá (1929–2026).</span><b>VER O DOSSIÊ ↗︎</b></span></a>`; }
+
+/* ---------- Freguês ou carrasco (gráfico de confrontos) ---------- */
+const FR_NM={'america mg':'América Mineiro','vasco da gama rj':'Vasco','atletico pr':'Athletico','america rj':'America (RJ)','democrata de sete lagoas mg':'Democrata (SL)','democrata de gov valadares mg':'Democrata (GV)','guarani de divinopolis mg':'Guarani (Divinópolis)','portuguesa de desportos sp':'Portuguesa','guarany de belo horizonte mg':'Guarany (BH)','internacional rs':'Internacional','guarani sp':'Guarani','sport de juiz de fora mg':'Sport (JF)','rio branco de andradas mg':'Rio Branco (Andradas)'};
+window.FR=window.FR||{de:'',ate:'',g:'',min:30};
+function frDados(){ const F=window.FR, de=+F.de||0, ate=+F.ate||9999;
+  const L=J.filter(j=>j.resultado&&j.temporada>=de&&j.temporada<=ate&&(!F.g||(F.g==='oficiais'?j.grupo!=='Amistoso':j.grupo===F.g)));
+  const m={}; L.forEach(j=>{ const o=(m[j.adversario_id] ||= {id:j.adversario_id,V:0,E:0,D:0,l:[],dt:''}); if(j.data>=o.dt){ o.dt=j.data; o.n=FR_NM[j.adversario_id]||j.adversario; } o[j.resultado]++; o.l.push(j); });
+  const semFiltro=!F.de&&!F.ate&&!F.g; let acc=false;
+  if(semFiltro) Object.values(m).forEach(o=>{ const H=ACC.h2h[o.id]; if(H){ const pos=rec(o.l.filter(x=>x.data>H.ate)); o.V=H.V+pos.V; o.E=H.E+pos.E; o.D=H.D+pos.D; acc=true; } });
+  const A=Object.values(m).map(o=>({...o,j:o.V+o.E+o.D,s:o.V-o.D})).filter(o=>o.j>=(+F.min||1)).sort((a,b)=>b.j-a.j);
+  return {A,acc,nj:L.length}; }
+function frGrafico(A){ if(!A.length) return '<p class="empty">Nenhum adversário com esse número de jogos no filtro.</p>';
+  const W=1200,H=900,X0=70,X1=1180,Y0=30,Y1=850;
+  const jmin=Math.min(...A.map(o=>o.j)), jmax=Math.max(...A.map(o=>o.j)), smin=Math.min(-5,...A.map(o=>o.s)), smax=Math.max(5,...A.map(o=>o.s));
+  const lx=Math.log, xa=lx(jmin*0.9), xb=lx(jmax*1.12), X=v=>X0+(lx(v)-xa)/(xb-xa||1)*(X1-X0);
+  const sq=v=>Math.sign(v)*Math.sqrt(Math.abs(v)), ya=sq(smin*1.15), yb=sq(smax*1.15), Y=v=>Y1-(sq(v)-ya)/(yb-ya)*(Y1-Y0), y0=Y(0);
+  const js=A.map(o=>o.j).sort((a,b)=>a-b), med=js[Math.floor(js.length/2)], xm=X(med);
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="fr-svg" role="img" aria-label="Gráfico de confrontos: jogos contra cada adversário e saldo de vitórias">`;
+  s+=`<rect x="${X0}" y="${Y0}" width="${X1-X0}" height="${y0-Y0}" fill="#ebe5d3"/><rect x="${X0}" y="${y0}" width="${X1-X0}" height="${Y1-y0}" fill="#efdcd6"/>`;
+  const tk=[...new Set([-100,-50,-25,-10,-5,0,5,10,25,50,100,200].filter(t=>t>=smin*1.15&&t<=smax*1.15))];
+  tk.forEach(t=>{ s+=`<line x1="${X0}" x2="${X1}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t?'#cfccc4':'#171714'}" stroke-width="${t?1:2}" ${t?'stroke-dasharray="3 6"':''}/><text x="${X0-8}" y="${Y(t)+5}" text-anchor="end" class="fr-ax">${t>0?'+':''}${String(t).replace('-','−')}</text>`; });
+  [10,20,30,50,100,200,500].filter(t=>t>=jmin*0.9&&t<=jmax*1.12).forEach(t=>{ s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${Y0}" y2="${Y1}" stroke="#cfccc4" stroke-dasharray="3 6"/><text x="${X(t)}" y="${Y1+26}" text-anchor="middle" class="fr-ax">${t} jogos</text>`; });
+  s+=`<line x1="${xm}" x2="${xm}" y1="${Y0}" y2="${Y1}" stroke="#171714" stroke-width="2"/><text x="${xm+8}" y="${Y0+62}" class="fr-ax" style="fill:#171714">mediana: ${med} jogos →</text>`;
+  const ql=(t,x,y,a,c)=>`<text x="${x}" y="${y}" text-anchor="${a}" class="fr-q" style="fill:${c}">${t}</text>`;
+  s+=ql('FREGUÊS DE PASSAGEM',X0+14,Y0+34,'start','#a8832a')+ql('FREGUÊS DE CARTEIRINHA',X1-14,Y0+34,'end','#a8832a')+ql('PEDRA NO SAPATO',X0+14,Y1-16,'start','#a63227')+ql('CARRASCO',X1-14,Y1-16,'end','#a63227');
+  s+=`<g class="fr-lb"></g>`;
+  A.forEach((o,i)=>{ s+=`<circle cx="${X(o.j).toFixed(1)}" cy="${Y(o.s).toFixed(1)}" r="8" class="fr-pt ${o.s>0?'v':o.s<0?'d':'e'}" data-i="${i}" onclick="frInfo(${i})"><title>${esc(o.n)}: ${o.V}V ${o.E}E ${o.D}D</title></circle>`; });
+  s+='</svg>';
+  window.FR_PTS=A.map(o=>({o,x:X(o.j),y:Y(o.s)})); window.FR_BOX={X0,X1,Y0,Y1,y0,xm};
+  return s; }
+function frRotulos(){ const svg=document.querySelector('.fr-svg'); if(!svg||!window.FR_PTS) return; const g=svg.querySelector('.fr-lb'); g.innerHTML=''; const NS='http://www.w3.org/2000/svg';
+  const {X0,X1,Y0,Y1,y0}=window.FR_BOX; const P=window.FR_PTS;
+  const {xm}=window.FR_BOX; const boxes=[{x:X0,y:Y0,w:330,h:46},{x:X1-360,y:Y0,w:360,h:46},{x:X0,y:Y1-44,w:260,h:44},{x:X1-170,y:Y1-44,w:170,h:44},{x:X0,y:y0-5,w:X1-X0,h:10},{x:xm,y:Y0+44,w:190,h:24},{x:xm-3,y:Y0,w:6,h:Y1-Y0}];
+  P.forEach(p=>boxes.push({x:p.x-9,y:p.y-9,w:18,h:18}));
+  const ov=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+  const dens=p=>P.filter(q=>Math.hypot(q.x-p.x,q.y-p.y)<120).length;
+  [...P].sort((a,b)=>dens(b)-dens(a)||b.o.j-a.o.j).forEach(p=>{ const o=p.o; const gg=document.createElementNS(NS,'g'); g.appendChild(gg);
+    const t1=document.createElementNS(NS,'text'); t1.setAttribute('class','fr-n'); t1.textContent=o.n; gg.appendChild(t1);
+    const t2=document.createElementNS(NS,'text'); t2.setAttribute('class','fr-s '+(o.s>0?'v':o.s<0?'d':'e')); t2.textContent=`${o.V}V ${o.E}E ${o.D}D · ${o.s>0?'+':''}${String(o.s).replace('-','−')}`; gg.appendChild(t2);
+    const w=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength()), h=40, C=[];
+    for(const r of [8,20,34,52,75,100,130,170,220]) for(let k=0;k<32;k++){ const a=k/32*2*Math.PI, dx=Math.cos(a), dy=Math.sin(a), cx=p.x+dx*(r+9), cy=p.y+dy*(r*0.7+9);
+      C.push({x:dx>0.3?cx:dx<-0.3?cx-w:cx-w/2, y:dy>0.3?cy:dy<-0.3?cy-h:cy-h/2, w, h}); }
+    const sc=c=>{ let k=0; if(c.x<X0+3||c.x+c.w>X1-3||c.y<Y0+3||c.y+c.h>Y1-3) k+=50; if((p.y<y0)!==(c.y+c.h/2<y0)) k+=20; boxes.forEach(b=>{ if(ov(c,b)) k++; }); const lx=Math.max(c.x,Math.min(p.x,c.x+c.w)), ly=Math.max(c.y,Math.min(p.y,c.y+c.h)); return k*10000+Math.hypot(lx-p.x,ly-p.y)*3; };
+    const b=C.reduce((m,c)=>sc(c)<sc(m)?c:m,C[0]); boxes.push(b);
+    t1.setAttribute('x',b.x); t1.setAttribute('y',b.y+17); t2.setAttribute('x',b.x); t2.setAttribute('y',b.y+35);
+    const lx=Math.max(b.x,Math.min(p.x,b.x+b.w)), ly=Math.max(b.y,Math.min(p.y,b.y+b.h));
+    if(Math.hypot(lx-p.x,ly-p.y)>18){ const l=document.createElementNS(NS,'line'); l.setAttribute('x1',p.x); l.setAttribute('y1',p.y); l.setAttribute('x2',lx); l.setAttribute('y2',ly); l.setAttribute('class','fr-ld'); gg.appendChild(l); }
+  }); }
+function frInfo(i){ const p=(window.FR_PTS||[])[i]; const el=document.getElementById('fr-info'); if(!p||!el) return; const o=p.o, r=o.j?Math.round((o.V*3+o.E)/(o.j*3)*100):0;
+  el.innerHTML=`<b>${esc(o.n)}</b><span>${o.j} jogos · ${o.V} vitórias, ${o.E} empates, ${o.D} derrotas · saldo ${o.s>0?'+':''}${String(o.s).replace('-','−')} · ${r}% de aproveitamento</span><a href="#adversario-${slug(o.id)}">Ver o confronto completo →</a>`; }
+function frSet(k,v){ window.FR[k]=v; const app=document.getElementById('app'); if(app){ app.innerHTML=vFregues(); } }
+function vFregues(){ const F=window.FR; const {A,acc,nj}=frDados();
+  const anos=[...new Set(J.map(j=>j.temporada))].sort((a,b)=>a-b);
+  const grupos=[...new Set(J.map(j=>j.grupo))].filter(Boolean).sort();
+  const opt=(v,t,cur)=>`<option value="${v}" ${String(cur)===String(v)?'selected':''}>${t}</option>`;
+  setTimeout(()=>{ frRotulos(); },60);
+  const best=[...A].sort((a,b)=>b.s-a.s), worst=[...A].sort((a,b)=>a.s-b.s);
+  return `<div class="kicker">Confrontos</div><h1>Freguês ou carrasco?</h1>
+  <p class="count">Cada ponto é um adversário: quanto mais à direita, mais vezes o Galo o enfrentou; quanto mais alto, mais vitórias que derrotas. A linha vertical marca a mediana de jogos dos times mostrados.</p>
+  <div class="fr-f">
+   <label>Competição <select onchange="frSet('g',this.value)">${opt('','Todos os jogos',F.g)}${opt('oficiais','Só oficiais (sem amistosos)',F.g)}${grupos.map(g=>opt(g,esc(g),F.g)).join('')}</select></label>
+   <label>De <select onchange="frSet('de',this.value)">${opt('','início',F.de)}${anos.map(a=>opt(a,a,F.de)).join('')}</select></label>
+   <label>Até <select onchange="frSet('ate',this.value)">${opt('','hoje',F.ate)}${anos.map(a=>opt(a,a,F.ate)).join('')}</select></label>
+   <label>Mínimo de jogos <select onchange="frSet('min',this.value)">${[5,10,15,20,30,50,100].map(n=>opt(n,n+'+',F.min)).join('')}</select></label>
+  </div>
+  <p class="count">${A.length} adversários, ${N(nj)} jogos no filtro.${acc?' Contra o Cruzeiro, vale o número aceito do clássico.':''}</p>
+  <p class="fr-dica">Arraste o gráfico para os lados e toque num ponto para ver o confronto →</p>
+  <div class="fr-wrap">${frGrafico(A)}</div>
+  <div class="fr-info" id="fr-info"><b>Toque num ponto</b><span>Para ver os números do confronto e abrir a página do adversário.</span></div>
+  ${A.length?`<div class="grid2"><div><h2>Maiores fregueses</h2><table><tbody>${best.slice(0,10).map((o,i)=>`<tr><td class="n" style="width:28px">${i+1}</td><td><a href="#adversario-${slug(o.id)}">${esc(o.n)}</a></td><td class="n">${o.V}V ${o.E}E ${o.D}D</td><td class="n"><b>${o.s>0?'+':''}${o.s}</b></td></tr>`).join('')}</tbody></table></div>
+  <div><h2>Maiores carrascos</h2><table><tbody>${worst.slice(0,10).map((o,i)=>`<tr><td class="n" style="width:28px">${i+1}</td><td><a href="#adversario-${slug(o.id)}">${esc(o.n)}</a></td><td class="n">${o.V}V ${o.E}E ${o.D}D</td><td class="n"><b>${o.s>0?'+':''}${String(o.s).replace('-','−')}</b></td></tr>`).join('')}</tbody></table></div></div>`:''}
+  <p class="count">Saldo = vitórias menos derrotas; empates não contam. Eixo horizontal em escala logarítmica e vertical em escala de raiz, para o pelotão perto do zero não ficar espremido.</p>`; }
 
 </script>
 </body>
