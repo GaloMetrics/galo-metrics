@@ -2522,7 +2522,7 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .advr-box{border:1px dashed var(--ink);padding:8px 10px;margin:10px 0;font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.advr-b{padding:4px 9px!important;font-size:12px!important}.advr-l li{margin:6px 0}
 .tab-graf svg{width:100%;max-width:680px;display:block;margin:8px auto}.tab-cl tr.tab-galo td{background:#111!important;color:#F5F2EA!important;font-weight:700}.tab-cl tr.tab-galo td *{color:#F5F2EA!important}html.dark .tab-cl tr.tab-galo td{background:#F2EEE3!important;color:#111!important}html.dark .tab-cl tr.tab-galo td *{color:#111!important}.tab-cl .tab-g4 td:first-child{box-shadow:inset 4px 0 0 var(--v)}.tab-cl .tab-z4 td:first-child{box-shadow:inset 4px 0 0 var(--d)}.tab-vs{white-space:nowrap}.tab-vs .res{display:inline-block;min-width:34px;width:auto;padding:0 4px;font-size:11px;text-align:center}.tab-nav{display:flex;gap:16px;justify-content:space-between}
 </style>
-<link rel="preload" href="data/galo.json?v=20261208171526" as="fetch" crossorigin>
+<link rel="preload" href="data/galo.json?v=20261208173436" as="fetch" crossorigin>
 </head>
 <body>
 <header><div class="top">
@@ -2538,9 +2538,9 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 </div></header>
 <main id="app"><p class="empty">Carregando base de dados…</p></main>
 <footer id="foot"></footer>
-<script>window.GM_BUILD='20261208171526';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
-<script src="firebase-config.js?v=20261208171526"></script>
-<script src="backend-firebase.js?v=20261208171526"></script>
+<script>window.GM_BUILD='20261208173436';try{if(/[?&]v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);}catch(e){}(function(){var primeira=true;function checa(){try{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){if(!(o&&o.v&&o.v>window.GM_BUILD))return;var url=location.pathname+'?v='+o.v+location.hash;if(primeira){var k='gm-rl-'+o.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.replace(url);return;}if(document.getElementById('gm-novo'))return;var d=document.createElement('button');d.id='gm-novo';d.textContent='Tem versão nova do site. Toque para atualizar';d.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#111;color:#F4F1E8;border:2px solid #C9962B;padding:12px 18px;font:600 15px Oswald,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:4px 4px 0 #C9962B';d.onclick=function(){location.replace(url)};document.body.appendChild(d);}).catch(function(){}).then(function(){primeira=false;});}catch(e){}}checa();setInterval(checa,120000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checa();});})();</script>
+<script src="firebase-config.js?v=20261208173436"></script>
+<script src="backend-firebase.js?v=20261208173436"></script>
 <script type="application/json" id="db"></script>
 <script>
 let D, J, byId = {};
@@ -9532,7 +9532,7 @@ function frGrafico(A){ if(!A.length) return '<p class="empty">Nenhum adversário
   const W=1200,H=900,X0=70,X1=1180,Y0=30,Y1=850;
   const jmin=Math.min(...A.map(o=>o.j)), jmax=Math.max(...A.map(o=>o.j)), smin=Math.min(-5,...A.map(o=>o.s)), smax=Math.max(5,...A.map(o=>o.s));
   const lx=Math.log, xa=lx(jmin*0.9), xb=lx(jmax*1.12), X=v=>X0+(lx(v)-xa)/(xb-xa||1)*(X1-X0);
-  const sq=v=>Math.sign(v)*Math.sqrt(Math.abs(v)), ya=sq(smin*1.2), yb=sq(smax*1.32), Y=v=>Y1-(sq(v)-ya)/(yb-ya)*(Y1-Y0), y0=Y(0);
+  const sq=v=>Math.sign(v)*Math.sqrt(Math.abs(v)), ya=sq(smin*1.7), yb=sq(smax*1.32), Y=v=>Y1-(sq(v)-ya)/(yb-ya)*(Y1-Y0), y0=Y(0);
   const js=A.map(o=>o.j).sort((a,b)=>a-b), med=js[Math.floor(js.length/2)], xm=X(med);
   let s=`<svg viewBox="0 0 ${W} ${H}" class="fr-svg" role="img" aria-label="Gráfico de confrontos: jogos contra cada adversário e saldo de vitórias">`;
   s+=`<rect x="0" y="0" width="${W}" height="${H}" fill="#171714"/><rect x="${X0}" y="${y0}" width="${X1-X0}" height="${Y1-y0}" fill="#d33b3b" opacity=".09"/>`;
@@ -9548,23 +9548,45 @@ function frGrafico(A){ if(!A.length) return '<p class="empty">Nenhum adversário
   window.FR_PTS=A.map(o=>({o,x:X(o.j),y:Y(o.s)})); window.FR_BOX={X0,X1,Y0,Y1,y0,xm};
   return s; }
 function frRotulos(){ const svg=document.querySelector('.fr-svg'); if(!svg||!window.FR_PTS) return; const g=svg.querySelector('.fr-lb'); g.innerHTML=''; const NS='http://www.w3.org/2000/svg';
-  const {X0,X1,Y0,Y1,y0}=window.FR_BOX; const P=window.FR_PTS;
-  const {xm}=window.FR_BOX; const boxes=[{x:X0,y:Y0,w:240,h:44},{x:X1-270,y:Y0,w:270,h:44},{x:X0,y:Y1-40,w:200,h:40},{x:X1-120,y:Y1-40,w:120,h:40},{x:X0,y:y0-5,w:X1-X0,h:10},{x:xm,y:Y0+44,w:190,h:24},{x:xm-3,y:Y0,w:6,h:Y1-Y0}];
-  P.forEach(p=>boxes.push({x:p.x-9,y:p.y-9,w:18,h:18}));
+  const {X0,X1,Y0,Y1,y0,xm}=window.FR_BOX; const P=window.FR_PTS;
+  const fixos=[{x:X0,y:Y0,w:240,h:44},{x:X1-270,y:Y0,w:270,h:44},{x:X0,y:Y1-40,w:200,h:40},{x:X1-120,y:Y1-40,w:120,h:40},{x:X0,y:y0-5,w:X1-X0,h:10},{x:xm,y:Y0+44,w:190,h:24},{x:xm-3,y:Y0,w:6,h:Y1-Y0}];
+  P.forEach(p=>fixos.push({x:p.x-9,y:p.y-9,w:18,h:18}));
   const ov=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
-  const dens=p=>P.filter(q=>Math.hypot(q.x-p.x,q.y-p.y)<120).length;
-  let fora=0; [...P].sort((a,b)=>(Math.abs(b.o.s)*2+b.o.j)-(Math.abs(a.o.s)*2+a.o.j)).forEach(p=>{ const o=p.o; const gg=document.createElementNS(NS,'g'); g.appendChild(gg);
-    const t1=document.createElementNS(NS,'text'); t1.setAttribute('class','fr-n'); t1.textContent=o.n; gg.appendChild(t1);
-    const t2=document.createElementNS(NS,'text'); t2.setAttribute('class','fr-s '+(o.s>0?'v':o.s<0?'d':'e')); t2.textContent=`${o.V}V ${o.E}E ${o.D}D · ${o.s>0?'+':''}${String(o.s).replace('-','−')}`; gg.appendChild(t2);
-    const w=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength()), h=40, C=[];
-    for(const r of [8,20,34,52,75,100,130,170,220]) for(let k=0;k<32;k++){ const a=k/32*2*Math.PI, dx=Math.cos(a), dy=Math.sin(a), cx=p.x+dx*(r+9), cy=p.y+dy*(r*0.7+9);
-      C.push({x:dx>0.3?cx:dx<-0.3?cx-w:cx-w/2, y:dy>0.3?cy:dy<-0.3?cy-h:cy-h/2, w, h}); }
-    const sc=c=>{ let k=0; if(c.x<X0+3||c.x+c.w>X1-3||c.y<Y0+3||c.y+c.h>Y1-3) k+=50; if((p.y<y0)!==(c.y+c.h/2<y0)) k+=20; boxes.forEach(b=>{ if(ov(c,b)) k++; }); const lx=Math.max(c.x,Math.min(p.x,c.x+c.w)), ly=Math.max(c.y,Math.min(p.y,c.y+c.h)); return k*10000+Math.hypot(lx-p.x,ly-p.y)*3; };
-    const b=C.reduce((m,c)=>sc(c)<sc(m)?c:m,C[0]); if(sc(b)>=10000){ gg.remove(); fora++; return; } boxes.push(b);
-    t1.setAttribute('x',b.x); t1.setAttribute('y',b.y+17); t2.setAttribute('x',b.x); t2.setAttribute('y',b.y+35);
-    const lx=Math.max(b.x,Math.min(p.x,b.x+b.w)), ly=Math.max(b.y,Math.min(p.y,b.y+b.h));
-    if(Math.hypot(lx-p.x,ly-p.y)>18){ const l=document.createElementNS(NS,'line'); l.setAttribute('x1',p.x); l.setAttribute('y1',p.y); l.setAttribute('x2',lx); l.setAttribute('y2',ly); l.setAttribute('class','fr-ld'); gg.appendChild(l); }
-  }); const dz=document.querySelector('.fr-sem'); if(dz) dz.textContent=fora?`${fora} ${fora===1?'ponto ficou':'pontos ficaram'} sem nome para não embolar: toque neles para ver quem é.`:''; }
+  const ccw=(a,b,c)=>(c.y-a.y)*(b.x-a.x)>(b.y-a.y)*(c.x-a.x), cruza=(a,b,c,d)=>ccw(a,c,d)!==ccw(b,c,d)&&ccw(a,b,c)!==ccw(a,b,d);
+  const segBox=(a,b,r)=>{ for(let t=0.15;t<0.9;t+=0.1){ const x=a.x+(b.x-a.x)*t, y=a.y+(b.y-a.y)*t; if(x>r.x&&x<r.x+r.w&&y>r.y&&y<r.y+r.h) return true; } return false; };
+  const ponta=(p,c)=>({x:Math.max(c.x,Math.min(p.x,c.x+c.w)), y:Math.max(c.y,Math.min(p.y,c.y+c.h))});
+  const junto=new Map(); P.forEach((p,i)=>{ if(junto.has(p)) return; P.slice(i+1).forEach(q=>{ if(!junto.has(q)&&Math.hypot(q.x-p.x,q.y-p.y)<9){ junto.set(q,p); (p.par ||= []).push(q); } }); });
+  const sgn=v=>(v>0?'+':'')+String(v).replace('-','−');
+  const L=P.filter(p=>!junto.has(p)).map(p=>{ const o=p.o; const gg=document.createElementNS(NS,'g'); g.appendChild(gg); const grp=[p,...(p.par||[])];
+    const t1=document.createElementNS(NS,'text'); t1.setAttribute('class','fr-n'); t1.textContent=grp.map(q=>q.o.n).join(' e '); gg.appendChild(t1);
+    const t2=document.createElementNS(NS,'text'); t2.setAttribute('class','fr-s '+(o.s>0?'v':o.s<0?'d':'e')); t2.textContent=grp.length>1?grp.map(q=>sgn(q.o.s)).join(' e '):`${o.V}V ${o.E}E ${o.D}D · ${sgn(o.s)}`; gg.appendChild(t2);
+    const w2=Math.max(t1.getComputedTextLength(),t2.getComputedTextLength()), w1=t1.getComputedTextLength(), C=[];
+    for(const [w,h,cur] of [[w2,40,0],[w1,22,1]]) for(const r of [3,8,14,22,32,46,62]) for(let k=0;k<24;k++){ const an=k/24*2*Math.PI, dx=Math.cos(an), dy=Math.sin(an), cx=p.x+dx*(r+9), cy=p.y+dy*(r*0.6+9);
+      const c={x:dx>0.3?cx:dx<-0.3?cx-w:cx-w/2, y:dy>0.3?cy:dy<-0.3?cy-h:cy-h/2, w, h, cur};
+      if(c.x<X0+3||c.x+c.w>X1-3||c.y<Y0+3||c.y+c.h>Y1-3) continue; if((p.y<y0)!==(c.y+c.h/2<y0)) continue; if(fixos.some(f=>ov(c,f))) continue;
+      const e=ponta(p,c), d0=Math.hypot(e.x-p.x,e.y-p.y); let viz=0; for(const q of P){ if(q===p||junto.get(q)===p) continue; const f=ponta(q,c); if(Math.hypot(f.x-q.x,f.y-q.y)<d0+4) viz++; } if(viz) continue;
+      c.d=d0*14+Math.abs(c.y+c.h/2-p.y)*2+cur*120; c.e=e; C.push(c); }
+    return {p,gg,t1,t2,C,c:null}; });
+  const custo=(l,c)=>{ let k=c.d; const cy=c.y+c.h/2, ld=Math.hypot(c.e.x-l.p.x,c.e.y-l.p.y)>22;
+    for(const m of L){ if(m===l||!m.c) continue; const mc=m.c;
+      if(c.x<mc.x+mc.w+12&&mc.x<c.x+c.w+12&&c.y<mc.y+mc.h+2&&mc.y<c.y+c.h+2) return Infinity;
+      const my=mc.y+mc.h/2; if(c.x<mc.x+mc.w&&mc.x<c.x+c.w&&Math.abs(cy-my)<90&&Math.abs(l.p.y-m.p.y)>6&&((l.p.y<m.p.y)!==(cy<my))) return Infinity;
+      const mld=Math.hypot(mc.e.x-m.p.x,mc.e.y-m.p.y)>22;
+      if(ld&&segBox(l.p,c.e,mc)) k+=1500; if(mld&&segBox(m.p,mc.e,c)) k+=1500;
+      if(ld&&mld&&cruza(l.p,c.e,m.p,mc.e)) k+=900;
+      if(ld&&Math.hypot(m.p.x-(l.p.x+c.e.x)/2,m.p.y-(l.p.y+c.e.y)/2)<10) k+=600; }
+    return k; };
+  const ordem=[...L].sort((a,b)=>(Math.abs(b.p.o.s)*2+b.p.o.j)-(Math.abs(a.p.o.s)*2+a.p.o.j));
+  const melhor=l=>{ let b=null,bv=Infinity; for(const c of l.C){ const v=custo(l,c); if(v<bv){bv=v;b=c;} } return b; };
+  ordem.forEach(l=>{ l.c=melhor(l); });
+  const bate=(c,mc)=>c.x<mc.x+mc.w+12&&mc.x<c.x+c.w+12&&c.y<mc.y+mc.h+2&&mc.y<c.y+c.h+2;
+  ordem.forEach(l=>{ if(l.c) return; for(const c of [...l.C].sort((a,b)=>a.d-b.d)){ const B=L.filter(m=>m!==l&&m.c&&bate(c,m.c)); if(B.length!==1) continue; const b=B[0], bc=b.c; b.c=null; if(custo(l,c)===Infinity){ b.c=bc; continue; } l.c=c; const nb=melhor(b); if(nb){ b.c=nb; break; } l.c=null; b.c=bc; } });
+  for(let it=0;it<4;it++) ordem.forEach(l=>{ const old=l.c; l.c=null; l.c=melhor(l)||old&&custo(l,old)<Infinity&&old||null; });
+  let fora=0;
+  L.forEach(l=>{ const b=l.c; if(!b){ l.gg.remove(); fora++; return; }
+    l.t1.setAttribute('x',b.x); l.t1.setAttribute('y',b.y+17); if(b.cur) l.t2.remove(); else { l.t2.setAttribute('x',b.x); l.t2.setAttribute('y',b.y+35); }
+    if(Math.hypot(b.e.x-l.p.x,b.e.y-l.p.y)>22){ const ln=document.createElementNS(NS,'line'); ln.setAttribute('x1',l.p.x); ln.setAttribute('y1',l.p.y); ln.setAttribute('x2',b.e.x); ln.setAttribute('y2',b.e.y); ln.setAttribute('class','fr-ld'); l.gg.appendChild(ln); } });
+  const dz=document.querySelector('.fr-sem'); if(dz) dz.textContent=fora?`${fora} ${fora===1?'ponto ficou':'pontos ficaram'} sem nome para não embolar: toque neles para ver quem é.`:''; }
 function frInfo(i){ const p=(window.FR_PTS||[])[i]; const el=document.getElementById('fr-info'); if(!p||!el) return; const o=p.o, r=o.j?Math.round((o.V*3+o.E)/(o.j*3)*100):0;
   el.innerHTML=`<b>${esc(o.n)}</b><span>${o.j} jogos · ${o.V} vitórias, ${o.E} empates, ${o.D} derrotas · saldo ${o.s>0?'+':''}${String(o.s).replace('-','−')} · ${r}% de aproveitamento</span><a href="#adversario-${slug(o.id)}">Ver o confronto completo →</a>`; }
 function frSet(k,v){ window.FR[k]=v; const app=document.getElementById('app'); if(app){ app.innerHTML=vFregues(); } }
