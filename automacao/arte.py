@@ -74,6 +74,18 @@ elif t=='comparativo':
     d.line([W//2,y,W//2,FIM-20],fill=LINHA,width=2)
 elif t=='versus':
     A,B=S['lados'][:2]; col=(W-120)//2
+    if S.get('fotos'):
+        fh=430; y0=y-10
+        for k,fp in enumerate(S['fotos'][:2]):
+            ph=Image.open(fp if fp.startswith('/') else R+'/'+fp).convert('RGB'); hw=W//2
+            r_=max(hw/ph.width,fh/ph.height); ph=ph.resize((int(ph.width*r_)+1,int(ph.height*r_)+1),Image.LANCZOS)
+            ox=(ph.width-hw)//2; ph=ph.crop((ox,0,ox+hw,fh))
+            if k==1: ph=Image.blend(ph,ph.convert('L').convert('RGB'),0.85)
+            im.paste(ph,(k*hw,y0))
+        g=Image.linear_gradient('L').resize((W,fh)).point(lambda v:max(0,min(255,int((v-100)*1.8))))
+        im.paste(Image.new('RGB',(W,fh),PRETO),(0,y0),g); d=ImageDraw.Draw(im)
+        d.line([W//2,y0,W//2,y0+fh],fill=PRETO,width=6)
+        y=y0+fh-140
     for k,lado in enumerate([A,B]):
         cx=60 if k==0 else W-60; cor=OURO if k==0 else PAPEL
         for i,ln in enumerate(lado['nome']):
@@ -83,12 +95,12 @@ elif t=='versus':
     y+=170
     for lab,va,vb in S['linhas']:
         d.line([60,y,W-60,y],fill=LINHA,width=2); y+=26
-        fn=arch(250); ga=float(va)>float(vb)
+        fn=arch(190 if S.get('fotos') else 250); ga=float(va)>float(vb)
         d.text((60,y-30),va,font=fn,fill=OURO if ga else CINZA)
         wb=larg(vb,fn); d.text((W-60-wb,y-30),vb,font=fn,fill=PAPEL if not ga else (90,88,84))
-        fl=cour(30); wl=larg(lab.upper(),fl,4); esp(((W-wl)//2,y+95),lab.upper(),fl,PAPEL,4)
-        y+=270
-    if S.get('rodape_lados'):
+        fl=cour(30); wl=larg(lab.upper(),fl,4); esp(((W-wl)//2,y+(70 if S.get('fotos') else 95)),lab.upper(),fl,PAPEL,4)
+        y+=200 if S.get('fotos') else 270
+    if S.get('rodape_lados') and not S.get('fotos'):
         d.line([60,y,W-60,y],fill=LINHA,width=2); y+=24
         for k,tx in enumerate(S['rodape_lados']):
             fo=arch(30,500,90)
