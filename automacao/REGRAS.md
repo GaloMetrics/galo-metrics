@@ -33,13 +33,11 @@ Leia tudo antes de criar qualquer post. Estas regras foram definidas pelo dono d
 - Gráfico de barras animado (Reel): `python3 automacao/corrida.py <tema> <saida.mp4>`. Temas em automacao/temas.json. Pode criar temas novos no mesmo formato (gols, jogos, vitorias_tecnico; filtros por grupo, estádio ou ano).
 - Não repetir o mesmo tema em menos de 30 dias (ver automacao/historico.json).
 
-## Collab (VamuGalo e CamisaDoze)
-- Os Reels são feitos em collab com as páginas VamuGalo e CamisaDoze, que já aceitam. O dono envia o convite de colaborador pelo app do Instagram, porque o Buffer não faz isso.
-- Por isso, todo Reel vai para o Buffer com schedulingType "notification" (lembrete): no horário marcado, o Buffer avisa o dono no celular e ele publica pelo app, marcando os colaboradores. Nunca use "automatic" para Reels.
-- No início da legenda, não mencione a collab (o Instagram já mostra os perfis). No resumo final da execução, lembre o dono de convidar VamuGalo e CamisaDoze.
+## Collab
+- Publicar direto pelo Buffer (schedulingType "automatic"). O dono convida VamuGalo ou CamisaDoze como colaboradores por conta própria, quando achar que faz sentido.
 
 ## Publicação
 1. Gerar o vídeo e salvar em assets/reels/<tema>-<AAAA-MM-DD>.mp4; commit e push na branch main do repositório GaloMetrics/galo-metrics.
 2. Esperar o GitHub Pages publicar (1 a 3 minutos) e conferir que https://galometrics.com.br/assets/reels/<arquivo> responde.
-3. No Buffer (organização "My organization", canal Instagram "galometrics"), fazer upload_asset pela URL pública e criar o post como Reel (shouldShareToFeed true), com schedulingType notification e customScheduled no horário de pico, ou saveToDraft nos casos da lista "Nunca publicar sozinho".
+3. No Buffer (organização "My organization", canal Instagram "galometrics"), fazer upload_asset pela URL pública e criar o post como Reel (shouldShareToFeed true), com schedulingType automatic e customScheduled no horário de pico, ou saveToDraft nos casos da lista "Nunca publicar sozinho".
 4. Registrar em automacao/historico.json: data, tema, horário, status, id do post no Buffer. Commit e push.
