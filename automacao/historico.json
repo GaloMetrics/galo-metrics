@@ -3,9 +3,11 @@
   {
    "data": "2026-12-13",
    "tema": "artilheiros-brasileirao",
-   "status": "rascunho no Buffer",
+   "status": "publicado",
    "buffer_post": "6b1edf2e74fb13340968fbe9",
-   "arquivo": "assets/reels/artilheiros-brasileirao.mp4"
+   "arquivo": "assets/reels/artilheiros-brasileirao.mp4",
+   "publicado_em": "2026-12-13 15:19",
+   "formato": "reel corrida"
   }
  ]
 }

@@ -30,6 +30,8 @@ Leia tudo antes de criar qualquer post. Estas regras foram definidas pelo dono d
 - Números: os da base. Quando o número aceito (data/aceitos.json, ou o que o site mostra) for diferente, cite o aceito na legenda. Ex.: Reinaldo tem 255 gols pela contagem aceita (251 na base de jogos).
 
 ## Formatos
+- Leia automacao/FORMATOS.md: ele tem o cardápio de formatos, o que funcionou e como montar cada um.
+- Arte estática de feed: `python3 automacao/arte.py <spec.json> <saida.png>` (tipos ranking, numeros, comparativo, texto).
 - Gráfico de barras animado (Reel): `python3 automacao/corrida.py <tema> <saida.mp4>`. Temas em automacao/temas.json. Pode criar temas novos no mesmo formato (gols, jogos, vitorias_tecnico; filtros por grupo, estádio ou ano).
 - Não repetir o mesmo tema em menos de 30 dias (ver automacao/historico.json).
 
@@ -37,7 +39,7 @@ Leia tudo antes de criar qualquer post. Estas regras foram definidas pelo dono d
 - Publicar direto pelo Buffer (schedulingType "automatic"). O dono convida VamuGalo ou CamisaDoze como colaboradores por conta própria, quando achar que faz sentido.
 
 ## Publicação
-1. Gerar o vídeo e salvar em assets/reels/<tema>-<AAAA-MM-DD>.mp4; commit e push na branch main do repositório GaloMetrics/galo-metrics.
+1. Gerar o vídeo em assets/reels/<tema>-<AAAA-MM-DD>.mp4 ou a imagem em assets/posts/auto/<nome>-<AAAA-MM-DD>.png; commit e push na branch main do repositório GaloMetrics/galo-metrics.
 2. Esperar o GitHub Pages publicar (1 a 3 minutos) e conferir que https://galometrics.com.br/assets/reels/<arquivo> responde.
 3. No Buffer (organização "My organization", canal Instagram "galometrics"), fazer upload_asset pela URL pública e criar o post como Reel (shouldShareToFeed true), com schedulingType automatic e customScheduled no horário de pico, ou saveToDraft nos casos da lista "Nunca publicar sozinho".
 4. Registrar em automacao/historico.json: data, tema, horário, status, id do post no Buffer. Commit e push.
