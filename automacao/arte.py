@@ -72,6 +72,28 @@ elif t=='comparativo':
         for r,v in lado['itens']:
             d.text((cx,yy),str(v),font=arch(fz),fill=cor); esp((cx+4,yy+fz*1.02),r.upper(),cour(26),CINZA,3); yy+=passo
     d.line([W//2,y,W//2,FIM-20],fill=LINHA,width=2)
+elif t=='versus':
+    A,B=S['lados'][:2]; col=(W-120)//2
+    for k,lado in enumerate([A,B]):
+        cx=60 if k==0 else W-60; cor=OURO if k==0 else PAPEL
+        for i,ln in enumerate(lado['nome']):
+            fo=arch(64 if i==0 else 40)
+            while larg(ln.upper(),fo)>col-20: fo=arch(fo.size-3)
+            tw=larg(ln.upper(),fo); d.text((cx if k==0 else cx-tw,y+i*70),ln.upper(),font=fo,fill=cor if i==0 else CINZA)
+    y+=170
+    for lab,va,vb in S['linhas']:
+        d.line([60,y,W-60,y],fill=LINHA,width=2); y+=26
+        fn=arch(250); ga=float(va)>float(vb)
+        d.text((60,y-30),va,font=fn,fill=OURO if ga else CINZA)
+        wb=larg(vb,fn); d.text((W-60-wb,y-30),vb,font=fn,fill=PAPEL if not ga else (90,88,84))
+        fl=cour(30); wl=larg(lab.upper(),fl,4); esp(((W-wl)//2,y+95),lab.upper(),fl,PAPEL,4)
+        y+=270
+    if S.get('rodape_lados'):
+        d.line([60,y,W-60,y],fill=LINHA,width=2); y+=24
+        for k,tx in enumerate(S['rodape_lados']):
+            fo=arch(30,500,90)
+            for j,l in enumerate(quebra(tx,fo,col-20)):
+                tw=larg(l,fo); d.text((60 if k==0 else W-60-tw,y+j*40),l,font=fo,fill=CINZA)
 elif t=='texto':
     if S.get('destaque'):
         fd=arch(220)
