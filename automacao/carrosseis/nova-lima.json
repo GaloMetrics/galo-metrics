@@ -1,0 +1,270 @@
+{
+ "kicker": "Galo Metrics · Raio-x por cidade",
+ "rodape": "Base Galo Metrics",
+ "slides": [
+  {
+   "tipo": "capa",
+   "destaque": "95 jogos",
+   "titulo": [
+    "O Galo em",
+    "Nova Lima"
+   ],
+   "sub": "Raio-x de todos os jogos do Galo na terra do Villa Nova, desde 1913."
+  },
+  {
+   "tipo": "mapa",
+   "titulo": [
+    "Logo ali,",
+    "Nova Lima"
+   ],
+   "zoom": "MG",
+   "uf": "MG",
+   "cidade": "Nova Lima, MG",
+   "rotulo": "Nova Lima",
+   "rotulo_origem": "BH",
+   "origem_esquerda": true,
+   "pontos": {
+    "Juiz de Fora, MG": 59,
+    "Nova Lima, MG": 95,
+    "Ouro Preto, MG": 2,
+    "Sete Lagoas, MG": 104,
+    "Barbacena, MG": 12,
+    "Itabirito, MG": 8,
+    "Sabará, MG": 41,
+    "Lavras, MG": 14,
+    "Varginha, MG": 17,
+    "Elói Mendes, MG": 1,
+    "Três Pontas, MG": 3,
+    "Alfenas, MG": 11,
+    "Uberaba, MG": 70,
+    "Poços de Caldas, MG": 51,
+    "Ponte Nova, MG": 4,
+    "Divinópolis, MG": 42,
+    "Congonhas, MG": 4,
+    "Machado, MG": 2,
+    "Leopoldina, MG": 3,
+    "Uberlândia, MG": 60,
+    "Santa Luzia, MG": 4,
+    "Conselheiro Lafaiete, MG": 10,
+    "Pedro Leopoldo, MG": 10,
+    "Barão de Cocais, MG": 15,
+    "Muriaé, MG": 10,
+    "Itaúna, MG": 7,
+    "Itapecerica, MG": 3,
+    "Itabira, MG": 45,
+    "Campo Belo, MG": 6,
+    "Boa Esperança, MG": 4,
+    "Passos, MG": 16,
+    "Araxá, MG": 15,
+    "Abaeté, MG": 1,
+    "Formiga, MG": 9,
+    "Pará de Minas, MG": 9,
+    "Rio Casca, MG": 1,
+    "Araguari, MG": 8,
+    "Montes Claros, MG": 15,
+    "Teófilo Otoni, MG": 6,
+    "Patos de Minas, MG": 33,
+    "Curvelo, MG": 5,
+    "São Sebastião do Paraíso, MG": 3,
+    "Guaxupé, MG": 5,
+    "Resplendor, MG": 1,
+    "Governador Valadares, MG": 38,
+    "Timóteo, MG": 6,
+    "São João del Rei, MG": 4,
+    "Oliveira, MG": 1,
+    "Corinto, MG": 1,
+    "Lagoa Santa, MG": 1,
+    "João Monlevade, MG": 8,
+    "Vespasiano, MG": 4,
+    "Pompéu, MG": 1,
+    "Caratinga, MG": 2,
+    "Brumadinho, MG": 2,
+    "Conselheiro Pena, MG": 1,
+    "Aimorés, MG": 1,
+    "Bom Despacho, MG": 2,
+    "Mariana, MG": 1,
+    "Itaú de Minas, MG": 1,
+    "Viçosa, MG": 1,
+    "Ipatinga, MG": 46,
+    "Caetanópolis, MG": 1,
+    "Patrocínio, MG": 10,
+    "Contagem, MG": 4,
+    "Caxambu, MG": 4,
+    "Pouso Alegre, MG": 8,
+    "Campos Altos, MG": 1,
+    "Piumhi, MG": 1,
+    "Lagoa da Prata, MG": 1,
+    "Januária, MG": 1,
+    "Três Corações, MG": 8,
+    "Carlos Chagas, MG": 1,
+    "Capim Branco, MG": 1,
+    "Ituiutaba, MG": 9,
+    "Campina Verde, MG": 1,
+    "Manhuaçu, MG": 7,
+    "Andradas, MG": 12,
+    "Bambuí, MG": 2,
+    "Carmo do Paranaíba, MG": 1,
+    "Coromandel, MG": 1,
+    "Coronel Fabriciano, MG": 2,
+    "Nova Serrana, MG": 1,
+    "Santo Antônio do Monte, MG": 1,
+    "Unaí, MG": 1,
+    "Ouro Branco, MG": 1,
+    "Bicas, MG": 1,
+    "Tombos, MG": 4,
+    "Ubá, MG": 1
+   },
+   "altura": 700,
+   "texto": "Fora de BH, só Sete Lagoas recebeu mais jogos do Galo em Minas. Cada ponto é uma cidade mineira onde o Galo já jogou."
+  },
+  {
+   "tipo": "numeros",
+   "titulo": [
+    "Os números"
+   ],
+   "numeros": [
+    [
+     "95",
+     "jogos"
+    ],
+    [
+     "48",
+     "vitórias"
+    ],
+    [
+     "19",
+     "empates"
+    ],
+    [
+     "28",
+     "derrotas"
+    ]
+   ],
+   "texto": "167 gols marcados e 57,2% de aproveitamento. 83 desses jogos foram no Alçapão do Bonfim."
+  },
+  {
+   "tipo": "escudos",
+   "titulo": [
+    "Contra quem"
+   ],
+   "itens": [
+    [
+     "villa-nova-mg",
+     "Villa Nova",
+     "78",
+     "37V 16E 25D"
+    ],
+    [
+     "retiro-mg",
+     "Retiro",
+     "10",
+     "9V 0E 1D"
+    ],
+    [
+     "itabirito-mg",
+     "Itabirito",
+     "1",
+     "1V, hoje Minas do Sul"
+    ]
+   ]
+  },
+  {
+   "tipo": "ranking",
+   "titulo": [
+    "Os artilheiros",
+    "em Nova Lima"
+   ],
+   "linhas": [
+    [
+     "Mário de Castro",
+     "8",
+     "1927 a 1931"
+    ],
+    [
+     "Lucas",
+     "7",
+     "1944 a 1949"
+    ],
+    [
+     "Bahiano",
+     "4",
+     "1941 a 1944"
+    ],
+    [
+     "Tião",
+     "4",
+     "1942 a 1949"
+    ],
+    [
+     "Galego",
+     "4",
+     "1943"
+    ],
+    [
+     "Hulk",
+     "4",
+     "2025 e 2026"
+    ]
+   ]
+  },
+  {
+   "tipo": "jogo",
+   "titulo": [
+    "O último jogo"
+   ],
+   "escudos": [
+    "2025",
+    "itabirito-mg"
+   ],
+   "data": "14 de fevereiro de 2026 · Mineiro",
+   "placar": [
+    "Galo",
+    "7",
+    "2",
+    "Itabirito"
+   ],
+   "local": "Alçapão do Bonfim",
+   "gols": [
+    "★ Hulk (3)",
+    "★ Victor Hugo, Gustavo Scarpa",
+    "★ Mateo Cassierra, Renan Lodi"
+   ],
+   "texto": "O Itabirito virou Minas do Sul e é o primeiro adversário do Galo no Mineiro 2027."
+  },
+  {
+   "tipo": "numeros",
+   "titulo": [
+    "Desde 1990"
+   ],
+   "numeros": [
+    [
+     "27",
+     "jogos"
+    ],
+    [
+     "17",
+     "vitórias"
+    ],
+    [
+     "6",
+     "empates"
+    ],
+    [
+     "4",
+     "derrotas"
+    ]
+   ],
+   "ouro_primeiro": false,
+   "texto": "Nas últimas décadas, o Galo manda em Nova Lima: 4 derrotas em 36 anos."
+  },
+  {
+   "tipo": "cta",
+   "titulo": [
+    "Qual cidade",
+    "você quer",
+    "ver aqui?"
+   ],
+   "texto": "Comenta a cidade que a gente faz o raio-x do Galo lá."
+  }
+ ]
+}

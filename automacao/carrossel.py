@@ -43,11 +43,15 @@ def crest(nome,hh):
     if ww>hh*1.3: ww=int(hh*1.3); hh=int(cr.height*ww/cr.width)
     return cr.resize((ww,hh),Image.LANCZOS)
 GEO=None
-def mapa_br(w,h,uf=None,cidade=None,origem='Belo Horizonte, MG',pontos=None):
+def mapa_br(w,h,uf=None,cidade=None,origem='Belo Horizonte, MG',pontos=None,zoom=None):
     import cairocffi as cairo
     global GEO
     if GEO is None: GEO=json.load(open(R+'/data/galo.json'))['geo']
     br=GEO['br']; sc=min(w/br['w'],h/br['h']); ox=(w-br['w']*sc)/2; oy=(h-br['h']*sc)/2
+    if zoom:
+        xs=[float(a) for a in re.findall(r'(-?[\d.]+),',br['uf'][zoom])]; ys=[float(b) for b in re.findall(r',(-?[\d.]+)',br['uf'][zoom])]
+        x0,x1,y0,y1=min(xs),max(xs),min(ys),max(ys); pad=12; sc=min(w/(x1-x0+2*pad),h/(y1-y0+2*pad))
+        ox=(w-(x1-x0)*sc)/2-x0*sc; oy=(h-(y1-y0)*sc)/2-y0*sc
     surf=cairo.ImageSurface(cairo.FORMAT_ARGB32,w,h); c=cairo.Context(surf)
     def path(dd):
         for cmd,xs,ys in re.findall(r'([MLZ])\s*(?:(-?[\d.]+),(-?[\d.]+))?',dd):
@@ -58,12 +62,12 @@ def mapa_br(w,h,uf=None,cidade=None,origem='Belo Horizonte, MG',pontos=None):
         path(dd)
         if k==uf: c.set_source_rgba(229/255,181/255,47/255,.28)
         else: c.set_source_rgb(36/255,35/255,31/255)
-        c.fill_preserve(); c.set_source_rgb(.30,.29,.27); c.set_line_width(1.2); c.stroke()
+        c.fill_preserve(); c.set_source_rgb(.30,.29,.27); c.set_line_width(1.2 if not zoom else 2); c.stroke()
     P=lambda nm:(ox+GEO['cidades'][nm]['bx']*sc,oy+GEO['cidades'][nm]['by']*sc)
     if pontos:
         for nm,n in pontos.items():
             if nm in GEO['cidades'] and 'bx' in GEO['cidades'][nm]:
-                x,y=P(nm); c.arc(x,y,max(2.5,math.sqrt(n)*0.6),0,6.3); c.set_source_rgba(244/255,241/255,234/255,.28); c.fill()
+                x,y=P(nm); c.arc(x,y,min(28,max(3 if zoom else 2.5,math.sqrt(n)*(1.4 if zoom else 0.6))),0,6.3); c.set_source_rgba(244/255,241/255,234/255,.28); c.fill()
     if cidade and origem:
         (x0,y0),(x1,y1)=P(origem),P(cidade); c.set_dash([6,6]); c.set_line_width(3); c.set_source_rgb(229/255,181/255,47/255)
         c.move_to(x0,y0); c.line_to(x1,y1); c.stroke(); c.set_dash([])
@@ -174,12 +178,12 @@ for idx,sl in enumerate(S['slides']):
             for gl in sl.get('gols',[]): d.text((60,y),gl.lstrip('★ '),font=arch(44,700,80),fill=OURO if gl.startswith('★') else PAPEL); y+=58
             if sl.get('texto'): paragrafo(sl['texto'],y+20,42,CINZA)
         elif t=='mapa':
-            mh=sl.get('altura',640); mp,pc,po=mapa_br(W-120,mh,sl.get('uf'),sl.get('cidade'),sl.get('origem','Belo Horizonte, MG'),sl.get('pontos'))
+            mh=sl.get('altura',640); mp,pc,po=mapa_br(W-120,mh,sl.get('uf'),sl.get('cidade'),sl.get('origem','Belo Horizonte, MG'),sl.get('pontos'),sl.get('zoom'))
             im.paste(mp,(60,y),mp)
             if pc and sl.get('rotulo'):
                 fo=arch(40); lx=60+pc[0]+30; lx=min(lx,W-60-larg(sl['rotulo'].upper(),fo)); d.text((lx,y+pc[1]-24),sl['rotulo'].upper(),font=fo,fill=OURO)
             if po and sl.get('rotulo_origem'):
-                d.text((60+po[0]+16,y+po[1]-46),sl['rotulo_origem'].upper(),font=arch(36),fill=PAPEL)
+                fo2=arch(36); tx_=sl['rotulo_origem'].upper(); d.text(((60+po[0]-24-larg(tx_,fo2)) if sl.get('origem_esquerda') else (60+po[0]+16),y+po[1]-(22 if sl.get('origem_esquerda') else 46)),tx_,font=fo2,fill=PAPEL)
             y+=mh+20
             if sl.get('texto'): paragrafo(sl['texto'],y,40)
         elif t=='escudos':
