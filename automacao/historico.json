@@ -24,12 +24,6 @@
    "buffer_post": "6b1ee505409ff95798886c88"
   },
   {
-   "data": "2026-12-19 19:30",
-   "formato": "carrossel história",
-   "tema": "1968: o dia em que o Galo virou a Seleção (58 anos)",
-   "status": "agendar"
-  },
-  {
    "data": "2026-12-21 19:30",
    "formato": "reel corrida",
    "tema": "artilheiros-arena-mrv",
@@ -37,9 +31,27 @@
    "buffer_post": "6b1ee5085f81751efe230471"
   },
   {
+   "data": "2026-12-19 19:30",
+   "formato": "carrossel história",
+   "tema": "Galo x Iugoslávia 1968 (58 anos)",
+   "status": "agendar"
+  },
+  {
    "data": "2026-12-23 19:30",
    "formato": "carrossel raio-x cidade",
-   "tema": "Nova Lima (SP fica pronto em automacao/carrosseis/sp.json para depois)",
+   "tema": "Nova Lima",
+   "status": "agendar"
+  },
+  {
+   "data": "2026-12-27 12:30",
+   "formato": "carrossel história",
+   "tema": "Mascotinhos 1976",
+   "status": "agendar"
+  },
+  {
+   "data": "2026-12-29 19:30",
+   "formato": "carrossel história",
+   "tema": "Galo x Brasil de Pelé 1969",
    "status": "agendar"
   }
  ]

@@ -4,12 +4,12 @@
  "slides": [
   {
    "tipo": "capa",
-   "destaque": "95 jogos",
    "titulo": [
-    "O Galo em",
-    "Nova Lima"
+    "Raio-x: o Galo em"
    ],
-   "sub": "Raio-x de todos os jogos do Galo na terra do Villa Nova, desde 1913."
+   "destaque": "Nova Lima",
+   "destaque_depois": true,
+   "sub": "Todos os 95 jogos do Galo na terra do Villa Nova, desde 1913."
   },
   {
    "tipo": "mapa",
@@ -141,6 +141,32 @@
     ]
    ],
    "texto": "167 gols marcados e 57,2% de aproveitamento. 83 desses jogos foram no Alçapão do Bonfim."
+  },
+  {
+   "tipo": "estadios",
+   "titulo": [
+    "Onde o Galo",
+    "jogou"
+   ],
+   "itens": [
+    {
+     "nome": "Alçapão do Bonfim",
+     "endereco": "Estádio Castor Cifuentes · Rua Major Felizardo, bairro Bonfim",
+     "detalhe": "Casa do Villa Nova, inaugurado em 1930",
+     "jogos": 83
+    },
+    {
+     "nome": "Retiro Saudoso",
+     "endereco": "Campo do Retiro",
+     "detalhe": "De 1923 a 1937",
+     "jogos": 9
+    },
+    {
+     "nome": "Sem registro",
+     "endereco": "Jogos antigos sem o campo anotado",
+     "jogos": 2
+    }
+   ]
   },
   {
    "tipo": "escudos",

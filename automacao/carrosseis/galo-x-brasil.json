@@ -1,0 +1,108 @@
+{
+ "kicker": "Galo Metrics · História",
+ "escudo": 1969,
+ "rodape": "Foto: Centro Atleticano de Memória",
+ "slides": [
+  {
+   "tipo": "capa",
+   "foto": "automacao/fotos/1969-galo-x-selecao.jpg",
+   "foto_largura": true,
+   "titulo": [
+    "Galo 2 x 1",
+    "Brasil de Pelé"
+   ],
+   "sub": "3 de setembro de 1969, Mineirão: o Galo venceu a Seleção que seria tricampeã do mundo no ano seguinte."
+  },
+  {
+   "tipo": "texto",
+   "titulo": [
+    "A festa"
+   ],
+   "texto": "O jogo comemorava os 4 anos do Mineirão, que estreava iluminação nova. Do outro lado, a Seleção de João Saldanha, com Pelé, Tostão, Gérson e Jairzinho. O Galo entrou com o uniforme da Seleção Mineira."
+  },
+  {
+   "tipo": "jogo",
+   "titulo": [
+    "O jogo"
+   ],
+   "escudos": [
+    "1969",
+    "sel-brasil"
+   ],
+   "data": "3 de setembro de 1969",
+   "placar": [
+    "Galo",
+    "2",
+    "1",
+    "Brasil"
+   ],
+   "local": "Mineirão · 71.433 pessoas",
+   "gols": [
+    "★ Amauri Horta 42'",
+    "Pelé 50' (Brasil)",
+    "★ Dario 65'"
+   ],
+   "texto": "Valeu a Taça Luiz de Souza Lima."
+  },
+  {
+   "tipo": "escalacao",
+   "titulo": [
+    "O time",
+    "do Galo"
+   ],
+   "nomes": [
+    "Mussula",
+    "Humberto Monteiro",
+    "Grapete",
+    "Normandes",
+    "Cincunegui",
+    "Oldair",
+    "Amauri Horta",
+    "Vaguinho",
+    "Dario",
+    "Lacy",
+    "Tião"
+   ],
+   "tecnico": "Yustrich"
+  },
+  {
+   "tipo": "escalacao",
+   "titulo": [
+    "Do outro",
+    "lado"
+   ],
+   "escudo": 1969,
+   "nomes": [
+    "Félix",
+    "Carlos Alberto",
+    "Djalma Dias",
+    "Joel",
+    "Rildo",
+    "Wilson Piazza",
+    "Gérson",
+    "Jairzinho",
+    "Tostão",
+    "Pelé",
+    "Edu"
+   ],
+   "tecnico": "João Saldanha"
+  },
+  {
+   "tipo": "texto",
+   "titulo": [
+    "Um feito só",
+    "do Galo"
+   ],
+   "destaque": "1970",
+   "texto": "No ano seguinte, aquela base foi tricampeã do mundo no México. Segundo o Centro Atleticano de Memória, o Galo é o único time do mundo a vencer a Seleção tricampeã de 1970."
+  },
+  {
+   "tipo": "cta",
+   "titulo": [
+    "Marca quem",
+    "precisa saber"
+   ],
+   "texto": "Salva e manda para aquele amigo que não acredita nessa história."
+  }
+ ]
+}

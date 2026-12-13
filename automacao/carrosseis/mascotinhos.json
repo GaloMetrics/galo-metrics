@@ -1,0 +1,79 @@
+{
+ "kicker": "Galo Metrics · História",
+ "escudo": 1976,
+ "rodape": "Fontes: Trivela e base Galo Metrics",
+ "slides": [
+  {
+   "tipo": "capa",
+   "foto": "automacao/fotos/mascotinhos.jpg",
+   "foto_largura": true,
+   "titulo": [
+    "O Galo inventou",
+    "os mascotinhos"
+   ],
+   "sub": "A tradição das crianças entrando em campo com os jogadores nasceu no Mineirão, em 1976."
+  },
+  {
+   "tipo": "texto",
+   "titulo": [
+    "O problema"
+   ],
+   "destaque": "1976",
+   "texto": "O clube passava por aperto financeiro e precisava de mais gente na arquibancada. O diretor de relações públicas, o jornalista Ronan Ramos Oliveira, olhou para as crianças: quem leva uma criança ao estádio leva pelo menos um adulto junto."
+  },
+  {
+   "tipo": "texto",
+   "titulo": [
+    "A ideia"
+   ],
+   "destaque": "De 1 para 11",
+   "texto": "Até então, só havia registro de uma ou duas crianças em campo, quase sempre filhos de dirigentes. Ronan pensou: se dá para levar uma, por que não onze? Uma para cada jogador."
+  },
+  {
+   "tipo": "texto",
+   "titulo": [
+    "Os sósias"
+   ],
+   "texto": "O detalhe: cada criança tinha que ser parecida com o jogador que ia acompanhar. A busca atrasou a estreia, e o goleiro Ortiz foi um dos mais difíceis de achar um sósia. Os jogadores só souberam da surpresa no dia do jogo."
+  },
+  {
+   "tipo": "jogo",
+   "titulo": [
+    "A estreia"
+   ],
+   "escudos": [
+    "1976",
+    "america-mg"
+   ],
+   "data": "5 de setembro de 1976",
+   "placar": [
+    "Galo",
+    "1",
+    "0",
+    "América"
+   ],
+   "local": "Mineirão · 27.206 pessoas",
+   "gols": [
+    "★ Reinaldo 12'"
+   ],
+   "texto": "Por sugestão do Galo, o América também entrou com crianças."
+  },
+  {
+   "tipo": "texto",
+   "titulo": [
+    "O mundo",
+    "copiou"
+   ],
+   "destaque": "2001",
+   "texto": "A ideia se espalhou por Minas, pelo Brasil e pelo mundo. Em 2001, a Fifa oficializou a prática com a Unicef, e hoje ela está na Copa do Mundo e na Champions League."
+  },
+  {
+   "tipo": "cta",
+   "titulo": [
+    "Você já foi",
+    "mascotinho?"
+   ],
+   "texto": "Conta nos comentários em qual jogo você entrou em campo com o Galo."
+  }
+ ]
+}

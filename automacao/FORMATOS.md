@@ -59,3 +59,5 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
 - Só texto não rende: todo carrossel precisa de imagem. A capa usa foto (campo "foto", layout igual ao post "Campeões do Gelo": foto em preto e branco em cima, título grande embaixo). Sem foto, use mapa (tipo mapa), escudos (tipo escudos ou "escudos" no tipo jogo) e escudos do Galo da época.
 - Fotos ficam em automacao/fotos/ (enviadas pelo dono). Se o tema não tiver foto, deixe o carrossel pronto como rascunho e avise o dono.
 - Escudos nunca com fundo branco: se aparecer placa branca em volta, remova antes de usar (a placa da Seleção já foi limpa).
+- Raio-x de cidade mineira: sempre com o slide "Onde o Galo jogou" (tipo estadios): nome popular do estádio ou campo, nome oficial, rua e bairro, e número de jogos. Pesquise rua e bairro (Wikipedia, prefeitura, imprensa) e não invente: se não achar, escreva só o nome do campo. Mapa com zoom em Minas ("zoom": "MG").
+- Na capa do raio-x, o nome da cidade é o destaque (grande, dourado), não o número de jogos.

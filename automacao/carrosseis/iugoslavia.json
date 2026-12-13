@@ -1,0 +1,79 @@
+{
+ "kicker": "Galo Metrics · História",
+ "escudo": 1968,
+ "rodape": "Base Galo Metrics",
+ "slides": [
+  {
+   "tipo": "capa",
+   "foto": "automacao/fotos/1968-galo-amarelo-iugoslavia.jpg",
+   "foto_largura": true,
+   "pb": false,
+   "titulo": [
+    "O dia em que o",
+    "Galo virou",
+    "Seleção"
+   ],
+   "sub": "19 de dezembro de 1968: de camisa amarela, contra a vice-campeã da Europa."
+  },
+  {
+   "tipo": "texto",
+   "titulo": [
+    "O convite"
+   ],
+   "texto": "Dezembro de 1968. A Iugoslávia, vice-campeã da Eurocopa daquele ano, vinha jogar no Brasil. Para o amistoso no Mineirão, o Galo foi chamado para representar a Seleção Brasileira e entrou em campo com a camisa amarela."
+  },
+  {
+   "tipo": "jogo",
+   "titulo": [
+    "O jogo"
+   ],
+   "escudos": [
+    "1968"
+   ],
+   "data": "19 de dezembro de 1968",
+   "placar": [
+    "Galo",
+    "3",
+    "2",
+    "Iugoslávia"
+   ],
+   "local": "Mineirão · 37.592 pessoas",
+   "gols": [
+    "Bukal 5' e Bjekovic 8' (Iugoslávia)",
+    "★ Vaguinho 32'",
+    "★ Amauri Horta 45'",
+    "★ Ronaldo 53'"
+   ],
+   "texto": "Perdia por 2 a 0 com 8 minutos e virou."
+  },
+  {
+   "tipo": "escalacao",
+   "titulo": [
+    "Os 11 de",
+    "amarelo"
+   ],
+   "nomes": [
+    "Mussula",
+    "Vânder",
+    "Grapete",
+    "Normandes",
+    "Décio Teixeira",
+    "Vanderlei Paiva",
+    "Amauri Horta",
+    "Ronaldo",
+    "Vaguinho",
+    "Lola",
+    "Tião"
+   ],
+   "tecnico": "Yustrich"
+  },
+  {
+   "tipo": "cta",
+   "titulo": [
+    "Você conhecia",
+    "essa história?"
+   ],
+   "texto": "Manda para aquele atleticano que acha que sabe tudo do Galo."
+  }
+ ]
+}

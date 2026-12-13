@@ -11,7 +11,7 @@ Tipos de slide:
   escalacao:{"tipo":"escalacao","titulo":["..."],"nomes":["Mussula",...],"tecnico":"Yustrich"}
   cta:      {"tipo":"cta","titulo":["Qual cidade","você quer ver aqui?"],"texto":"Comenta aí..."}"""
 import json, sys, os
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); F=R+'/automacao/fonts/'
 S=json.load(open(sys.argv[1])); OUT=sys.argv[2]; os.makedirs(OUT,exist_ok=True)
 def arch(sz,w=900,wd=62):
@@ -101,7 +101,10 @@ for idx,sl in enumerate(S['slides']):
         bg=ImageEnhance.Brightness(bg).enhance(0.55); grad=Image.linear_gradient('L').resize((W,H)); bg=Image.composite(Image.new('RGB',(W,H),PRETO),bg,grad.point(lambda v:min(255,int(v*1.25))))
         im.paste(bg,(0,0)); d=ImageDraw.Draw(im)
     if t=='capa' and sl.get('foto'):
-        fh=int(H*0.56); ph=cobre(carrega(sl['foto']).convert('RGB'),W,fh)
+        src=carrega(sl['foto']).convert('RGB')
+        fh=int(H*0.56)
+        if sl.get('foto_largura'): fh=min(int(H*0.6),int(W*src.height/src.width))
+        ph=cobre(src,W,fh).filter(ImageFilter.UnsharpMask(radius=2,percent=60,threshold=2))
         if sl.get('pb',True): ph=ph.convert('L').convert('RGB')
         im.paste(ph,(0,0)); grad=Image.linear_gradient('L').resize((W,fh)).point(lambda v:max(0,int((v-110)*1.75)))
         im.paste(Image.new('RGB',(W,fh),PRETO),(0,0),grad); d=ImageDraw.Draw(im)
@@ -116,7 +119,7 @@ for idx,sl in enumerate(S['slides']):
         cr=escudo(ano,300 if t=='capa' else 260); im.paste(cr,((W-cr.width)//2 if t=='cta' else W-60-cr.width,80 if t=='capa' else 110),cr)
         y=430 if t=='capa' else 420
         if t=='capa': esp((60,96),S['kicker'].upper(),cour(28),OURO,4)
-        if sl.get('destaque'):
+        if sl.get('destaque') and not sl.get('destaque_depois'):
             fd=arch(260)
             while larg(sl['destaque'],fd)>W-120: fd=arch(fd.size-10)
             d.text((60,y-30),sl['destaque'],font=fd,fill=OURO); y+=fd.size-10
@@ -125,6 +128,10 @@ for idx,sl in enumerate(S['slides']):
         for l in sl['titulo']:
             x=60 if t=='capa' else (W-larg(l.upper(),arch(tsz)))//2
             d.text((x,y),l.upper(),font=arch(tsz),fill=PAPEL); y+=int(tsz*0.95)
+        if sl.get('destaque') and sl.get('destaque_depois'):
+            fd=arch(240)
+            while larg(sl['destaque'].upper(),fd)>W-120: fd=arch(fd.size-8)
+            d.text((60,y-10),sl['destaque'].upper(),font=fd,fill=OURO); y+=int(fd.size*0.95)
         y+=24
         if sl.get('sub'): y=paragrafo(sl['sub'],y+10,44,CINZA)
         if t=='cta' and sl.get('texto'):
@@ -206,11 +213,28 @@ for idx,sl in enumerate(S['slides']):
                 d.text((60+row,yy+2),nm.upper(),font=arch(46,800,80),fill=PAPEL); esp((60+row,yy+60),b.upper(),cour(24),CINZA,2)
                 vw=larg(a,arch(58)); d.text((W-60-vw,yy+4),a,font=arch(58),fill=OURO)
                 d.line([60,yy+row-12,W-60,yy+row-12],fill=LINHA,width=1)
+        elif t=='estadios':
+            L=sl['itens']; row=min(230,(FIM-y)//len(L))
+            for i,it in enumerate(L):
+                yy=y+i*row; cx,cy=86,yy+34
+                d.ellipse([cx-22,cy-22,cx+22,cy+22],fill=OURO); d.polygon([(cx-17,cy+12),(cx+17,cy+12),(cx,cy+46)],fill=OURO); d.ellipse([cx-8,cy-8,cx+8,cy+8],fill=PRETO)
+                fo=arch(50,800,80); nm=it['nome'].upper()
+                while larg(nm,fo)>W-60-140-170: fo=arch(fo.size-3,800,80)
+                d.text((140,yy),nm,font=fo,fill=PAPEL)
+                yl=yy+64
+                for ln in [it.get('endereco',''),it.get('detalhe','')]:
+                    if ln:
+                        for l2 in quebra(ln,arch(32,500,90),W-140-200): d.text((140,yl),l2,font=arch(32,500,90),fill=CINZA); yl+=40
+                v=str(it['jogos']); vw=larg(v,arch(80)); d.text((W-60-vw,yy-6),v,font=arch(80),fill=OURO); esp((W-60-larg('JOGOS',cour(20),2),yy+86),'JOGOS',cour(20),CINZA,2)
+                d.line([60,yy+row-16,W-60,yy+row-16],fill=LINHA,width=1)
+            if sl.get('texto'): paragrafo(sl['texto'],y+len(L)*row+10,38,CINZA)
         elif t=='escalacao':
             n=sl['nomes']; col=(W-120)//2
             for i,nm in enumerate(n):
                 cx=60+(i%2)*col; cy=y+(i//2)*92
-                d.text((cx,cy),f'{i+1:02d}',font=arch(36),fill=CINZA); d.text((cx+70,cy-2),nm.upper(),font=arch(44,800,80),fill=PAPEL)
+                d.text((cx,cy),f'{i+1:02d}',font=arch(36),fill=CINZA); fo=arch(44,800,80)
+                while larg(nm.upper(),fo)>col-80: fo=arch(fo.size-2,800,80)
+                d.text((cx+70,cy-2),nm.upper(),font=fo,fill=PAPEL)
             yy=y+((len(n)+1)//2)*92+20
             if sl.get('tecnico'): esp((60,yy),'TÉCNICO',cour(24),CINZA,3); d.text((60,yy+36),sl['tecnico'].upper(),font=arch(52),fill=OURO)
     d.line([60,H-120,W-60,H-120],fill=LINHA,width=2)
