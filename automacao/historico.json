@@ -34,25 +34,29 @@
    "data": "2026-12-19 19:30",
    "formato": "carrossel história",
    "tema": "Galo x Iugoslávia 1968 (58 anos)",
-   "status": "agendar"
+   "status": "agendado",
+   "buffer_post": "6b1eeb26cc218f1d97c20021"
   },
   {
    "data": "2026-12-23 19:30",
    "formato": "carrossel raio-x cidade",
    "tema": "Nova Lima",
-   "status": "agendar"
+   "status": "agendado",
+   "buffer_post": "6b1eeb2f4e5641fbccdd4979"
   },
   {
    "data": "2026-12-27 12:30",
    "formato": "carrossel história",
    "tema": "Mascotinhos 1976",
-   "status": "agendar"
+   "status": "agendado",
+   "buffer_post": "6b1eeb38409ff9579889f847"
   },
   {
    "data": "2026-12-29 19:30",
    "formato": "carrossel história",
    "tema": "Galo x Brasil de Pelé 1969",
-   "status": "agendar"
+   "status": "agendado",
+   "buffer_post": "6b1eeb41bee0e9daaefaba49"
   }
  ]
 }
