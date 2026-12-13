@@ -64,3 +64,4 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
 
 - O dono não curtiu o post Hulk 2021 x Cristiano Ronaldo 2021 (tirado da fila em 13/12/2026). Não refazer essa dupla e não publicar a série "um ano melhor que..." sem antes deixar como rascunho para ele aprovar.
 - Na série "um ano melhor que...", use o tipo versus do arte.py e só números em que o jogador do Galo ganha (ex.: gols e títulos). Não mostre jogos/partidas: tira o impacto dos números.
+- Versão aprovada pelo visual: automacao/versus_recorte.py (jogador do Galo recortado em cores, estourando a moldura; o outro em preto e branco dentro dela). Recortes com rembg (u2net_human_seg) a partir de fotos enviadas pelo dono, guardados em automacao/fotos/recortes/.
