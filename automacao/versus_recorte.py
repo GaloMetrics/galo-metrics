@@ -20,7 +20,7 @@ def esp(xy,t,fo,fill,sp=0):
 P=lambda p:p if p.startswith('/') else R+'/'+p
 esp((60,64),'TODA SEMANA UM JOGADOR DO GALO COM',cour(26),OURO,4)
 d.text((60,104),'UM ANO MELHOR QUE...',font=arch(96),fill=PAPEL)
-FT,FB=350,890  # moldura
+FT,FB=330,830  # moldura
 d.rectangle([60,FT,W-60,FB],fill=PAINEL); 
 # outro jogador: dentro da moldura, preto e branco, à direita
 o=S['outro']; co=Image.open(P(o['recorte'])).convert('RGBA'); sc=o.get('escala',0.43)
@@ -41,24 +41,23 @@ m2=Image.new('L',(W,H),0); ImageDraw.Draw(m2).rectangle([0,0,W,FB],fill=255)
 al=Image.composite(lay.split()[3],Image.new('L',(W,H),0),m2); lay.putalpha(al)
 im.alpha_composite(lay); d=ImageDraw.Draw(im)
 # degradê na base da moldura para os nomes
-gr=Image.linear_gradient('L').resize((W-128,220)).point(lambda v:int(v*0.92))
-im.paste(Image.new('RGBA',(W-128,220),PRETO+(255,)),(64,FB-224),gr); d=ImageDraw.Draw(im)
+gr=Image.linear_gradient('L').resize((W-128,90)).point(lambda v:int(v*0.8))
+im.paste(Image.new('RGBA',(W-128,90),PAINEL+(255,)),(64,FB-92),gr); d=ImageDraw.Draw(im)
 d.line([60,FB,W-60,FB],fill=OURO,width=4); d.line([60,FT,60,FB],fill=OURO,width=4); d.line([W-62,FT,W-62,FB],fill=OURO,width=4)
 col=(W-120)//2-20
 for k,(lado,cor) in enumerate([(gj,OURO),(o,PAPEL)]):
-    fo=arch(64)
-    while larg(lado['nome'].upper(),fo)>col: fo=arch(fo.size-3)
-    tw=larg(lado['nome'].upper(),fo); x=90 if k==0 else W-90-tw
-    d.text((x,FB-150),lado['nome'].upper(),font=fo,fill=cor)
-    tw2=larg(lado['ano'],arch(40)); d.text((90 if k==0 else W-90-tw2,FB-74),lado['ano'],font=arch(40),fill=CINZA)
-y=FB+18
+    nm=lado['nome'].upper(); an=' '+lado['ano']; fo=arch(72 if k==0 else 54)
+    while larg(nm,fo)+larg(an,arch(fo.size*0.7))>col: fo=arch(fo.size-2)
+    fa=arch(int(fo.size*0.7)); tw=larg(nm,fo)+larg(an,fa); x=60 if k==0 else W-60-tw
+    d.text((x,FB+22),nm,font=fo,fill=cor); d.text((x+larg(nm,fo),FB+22+fo.size*0.27),an,font=fa,fill=CINZA)
+y=FB+110
 for lab,va,vb in S['linhas']:
-    fn=arch(170); ga=float(va)>float(vb)
+    fn=arch(150); ga=float(va)>float(vb)
     d.text((60,y-24),va,font=fn,fill=OURO if ga else CINZA)
     wb=larg(vb,fn); d.text((W-60-wb,y-24),vb,font=fn,fill=(90,88,84) if ga else PAPEL)
-    fl=cour(30); wl=larg(lab.upper(),fl,4); esp(((W-wl)//2,y+60),lab.upper(),fl,PAPEL,4)
-    y+=165
-    if lab!=S['linhas'][-1][0]: d.line([60,y-8,W-60,y-8],fill=LINHA,width=2)
+    fl=cour(30); wl=larg(lab.upper(),fl,4); esp(((W-wl)//2,y+50),lab.upper(),fl,PAPEL,4)
+    y+=145
+    if lab!=S['linhas'][-1][0]: d.line([60,y-10,W-60,y-10],fill=LINHA,width=2)
 d.line([60,H-120,W-60,H-120],fill=LINHA,width=2)
 u='GALOMETRICS.COM.BR'; wu=larg(u,cour(26),3)+30; d.rectangle([W-60-wu,H-100,W-60,H-56],fill=OURO); esp((W-60-wu+15,H-92),u,cour(26),TINTA,3)
 if S.get('rodape'): esp((60,H-90),S['rodape'],cour(20),CINZA,1)
