@@ -22,7 +22,7 @@ Base: análise dos 50 últimos posts da página (métricas do Buffer, dez/2026) 
 | Formato | Ferramenta | Frequência | Quando |
 |---|---|---|---|
 | Gráfico animado (Reel) | corrida.py + temas.json | 1 por semana | qualquer semana |
-| Série "Um ano melhor do que você imagina": jogador atual x temporada de um ídolo, com os mesmos números | arte.py tipo comparativo | 1 por semana | fixo, mesmo dia da semana |
+| Série "Toda semana um jogador do Galo com um ano melhor que...": temporada de um jogador do Galo x a mesma temporada de um craque gringo da mesma posição (ex.: Réver 2013 x Sergio Ramos 2013, Cazares 2018 x Modric 2018) | arte.py tipo comparativo | 1 por semana | fixo, mesmo dia da semana |
 | Ranking top 10 (viradas, goleadas, artilheiros por competição ou estádio, jogos sem sofrer gol, mais jogos) | arte.py tipo ranking | 1 por semana | qualquer semana |
 | Pré-jogo (retrospecto contra o adversário, artilheiros do Galo no confronto, marcos à vista) | arte.py tipo numeros ou ranking | extra | dia de jogo, 3 horas antes; nunca contra o Cruzeiro |
 | Pós-jogo com marco (chegou a 100 jogos, sequência, recorde) | arte.py tipo numeros | extra | manhã seguinte ao jogo |
@@ -40,3 +40,11 @@ Base: análise dos 50 últimos posts da página (métricas do Buffer, dez/2026) 
 ## Aprender com as métricas
 - Em cada execução, leia no Buffer (list_posts com includeMetrics) os posts dos últimos 14 dias e anote em historico.json o alcance, compartilhamentos e seguidores de cada um.
 - Dê preferência aos formatos que tiveram mais alcance e seguidores nas últimas semanas, sem abandonar a variedade.
+
+## Série "um ano melhor que..." (regras)
+- Sempre o mesmo ano e a mesma posição dos dois lados; o jogador do Galo fica à esquerda, em dourado.
+- O tom é de brincadeira com orgulho, mas os números precisam ser reais e a comparação tem que fechar a favor do jogador do Galo em pelo menos 2 dos 3 números.
+- Números do Galo: da base (ano civil). Números do gringo: pesquise (Transfermarkt, FBref ou ogol) no mesmo recorte, ano civil, todas as competições, e cite a fonte no rodapé da arte.
+- Números bons por posição: atacante (gols, assistências, participações por jogo), meia (assistências, gols, jogos), zagueiro (gols, jogos, títulos), goleiro (jogos, jogos sem sofrer gol, títulos).
+- Título: "Toda semana um jogador do Galo com um ano melhor que..." e na arte os dois nomes com o ano. Legenda curta e bem-humorada, sem desmerecer o gringo.
+- Se não achar números confiáveis do gringo, troque a dupla; nunca invente.
