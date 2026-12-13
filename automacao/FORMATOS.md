@@ -61,3 +61,5 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
 - Escudos nunca com fundo branco: se aparecer placa branca em volta, remova antes de usar (a placa da Seleção já foi limpa).
 - Raio-x de cidade mineira: sempre com o slide "Onde o Galo jogou" (tipo estadios): nome popular do estádio ou campo, nome oficial, rua e bairro, e número de jogos. Pesquise rua e bairro (Wikipedia, prefeitura, imprensa) e não invente: se não achar, escreva só o nome do campo. Mapa com zoom em Minas ("zoom": "MG").
 - Na capa do raio-x, o nome da cidade é o destaque (grande, dourado), não o número de jogos.
+
+- O dono não curtiu o post Hulk 2021 x Cristiano Ronaldo 2021 (tirado da fila em 13/12/2026). Não refazer essa dupla e não publicar a série "um ano melhor que..." sem antes deixar como rascunho para ele aprovar.
