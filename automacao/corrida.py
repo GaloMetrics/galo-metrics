@@ -1,6 +1,7 @@
 """Gráfico de barras animado (Reel 1080x1920) a partir da base do Galo Metrics.
 Uso: python3 corrida.py <id_do_tema> <saida.mp4>   (rodar na raiz do repositório galo-metrics)
 Os temas ficam em automacao/temas.json."""
+import re
 import json, sys, os, math, subprocess
 from PIL import Image, ImageDraw, ImageFont
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A=R+'/automacao'
@@ -104,7 +105,7 @@ def frame(t):
         p=pos[k]
         if p>TOP-0.4: continue
         yy=Y0+p*ROW; x=v[k]; w=max(8,(XMAX-X0)*x/esc); lid=(k==rk[0][0])
-        dr.text((X0,yy-2),k.upper(),font=fN,fill=OURO if lid else PAPEL)
+        dr.text((X0,yy-2),re.sub(r" \(\d{4}\)$","",k).upper(),font=fN,fill=OURO if lid else PAPEL)
         dr.rectangle([X0,yy+44,X0+w,yy+80],fill=OURO if lid else PAPEL)
         dr.text((X0+w+14,yy+36),str(int(round(x))),font=fV,fill=OURO if lid else PAPEL)
     c=crest(lab[0])

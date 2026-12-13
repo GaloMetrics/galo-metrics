@@ -68,9 +68,9 @@ elif t=='comparativo':
         cx=60+k*(cw+20); cor=OURO if k==0 else PAPEL
         nm=lado['nome'].upper(); fn=arch(52)
         while larg(nm,fn)>cw and fn.size>28: fn=arch(fn.size-4)
-        d.text((cx,y),nm,font=fn,fill=cor); yy=y+80
+        d.text((cx,y),nm,font=fn,fill=cor); yy=y+90; n=len(lado['itens']); passo=(FIM-20-yy)/max(1,n); fz=min(170,int(passo*0.62))
         for r,v in lado['itens']:
-            d.text((cx,yy),str(v),font=arch(84),fill=cor); esp((cx,yy+90),r.upper(),cour(22),CINZA,2); yy+=150
+            d.text((cx,yy),str(v),font=arch(fz),fill=cor); esp((cx+4,yy+fz*1.02),r.upper(),cour(26),CINZA,3); yy+=passo
     d.line([W//2,y,W//2,FIM-20],fill=LINHA,width=2)
 elif t=='texto':
     if S.get('destaque'):
