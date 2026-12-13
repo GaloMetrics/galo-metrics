@@ -7137,13 +7137,14 @@ window.gmSeoTudo=function(){
     add('jogador-'+s,'jogador',{titulo:`${p.nome}: jogos e gols pelo Galo`, desc:`${lead} Jogo a jogo, gols por temporada e por adversário.`, h1:p.nome, kicker:'Jogador do Galo', lead,
       blocos:[...(vit.length?[{h:'Maiores vítimas',itens:vit}]:[]),...(comps.length?[{h:'Gols por competição',itens:comps}]:[])], og}); });
   advRows().forEach(a=>{ const s=slug(a.id); if(!s) return; const feitos=a.jogos.filter(j=>j.resultado), pr=feitos.length?per(feitos[0].data,feitos[feitos.length-1].data):'';
+    const nomes=[...new Set(a.jogos.map(j=>j.adversario))].filter(n=>n!==a.nome), antigo=nomes.length?nomes[nomes.length-1]:'', nm=antigo?`${a.nome} (antigo ${antigo})`:a.nome;
     const prox=a.jogos.filter(j=>!j.resultado&&j.data>=hoje).sort((x,y)=>x.data<y.data?-1:1)[0];
-    const base=a.J?`O confronto Galo x ${a.nome} tem ${pl(a.J,'jogo','jogos')}${pr?', '+pr:''}: ${pl(a.V,'vitória','vitórias')} do Galo, ${pl(a.E,'empate','empates')} e ${pl(a.D,'derrota','derrotas')}.`:`Galo x ${a.nome}: primeiro confronto da história.`;
+    const base=a.J?`O confronto Galo x ${nm} tem ${pl(a.J,'jogo','jogos')}${pr?', '+pr:''}: ${pl(a.V,'vitória','vitórias')} do Galo, ${pl(a.E,'empate','empates')} e ${pl(a.D,'derrota','derrotas')}.`:`Galo x ${a.nome}: primeiro confronto da história.`;
     const lead=base+(prox?` Próximo jogo: ${fmtD(prox.data)}, pelo ${prox.competicao}.`:'');
     const sc={}; a.jogos.forEach(j=>j.gols.forEach(g=>{ if(isGoal(g)) sc[g.jogador]=(sc[g.jogador]||0)+1; }));
     const top=Object.entries(sc).sort((x,y)=>y[1]-x[1]).slice(0,5).map(([n,g])=>({t:`${n}: ${pl(g,'gol','gols')} no confronto`,r:linkJog(n)}));
     const ult=[...feitos].slice(-5).reverse().map(j=>({t:`${fmtD(j.data,j.data_aprox)}: Galo ${j.gp} x ${j.gc} ${j.adversario} (${j.competicao})`,r:'jogo-'+j.id}));
-    add('adversario-'+s,'adversario',{titulo:prox?`Galo x ${a.nome}: retrospecto e próximo jogo`:`Galo x ${a.nome}: retrospecto completo`, desc:`${lead} Todos os jogos, artilheiros e maiores placares do confronto.`,
+    add('adversario-'+s,'adversario',{titulo:prox?`Galo x ${nm}: retrospecto e próximo jogo`:`Galo x ${nm}: retrospecto completo`, desc:`${lead} Todos os jogos, artilheiros e maiores placares do confronto.`,
       h1:`Galo x ${a.nome}`, kicker:'Confronto', lead, blocos:[...(top.length?[{h:'Artilheiros do Galo no confronto',itens:top}]:[]),...(ult.length?[{h:'Últimos jogos',itens:ult}]:[])],
       og:a.J>=10?{k:'Confronto',t:`Galo x ${a.nome}`,n:[[N0(a.J),'jogos'],[N0(a.V),'vitórias'],[N0(a.E),'empates'],[N0(a.D),'derrotas']],s:prox?`Próximo jogo: ${fmtD(prox.data)}`:''}:null}); });
   [...new Set(J.map(j=>j.temporada))].sort().forEach(y=>{ const l=J.filter(j=>j.temporada===y), f=l.filter(j=>j.resultado), r=rec(l), ts=scorersOf(l), t=ts[0];
