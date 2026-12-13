@@ -26,6 +26,52 @@ def escudo(ano,hh):
         if len(m)==2 and int(m[0])<=ano<int(m[1]): esc=fn
     cr=Image.open(CRD+(esc or '2006-2026.webp')).convert('RGBA'); ww=int(cr.width*hh/cr.height)
     return cr.resize((ww,hh),Image.LANCZOS)
+
+import io, re, math
+def carrega(path):
+    path=path if path.startswith('/') else R+'/'+path
+    if path.endswith('.svg'):
+        import cairosvg; return Image.open(io.BytesIO(cairosvg.svg2png(url=path,output_width=1400))).convert('RGB')
+    return Image.open(path).convert('RGBA' if path.endswith(('.png','.webp')) else 'RGB')
+def cobre(img,w,h):
+    r=max(w/img.width,h/img.height); img=img.resize((int(img.width*r)+1,int(img.height*r)+1),Image.LANCZOS)
+    x=(img.width-w)//2; y=(img.height-h)//2; return img.crop((x,y,x+w,y+h))
+def crest(nome,hh):
+    f=R+'/escudos/'+nome+('' if nome.endswith('.webp') else '.webp')
+    if not os.path.exists(f): return None
+    cr=Image.open(f).convert('RGBA'); ww=int(cr.width*hh/cr.height)
+    if ww>hh*1.3: ww=int(hh*1.3); hh=int(cr.height*ww/cr.width)
+    return cr.resize((ww,hh),Image.LANCZOS)
+GEO=None
+def mapa_br(w,h,uf=None,cidade=None,origem='Belo Horizonte, MG',pontos=None):
+    import cairocffi as cairo
+    global GEO
+    if GEO is None: GEO=json.load(open(R+'/data/galo.json'))['geo']
+    br=GEO['br']; sc=min(w/br['w'],h/br['h']); ox=(w-br['w']*sc)/2; oy=(h-br['h']*sc)/2
+    surf=cairo.ImageSurface(cairo.FORMAT_ARGB32,w,h); c=cairo.Context(surf)
+    def path(dd):
+        for cmd,xs,ys in re.findall(r'([MLZ])\s*(?:(-?[\d.]+),(-?[\d.]+))?',dd):
+            if cmd=='Z': c.close_path()
+            elif cmd=='M': c.move_to(ox+float(xs)*sc,oy+float(ys)*sc)
+            else: c.line_to(ox+float(xs)*sc,oy+float(ys)*sc)
+    for k,dd in br['uf'].items():
+        path(dd)
+        if k==uf: c.set_source_rgba(229/255,181/255,47/255,.28)
+        else: c.set_source_rgb(36/255,35/255,31/255)
+        c.fill_preserve(); c.set_source_rgb(.30,.29,.27); c.set_line_width(1.2); c.stroke()
+    P=lambda nm:(ox+GEO['cidades'][nm]['bx']*sc,oy+GEO['cidades'][nm]['by']*sc)
+    if pontos:
+        for nm,n in pontos.items():
+            if nm in GEO['cidades'] and 'bx' in GEO['cidades'][nm]:
+                x,y=P(nm); c.arc(x,y,max(2.5,math.sqrt(n)*0.6),0,6.3); c.set_source_rgba(244/255,241/255,234/255,.28); c.fill()
+    if cidade and origem:
+        (x0,y0),(x1,y1)=P(origem),P(cidade); c.set_dash([6,6]); c.set_line_width(3); c.set_source_rgb(229/255,181/255,47/255)
+        c.move_to(x0,y0); c.line_to(x1,y1); c.stroke(); c.set_dash([])
+        c.arc(x0,y0,9,0,6.3); c.set_source_rgb(244/255,241/255,234/255); c.fill()
+    if cidade:
+        x1,y1=P(cidade); c.arc(x1,y1,22,0,6.3); c.set_source_rgba(229/255,181/255,47/255,.3); c.fill(); c.arc(x1,y1,11,0,6.3); c.set_source_rgb(229/255,181/255,47/255); c.fill()
+    buf=io.BytesIO(); surf.write_to_png(buf); buf.seek(0); return Image.open(buf).convert('RGBA'), (P(cidade) if cidade else None), (P(origem) if cidade and origem else None)
+
 N=len(S['slides'])
 for idx,sl in enumerate(S['slides']):
     im=Image.new('RGB',(W,H),PRETO); d=ImageDraw.Draw(im)
@@ -45,6 +91,11 @@ for idx,sl in enumerate(S['slides']):
         for l in quebra(t,fo,w): d.text((60,y),l,font=fo,fill=cor); y+=int(sz*1.28)
         return y
     t=sl['tipo']; ano=sl.get('escudo',S.get('escudo',9999)); FIM=H-150
+    if sl.get('fundo'):
+        bg=cobre(carrega(sl['fundo']).convert('RGB'),W,H)
+        from PIL import ImageEnhance
+        bg=ImageEnhance.Brightness(bg).enhance(0.55); grad=Image.linear_gradient('L').resize((W,H)); bg=Image.composite(Image.new('RGB',(W,H),PRETO),bg,grad.point(lambda v:min(255,int(v*1.25))))
+        im.paste(bg,(0,0)); d=ImageDraw.Draw(im)
     if t=='capa' or t=='cta':
         cr=escudo(ano,300 if t=='capa' else 260); im.paste(cr,((W-cr.width)//2 if t=='cta' else W-60-cr.width,80 if t=='capa' else 110),cr)
         y=430 if t=='capa' else 420
@@ -72,12 +123,22 @@ for idx,sl in enumerate(S['slides']):
         y=104
         for l in sl['titulo']: d.text((60,y),l.upper(),font=arch(tsz),fill=PAPEL); y+=int(tsz*0.95)
         y=max(y,190)+22; d.line([60,y,W-60,y],fill=LINHA,width=2); y+=34
+        if sl.get('imagem') and t in ('texto','numeros'):
+            ih=sl.get('imagem_altura',520); img=carrega(sl['imagem'])
+            if sl.get('imagem_inteira'):
+                r=min((W-120)/img.width,ih/img.height); img=img.resize((int(img.width*r),int(img.height*r)),Image.LANCZOS)
+                im.paste(img,((W-img.width)//2,y),img if img.mode=='RGBA' else None)
+            else:
+                img=cobre(img.convert('RGB'),W-120,ih); im.paste(img,(60,y))
+            y+=ih+12
+            if sl.get('legenda'): esp((60,y),sl['legenda'].upper(),cour(20),CINZA,2); y+=40
+            y+=16
         if t=='texto':
             if sl.get('destaque'):
                 fd=arch(200)
                 while larg(sl['destaque'],fd)>W-120: fd=arch(fd.size-10)
                 d.text((60,y-10),sl['destaque'],font=fd,fill=OURO); y+=fd.size+20
-            paragrafo(sl['texto'],y,54)
+            paragrafo(sl['texto'],y,sl.get('tamanho',54 if not sl.get('imagem') else 42))
         elif t=='numeros':
             Nn=sl['numeros']; cols=2 if len(Nn)>1 else 1; cw=(W-120)/cols; ch=190
             for i,(v,r) in enumerate(Nn):
@@ -101,12 +162,34 @@ for idx,sl in enumerate(S['slides']):
         elif t=='jogo':
             esp((60,y),sl['data'].upper(),cour(30),CINZA,3); y+=60
             a,ga,gb,b=sl['placar']; fn=arch(70); fs=arch(200)
+            if sl.get('escudos'):
+                for k,nm in enumerate(sl['escudos']):
+                    cr=escudo(int(nm),120) if str(nm).isdigit() else crest(nm,120)
+                    if cr: im.paste(cr,(60 if k==0 else W-60-cr.width,y-10),cr)
+                y+=70
             d.text((60,y+60),a.upper(),font=fn,fill=OURO); bw=larg(b.upper(),fn); 
             sc=f'{ga} x {gb}'; d.text(((W-larg(sc,fs))//2,y+180),sc,font=fs,fill=PAPEL)
             d.text((W-60-bw,y+60),b.upper(),font=fn,fill=PAPEL); y+=420
             esp((60,y),sl['local'].upper(),cour(24),CINZA,2); y+=56
             for gl in sl.get('gols',[]): d.text((60,y),gl.lstrip('★ '),font=arch(44,700,80),fill=OURO if gl.startswith('★') else PAPEL); y+=58
             if sl.get('texto'): paragrafo(sl['texto'],y+20,42,CINZA)
+        elif t=='mapa':
+            mh=sl.get('altura',640); mp,pc,po=mapa_br(W-120,mh,sl.get('uf'),sl.get('cidade'),sl.get('origem','Belo Horizonte, MG'),sl.get('pontos'))
+            im.paste(mp,(60,y),mp)
+            if pc and sl.get('rotulo'):
+                fo=arch(40); lx=60+pc[0]+30; lx=min(lx,W-60-larg(sl['rotulo'].upper(),fo)); d.text((lx,y+pc[1]-24),sl['rotulo'].upper(),font=fo,fill=OURO)
+            if po and sl.get('rotulo_origem'):
+                d.text((60+po[0]+16,y+po[1]-46),sl['rotulo_origem'].upper(),font=arch(36),fill=PAPEL)
+            y+=mh+20
+            if sl.get('texto'): paragrafo(sl['texto'],y,40)
+        elif t=='escudos':
+            L=sl['itens']; row=min(150,(FIM-y)//len(L))
+            for i,(esc_,nm,a,b) in enumerate(L):
+                yy=y+i*row; cr=crest(esc_,row-36)
+                if cr: im.paste(cr,(60+(row-36-cr.width)//2,yy+4),cr)
+                d.text((60+row,yy+2),nm.upper(),font=arch(46,800,80),fill=PAPEL); esp((60+row,yy+60),b.upper(),cour(24),CINZA,2)
+                vw=larg(a,arch(58)); d.text((W-60-vw,yy+4),a,font=arch(58),fill=OURO)
+                d.line([60,yy+row-12,W-60,yy+row-12],fill=LINHA,width=1)
         elif t=='escalacao':
             n=sl['nomes']; col=(W-120)//2
             for i,nm in enumerate(n):

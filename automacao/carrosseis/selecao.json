@@ -1,10 +1,111 @@
-{"kicker":"Galo Metrics · História","escudo":1968,"rodape":"Base Galo Metrics",
-"slides":[
-{"tipo":"capa","destaque":"1968","titulo":["O dia em que","o Galo virou","a Seleção"],"sub":"Convidado para representar o Brasil, o Galo vestiu a camisa amarela contra a vice-campeã da Europa."},
-{"tipo":"texto","titulo":["O convite"],"texto":"Dezembro de 1968. A Iugoslávia, vice-campeã da Eurocopa daquele ano, vinha jogar no Brasil. Para o amistoso no Mineirão, o Galo foi chamado para representar a Seleção Brasileira. E entrou em campo com a camisa amarela."},
-{"tipo":"jogo","titulo":["O jogo"],"data":"19 de dezembro de 1968","placar":["Galo","3","2","Iugoslávia"],"local":"Mineirão · 37.592 pessoas","gols":["Bukal 5' (Iugoslávia)","Bjekovic 8' (Iugoslávia)","★ Vaguinho 32'","★ Amauri Horta 45'","★ Ronaldo 53'"],"texto":"Perdia por 2 a 0 com 8 minutos. Virou antes dos 10 do segundo tempo."},
-{"tipo":"escalacao","titulo":["Os 11 de","amarelo"],"nomes":["Mussula","Vânder","Grapete","Normandes","Décio Teixeira","Vanderlei Paiva","Amauri Horta","Ronaldo","Vaguinho","Lola","Tião"],"tecnico":"Yustrich"},
-{"tipo":"texto","titulo":["E não parou aí"],"escudo":1969,"destaque":"1969","texto":"Nos meses seguintes, o mesmo time recebeu outras seleções no Mineirão: empatou com a Hungria (2 a 2) e venceu a União Soviética por 2 a 1, com dois gols de Dario, diante de 53.540 pessoas."},
-{"tipo":"jogo","titulo":["Galo x Seleção"],"escudo":1969,"data":"3 de setembro de 1969","placar":["Galo","2","1","Brasil"],"local":"Mineirão · 71.433 pessoas","gols":["★ Amauri Horta 42'","Pelé 50' (Brasil)","★ Dario 65'"],"texto":"Meses depois de vestir a amarela, o Galo enfrentou a própria Seleção, que seria campeã do mundo em 1970. E venceu."},
-{"tipo":"cta","titulo":["Você conhecia","essa história?"],"texto":"Manda para aquele atleticano que acha que sabe tudo do Galo."}
-]}
+{
+ "kicker": "Galo Metrics · História",
+ "escudo": 1968,
+ "rodape": "Base Galo Metrics",
+ "slides": [
+  {
+   "tipo": "capa",
+   "destaque": "1968",
+   "titulo": [
+    "O dia em que",
+    "o Galo virou",
+    "a Seleção"
+   ],
+   "sub": "Convidado para representar o Brasil, o Galo vestiu a camisa amarela contra a vice-campeã da Europa."
+  },
+  {
+   "tipo": "texto",
+   "titulo": [
+    "O convite"
+   ],
+   "texto": "Dezembro de 1968. A Iugoslávia, vice-campeã da Eurocopa daquele ano, vinha jogar no Brasil. Para o amistoso no Mineirão, o Galo foi chamado para representar a Seleção Brasileira. E entrou em campo com a camisa amarela."
+  },
+  {
+   "tipo": "jogo",
+   "titulo": [
+    "O jogo"
+   ],
+   "data": "19 de dezembro de 1968",
+   "placar": [
+    "Galo",
+    "3",
+    "2",
+    "Iugoslávia"
+   ],
+   "local": "Mineirão · 37.592 pessoas",
+   "gols": [
+    "Bukal 5' e Bjekovic 8' (Iugoslávia)",
+    "★ Vaguinho 32'",
+    "★ Amauri Horta 45'",
+    "★ Ronaldo 53'"
+   ],
+   "escudos": [
+    "1968"
+   ],
+   "texto": "Perdia por 2 a 0 com 8 minutos e virou."
+  },
+  {
+   "tipo": "escalacao",
+   "titulo": [
+    "Os 11 de",
+    "amarelo"
+   ],
+   "nomes": [
+    "Mussula",
+    "Vânder",
+    "Grapete",
+    "Normandes",
+    "Décio Teixeira",
+    "Vanderlei Paiva",
+    "Amauri Horta",
+    "Ronaldo",
+    "Vaguinho",
+    "Lola",
+    "Tião"
+   ],
+   "tecnico": "Yustrich"
+  },
+  {
+   "tipo": "texto",
+   "titulo": [
+    "E não parou aí"
+   ],
+   "escudo": 1969,
+   "destaque": "1969",
+   "texto": "Nos meses seguintes, o mesmo time recebeu outras seleções no Mineirão: empatou com a Hungria (2 a 2) e venceu a União Soviética por 2 a 1, com dois gols de Dario, diante de 53.540 pessoas."
+  },
+  {
+   "tipo": "jogo",
+   "titulo": [
+    "Galo x Seleção"
+   ],
+   "escudo": 1969,
+   "data": "3 de setembro de 1969",
+   "placar": [
+    "Galo",
+    "2",
+    "1",
+    "Brasil"
+   ],
+   "local": "Mineirão · 71.433 pessoas",
+   "gols": [
+    "★ Amauri Horta 42'",
+    "Pelé 50' (Brasil)",
+    "★ Dario 65'"
+   ],
+   "texto": "Meses depois de vestir a amarela, o Galo enfrentou a própria Seleção, que seria campeã do mundo em 1970. E venceu.",
+   "escudos": [
+    "1969",
+    "sel-brasil"
+   ]
+  },
+  {
+   "tipo": "cta",
+   "titulo": [
+    "Você conhecia",
+    "essa história?"
+   ],
+   "texto": "Manda para aquele atleticano que acha que sabe tudo do Galo."
+  }
+ ]
+}

@@ -8,6 +8,39 @@
    "arquivo": "assets/reels/artilheiros-brasileirao.mp4",
    "publicado_em": "2026-12-13 15:19",
    "formato": "reel corrida"
+  },
+  {
+   "data": "2026-12-15 19:30",
+   "formato": "arte comparativo",
+   "tema": "ano-melhor: Hulk 2021 x Cristiano Ronaldo 2021",
+   "status": "agendado",
+   "buffer_post": "6b1ee501cc218f1d97c07e4e"
+  },
+  {
+   "data": "2026-12-17 19:30",
+   "formato": "arte ranking",
+   "tema": "artilheiros-libertadores",
+   "status": "agendado",
+   "buffer_post": "6b1ee505409ff95798886c88"
+  },
+  {
+   "data": "2026-12-19 19:30",
+   "formato": "carrossel história",
+   "tema": "1968: o dia em que o Galo virou a Seleção (58 anos)",
+   "status": "agendar"
+  },
+  {
+   "data": "2026-12-21 19:30",
+   "formato": "reel corrida",
+   "tema": "artilheiros-arena-mrv",
+   "status": "agendado",
+   "buffer_post": "6b1ee5085f81751efe230471"
+  },
+  {
+   "data": "2026-12-23 19:30",
+   "formato": "carrossel raio-x cidade",
+   "tema": "São Paulo",
+   "status": "agendar"
   }
  ]
 }

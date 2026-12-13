@@ -1,11 +1,564 @@
-{"kicker":"Galo Metrics · Raio-x por cidade","rodape":"Base Galo Metrics",
-"slides":[
-{"tipo":"capa","destaque":"SP","titulo":["O Galo em","São Paulo"],"sub":"Raio-x de todos os jogos do Galo na capital paulista, desde 1929."},
-{"tipo":"numeros","titulo":["Os números"],"numeros":[["186","jogos"],["46","vitórias"],["52","empates"],["88","derrotas"]],"texto":"189 gols marcados e 34,1% de aproveitamento. O primeiro jogo foi contra o Corinthians, em 1929."},
-{"tipo":"ranking","titulo":["Onde o Galo","mais jogou"],"linhas":[["Morumbi","60",""],["Pacaembu","47",""],["Parque Antártica","26","Palestra Itália"],["Canindé","18",""],["Neo Química Arena","15",""]]},
-{"tipo":"ranking","titulo":["Os artilheiros","do Galo em SP"],"linhas":[["Guilherme","9","2000 a 2003"],["Hulk","7","2021 a 2025"],["Dario","6","1969 a 1971"],["Lucas","5","1944 a 1947"],["Ronaldo","5","1968 a 1971"],["Guará","4","1937 e 1938"],["Nicola","4","1938 a 1940"],["Vanderlei Paiva","4","1969 a 1974"]]},
-{"tipo":"ranking","titulo":["As maiores","vitórias"],"linhas":[["4 x 0 Palmeiras","2002","Parque Antártica, 2 do Mancini"],["5 x 2 São Paulo","1969","Morumbi, 2 do Vaguinho"],["4 x 1 São Paulo","1947","Pacaembu, 2 do Lucas"]]},
-{"tipo":"numeros","titulo":["Desde 2016"],"numeros":[["39","jogos"],["11","vitórias"],["16","empates"],["12","derrotas"]],"texto":"Nos últimos 10 anos, o retrospecto em São Paulo ficou quase empatado."},
-{"tipo":"jogo","titulo":["O maior público"],"escudo":1978,"data":"9 de abril de 1978 · Libertadores","placar":["Galo","2","1","São Paulo"],"local":"Morumbi · 76.994 pessoas","gols":["★ Serginho","★ Paulo Isidoro"]},
-{"tipo":"cta","titulo":["Qual cidade","você quer","ver aqui?"],"texto":"Comenta a cidade que a gente faz o raio-x do Galo lá."}
-]}
+{
+ "kicker": "Galo Metrics · Raio-x por cidade",
+ "rodape": "Base Galo Metrics",
+ "slides": [
+  {
+   "tipo": "capa",
+   "destaque": "SP",
+   "titulo": [
+    "O Galo em",
+    "São Paulo"
+   ],
+   "sub": "Raio-x de todos os jogos do Galo na capital paulista, desde 1929."
+  },
+  {
+   "tipo": "mapa",
+   "titulo": [
+    "Destino:",
+    "São Paulo"
+   ],
+   "uf": "SP",
+   "cidade": "São Paulo, SP",
+   "rotulo": "São Paulo",
+   "rotulo_origem": "BH",
+   "pontos": {
+    "Belo Horizonte, MG": 3587,
+    "Juiz de Fora, MG": 59,
+    "Nova Lima, MG": 95,
+    "Ouro Preto, MG": 2,
+    "Sete Lagoas, MG": 104,
+    "Barbacena, MG": 12,
+    "Itabirito, MG": 8,
+    "Sabará, MG": 41,
+    "Lavras, MG": 14,
+    "Varginha, MG": 17,
+    "Elói Mendes, MG": 1,
+    "Três Pontas, MG": 3,
+    "São Paulo, SP": 186,
+    "Alfenas, MG": 11,
+    "Rio de Janeiro, RJ": 205,
+    "Uberaba, MG": 70,
+    "Vitória, ES": 8,
+    "Poços de Caldas, MG": 51,
+    "Campos, RJ": 5,
+    "Santos, SP": 38,
+    "Niterói, RJ": 11,
+    "Ponte Nova, MG": 4,
+    "Cruzeiro, SP": 1,
+    "Divinópolis, MG": 42,
+    "Congonhas, MG": 4,
+    "Machado, MG": 2,
+    "Leopoldina, MG": 3,
+    "Uberlândia, MG": 60,
+    "Santa Luzia, MG": 4,
+    "Conselheiro Lafaiete, MG": 10,
+    "Pedro Leopoldo, MG": 10,
+    "Barão de Cocais, MG": 15,
+    "Muriaé, MG": 10,
+    "Curitiba, PR": 78,
+    "Itaúna, MG": 7,
+    "Itapecerica, MG": 3,
+    "Itabira, MG": 45,
+    "Campinas, SP": 36,
+    "Campo Belo, MG": 6,
+    "Salvador, BA": 80,
+    "Recife, PE": 59,
+    "Franca, SP": 6,
+    "Piracicaba, SP": 1,
+    "Ribeirão Preto, SP": 7,
+    "Boa Esperança, MG": 4,
+    "Passos, MG": 16,
+    "Araxá, MG": 15,
+    "Presidente Prudente, SP": 4,
+    "Abaeté, MG": 1,
+    "Formiga, MG": 9,
+    "Munich, Alemanha": 1,
+    "Hamburgo, Alemanha": 1,
+    "Pará de Minas, MG": 9,
+    "Bremen, Alemanha": 1,
+    "Gelsenkirchen, Alemanha": 1,
+    "Viena, Áustria": 1,
+    "Rio Casca, MG": 1,
+    "Saarbrucken, Alemanha": 2,
+    "Bruxelas, Bélgica": 1,
+    "Brunswick, Alemanha": 1,
+    "Cidade de Luxemburgo, Luxemburgo": 1,
+    "Paris, França": 4,
+    "Araguari, MG": 8,
+    "Volta Redonda, RJ": 12,
+    "Mococa, SP": 1,
+    "Arapongas, PR": 1,
+    "Rolândia, PR": 1,
+    "Montes Claros, MG": 15,
+    "Belém, PA": 26,
+    "Feira de Santana, BA": 5,
+    "Colatina, ES": 3,
+    "Teófilo Otoni, MG": 6,
+    "Patos de Minas, MG": 33,
+    "Curvelo, MG": 5,
+    "São Sebastião do Paraíso, MG": 3,
+    "Guaxupé, MG": 5,
+    "Goiânia, GO": 62,
+    "Resplendor, MG": 1,
+    "Governador Valadares, MG": 38,
+    "Timóteo, MG": 6,
+    "São Luis, MA": 4,
+    "São João del Rei, MG": 4,
+    "Oliveira, MG": 1,
+    "Porto Alegre, RS": 89,
+    "Corinto, MG": 1,
+    "Lagoa Santa, MG": 1,
+    "João Monlevade, MG": 8,
+    "Guaratinguetá, SP": 2,
+    "Londrina, PR": 4,
+    "Cornélio Procópio, PR": 1,
+    "Ponta Grossa, PR": 1,
+    "Ilhéus, BA": 2,
+    "Itabuna, BA": 2,
+    "Vespasiano, MG": 4,
+    "Pompéu, MG": 1,
+    "Caratinga, MG": 2,
+    "Brumadinho, MG": 2,
+    "Brasília, DF": 27,
+    "Conselheiro Pena, MG": 1,
+    "Aimorés, MG": 1,
+    "Cachoeiro de Itapemirim, ES": 2,
+    "Bom Despacho, MG": 2,
+    "Mariana, MG": 1,
+    "Itaú de Minas, MG": 1,
+    "Viçosa, MG": 1,
+    "Ipatinga, MG": 46,
+    "Florianópolis, SC": 25,
+    "Caetanópolis, MG": 1,
+    "Patrocínio, MG": 10,
+    "Contagem, MG": 4,
+    "Caxambu, MG": 4,
+    "Montevidéu, Uruguai": 12,
+    "São José do Rio Preto, SP": 1,
+    "Pouso Alegre, MG": 8,
+    "Campos Altos, MG": 1,
+    "Piumhi, MG": 1,
+    "Lagoa da Prata, MG": 1,
+    "Januária, MG": 1,
+    "Três Corações, MG": 8,
+    "Cariacica, ES": 11,
+    "São José dos Campos, SP": 5,
+    "Aracaju, SE": 3,
+    "Carlos Chagas, MG": 1,
+    "Manaus, AM": 19,
+    "Fortaleza, CE": 32,
+    "Capim Branco, MG": 1,
+    "Assunção, Paraguai": 12,
+    "Marília, SP": 2,
+    "Ituiutaba, MG": 9,
+    "Juazeiro do Norte, CE": 1,
+    "Natal, RN": 11,
+    "Teresina, PI": 7,
+    "Guadalajara, México": 4,
+    "León, México": 2,
+    "Maceió, AL": 9,
+    "Campo Grande, MS": 7,
+    "Cuiabá, MT": 15,
+    "Campina Verde, MG": 1,
+    "Araçatuba, SP": 1,
+    "Andradina, SP": 1,
+    "Catanduva, SP": 1,
+    "Batatais, SP": 1,
+    "Barretos, SP": 1,
+    "Vitória da Conquista, BA": 1,
+    "Douala, Camarões": 1,
+    "Kumba, Camarões": 1,
+    "Yauondé, Camarões": 2,
+    "Bucareste, Romênia": 1,
+    "Roma, Itália": 5,
+    "La Coruña, Espanha": 2,
+    "Manhuaçu, MG": 7,
+    "Djakarta, Indonésia": 4,
+    "Bandung, Indonésia": 1,
+    "Surabaya, Indonésia": 1,
+    "Ujung-Pandang, Indonésia": 1,
+    "Mahama, Bahrein": 1,
+    "Doha, Catar": 2,
+    "Kuwait, Kuwait": 3,
+    "Jeddah, Arábia Saudita": 1,
+    "Vigo, Espanha": 3,
+    "Porto, Portugal": 1,
+    "Santiago, Chile": 4,
+    "João Pessoa, PB": 2,
+    "Campina Grande, PB": 4,
+    "Buenos Aires, Argentina": 11,
+    "Limeira, SP": 2,
+    "Pelotas, RS": 2,
+    "Gama, DF": 2,
+    "Lille, França": 4,
+    "Vittel, França": 1,
+    "Craiova, Romênia": 1,
+    "Timisiora, Romênia": 1,
+    "Enschede, Holanda": 2,
+    "Málaga, Espanha": 2,
+    "Nápoli, Itália": 1,
+    "Taguatinga, DF": 6,
+    "Bogotá, Colômbia": 6,
+    "Argel, Argélia": 1,
+    "Macapá, AP": 1,
+    "Petrópolis, RJ": 1,
+    "Cesena, Itália": 1,
+    "Bilbao, Espanha": 2,
+    "Salzburg, Áustria": 1,
+    "Heion, Alemanha": 1,
+    "Wiesbaden, Alemanha": 1,
+    "Madri, Espanha": 2,
+    "Dortmund, Alemanha": 1,
+    "Liége, Bélgica": 2,
+    "Berna, Suíça": 4,
+    "Trieste, Itália": 1,
+    "Pádova, Itália": 1,
+    "Joinville, SC": 2,
+    "Rimini, Itália": 1,
+    "Cingoli, Itália": 1,
+    "Modena, Itália": 1,
+    "Amsterdam, Holanda": 4,
+    "Maringá, PR": 2,
+    "La Linea, Espanha": 2,
+    "Sobradinho, DF": 1,
+    "Vildsberg, Dinamarca": 1,
+    "Tórshavn, Ilhas Faroe": 1,
+    "Berlim, Alemanha": 1,
+    "Criciúma, SC": 13,
+    "Andradas, MG": 12,
+    "Manchester, Inglaterra": 2,
+    "Rotterdam, Holanda": 2,
+    "Sanremo, Itália": 1,
+    "Réggio Calabria, Itália": 1,
+    "Palermo, Itália": 1,
+    "Juazeiro, BA": 1,
+    "Petrolina, PE": 1,
+    "Bambuí, MG": 2,
+    "Carmo do Paranaíba, MG": 1,
+    "Santa Bárbara d'Oeste, SP": 1,
+    "Pamplona, Espanha": 1,
+    "Cádiz, Espanha": 4,
+    "Bragança Paulista, SP": 13,
+    "Coromandel, MG": 1,
+    "Anápolis, GO": 1,
+    "Jataí, GO": 1,
+    "Rio Verde, GO": 1,
+    "Coronel Fabriciano, MG": 2,
+    "Nova Serrana, MG": 1,
+    "Albacete, Espanha": 1,
+    "Santo Antônio do Monte, MG": 1,
+    "Itumbiara, GO": 1,
+    "Rio Branco, AC": 3,
+    "Barranquilla, Colômbia": 3,
+    "Turim, Itália": 1,
+    "Lérida, Espanha": 1,
+    "Logroño, Espanha": 2,
+    "Quito, Equador": 4,
+    "Unaí, MG": 1,
+    "Osaka, Japão": 1,
+    "Sapporo, Japão": 1,
+    "Aomori, Japão": 1,
+    "Bridgeport, Estados Unidos": 1,
+    "Patterson, Estados Unidos": 1,
+    "Chimbote, Peru": 1,
+    "Araras, SP": 3,
+    "Planaltina, DF": 1,
+    "San Francisco del Rincón, México": 1,
+    "Caxias do Sul, RS": 16,
+    "Puerto Ordaz, Venezuela": 1,
+    "Cali, Colômbia": 2,
+    "Rosário, Argentina": 4,
+    "Fusuoka, Japão": 1,
+    "Ouro Branco, MG": 1,
+    "Bebedouro, SP": 1,
+    "Kowloon, Hong Kong": 1,
+    "Lima, Peru": 2,
+    "Lanús, Argentina": 2,
+    "Alvorada, TO": 1,
+    "Cochabamba, Bolívia": 2,
+    "Miami, Estados Unidos": 1,
+    "Linhares, ES": 1,
+    "Ho Chi Minh, Vietnã": 2,
+    "Bicas, MG": 1,
+    "Cálama, Chile": 1,
+    "La Paz, Bolívia": 3,
+    "Maldonado, Uruguai": 1,
+    "Itajaí, SC": 1,
+    "Mogi Mirim, SP": 1,
+    "São Caetano do Sul, SP": 5,
+    "Tubarão, SC": 1,
+    "Mesquita, RJ": 3,
+    "Catu, BA": 1,
+    "Santo André, SP": 3,
+    "Erechim, RS": 1,
+    "Itu, SP": 2,
+    "Ibirama, SC": 1,
+    "Mineiros, GO": 1,
+    "Jundiaí, SP": 1,
+    "Palmas, TO": 1,
+    "Itabaiana, SE": 1,
+    "Barueri, SP": 1,
+    "Chapecó, SC": 11,
+    "Araraquara, SP": 1,
+    "Dourados, MS": 1,
+    "Tombos, MG": 4,
+    "Avellaneda, Argentina": 2,
+    "Tijuana, México": 1,
+    "São Lourenço da Mata, PE": 2,
+    "Novo Hamburgo, RS": 1,
+    "Marrakesh, Marrocos": 2,
+    "Barinas, Venezuela": 2,
+    "Ciudad del Este, Paraguai": 1,
+    "Medellín, Colômbia": 1,
+    "Tayiuan, China": 1,
+    "Nantong, China": 1,
+    "Nanning, China": 1,
+    "Fort Lauderdale, Estados Unidos": 1,
+    "Boca Raton, Estados Unidos": 1,
+    "Arequipa, Peru": 1,
+    "Sangolquí, Equador": 1,
+    "Saint Petersburg, Estados Unidos": 1,
+    "Mendoza, Argentina": 1,
+    "Santa Cruz de la Sierra, Bolívia": 1,
+    "Orlando, Estados Unidos": 4,
+    "La Calera, Chile": 1,
+    "Santa Fé, Argentina": 2,
+    "Afogados da Ingazeira, PE": 1,
+    "Caracas, Venezuela": 4,
+    "Ibagué, Colômbia": 1,
+    "Guayaquil, Equador": 1,
+    "Ubá, MG": 1,
+    "Tocantinópolis, TO": 1,
+    "Cusco, Peru": 2,
+    "Mirassol, SP": 2,
+    "Iquique, Chile": 1,
+    "Bucaramanga, Colômbia": 1,
+    "Godoy Cruz, Argentina": 1,
+    "Valencia, Venezuela": 1
+   },
+   "altura": 740,
+   "texto": "Fora de Minas, só o Rio recebeu mais jogos do Galo. Cada ponto é uma cidade onde o Galo já jogou."
+  },
+  {
+   "tipo": "numeros",
+   "titulo": [
+    "Os números"
+   ],
+   "numeros": [
+    [
+     "186",
+     "jogos"
+    ],
+    [
+     "46",
+     "vitórias"
+    ],
+    [
+     "52",
+     "empates"
+    ],
+    [
+     "88",
+     "derrotas"
+    ]
+   ],
+   "texto": "189 gols marcados e 34,1% de aproveitamento. O primeiro jogo foi contra o Corinthians, em 1929."
+  },
+  {
+   "tipo": "escudos",
+   "titulo": [
+    "Contra quem"
+   ],
+   "itens": [
+    [
+     "sao-paulo-sp",
+     "São Paulo",
+     "56",
+     "16V 16E 24D"
+    ],
+    [
+     "corinthians-sp",
+     "Corinthians",
+     "52",
+     "12V 13E 27D"
+    ],
+    [
+     "palmeiras-sp",
+     "Palmeiras",
+     "44",
+     "11V 10E 23D, com o Palestra"
+    ],
+    [
+     "portuguesa-de-desportos-sp",
+     "Portuguesa",
+     "23",
+     "4V 10E 9D"
+    ]
+   ]
+  },
+  {
+   "tipo": "ranking",
+   "titulo": [
+    "Onde o Galo",
+    "mais jogou"
+   ],
+   "linhas": [
+    [
+     "Morumbi",
+     "60",
+     ""
+    ],
+    [
+     "Pacaembu",
+     "47",
+     ""
+    ],
+    [
+     "Parque Antártica",
+     "26",
+     "Palestra Itália"
+    ],
+    [
+     "Canindé",
+     "18",
+     ""
+    ],
+    [
+     "Neo Química Arena",
+     "15",
+     ""
+    ]
+   ]
+  },
+  {
+   "tipo": "ranking",
+   "titulo": [
+    "Os artilheiros",
+    "do Galo em SP"
+   ],
+   "linhas": [
+    [
+     "Guilherme",
+     "9",
+     "2000 a 2003"
+    ],
+    [
+     "Hulk",
+     "7",
+     "2021 a 2025"
+    ],
+    [
+     "Dario",
+     "6",
+     "1969 a 1971"
+    ],
+    [
+     "Lucas",
+     "5",
+     "1944 a 1947"
+    ],
+    [
+     "Ronaldo",
+     "5",
+     "1968 a 1971"
+    ],
+    [
+     "Guará",
+     "4",
+     "1937 e 1938"
+    ],
+    [
+     "Nicola",
+     "4",
+     "1938 a 1940"
+    ],
+    [
+     "Vanderlei Paiva",
+     "4",
+     "1969 a 1974"
+    ]
+   ]
+  },
+  {
+   "tipo": "ranking",
+   "titulo": [
+    "As maiores",
+    "vitórias"
+   ],
+   "linhas": [
+    [
+     "4 x 0 Palmeiras",
+     "2002",
+     "Parque Antártica, 2 do Mancini"
+    ],
+    [
+     "5 x 2 São Paulo",
+     "1969",
+     "Morumbi, 2 do Vaguinho"
+    ],
+    [
+     "4 x 1 São Paulo",
+     "1947",
+     "Pacaembu, 2 do Lucas"
+    ]
+   ]
+  },
+  {
+   "tipo": "numeros",
+   "titulo": [
+    "Desde 2016"
+   ],
+   "numeros": [
+    [
+     "39",
+     "jogos"
+    ],
+    [
+     "11",
+     "vitórias"
+    ],
+    [
+     "16",
+     "empates"
+    ],
+    [
+     "12",
+     "derrotas"
+    ]
+   ],
+   "texto": "Nos últimos 10 anos, o retrospecto em São Paulo ficou quase empatado."
+  },
+  {
+   "tipo": "jogo",
+   "titulo": [
+    "O maior público"
+   ],
+   "escudo": 1978,
+   "data": "9 de abril de 1978 · Libertadores",
+   "placar": [
+    "Galo",
+    "2",
+    "1",
+    "São Paulo"
+   ],
+   "local": "Morumbi · 76.994 pessoas",
+   "gols": [
+    "★ Serginho",
+    "★ Paulo Isidoro"
+   ],
+   "escudos": [
+    "1978",
+    "sao-paulo-sp"
+   ]
+  },
+  {
+   "tipo": "cta",
+   "titulo": [
+    "Qual cidade",
+    "você quer",
+    "ver aqui?"
+   ],
+   "texto": "Comenta a cidade que a gente faz o raio-x do Galo lá."
+  }
+ ]
+}
