@@ -390,7 +390,7 @@ let ADV;
 function advRows(){
   if (ADV) return ADV;
   const m={}; J.forEach(j=>{ const a=(m[j.adversario_id] ||= {id:j.adversario_id,jogos:[]}); a.nome=j.adversario; a.uf=j.adversario_uf||''; a.jogos.push(j); }); // nome atual do clube
-  return ADV = Object.values(m).map(a=>{let r=rec(a.jogos); let n=a.jogos.length, acc=false; const H=ACC.h2h[a.id];
+  const _hj=new Date().toISOString().slice(0,10); return ADV = Object.values(m).map(a=>{let r=rec(a.jogos); let n=a.jogos.filter(j=>j.resultado||j.data<_hj).length, acc=false; const H=ACC.h2h[a.id];
     if(H){ const pos=rec(a.jogos.filter(j=>j.data>H.ate)); r={...r, V:H.V+pos.V, E:H.E+pos.E, D:H.D+pos.D, n:H.jogos+pos.n}; n=r.n; acc=true; }
     return {...a,...r,J:n,acc,saldo:r.gp-r.gc,ap:r.n?Math.round(100*(3*r.V+r.E)/(3*r.n)):0,_href:'adversario-'+slug(a.id)};});
 }
