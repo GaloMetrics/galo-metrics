@@ -1289,7 +1289,7 @@ async function carregaEdicoes(){
   try{ const s=await GDB.doc('site/especiais').get(); if(s.exists) ESP=s.data().itens||[]; }catch(e){}
   try{ const s=await GDB.doc('site/clubesx').get(); if(s.exists) CLUBX=s.data().map||{}; }catch(e){}
   try{ if(typeof carregaListasX==='function') await carregaListasX(); }catch(e){}
-  try{ if(typeof carregaClima==='function') carregaClima().then(()=>{ if(/^#jogo-/.test(location.hash)){ route.keep=true; route(); } }); }catch(e){}
+  try{ if(typeof carregaClima==='function') carregaClima().then(()=>{ if(/^#jogo-/.test(location.hash)||/^\/jogo\//.test(location.pathname)){ route.keep=true; route(); } }); }catch(e){}
   Object.keys(EDIC).sort((a,b)=>+a-+b).forEach(id=>aplicaEdicao(id, EDIC[id])); aplicaClubes(); reordena();
 }
 /* Edições de clubes feitas pelo dono: nome, UF/país e "é o mesmo clube que" */
@@ -2325,8 +2325,9 @@ document.addEventListener('click',e=>{ document.querySelectorAll('#nav details[o
 function route(){
   document.body.classList.remove('navopen'); const nb=document.getElementById('navbtn'); if(nb) nb.setAttribute('aria-expanded','false');
   try{ sincronizaVivo(); }catch(e){}
-  try{ if(location.pathname!=='/'&&location.hash&&window.GM_ROTA_PATH) history.replaceState(null,'','/'+location.hash); }catch(e){}
-  const raw=(location.hash||(window.GM_ROTA&&location.pathname===window.GM_ROTA_PATH?'#'+window.GM_ROTA:'')||'#inicio').slice(1); const [h0,params]=raw.split('?'); const h=decodeURIComponent(h0); let html, sec=h.split('-')[0];
+  try{ if(location.pathname!=='/'&&location.hash) history.replaceState(null,'','/'+location.hash); }catch(e){}
+  const rp=(typeof gmRotaDoPath==='function')?gmRotaDoPath(location.pathname):'';
+  const raw=(location.hash||(rp?'#'+rp:'')||'#inicio').slice(1); const [h0,params]=raw.split('?'); const h=decodeURIComponent(h0); let html, sec=h.split('-')[0];
   DIA_JOGO=(h==='desafios'||h.startsWith('desafio-'))?diaArquivo(params):null;
   try{ if(!route.keep) trkPagina(h); }catch(e){}
   if(!ESC_OK&&h!=='inicio'){ const ap=document.getElementById('app'); if(ap) ap.innerHTML='<p class="count" style="margin:80px 0;text-align:center">Carregando…</p>'; if(!route.wait){ route.wait=true; ESC_P.then(()=>{ route.wait=false; route.keep=true; route(); }); } return; }
@@ -2431,7 +2432,6 @@ const inline=document.getElementById('db');
   const FONTES=[['O Canto do Galo','https://galopedia.blogspot.com'],['RSSSF Brasil','https://www.rsssfbrasil.com'],['Futebol80','https://www.futebol80.com.br'],['Enciclopédia Galo Digital','https://www.galodigital.com.br/enciclopedia/'],['ogol','https://www.ogol.com.br'],['Transfermarkt','https://www.transfermarkt.com.br'],['pesquisas pessoais',null]];
   $('#foot').innerHTML=`Galo Metrics · versão beta · ${N(J.length)} jogos · Atualizado em ${fmtD(d.meta.gerado_em)}<br>Fontes: ${FONTES.map(([n,u])=>u?`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)).join(' · ')}<br><a href="#sugestoes">Sugestões, correções, escudos e fotos</a> · <a href="#colaboradores">Colaboradores</a> · <a href="#apoie">♥ Apoie o Galo Metrics</a>`;
   gLoad(); window.addEventListener('hashchange',route); window.addEventListener('popstate',()=>{ if(!location.hash) route(); });
-  document.addEventListener('click',e=>{ if(location.pathname==='/'||!window.GM_ROTA_PATH||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey) return; const a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return; e.preventDefault(); history.pushState(null,'','/'+a.getAttribute('href')); route(); window.scrollTo(0,0); });
   route(); gmInit();
 }).catch(e=>{console.error(e);$('#app').innerHTML='<p class="empty">Não foi possível carregar a base de dados.</p>';});
 
@@ -7088,37 +7088,89 @@ function vFregues(){ const F=window.FR; const {A,acc,nj}=frDados();
   <p class="fr-nota">Empates não entram no saldo. Eixo horizontal em escala logarítmica e vertical em escala de raiz, para o pelotão perto do zero não ficar espremido.${ne?` ${ne} ${ne===1?'adversário tem':'adversários têm'} saldo zero.`:''}</p>
   </div>`; }
 
-/* ===== SEO: dados das páginas estáticas (usado só no build) ===== */
+/* ===== SEO: endereços limpos e dados das páginas estáticas ===== */
+window.GM_FINAIS_IDS=null;
+function gmJogoTemPagina(j){
+  if(!GM_FINAIS_IDS){ GM_FINAIS_IDS=new Set(); [...(D.finais_mineiro||[]),...(D.finais_outras||[])].forEach(f=>(f.ids||[]).forEach(x=>GM_FINAIS_IDS.add(x))); }
+  const fut=!j.resultado&&j.data>=new Date().toISOString().slice(0,10); if(!j.resultado&&!fut) return false;
+  return fut||j.adversario_id==='cruzeiro mg'||j.adversario_id==='america mg'||GM_FINAIS_IDS.has(j.id)||j.temporada>=2024;
+}
+function gmJogoSlug(j){ return `${j.id}-galo-${j.resultado&&j.gp!=null?j.gp+'x'+j.gc:'x'}-${slug(j.adversario)}-${j.data}`; }
+function gmPath(rota){
+  const m=/^(jogador|adversario|temporada|tecnico|competicao)-(.+)$/.exec(rota);
+  if(m) return `/${m[1]}/${m[2]}/`;
+  const g=/^jogo-(\d+)$/.exec(rota); if(g){ const j=J.find(x=>x.id===+g[1]); if(j&&gmJogoTemPagina(j)) return `/jogo/${gmJogoSlug(j)}/`; }
+  return null;
+}
+function gmRotaDoPath(pn){
+  const m=/^\/(jogador|adversario|temporada|tecnico|competicao)\/([^/]+)\/?$/.exec(pn); if(m) return `${m[1]}-${decodeURIComponent(m[2])}`;
+  const g=/^\/jogo\/(\d+)[^/]*\/?$/.exec(pn); if(g) return `jogo-${g[1]}`;
+  return '';
+}
+/* troca links #rota por /endereco/ no que o site desenha (Google segue esses links) */
+(function(){ const troca=raiz=>{ try{ raiz.querySelectorAll('a[href^="#jogador-"],a[href^="#adversario-"],a[href^="#temporada-"],a[href^="#tecnico-"],a[href^="#competicao-"],a[href^="#jogo-"]').forEach(a=>{ const r=a.getAttribute('href').slice(1); if(r.includes('?')) return; const pth=gmPath(r); if(pth) a.setAttribute('href',pth); }); }catch(e){} };
+  const liga=()=>{ const ap=document.getElementById('app'); if(!ap) return; troca(document); new MutationObserver(()=>troca(ap)).observe(ap,{childList:true,subtree:true}); };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',liga); else liga();
+  document.addEventListener('click',e=>{ if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return; const a=e.target.closest&&e.target.closest('a[href]'); if(!a||a.target==='_blank') return; const h=a.getAttribute('href');
+    if(/^\/(jogador|adversario|temporada|tecnico|competicao|jogo)\//.test(h)){ e.preventDefault(); history.pushState(null,'',h); route(); window.scrollTo(0,0); return; }
+    if(h[0]==='#'&&h.length>1&&location.pathname!=='/'){ e.preventDefault(); history.pushState(null,'','/'+h); route(); window.scrollTo(0,0); } },true);
+})();
 window.gmSeoTudo=function(){
   const out=[], usados=new Set(), N0=n=>Number(n).toLocaleString('pt-BR'), ano=d=>d?String(d).slice(0,4):'';
   const per=(a,b)=>{ const x=ano(a), y=ano(b); return x&&y?(x===y?`em ${x}`:`de ${x} a ${y}`):''; };
-  const add=(rota,tipo,o)=>{ if(usados.has(rota)) return; usados.add(rota); out.push({rota,tipo,...o}); };
-  const pl=D.jogadores.map(p=>{ const g=accG(ACC.p[p.nome]?.gols,p.nome); return {p,gols:g?g.atual:(p.gols||0)}; });
-  const rkG=[...pl].filter(x=>x.gols>0).sort((a,b)=>b.gols-a.gols), rkJ=[...pl].filter(x=>x.p.jogos>0).sort((a,b)=>b.p.jogos-a.p.jogos);
-  pl.forEach(x=>{ const p=x.p, s=slug(p.nome); if(!s) return; const iG=rkG.indexOf(x)+1, iJ=rkJ.indexOf(x)+1, pr=per(p.primeiro,p.ultimo);
-    const fr=[]; if(p.jogos>0) fr.push(`${N0(p.jogos)} ${p.jogos===1?'jogo':'jogos'}`); fr.push(`${N0(x.gols)} ${x.gols===1?'gol':'gols'}`);
-    const lead=`${p.nome} ${p.jogos>0?'fez':'marcou'} ${fr.join(' e ')} pelo Galo${pr?', '+pr:''}.`;
-    const rk=[]; if(iG&&iG<=100) rk.push(iG===1?'maior artilheiro da história do clube':`${iG}º maior artilheiro da história do clube`); if(iJ&&iJ<=100) rk.push(iJ===1?'jogador com mais jogos pelo clube':`${iJ}º jogador com mais jogos`);
-    const comps=Object.entries(p.gols_comp||{}).sort((a,b)=>b[1]-a[1]).slice(0,4);
-    add('jogador-'+s,'jogador',{titulo:`${p.nome}: jogos e gols pelo Galo`, desc:`${lead}${rk.length?' É o '+rk.join(' e o ')+'.':''} Jogo a jogo, gols por temporada e por adversário.`,
-      h1:p.nome, kicker:'Jogador do Galo', lead:lead+(rk.length?' É o '+rk.join(' e o ')+'.':''),
-      itens:comps.map(([c,g])=>`${c}: ${g} ${g===1?'gol':'gols'}`)}); });
-  advRows().forEach(a=>{ const s=slug(a.id); if(!s) return; const pr=a.jogos.length?per(a.jogos[0].data,a.jogos[a.jogos.length-1].data):'';
-    const lead=`O Galo enfrentou o ${a.nome} em ${N0(a.J)} ${a.J===1?'jogo':'jogos'}${pr?', '+pr:''}: ${a.V} ${a.V===1?'vitória':'vitórias'}, ${a.E} ${a.E===1?'empate':'empates'} e ${a.D} ${a.D===1?'derrota':'derrotas'}.`;
-    const sc={}; a.jogos.forEach(j=>j.gols.forEach(g=>{ if(isGoal(g)) sc[g.jogador]=(sc[g.jogador]||0)+1; })); const top=Object.entries(sc).sort((x,y)=>y[1]-x[1]).slice(0,5);
-    add('adversario-'+s,'adversario',{titulo:`Galo x ${a.nome}: retrospecto completo`, desc:`${lead} Todos os jogos, artilheiros e maiores placares do confronto.`,
-      h1:`Galo x ${a.nome}`, kicker:'Confronto', lead, itens:top.map(([n,g])=>`${n}: ${g} ${g===1?'gol':'gols'} no confronto`)}); });
-  [...new Set(J.map(j=>j.temporada))].sort().forEach(y=>{ const l=J.filter(j=>j.temporada===y), r=rec(l), t=scorersOf(l)[0];
-    const lead=`Em ${y}, o Galo fez ${N0(l.length)} ${l.length===1?'jogo':'jogos'}: ${r.V} vitórias, ${r.E} empates e ${r.D} derrotas, com ${r.gp} gols marcados.${t?` Artilheiro: ${t[0]}, com ${t[1]} ${t[1]===1?'gol':'gols'}.`:''}`;
+  const pl=(n,um,v)=>`${N0(n)} ${n===1?um:v}`;
+  const add=(rota,tipo,o)=>{ const path=gmPath(rota); if(!path||usados.has(path)) return; usados.add(path); out.push({rota,tipo,path,...o}); };
+  const hoje=new Date().toISOString().slice(0,10);
+  const plis=D.jogadores.map(p=>{ const g=accG(ACC.p[p.nome]?.gols,p.nome); return {p,gols:g?g.atual:(p.gols||0)}; });
+  const rkG=[...plis].filter(x=>x.gols>0).sort((a,b)=>b.gols-a.gols), rkJ=[...plis].filter(x=>x.p.jogos>0).sort((a,b)=>b.p.jogos-a.p.jogos);
+  const temJog=new Set(D.jogadores.map(p=>slug(p.nome)));
+  const linkJog=n=>{ const s=slug(n); return temJog.has(s)?'jogador-'+s:null; };
+  const golsPorAdv={}; J.forEach(j=>j.gols.forEach(g=>{ if(isGoal(g)){ const m=(golsPorAdv[g.jogador] ||= {}); m[j.adversario_id]=(m[j.adversario_id]||0)+1; } }));
+  const advNome={}; J.forEach(j=>advNome[j.adversario_id]=j.adversario);
+  plis.forEach(x=>{ const p=x.p, s=slug(p.nome); if(!s) return; const iG=rkG.indexOf(x)+1, iJ=rkJ.indexOf(x)+1, pr=per(p.primeiro,p.ultimo);
+    const fr=[]; if(p.jogos>0) fr.push(pl(p.jogos,'jogo','jogos')); fr.push(pl(x.gols,'gol','gols'));
+    const rk=[]; if(iG&&iG<=100) rk.push(iG===1?'o maior artilheiro da história do clube':`o ${iG}º maior artilheiro da história do clube`); if(iJ&&iJ<=100) rk.push(iJ===1?'o jogador com mais jogos pelo clube':`o ${iJ}º jogador com mais jogos`);
+    const lead=`${p.nome} ${p.jogos>0?'fez':'marcou'} ${fr.join(' e ')} pelo Galo${pr?', '+pr:''}.${rk.length?' É '+rk.join(' e ')+'.':''}`;
+    const vit=Object.entries(golsPorAdv[p.nome]||{}).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([id,g])=>({t:`${advNome[id]}: ${pl(g,'gol','gols')}`,r:'adversario-'+slug(id)}));
+    const comps=Object.entries(p.gols_comp||{}).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([c,g])=>({t:`${c}: ${pl(g,'gol','gols')}`}));
+    const og=(p.jogos>=30||x.gols>=10)?{k:'Jogador do Galo',t:p.nome,n:[[N0(x.gols),x.gols===1?'gol':'gols'],...(p.jogos>0?[[N0(p.jogos),'jogos']]:[]),...(pr?[[ano(p.primeiro)===ano(p.ultimo)?ano(p.primeiro):ano(p.primeiro)+'–'+ano(p.ultimo),'no Galo']]:[])],s:rk.length?rk[0].replace(/^o /,'').replace(/^./,c=>c.toUpperCase()):''}:null;
+    add('jogador-'+s,'jogador',{titulo:`${p.nome}: jogos e gols pelo Galo`, desc:`${lead} Jogo a jogo, gols por temporada e por adversário.`, h1:p.nome, kicker:'Jogador do Galo', lead,
+      blocos:[...(vit.length?[{h:'Maiores vítimas',itens:vit}]:[]),...(comps.length?[{h:'Gols por competição',itens:comps}]:[])], og}); });
+  advRows().forEach(a=>{ const s=slug(a.id); if(!s) return; const feitos=a.jogos.filter(j=>j.resultado), pr=feitos.length?per(feitos[0].data,feitos[feitos.length-1].data):'';
+    const prox=a.jogos.filter(j=>!j.resultado&&j.data>=hoje).sort((x,y)=>x.data<y.data?-1:1)[0];
+    const base=a.J?`O confronto Galo x ${a.nome} tem ${pl(a.J,'jogo','jogos')}${pr?', '+pr:''}: ${pl(a.V,'vitória','vitórias')} do Galo, ${pl(a.E,'empate','empates')} e ${pl(a.D,'derrota','derrotas')}.`:`Galo x ${a.nome}: primeiro confronto da história.`;
+    const lead=base+(prox?` Próximo jogo: ${fmtD(prox.data)}, pelo ${prox.competicao}.`:'');
+    const sc={}; a.jogos.forEach(j=>j.gols.forEach(g=>{ if(isGoal(g)) sc[g.jogador]=(sc[g.jogador]||0)+1; }));
+    const top=Object.entries(sc).sort((x,y)=>y[1]-x[1]).slice(0,5).map(([n,g])=>({t:`${n}: ${pl(g,'gol','gols')} no confronto`,r:linkJog(n)}));
+    const ult=[...feitos].slice(-5).reverse().map(j=>({t:`${fmtD(j.data,j.data_aprox)}: Galo ${j.gp} x ${j.gc} ${j.adversario} (${j.competicao})`,r:'jogo-'+j.id}));
+    add('adversario-'+s,'adversario',{titulo:prox?`Galo x ${a.nome}: retrospecto e próximo jogo`:`Galo x ${a.nome}: retrospecto completo`, desc:`${lead} Todos os jogos, artilheiros e maiores placares do confronto.`,
+      h1:`Galo x ${a.nome}`, kicker:'Confronto', lead, blocos:[...(top.length?[{h:'Artilheiros do Galo no confronto',itens:top}]:[]),...(ult.length?[{h:'Últimos jogos',itens:ult}]:[])],
+      og:a.J>=10?{k:'Confronto',t:`Galo x ${a.nome}`,n:[[N0(a.J),'jogos'],[N0(a.V),'vitórias'],[N0(a.E),'empates'],[N0(a.D),'derrotas']],s:prox?`Próximo jogo: ${fmtD(prox.data)}`:''}:null}); });
+  [...new Set(J.map(j=>j.temporada))].sort().forEach(y=>{ const l=J.filter(j=>j.temporada===y), f=l.filter(j=>j.resultado), r=rec(l), ts=scorersOf(l), t=ts[0];
+    const lead=`Em ${y}, o Galo fez ${pl(f.length,'jogo','jogos')}: ${pl(r.V,'vitória','vitórias')}, ${pl(r.E,'empate','empates')} e ${pl(r.D,'derrota','derrotas')}, com ${pl(r.gp,'gol marcado','gols marcados')}.${t?` Artilheiro: ${t[0]}, com ${pl(t[1],'gol','gols')}.`:''}`;
     const byC={}; l.forEach(j=>byC[j.competicao]=(byC[j.competicao]||0)+1);
     add('temporada-'+y,'temporada',{titulo:`Galo em ${y}: jogos, resultados e artilheiros`, desc:lead, h1:`Temporada ${y}`, kicker:'Temporada do Galo', lead,
-      itens:Object.entries(byC).sort((a,b)=>b[1]-a[1]).map(([c,n])=>`${c}: ${n} ${n===1?'jogo':'jogos'}`)}); });
+      blocos:[...(ts.length?[{h:'Artilheiros',itens:ts.slice(0,5).map(([n,g])=>({t:`${n}: ${pl(g,'gol','gols')}`,r:linkJog(n)}))}]:[]),{h:'Competições',itens:Object.entries(byC).sort((a,b)=>b[1]-a[1]).map(([c,n])=>({t:`${c}: ${pl(n,'jogo','jogos')}`}))}]}); });
   D.tecnicos.forEach(t=>{ const s=slug(t.nome); if(!s||!t.jogos) return; const pr=per(t.primeiro,t.ultimo);
-    const lead=`${t.nome} comandou o Galo em ${N0(t.jogos)} ${t.jogos===1?'jogo':'jogos'}${pr?', '+pr:''}: ${t.V} vitórias, ${t.E} empates e ${t.D} derrotas.`;
-    add('tecnico-'+s,'tecnico',{titulo:`${t.nome}: técnico do Galo`, desc:lead+' Jogos, aproveitamento e títulos.', h1:t.nome, kicker:'Técnico do Galo', lead, itens:[]}); });
+    const lead=`${t.nome} comandou o Galo em ${pl(t.jogos,'jogo','jogos')}${pr?', '+pr:''}: ${pl(t.V,'vitória','vitórias')}, ${pl(t.E,'empate','empates')} e ${pl(t.D,'derrota','derrotas')}.`;
+    add('tecnico-'+s,'tecnico',{titulo:`${t.nome}: técnico do Galo`, desc:lead+' Jogos, aproveitamento e títulos.', h1:t.nome, kicker:'Técnico do Galo', lead, blocos:[]}); });
   if(typeof COMPS!=='undefined') COMPS.forEach(c=>{ const l=J.filter(c.m); if(!l.length) return; const r=rec(l), nt=(c.t||[]).length;
-    const lead=`O Galo disputou ${N0(l.length)} jogos de ${c.nome}: ${r.V} vitórias, ${r.E} empates e ${r.D} derrotas.${nt?` Títulos: ${nt} (${c.t.join(', ')}).`:''}`;
-    add('competicao-'+c.id,'competicao',{titulo:`Galo na ${c.nome}: jogos e títulos`, desc:lead, h1:c.nome, kicker:'Competição', lead, itens:[]}); });
+    const lead=`O Galo disputou ${pl(l.filter(j=>j.resultado).length,'jogo','jogos')} de ${c.nome}: ${pl(r.V,'vitória','vitórias')}, ${pl(r.E,'empate','empates')} e ${pl(r.D,'derrota','derrotas')}.${nt?` ${nt===1?'Título':'Títulos'}: ${c.t.join(', ')}.`:''}`;
+    add('competicao-'+c.id,'competicao',{titulo:`Galo na ${c.nome}: jogos e títulos`, desc:lead, h1:c.nome, kicker:'Competição', lead, blocos:[]}); });
+  J.filter(gmJogoTemPagina).forEach(j=>{ const data=fmtD(j.data,j.data_aprox), comp=j.competicao||'', pelo=!comp?'':(j.grupo==='Amistoso'||/^Amistoso/.test(comp)?'em amistoso':'pelo '+comp);
+    const gs={}; j.gols.forEach(g=>{ if(isGoal(g)&&g.lado!=='adv') gs[g.jogador]=(gs[g.jogador]||0)+1; });
+    const glist=Object.entries(gs).map(([n,g])=>g>1?`${n} (${g})`:n);
+    const ad=advRows().find(x=>x.id===j.adversario_id);
+    if(j.resultado){ const pl2=`Galo ${j.gp} x ${j.gc} ${j.adversario}`;
+      const lead=`${pl2}, em ${data}${pelo?`, ${pelo}${j.fase?' ('+j.fase+')':''}`:''}${j.estadio?`, no estádio ${j.estadio}`:''}.${glist.length?` Gols do Galo: ${glist.join(', ')}.`:''}${j.publico?` Público: ${N0(j.publico)}.`:''}`;
+      add('jogo-'+j.id,'jogo',{titulo:`${pl2} (${data})`, desc:lead+' Ficha completa, escalações e gols.', h1:pl2, kicker:`${comp}${comp?' · ':''}${data}`, lead,
+        blocos:ad?[{h:'Confronto',itens:[{t:`Galo x ${ad.nome}: ${pl(ad.J,'jogo','jogos')}, ${ad.V}V ${ad.E}E ${ad.D}D`,r:'adversario-'+slug(ad.id)}]}]:[],
+        og:(GM_FINAIS_IDS.has(j.id)||j.temporada>=2020)&&{k:comp||'Jogo do Galo',t:`Galo x ${j.adversario}`,n:[[`${j.gp} x ${j.gc}`,'placar'],[data,'data'],...(j.publico?[[N0(j.publico),'público']]:[])],s:glist.length?'Gols do Galo: '+glist.join(', '):''}});
+    } else { const pl2=`Galo x ${j.adversario}`;
+      const lead=`${pl2}, em ${data}${pelo?', '+pelo:''}.${ad&&ad.J?` Retrospecto do confronto: ${pl(ad.J,'jogo','jogos')}, ${pl(ad.V,'vitória','vitórias')} do Galo, ${pl(ad.E,'empate','empates')} e ${pl(ad.D,'derrota','derrotas')}.`:' Será o primeiro confronto da história.'}`;
+      add('jogo-'+j.id,'jogo',{titulo:`${pl2} (${data}): pré-jogo e retrospecto`, desc:lead, h1:pl2, kicker:`Próximo jogo · ${comp}${comp?' · ':''}${data}`, lead,
+        blocos:ad?[{h:'Confronto',itens:[{t:`Todos os jogos de Galo x ${ad.nome}`,r:'adversario-'+slug(ad.id)}]}]:[],
+        og:{k:`Próximo jogo · ${data}`,t:pl2,n:ad&&ad.J?[[N0(ad.J),'jogos'],[N0(ad.V),'vitórias'],[N0(ad.E),'empates'],[N0(ad.D),'derrotas']]:[],s:comp}}); } });
   return out;
 };
 
