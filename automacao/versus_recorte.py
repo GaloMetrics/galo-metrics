@@ -35,6 +35,10 @@ d.rectangle([60,FT,W-60,FB],outline=OURO,width=4)
 # jogador do Galo: cor, cabeça acima da moldura
 gj=S['galo']; cg=Image.open(P(gj['recorte'])).convert('RGBA'); cg.putalpha(cg.split()[3].point(lambda v:0 if v<60 else min(255,int((v-60)*255/150)))); sc=gj.get('escala',0.62)
 cg=cg.resize((int(cg.width*sc),int(cg.height*sc)),Image.LANCZOS)
+fb_=gj.get('fade_base',110)
+if fb_:
+    import numpy as _np
+    a_=_np.array(cg.split()[3]).astype(float); n_=min(fb_,a_.shape[0]); a_[-n_:]*=_np.linspace(1,0,n_)[:,None]; cg.putalpha(Image.fromarray(a_.astype('uint8')))
 gx=int(W*0.30-cg.width*gj.get('rosto_x',0.53))+gj.get('dx',0); gy=FT-gj.get('acima',150)
 lay=Image.new('RGBA',(W,H),(0,0,0,0)); lay.paste(cg,(gx,gy),cg)
 m2=Image.new('L',(W,H),0); ImageDraw.Draw(m2).rectangle([0,0,W,FB],fill=255)
