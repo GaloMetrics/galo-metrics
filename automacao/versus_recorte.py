@@ -23,7 +23,7 @@ d.text((60,104),'UM ANO MELHOR QUE...',font=arch(96),fill=PAPEL)
 FT,FB=330,830  # moldura
 d.rectangle([60,FT,W-60,FB],fill=PAINEL); 
 # outro jogador: dentro da moldura, preto e branco, à direita
-o=S['outro']; co=Image.open(P(o['recorte'])).convert('RGBA'); sc=o.get('escala',0.43)
+o=S['outro']; co=Image.open(P(o['recorte'])).convert('RGBA'); co.putalpha(co.split()[3].point(lambda v:0 if v<60 else min(255,int((v-60)*255/150)))); sc=o.get('escala',0.43)
 co=co.resize((int(co.width*sc),int(co.height*sc)),Image.LANCZOS)
 g=ImageOps.grayscale(co.convert('RGB')); g=ImageEnhance.Brightness(g).enhance(0.75).convert('RGBA'); g.putalpha(co.split()[3]); co=g
 cx=int(W*0.73-co.width*o.get('rosto_x',0.5)); cy=FT+o.get('dy',10)
@@ -33,7 +33,7 @@ im=Image.composite(layer,im,Image.composite(layer.split()[3],Image.new('L',(W,H)
 # moldura dourada
 d.rectangle([60,FT,W-60,FB],outline=OURO,width=4)
 # jogador do Galo: cor, cabeça acima da moldura
-gj=S['galo']; cg=Image.open(P(gj['recorte'])).convert('RGBA'); sc=gj.get('escala',0.62)
+gj=S['galo']; cg=Image.open(P(gj['recorte'])).convert('RGBA'); cg.putalpha(cg.split()[3].point(lambda v:0 if v<60 else min(255,int((v-60)*255/150)))); sc=gj.get('escala',0.62)
 cg=cg.resize((int(cg.width*sc),int(cg.height*sc)),Image.LANCZOS)
 gx=int(W*0.30-cg.width*gj.get('rosto_x',0.53))+gj.get('dx',0); gy=FT-gj.get('acima',150)
 lay=Image.new('RGBA',(W,H),(0,0,0,0)); lay.paste(cg,(gx,gy),cg)
@@ -43,7 +43,7 @@ im.alpha_composite(lay); d=ImageDraw.Draw(im)
 # degradê na base da moldura para os nomes
 gr=Image.linear_gradient('L').resize((W-128,90)).point(lambda v:int(v*0.8))
 im.paste(Image.new('RGBA',(W-128,90),PAINEL+(255,)),(64,FB-92),gr); d=ImageDraw.Draw(im)
-d.line([60,FB,W-60,FB],fill=OURO,width=4); d.line([60,FT,60,FB],fill=OURO,width=4); d.line([W-62,FT,W-62,FB],fill=OURO,width=4)
+d.line([60,FB,W-60,FB],fill=OURO,width=4)
 col=(W-120)//2-20
 for k,(lado,cor) in enumerate([(gj,OURO),(o,PAPEL)]):
     nm=lado['nome'].upper(); an=' '+lado['ano']; fo=arch(72 if k==0 else 54)
