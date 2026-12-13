@@ -100,7 +100,19 @@ for idx,sl in enumerate(S['slides']):
         from PIL import ImageEnhance
         bg=ImageEnhance.Brightness(bg).enhance(0.55); grad=Image.linear_gradient('L').resize((W,H)); bg=Image.composite(Image.new('RGB',(W,H),PRETO),bg,grad.point(lambda v:min(255,int(v*1.25))))
         im.paste(bg,(0,0)); d=ImageDraw.Draw(im)
-    if t=='capa' or t=='cta':
+    if t=='capa' and sl.get('foto'):
+        fh=int(H*0.56); ph=cobre(carrega(sl['foto']).convert('RGB'),W,fh)
+        if sl.get('pb',True): ph=ph.convert('L').convert('RGB')
+        im.paste(ph,(0,0)); grad=Image.linear_gradient('L').resize((W,fh)).point(lambda v:max(0,int((v-110)*1.75)))
+        im.paste(Image.new('RGB',(W,fh),PRETO),(0,0),grad); d=ImageDraw.Draw(im)
+        y=fh-40; esp((60,y),S['kicker'].upper(),cour(28),OURO,4); y+=60
+        tsz=170
+        while max(larg(l.upper(),arch(tsz)) for l in sl['titulo'])>W-120: tsz-=4
+        for l in sl['titulo']: d.text((60,y),l.upper(),font=arch(tsz),fill=PAPEL); y+=int(tsz*0.92)
+        y+=20
+        if sl.get('sub'): y=paragrafo(sl['sub'],y,40,CINZA)
+        esp((W-60-larg('ARRASTE >>',cour(26),3),H-170),'ARRASTE >>',cour(26),OURO,3)
+    elif t=='capa' or t=='cta':
         cr=escudo(ano,300 if t=='capa' else 260); im.paste(cr,((W-cr.width)//2 if t=='cta' else W-60-cr.width,80 if t=='capa' else 110),cr)
         y=430 if t=='capa' else 420
         if t=='capa': esp((60,96),S['kicker'].upper(),cour(28),OURO,4)

@@ -54,3 +54,8 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
 - História do Galo (1 a cada 2 semanas): episódios marcantes contados em 6 a 8 slides, com os jogos e escalações da base. Fatos fora da base só com fonte confiável, citada no rodapé. Ideias: Campeão do Gelo (excursão de 1950), Galo x Seleção 1969, título de 1937, primeiro jogo no Mineirão, Arena MRV, origem do hino, origem das cores e do escudo. Nada de clássico.
 - Raio-x por cidade (1 a cada 2 semanas): números do Galo na cidade (jogos, V/E/D, aproveitamento, estádios, artilheiros com gol registrado, maiores vitórias, fase recente, maior público) e último slide "Qual cidade você quer ver aqui?". A próxima cidade é a mais pedida nos comentários do último raio-x (leia os comentários pelo Buffer/Instagram quando possível; se não der, siga a ordem: Rio de Janeiro, Porto Alegre, Salvador, Curitiba, Goiânia, Recife, Brasília, Fortaleza). Não fazer raio-x de Belo Horizonte (envolve clássicos).
 - Seja honesto com os números ruins: o raio-x mostra o retrospecto como ele é, sem tom de lamento, e destaca as vitórias e os ídolos.
+
+## Regras visuais dos carrosséis (pedido do dono)
+- Só texto não rende: todo carrossel precisa de imagem. A capa usa foto (campo "foto", layout igual ao post "Campeões do Gelo": foto em preto e branco em cima, título grande embaixo). Sem foto, use mapa (tipo mapa), escudos (tipo escudos ou "escudos" no tipo jogo) e escudos do Galo da época.
+- Fotos ficam em automacao/fotos/ (enviadas pelo dono). Se o tema não tiver foto, deixe o carrossel pronto como rascunho e avise o dono.
+- Escudos nunca com fundo branco: se aparecer placa branca em volta, remova antes de usar (a placa da Seleção já foi limpa).
