@@ -1,0 +1,193 @@
+[
+ {
+  "id": "artilheiros-brasileirao",
+  "metrica": "gols",
+  "modo": "jogo",
+  "filtro": {
+   "grupos": [
+    "Campeonato Brasileiro"
+   ]
+  },
+  "kicker": "Galo Metrics · Brasileirão",
+  "titulo": [
+   "Os artilheiros",
+   "do Galo no",
+   "Brasileirão"
+  ],
+  "rodape": "Gols no Brasileirão, 1937 a 2026 · base Galo Metrics",
+  "dur": 88,
+  "link": "galometrics.com.br/competicao/brasileiro/"
+ },
+ {
+  "id": "artilheiros-mineiro",
+  "metrica": "gols",
+  "modo": "jogo",
+  "filtro": {
+   "grupos": [
+    "Campeonato Mineiro"
+   ]
+  },
+  "kicker": "Galo Metrics · Campeonato Mineiro",
+  "titulo": [
+   "Os artilheiros",
+   "do Galo no",
+   "Mineiro"
+  ],
+  "rodape": "Gols no Campeonato Mineiro · base Galo Metrics",
+  "dur": 90,
+  "link": "galometrics.com.br/competicao/mineiro/"
+ },
+ {
+  "id": "artilheiros-libertadores",
+  "metrica": "gols",
+  "modo": "jogo",
+  "filtro": {
+   "grupos": [
+    "Libertadores"
+   ]
+  },
+  "kicker": "Galo Metrics · Libertadores",
+  "titulo": [
+   "Os artilheiros",
+   "do Galo na",
+   "Libertadores"
+  ],
+  "rodape": "Gols na Libertadores · base Galo Metrics",
+  "link": "galometrics.com.br/competicao/libertadores/"
+ },
+ {
+  "id": "artilheiros-copa-do-brasil",
+  "metrica": "gols",
+  "modo": "jogo",
+  "filtro": {
+   "grupos": [
+    "Copa do Brasil"
+   ]
+  },
+  "kicker": "Galo Metrics · Copa do Brasil",
+  "titulo": [
+   "Os artilheiros",
+   "do Galo na",
+   "Copa do Brasil"
+  ],
+  "rodape": "Gols na Copa do Brasil · base Galo Metrics",
+  "link": "galometrics.com.br/competicao/copa-do-brasil/"
+ },
+ {
+  "id": "artilheiros-sul-americana",
+  "metrica": "gols",
+  "modo": "jogo",
+  "filtro": {
+   "grupos": [
+    "Sul-Americana"
+   ]
+  },
+  "kicker": "Galo Metrics · Sul-Americana",
+  "titulo": [
+   "Os artilheiros",
+   "do Galo na",
+   "Sul-Americana"
+  ],
+  "rodape": "Gols na Copa Sul-Americana · base Galo Metrics",
+  "link": "galometrics.com.br/competicao/sul-americana/"
+ },
+ {
+  "id": "artilheiros-historia",
+  "metrica": "gols",
+  "modo": "temporada",
+  "filtro": {},
+  "kicker": "Galo Metrics · Desde 1908",
+  "titulo": [
+   "Os maiores",
+   "artilheiros da",
+   "história do Galo"
+  ],
+  "rodape": "Gols em todos os jogos da base · Galo Metrics",
+  "rotulo": "TEMPORADA",
+  "contador": "JOGO",
+  "link": "galometrics.com.br/#jogadores"
+ },
+ {
+  "id": "artilheiros-seculo-21",
+  "metrica": "gols",
+  "modo": "jogo",
+  "filtro": {
+   "desde": 2001
+  },
+  "kicker": "Galo Metrics · Desde 2001",
+  "titulo": [
+   "Os artilheiros",
+   "do Galo no",
+   "século 21"
+  ],
+  "rodape": "Gols em todas as competições, de 2001 a 2026 · base Galo Metrics",
+  "dur": 90,
+  "link": "galometrics.com.br/#jogadores"
+ },
+ {
+  "id": "artilheiros-arena-mrv",
+  "metrica": "gols",
+  "modo": "jogo",
+  "filtro": {
+   "estadio": "Arena MRV"
+  },
+  "kicker": "Galo Metrics · Arena MRV",
+  "titulo": [
+   "Os artilheiros",
+   "do Galo na",
+   "Arena MRV"
+  ],
+  "rodape": "Gols do Galo na Arena MRV · base Galo Metrics",
+  "link": "galometrics.com.br/#arena-mrv-100"
+ },
+ {
+  "id": "artilheiros-mineirao",
+  "metrica": "gols",
+  "modo": "jogo",
+  "filtro": {
+   "estadio": "Mineirão"
+  },
+  "kicker": "Galo Metrics · Mineirão",
+  "titulo": [
+   "Os artilheiros",
+   "do Galo no",
+   "Mineirão"
+  ],
+  "rodape": "Gols do Galo no Mineirão · base Galo Metrics",
+  "dur": 90,
+  "link": "galometrics.com.br/#estadios"
+ },
+ {
+  "id": "jogos-brasileirao",
+  "metrica": "jogos",
+  "modo": "jogo",
+  "filtro": {
+   "grupos": [
+    "Campeonato Brasileiro"
+   ]
+  },
+  "kicker": "Galo Metrics · Brasileirão",
+  "titulo": [
+   "Quem mais",
+   "jogou no",
+   "Brasileirão"
+  ],
+  "rodape": "Jogos no Brasileirão, pelas escalações da base Galo Metrics",
+  "dur": 90,
+  "link": "galometrics.com.br/#jogadores"
+ },
+ {
+  "id": "tecnicos-vitorias",
+  "metrica": "vitorias_tecnico",
+  "modo": "temporada",
+  "filtro": {},
+  "kicker": "Galo Metrics · Técnicos",
+  "titulo": [
+   "Os técnicos",
+   "que mais",
+   "venceram"
+  ],
+  "rodape": "Vitórias em todos os jogos da base · Galo Metrics",
+  "link": "galometrics.com.br/#tecnicos"
+ }
+]
