@@ -48,3 +48,9 @@ Base: análise dos 50 últimos posts da página (métricas do Buffer, dez/2026) 
 - Números bons por posição: atacante (gols, assistências, participações por jogo), meia (assistências, gols, jogos), zagueiro (gols, jogos, títulos), goleiro (jogos, jogos sem sofrer gol, títulos).
 - Título: "Toda semana um jogador do Galo com um ano melhor que..." e na arte os dois nomes com o ano. Legenda curta e bem-humorada, sem desmerecer o gringo.
 - Se não achar números confiáveis do gringo, troque a dupla; nunca invente.
+
+## Carrosséis (python3 automacao/carrossel.py spec.json assets/posts/auto/car-<nome>/)
+Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). Tipos de slide: capa, texto, numeros, ranking, jogo, escalacao, cta. Publicar como post do Instagram com várias imagens (até 10), na ordem 01, 02...
+- História do Galo (1 a cada 2 semanas): episódios marcantes contados em 6 a 8 slides, com os jogos e escalações da base. Fatos fora da base só com fonte confiável, citada no rodapé. Ideias: Campeão do Gelo (excursão de 1950), Galo x Seleção 1969, título de 1937, primeiro jogo no Mineirão, Arena MRV, origem do hino, origem das cores e do escudo. Nada de clássico.
+- Raio-x por cidade (1 a cada 2 semanas): números do Galo na cidade (jogos, V/E/D, aproveitamento, estádios, artilheiros com gol registrado, maiores vitórias, fase recente, maior público) e último slide "Qual cidade você quer ver aqui?". A próxima cidade é a mais pedida nos comentários do último raio-x (leia os comentários pelo Buffer/Instagram quando possível; se não der, siga a ordem: Rio de Janeiro, Porto Alegre, Salvador, Curitiba, Goiânia, Recife, Brasília, Fortaleza). Não fazer raio-x de Belo Horizonte (envolve clássicos).
+- Seja honesto com os números ruins: o raio-x mostra o retrospecto como ele é, sem tom de lamento, e destaca as vitórias e os ídolos.
