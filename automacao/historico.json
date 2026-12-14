@@ -56,11 +56,12 @@
    "buffer_post": "6b1eeb41bee0e9daaefaba49"
   },
   {
-   "data": "2026-12-15 19:30",
+   "data": "2026-12-31 19:30",
    "formato": "arte versus com recortes",
    "tema": "ano-melhor: Hulk 2021 x Cristiano Ronaldo 2021",
    "status": "agendado",
-   "buffer_post": "6b1ee501cc218f1d97c07e4e"
+   "buffer_post": "6b1ee501cc218f1d97c07e4e",
+   "obs": "remarcado de 15/12 para 31/12 a pedido do dono (15/12 fica só o funil do Hulk)"
   },
   {
    "data": "2026-12-14 19:30",
@@ -69,6 +70,14 @@
    "status": "agendado",
    "buffer_post": "6b2016293cf0e436772ef181",
    "arquivo": "assets/reels/time-dos-artilheiros-2026-12-14.mp4"
+  },
+  {
+   "data": "2026-12-15 19:30",
+   "formato": "arte funil (troféus)",
+   "tema": "Hulk 2021: único artilheiro e campeão do Brasileirão e da Copa do Brasil na mesma temporada (5 anos do título da Copa do Brasil)",
+   "status": "agendado",
+   "buffer_post": "6b2018e61dbe0d41261c2cc4",
+   "arquivo": "assets/posts/auto/funil-hulk-2021-2026-12-15.png"
   }
  ],
  "metricas": [
