@@ -60,17 +60,26 @@ for f in range(int(DUR*FPS)):
         d.text((70,226),'O maior goleador de cada posição',font=arch(36,500,90),fill=CINZA)
     for p in S['jogadores']:
         if t>=p['t']: card(d,FX0+p['x']*(FX1-FX0),FY0+p['y']*(FY1-FY0),p,t-p['t'],t-p['t'])
-        if p.get('nota') and p['t']<=t<p['t']+4.5:
-            fo=arch(34,700,80); tx=p['nota'].upper(); cx=FX0+p['x']*(FX1-FX0); cy=FY0+p['y']*(FY1-FY0)
-            d.text((cx+70,cy-20),tx,font=fo,fill=OURO)
-    b=S['banco']
-    if t>=b['t']:
-        a=ease((t-b['t'])/0.5); yb=int(H-250+(1-a)*80)
-        d.rectangle([0,yb-20,W,H],fill=(10,10,9)); d.line([0,yb-20,W,yb-20],fill=OURO,width=3)
-        d.text((70,yb),'NO BANCO',font=cour(28),fill=OURO)
-        for i,(nm,gl,tt) in enumerate(b['nomes']):
+    bk=S['banco']
+    if bk['t']<=t<S['fora']['t']:
+        a=ease((t-bk['t'])/0.4); ov=Image.new('RGBA',(W,H),(0,0,0,int(246*a))); im.paste(Image.new('RGB',(W,H),PRETO),(0,0),ov); d=ImageDraw.Draw(im)
+        fo=arch(110); tx='O BANCO'; d.text(((W-larg(d,tx,fo))/2,420),tx,font=fo,fill=OURO)
+        y=600
+        for lab,itens,tt in bk['linhas']:
             if t>=tt:
-                x=70+i*240; d.text((x,yb+44),nm.upper(),font=arch(40,850,70),fill=PAPEL); d.text((x,yb+96),gl+' gols',font=arch(34,500,90),fill=OURO if nm=='Hulk' else CINZA)
+                aa=ease((t-tt)/0.35); dx=int((1-aa)*60)
+                d.text((90+dx,y),lab.upper(),font=cour(28),fill=OURO); yy=y+42
+                for i,(nm,gl) in enumerate(itens):
+                    fn=arch(46,850,70); d.text((90+dx,yy),nm.upper(),font=fn,fill=PAPEL)
+                    fg=arch(40,600,80); gtx=gl if not gl.isdigit() else gl+' gols'; d.text((W-90-larg(d,gtx,fg)+dx,yy+4),gtx,font=fg,fill=CINZA)
+                    yy+=56
+                d.line([90,yy+8,W-90,yy+8],fill=LINHA,width=2)
+            y+=42+56*len(itens)+30
+    fo_=S['fora']
+    if fo_['t']<=t<S['total']['t']:
+        a=ease((t-fo_['t'])/0.4); ov=Image.new('RGBA',(W,H),(0,0,0,int(215*a))); im.paste(Image.new('RGB',(W,H),PRETO),(0,0),ov); d=ImageDraw.Draw(im)
+        for i,l in enumerate(fo_['texto']):
+            fo=arch(80 if i==0 else 64); d.text(((W-larg(d,l.upper(),fo))/2,780+i*110),l.upper(),font=fo,fill=PAPEL if i==0 else OURO)
     tot=S['total']
     if tot['t']<=t<S['cta']['t']:
         a=ease((t-tot['t'])/0.4); ov=Image.new('RGBA',(W,H),(0,0,0,int(215*a))); im.paste(Image.new('RGB',(W,H),PRETO),(0,0),ov); d=ImageDraw.Draw(im)

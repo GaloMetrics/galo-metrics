@@ -5,7 +5,7 @@
   "maiores artilheiros",
   "de cada posição?"
  ],
- "duracao": 66,
+ "duracao": 67,
  "jogadores": [
   {
    "nome": "Ortiz",
@@ -98,42 +98,103 @@
    "destaque": true
   }
  ],
- "banco": {
-  "t": 42.0,
-  "nomes": [
-   [
-    "Guará",
-    "168",
-    42.8
-   ],
-   [
-    "Lucas",
-    "152",
-    44.3
-   ],
-   [
-    "Guilherme",
-    "139",
-    45.8
-   ],
-   [
-    "Hulk",
-    "140",
-    47.3
-   ]
-  ]
- },
  "total": {
-  "t": 52.5,
+  "t": 55.0,
   "valor": 1116,
   "texto": "gols só no time titular"
  },
  "cta": {
-  "t": 58.5,
+  "t": 60.0,
   "texto": [
    "Quem você",
    "tirava desse time?"
   ]
  },
- "rodape": "Gols pelo Galo · base Galo Metrics e contagem aceita (Reinaldo, Dario, Mário de Castro, Guará, Lucas, Guilherme)"
+ "rodape": "Gols pelo Galo · base Galo Metrics e contagem aceita (Reinaldo, Dario, Mário de Castro, Guará, Lucas, Guilherme)",
+ "fora": {
+  "t": 51.0,
+  "texto": [
+   "Nem no banco coube:",
+   "Hulk, 140 · Guilherme, 139"
+  ]
+ },
+ "banco": {
+  "t": 41.5,
+  "linhas": [
+   [
+    "Ataque",
+    [
+     [
+      "Guará",
+      "168"
+     ],
+     [
+      "Lucas",
+      "152"
+     ],
+     [
+      "Said",
+      "142"
+     ]
+    ],
+    42.3
+   ],
+   [
+    "Meio",
+    [
+     [
+      "Alvinho",
+      "112"
+     ],
+     [
+      "Paulo Isidoro",
+      "98"
+     ],
+     [
+      "Toninho Cerezo",
+      "52"
+     ]
+    ],
+    44.3
+   ],
+   [
+    "Zaga",
+    [
+     [
+      "Ewando",
+      "24"
+     ],
+     [
+      "William",
+      "23"
+     ]
+    ],
+    46.1
+   ],
+   [
+    "Laterais",
+    [
+     [
+      "Mancini",
+      "27"
+     ],
+     [
+      "Guilherme Arana",
+      "24"
+     ]
+    ],
+    47.7
+   ],
+   [
+    "Gol",
+    [
+     [
+      "João Leite",
+      "0 gols, 684 jogos"
+     ]
+    ],
+    49.2
+   ]
+  ]
+ }
 }
