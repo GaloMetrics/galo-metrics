@@ -36,14 +36,21 @@ def icone(tipo,cheio,s=72):
         g.rectangle([z*0.28,z*0.76,z*0.72,z*0.9],fill=cor,outline=bord,width=lw)
     return ic.resize((s,s),Image.LANCZOS)
 
+TROF={'chuteira':'chuteira.png','brasileirao':'brasileirao.png','copa':'copa-do-brasil.png'}
+def foto(tipo,bw=118,bh=84):
+    t=Image.open(R+'/automacao/fotos/trofeus/'+TROF[tipo]).convert('RGBA'); sc=min(bw/t.width,bh/t.height)
+    return t.resize((max(1,int(t.width*sc)),max(1,int(t.height*sc))),Image.LANCZOS)
+
 def icones(lista,x,y,todos=False):
     slot=150
     for i,(tipo,rot) in enumerate(lista):
-        cheio=todos or i==len(lista)-1
-        ic=icone(tipo,cheio); cx=x+i*slot+(slot-ic.width)//2
-        im.alpha_composite(ic,(int(cx),int(y)))
-        fo=cour(17); t=rot.upper(); d.text((x+i*slot+(slot-larg(t,fo))/2,y+80),t,font=fo,fill=OURO if cheio else CINZA)
-        if i>0: d.text((x+i*slot-9,y+20),'+',font=arch(34),fill=CINZA)
+        novo=todos or i==len(lista)-1
+        ic=foto(tipo) if tipo in TROF else icone(tipo,novo)
+        im.alpha_composite(ic,(int(x+i*slot+(slot-ic.width)/2),int(y+84-ic.height)))
+        fo=cour(15); yy=y+92
+        for l in rot.upper().split('|'):
+            d.text((x+i*slot+(slot-larg(l,fo))/2,yy),l,font=fo,fill=OURO if novo else CINZA); yy+=19
+        if i>0: d.text((x+i*slot-9,y+28),'+',font=arch(34),fill=CINZA)
 
 def texto(t,x,y,w,sz=34):
     fo=arch(sz,800,80); ls=[]; l=''
@@ -58,11 +65,11 @@ def texto(t,x,y,w,sz=34):
 esp((60,56),S['kicker'].upper(),cour(24),OURO,3)
 CRD=R+'/escudos/galo/'; cr=Image.open(CRD+'2006-2026.webp').convert('RGBA'); hh=64; cr=cr.resize((int(cr.width*hh/cr.height),hh),Image.LANCZOS); im.paste(cr,(W-60-cr.width,40),cr)
 COL=W-60-290  # divisória entre conquistas e número
-y=126; RH=186
+y=126; RH=200
 d.line([60,y,W-60,y],fill=OURO,width=3)
 for L in S['linhas']:
-    icones(L['icones'],60,y+18)
-    texto(L['texto'],60,y+116,COL-80,28)
+    icones(L['icones'],60,y+16)
+    texto(L['texto'],60,y+148,COL-70,28)
     d.line([COL,y,COL,y+RH],fill=LINHA,width=2)
     if L.get('nomes'):
         fv=arch(96); v=L['numero']; d.text((COL+(W-60-COL-larg(v,fv))/2,y+6),v,font=fv,fill=OURO)
@@ -76,8 +83,8 @@ for L in S['linhas']:
 # linha final: destaque com o recorte
 Fi=S['final']; FT=y; FB=H-110
 d.rectangle([60,FT+3,W-60,FB],fill=PAINEL)
-icones(Fi['icones'],60,FT+24,True)
-yy=texto(Fi['texto'],60,FT+130,COL-60,34)
+icones(Fi['icones'],60,FT+20,True)
+yy=texto(Fi['texto'],60,FT+148,COL-60,34)
 d.text((60,yy+14),Fi['nome'].upper(),font=arch(96),fill=OURO)
 d.text((60+larg(Fi['nome'].upper(),arch(96))+24,yy+14),Fi['ano'],font=arch(96),fill=PAPEL)
 cg=Image.open(P(Fi['recorte'])).convert('RGBA'); cg=cg.crop(cg.getbbox())
