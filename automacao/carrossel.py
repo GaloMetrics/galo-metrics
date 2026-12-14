@@ -233,9 +233,11 @@ for idx,sl in enumerate(S['slides']):
             n=sl['nomes']; col=(W-120)//2
             for i,nm in enumerate(n):
                 cx=60+(i%2)*col; cy=y+(i//2)*92
-                d.text((cx,cy),f'{i+1:02d}',font=arch(36),fill=CINZA); fo=arch(44,800,80)
-                while larg(nm.upper(),fo)>col-80: fo=arch(fo.size-2,800,80)
-                d.text((cx+70,cy-2),nm.upper(),font=fo,fill=OURO if nm in sl.get('destaques',[]) else PAPEL)
+                num=sl.get('numeros_camisa'); ox=70 if num else 0
+                if num: d.text((cx,cy),str(num[i]),font=arch(36),fill=CINZA)
+                fo=arch(44,800,80)
+                while larg(nm.upper(),fo)>col-10-ox: fo=arch(fo.size-2,800,80)
+                d.text((cx+ox,cy-2),nm.upper(),font=fo,fill=OURO if nm in sl.get('destaques',[]) else PAPEL)
             yy=y+((len(n)+1)//2)*92+20
             if sl.get('tecnico'): esp((60,yy),'TÉCNICO',cour(24),CINZA,3); d.text((60,yy+36),sl['tecnico'].upper(),font=arch(52),fill=OURO); yy+=110
             if sl.get('nota'): paragrafo(sl['nota'],yy,36,CINZA)
