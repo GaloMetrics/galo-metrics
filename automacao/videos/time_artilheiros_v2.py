@@ -44,7 +44,7 @@ TIT=[ # nome, gols, anos, ano_escudo, x, y(0 ataque .. 1 gol), palavra-gatilho
  ('Reinaldo',255,'1973-85',1977,.5,.05,'Reinaldo')]
 TIT=[dict(nome=a,gols=b,anos=c,esc=d,x=e,y=f,t=tw(g)) for a,b,c,d,e,f,g in TIT]
 BANCO=[('ATAQUE',[('Guará','168','Guará'),('Lucas','152','Lucas'),('Said','142','Said')]),
- ('MEIO',[('Alvinho','112','Alvinho'),('Paulo Isidoro','98','Isidoro'),('Toninho Cerezo','52','Cerezo')]),
+ ('MEIO',[('Alvinho','112','Alvinho'),('Marcelo Oliveira','103','Marcelo'),('Toninho Cerezo','52','Cerezo')]),
  ('ZAGA',[('Ewando','24','Evando'),('William','23','William')]),
  ('LATERAIS',[('Mancini','27','Mancini'),('Guilherme Arana','24','Arana')]),
  ('GOL',[('Everson','0*','Everson')])]
@@ -211,6 +211,11 @@ for f in LISTA:
             fo=arch(54,700,80); tx='COMENTA AÍ'; x=(W-L(d,tx,fo)-40)/2; d.rounded_rectangle([x-10,1080,x+L(d,tx,fo)+50,1170],radius=45,fill=OURO); d.text((x+20,1092),tx,font=fo,fill=PRETO)
         fo=cour(30); u='GALOMETRICS.COM.BR'; d.text(((W-L(d,u,fo))/2,1260),u,font=fo,fill=CINZA)
     if t>=T_JOGO-0.2 and t<T_CTA: legenda(d,t)
+    # marca fixa em todo o vídeo
+    fo=arch(34,800,70); m1='@GALOMETRICS'; fo2=cour(26); m2='GALOMETRICS.COM.BR'
+    w1=L(d,m1,fo); w2=L(d,m2,fo2); tot=w1+40+w2; x=(W-tot)/2; y=1770
+    d.rounded_rectangle([x-26,y-14,x+tot+26,y+54],radius=30,fill=(0,0,0),outline=OURO,width=2)
+    d.text((x,y-2),m1,font=fo,fill=OURO); d.text((x+w1+40,y+4),m2,font=fo2,fill=PAPEL)
     if QU: im.save(f'/tmp/q_{t:05.1f}.png'); continue
     pr.stdin.write(im.tobytes())
 if not QU: pr.stdin.close(); pr.wait(); os.replace(OUT+'.tmp.mp4',OUT); print(OUT)
