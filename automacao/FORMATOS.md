@@ -66,3 +66,5 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
 - Na série "um ano melhor que...", use o tipo versus do arte.py e só números em que o jogador do Galo ganha (ex.: gols e títulos). Não mostre jogos/partidas: tira o impacto dos números.
 - Versão aprovada pelo visual: automacao/versus_recorte.py (jogador do Galo recortado em cores, estourando a moldura; o outro em preto e branco dentro dela). Recortes com rembg (isnet-general-use, que mantém troféus e objetos na mão; u2net_human_seg corta mal) a partir de fotos enviadas pelo dono, guardados em automacao/fotos/recortes/.
 - Legenda da série: "Toda semana, um jogador do Galo que teve um ano melhor que um craque lá de fora" (não usar "um ano melhor que..." solto, parece que é sempre contra o mesmo jogador).
+- Escalações: nunca numerar de 1 a 11 (parece número de camisa). Só mostrar número se for o da camisa, com fonte (campo "numeros_camisa").
+- Posição de jogador: a ficha da base é buscada pelo nome e pode ser de um homônimo de outra época. Confira o período da ficha com o período do jogador antes de usar a posição.
