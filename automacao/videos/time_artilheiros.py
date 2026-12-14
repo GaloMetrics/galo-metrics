@@ -75,6 +75,12 @@ for f in range(int(DUR*FPS)):
                     yy+=56
                 d.line([90,yy+8,W-90,yy+8],fill=LINHA,width=2)
             y+=42+56*len(itens)+30
+        if bk.get('nota') and t>=bk['linhas'][-1][2]+0.8:
+            fo=arch(30,500,90); words=bk['nota'].split(); l=''; yy=y+10
+            for w_ in words:
+                if larg(d,(l+' '+w_).strip(),fo)>W-180: d.text((90,yy),l,font=fo,fill=OURO); yy+=40; l=w_
+                else: l=(l+' '+w_).strip()
+            d.text((90,yy),l,font=fo,fill=OURO)
     fo_=S['fora']
     if fo_['t']<=t<S['total']['t']:
         a=ease((t-fo_['t'])/0.4); ov=Image.new('RGBA',(W,H),(0,0,0,int(215*a))); im.paste(Image.new('RGB',(W,H),PRETO),(0,0),ov); d=ImageDraw.Draw(im)
