@@ -32,6 +32,60 @@
     "Vitor": "Victor"
    },
    "motivo": "Goleiro grafado como Vitor na ficha; é o Victor."
+  },
+  {
+   "data_original": "1977-02-11",
+   "adversario": "Seleção da IUGOSLÁVIA",
+   "set": {
+    "gols": [
+     {
+      "jogador": "Ortiz",
+      "minuto": null,
+      "tipo": "penalty",
+      "lado": "galo"
+     }
+    ]
+   },
+   "motivo": "Gol de Ortiz foi de pênalti (todos os 7 gols dele pelo Galo foram de pênalti, informado pelo dono da página)."
+  },
+  {
+   "data_original": "1977-03-01",
+   "adversario": "Seleção do QATAR",
+   "set": {
+    "gols": [
+     {
+      "jogador": "Hassan",
+      "minuto": null,
+      "tipo": null,
+      "lado": "adv"
+     },
+     {
+      "jogador": "Danival",
+      "minuto": null,
+      "tipo": null,
+      "lado": "galo"
+     },
+     {
+      "jogador": "Danival",
+      "minuto": null,
+      "tipo": null,
+      "lado": "galo"
+     },
+     {
+      "jogador": "Ortiz",
+      "minuto": null,
+      "tipo": "penalty",
+      "lado": "galo"
+     },
+     {
+      "jogador": "Reinaldo",
+      "minuto": null,
+      "tipo": null,
+      "lado": "galo"
+     }
+    ]
+   },
+   "motivo": "Gol de Ortiz foi de pênalti (todos os 7 gols dele pelo Galo foram de pênalti, informado pelo dono da página)."
   }
  ],
  "jogadores": {
