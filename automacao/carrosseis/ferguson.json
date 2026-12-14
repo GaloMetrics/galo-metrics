@@ -52,6 +52,36 @@
    "texto": "O Galo bateu os campeões holandeses."
   },
   {
+   "tipo": "escalacao",
+   "titulo": [
+    "O PSV que",
+    "caiu para o Galo"
+   ],
+   "nomes": [
+    "Van Breukelen",
+    "Van Aerle",
+    "Ivan Nielsen",
+    "Ronald Koeman",
+    "Søren Lerby",
+    "Willy van de Kerkhof",
+    "Adick Koot",
+    "Gerald Vanenburg",
+    "Hallvar Thoresen",
+    "Wim Kieft",
+    "Frank Arnesen"
+   ],
+   "destaques": [
+    "Van Breukelen",
+    "Ivan Nielsen",
+    "Ronald Koeman",
+    "Søren Lerby",
+    "Gerald Vanenburg",
+    "Wim Kieft"
+   ],
+   "tecnico": "Guus Hiddink",
+   "nota": "Em dourado, quem bateu pênalti ou defendeu na final europeia de 1988."
+  },
+  {
    "tipo": "texto",
    "titulo": [
     "O PSV da",
@@ -85,6 +115,35 @@
     "★ Tita 74'"
    ],
    "texto": "Ferguson levantou a taça. Do outro lado, o técnico do Galo era o Palhinha."
+  },
+  {
+   "tipo": "escalacao",
+   "titulo": [
+    "O United",
+    "de Ferguson"
+   ],
+   "nomes": [
+    "Gary Walsh",
+    "Viv Anderson",
+    "Kevin Moran",
+    "Paul McGrath",
+    "Colin Gibson",
+    "Gordon Strachan",
+    "Bryan Robson",
+    "Mike Duxbury",
+    "Norman Whiteside",
+    "Brian McClair",
+    "Jesper Olsen"
+   ],
+   "destaques": [
+    "Bryan Robson",
+    "Gordon Strachan",
+    "Paul McGrath",
+    "Norman Whiteside",
+    "Brian McClair"
+   ],
+   "tecnico": "Alex Ferguson",
+   "nota": "Bryan Robson era o capitão da seleção inglesa. McClair fez os 3 gols da final."
   },
   {
    "tipo": "escalacao",

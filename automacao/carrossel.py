@@ -235,9 +235,10 @@ for idx,sl in enumerate(S['slides']):
                 cx=60+(i%2)*col; cy=y+(i//2)*92
                 d.text((cx,cy),f'{i+1:02d}',font=arch(36),fill=CINZA); fo=arch(44,800,80)
                 while larg(nm.upper(),fo)>col-80: fo=arch(fo.size-2,800,80)
-                d.text((cx+70,cy-2),nm.upper(),font=fo,fill=PAPEL)
+                d.text((cx+70,cy-2),nm.upper(),font=fo,fill=OURO if nm in sl.get('destaques',[]) else PAPEL)
             yy=y+((len(n)+1)//2)*92+20
-            if sl.get('tecnico'): esp((60,yy),'TÉCNICO',cour(24),CINZA,3); d.text((60,yy+36),sl['tecnico'].upper(),font=arch(52),fill=OURO)
+            if sl.get('tecnico'): esp((60,yy),'TÉCNICO',cour(24),CINZA,3); d.text((60,yy+36),sl['tecnico'].upper(),font=arch(52),fill=OURO); yy+=110
+            if sl.get('nota'): paragrafo(sl['nota'],yy,36,CINZA)
     d.line([60,H-120,W-60,H-120],fill=LINHA,width=2)
     u='GALOMETRICS.COM.BR'; wu=larg(u,cour(26),3)+30; d.rectangle([W-60-wu,H-100,W-60,H-56],fill=OURO); esp((W-60-wu+15,H-92),u,cour(26),TINTA,3)
     rod=sl.get('rodape',S.get('rodape','')); pg=f'{idx+1}/{N}'
