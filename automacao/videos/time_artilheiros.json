@@ -1,0 +1,139 @@
+{
+ "titulo": [
+  "E se o Galo montasse",
+  "um time só com os",
+  "maiores artilheiros",
+  "de cada posição?"
+ ],
+ "duracao": 66,
+ "jogadores": [
+  {
+   "nome": "Ortiz",
+   "gols": 7,
+   "anos": "1976-77",
+   "x": 0.5,
+   "y": 0.86,
+   "t": 5.0,
+   "nota": "5 de pênalti"
+  },
+  {
+   "nome": "Nelinho",
+   "gols": 52,
+   "anos": "1982-87",
+   "x": 0.84,
+   "y": 0.66,
+   "t": 11.0
+  },
+  {
+   "nome": "Paulo Roberto",
+   "gols": 39,
+   "anos": "1986-96",
+   "x": 0.16,
+   "y": 0.66,
+   "t": 13.5
+  },
+  {
+   "nome": "Leonardo Silva",
+   "gols": 36,
+   "anos": "2011-19",
+   "x": 0.38,
+   "y": 0.76,
+   "t": 17.0
+  },
+  {
+   "nome": "Réver",
+   "gols": 31,
+   "anos": "2010-23",
+   "x": 0.62,
+   "y": 0.76,
+   "t": 19.0
+  },
+  {
+   "nome": "Danival",
+   "gols": 59,
+   "anos": "1970-78",
+   "x": 0.5,
+   "y": 0.57,
+   "t": 22.5
+  },
+  {
+   "nome": "Jairo",
+   "gols": 119,
+   "anos": "1926-33",
+   "x": 0.24,
+   "y": 0.47,
+   "t": 25.0
+  },
+  {
+   "nome": "Tomazinho",
+   "gols": 112,
+   "anos": "1954-60",
+   "x": 0.76,
+   "y": 0.47,
+   "t": 27.0
+  },
+  {
+   "nome": "Mário de Castro",
+   "gols": 195,
+   "anos": "1925-40",
+   "x": 0.18,
+   "y": 0.3,
+   "t": 30.5
+  },
+  {
+   "nome": "Dario",
+   "gols": 211,
+   "anos": "1968-79",
+   "x": 0.82,
+   "y": 0.3,
+   "t": 33.0
+  },
+  {
+   "nome": "Reinaldo",
+   "gols": 255,
+   "anos": "1973-85",
+   "x": 0.5,
+   "y": 0.22,
+   "t": 36.5,
+   "destaque": true
+  }
+ ],
+ "banco": {
+  "t": 42.0,
+  "nomes": [
+   [
+    "Guará",
+    "168",
+    42.8
+   ],
+   [
+    "Lucas",
+    "152",
+    44.3
+   ],
+   [
+    "Guilherme",
+    "139",
+    45.8
+   ],
+   [
+    "Hulk",
+    "140",
+    47.3
+   ]
+  ]
+ },
+ "total": {
+  "t": 52.5,
+  "valor": 1116,
+  "texto": "gols só no time titular"
+ },
+ "cta": {
+  "t": 58.5,
+  "texto": [
+   "Quem você",
+   "tirava desse time?"
+  ]
+ },
+ "rodape": "Gols pelo Galo · base Galo Metrics e contagem aceita (Reinaldo, Dario, Mário de Castro, Guará, Lucas, Guilherme)"
+}
