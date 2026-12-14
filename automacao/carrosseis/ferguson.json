@@ -5,14 +5,14 @@
  "slides": [
   {
    "tipo": "capa",
-   "destaque": "1987",
+   "foto": "automacao/fotos/1987-brochura-torneio-manchester.jpg",
+   "pb": true,
    "titulo": [
     "A primeira taça",
-    "de Ferguson no",
-    "United foi",
+    "de Ferguson",
+    "no United foi",
     "contra o Galo"
-   ],
-   "sub": "Agosto de 1987, no Maine Road."
+   ]
   },
   {
    "tipo": "texto",
@@ -27,7 +27,8 @@
     "A semifinal"
    ],
    "escudos": [
-    "1987"
+    "1987",
+    "psv-eindhoven-ned"
    ],
    "data": "4 de agosto de 1987",
    "placar": [
@@ -42,7 +43,19 @@
     "Italud 61' (PSV)",
     "★ Chiquinho 90'"
    ],
-   "texto": "Dez meses depois, esse PSV seria campeão da Europa."
+   "texto": "O Galo bateu os campeões holandeses."
+  },
+  {
+   "tipo": "texto",
+   "titulo": [
+    "O PSV da",
+    "tríplice coroa"
+   ],
+   "imagem": "automacao/fotos/psv-1988-copa-dos-campeoes.jpg",
+   "imagem_altura": 470,
+   "legenda": "PSV campeão europeu em Stuttgart, 25 de maio de 1988",
+   "texto": "Dez meses depois, aquele PSV de Guus Hiddink ganhou tudo: Campeonato Holandês, Copa da Holanda e a Copa dos Campeões, a Champions da época, nos pênaltis contra o Benfica. E o Galo tinha passado por eles: 3 a 1.",
+   "escudo": 1987
   },
   {
    "tipo": "jogo",
@@ -94,8 +107,9 @@
     "O resto da",
     "história"
    ],
-   "destaque": "1990",
-   "texto": "Foi a primeira taça de Ferguson no United, num torneio amistoso. O primeiro título oficial só veio em maio de 1990, a Copa da Inglaterra. Depois vieram 13 Campeonatos Ingleses e 2 Champions."
+   "texto": "Foi a primeira taça de Ferguson no United, num torneio amistoso. O primeiro título oficial só veio em maio de 1990, a Copa da Inglaterra. Depois vieram 13 Campeonatos Ingleses e 2 Champions.",
+   "imagem": "automacao/fotos/ferguson-premier-league.jpg",
+   "imagem_altura": 420
   },
   {
    "tipo": "cta",

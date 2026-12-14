@@ -110,7 +110,7 @@ for idx,sl in enumerate(S['slides']):
         im.paste(Image.new('RGB',(W,fh),PRETO),(0,0),grad); d=ImageDraw.Draw(im)
         y=fh-40; esp((60,y),S['kicker'].upper(),cour(28),OURO,4); y+=60
         tsz=170
-        while max(larg(l.upper(),arch(tsz)) for l in sl['titulo'])>W-120: tsz-=4
+        while max(larg(l.upper(),arch(tsz)) for l in sl['titulo'])>W-120 or (fh+20+len(sl['titulo'])*tsz*0.92>H-200): tsz-=4
         for l in sl['titulo']: d.text((60,y),l.upper(),font=arch(tsz),fill=PAPEL); y+=int(tsz*0.92)
         y+=20
         if sl.get('sub'): y=paragrafo(sl['sub'],y,40,CINZA)
