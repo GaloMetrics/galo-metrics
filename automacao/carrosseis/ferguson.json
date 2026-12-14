@@ -21,9 +21,11 @@
    ],
    "texto": "Alex Ferguson chegou ao Manchester United em novembro de 1986. Na primeira pré-temporada dele, em agosto de 1987, o United jogou o Manchester International Football Tournament, no Maine Road, a casa do City. Quatro clubes: United, City, PSV e o Galo.",
    "imagem": "automacao/fotos/1987-brochura-torneio-manchester.jpg",
-   "imagem_altura": 430,
+   "imagem_altura": 600,
    "legenda": "Programa do torneio, agosto de 1987",
-   "imagem_pb": true
+   "imagem_pb": true,
+   "imagem_inteira": true,
+   "tamanho": 38
   },
   {
    "tipo": "jogo",
@@ -112,7 +114,10 @@
     "história"
    ],
    "texto": "Foi a primeira taça de Ferguson no United, num torneio amistoso. O primeiro título oficial só veio em maio de 1990, a Copa da Inglaterra. Depois vieram 13 Campeonatos Ingleses e 2 Champions.",
-   "destaque": "1990"
+   "imagem": "automacao/fotos/ferguson-trofeus.jpg",
+   "imagem_inteira": true,
+   "imagem_altura": 560,
+   "tamanho": 38
   },
   {
    "tipo": "cta",
