@@ -78,6 +78,20 @@
    "status": "agendado",
    "buffer_post": "6b2018e61dbe0d41261c2cc4",
    "arquivo": "assets/posts/auto/funil-hulk-2021-2026-12-15.png"
+  },
+  {
+   "data": "2026-12-26 12:30",
+   "formato": "carrossel história",
+   "tema": "Ferguson x Galo 1987 (e o PSV da tríplice coroa)",
+   "status": "agendado",
+   "buffer_post": "6b204fd9d6af270813110d7b"
+  },
+  {
+   "data": "pendente",
+   "formato": "reel narrado",
+   "tema": "Time dos artilheiros",
+   "status": "rascunho: conferir posições (Paulo Roberto, William, Oldair, Ailton)",
+   "buffer_post": "6b204e18c69d1b4d44e5dcf5"
   }
  ],
  "metricas": [
