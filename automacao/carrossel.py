@@ -148,6 +148,7 @@ for idx,sl in enumerate(S['slides']):
         y=max(y,190)+22; d.line([60,y,W-60,y],fill=LINHA,width=2); y+=34
         if sl.get('imagem') and t in ('texto','numeros'):
             ih=sl.get('imagem_altura',520); img=carrega(sl['imagem'])
+            if sl.get('imagem_pb'): img=img.convert('L').convert('RGBA' if img.mode=='RGBA' else 'RGB')
             if sl.get('imagem_inteira'):
                 r=min((W-120)/img.width,ih/img.height); img=img.resize((int(img.width*r),int(img.height*r)),Image.LANCZOS)
                 im.paste(img,((W-img.width)//2,y),img if img.mode=='RGBA' else None)
