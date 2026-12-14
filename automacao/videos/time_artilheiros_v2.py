@@ -36,7 +36,7 @@ TIT=[ # nome, gols, anos, ano_escudo, x, y(0 ataque .. 1 gol), palavra-gatilho
  ('Paulo Roberto',39,'1986-96',1990,.12,.67,'Roberto'),
  ('Leonardo Silva',36,'2011-19',2014,.36,.78,'Silva'),
  ('Réver',31,'2010-23',2013,.64,.78,'Réver'),
- ('Danival',59,'1970-78',1974,.5,.53,'Danival'),
+ ('Oldair',61,'1968-73',1970,.5,.53,'Oldair'),
  ('Jairo',119,'1926-33',1930,.24,.38,'Jairo'),
  ('Tomazinho',112,'1954-60',1956,.76,.38,'Tomazinho'),
  ('Mário de Castro',195,'1925-40',1930,.17,.13,'Castro'),
@@ -44,7 +44,7 @@ TIT=[ # nome, gols, anos, ano_escudo, x, y(0 ataque .. 1 gol), palavra-gatilho
  ('Reinaldo',255,'1973-85',1977,.5,.05,'Reinaldo')]
 TIT=[dict(nome=a,gols=b,anos=c,esc=d,x=e,y=f,t=tw(g)) for a,b,c,d,e,f,g in TIT]
 BANCO=[('ATAQUE',[('Guará','168','Guará'),('Lucas','152','Lucas'),('Said','142','Said')]),
- ('MEIO',[('Alvinho','112','Alvinho'),('Marcelo Oliveira','103','Marcelo'),('Toninho Cerezo','52','Cerezo')]),
+ ('MEIO',[('Alvinho','112','Alvinho'),('Marcelo Oliveira','103','Marcelo'),('Danival','59','Danival')]),
  ('ZAGA',[('Ewando','24','Evando'),('William','23','William')]),
  ('LATERAIS',[('Mancini','27','Mancini'),('Guilherme Arana','24','Arana')]),
  ('GOL',[('Everson','0*','Everson')])]
@@ -200,7 +200,7 @@ for f in LISTA:
     # total
     if T_TOTAL<=t<T_CTA:
         a=ease((t-T_TOTAL)/0.4); ov=Image.new('L',(W,H),int(235*a)); im.paste(Image.new('RGB',(W,H),PRETO),(0,0),ov); d=ImageDraw.Draw(im)
-        v=f"{int(1116*ease((t-T_TOTAL)/1.4)):,}".replace(',','.'); fo=arch(300); d.text(((W-L(d,v,fo))/2,680),v,font=fo,fill=OURO)
+        v=f"{int(1118*ease((t-T_TOTAL)/1.4)):,}".replace(',','.'); fo=arch(300); d.text(((W-L(d,v,fo))/2,680),v,font=fo,fill=OURO)
         fo2=arch(60,700,80); tx='GOLS SÓ DOS TITULARES'; d.text(((W-L(d,tx,fo2))/2,1010),tx,font=fo2,fill=PAPEL)
     # cta
     if t>=T_CTA:
