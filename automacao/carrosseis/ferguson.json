@@ -1,0 +1,109 @@
+{
+ "kicker": "Galo Metrics · História",
+ "escudo": 1987,
+ "rodape": "Base Galo Metrics",
+ "slides": [
+  {
+   "tipo": "capa",
+   "destaque": "1987",
+   "titulo": [
+    "A primeira taça",
+    "de Ferguson no",
+    "United foi",
+    "contra o Galo"
+   ],
+   "sub": "Agosto de 1987, no Maine Road."
+  },
+  {
+   "tipo": "texto",
+   "titulo": [
+    "O começo"
+   ],
+   "texto": "Alex Ferguson chegou ao Manchester United em novembro de 1986. Na primeira pré-temporada dele, em agosto de 1987, o United jogou o Manchester International Football Tournament, no Maine Road, a casa do City. Quatro clubes: United, City, PSV e o Galo."
+  },
+  {
+   "tipo": "jogo",
+   "titulo": [
+    "A semifinal"
+   ],
+   "escudos": [
+    "1987"
+   ],
+   "data": "4 de agosto de 1987",
+   "placar": [
+    "Galo",
+    "3",
+    "1",
+    "PSV"
+   ],
+   "local": "Maine Road · 25.000 pessoas",
+   "gols": [
+    "★ Sérgio Araújo 41' e 73'",
+    "Italud 61' (PSV)",
+    "★ Chiquinho 90'"
+   ],
+   "texto": "Dez meses depois, esse PSV seria campeão da Europa."
+  },
+  {
+   "tipo": "jogo",
+   "titulo": [
+    "A final"
+   ],
+   "escudos": [
+    "1987",
+    "manchester-united-eng"
+   ],
+   "data": "5 de agosto de 1987",
+   "placar": [
+    "Galo",
+    "1",
+    "3",
+    "Man. United"
+   ],
+   "local": "Maine Road · 7.150 pessoas",
+   "gols": [
+    "McClair 43', 59' e 82' (United)",
+    "★ Tita 74'"
+   ],
+   "texto": "Ferguson levantou a taça. Do outro lado, o técnico do Galo era o Palhinha."
+  },
+  {
+   "tipo": "escalacao",
+   "titulo": [
+    "O Galo",
+    "da final"
+   ],
+   "nomes": [
+    "João Leite",
+    "Chiquinho",
+    "João Pedro",
+    "Luisinho",
+    "Paulo Roberto",
+    "Vandinho",
+    "Éder Lopes",
+    "Marquinhos",
+    "Sérgio Araújo",
+    "Guga",
+    "Renato Morungaba"
+   ],
+   "tecnico": "Palhinha"
+  },
+  {
+   "tipo": "texto",
+   "titulo": [
+    "O resto da",
+    "história"
+   ],
+   "destaque": "1990",
+   "texto": "Foi a primeira taça de Ferguson no United, num torneio amistoso. O primeiro título oficial só veio em maio de 1990, a Copa da Inglaterra. Depois vieram 13 Campeonatos Ingleses e 2 Champions."
+  },
+  {
+   "tipo": "cta",
+   "titulo": [
+    "Você conhecia",
+    "essa?"
+   ],
+   "texto": "Marca aquele amigo torcedor do United."
+  }
+ ]
+}
