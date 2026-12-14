@@ -123,7 +123,7 @@ def legenda(d,t):
 # ---------- render
 cmd=['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
      '-i',A+'time-artilheiros-narracao.mp3','-i',R+'/automacao/audio/hino-base.mp3',
-     '-filter_complex',f'[2:a]volume=0.10,afade=t=out:st={DUR-3}:d=3[h];[1:a]volume=1.0[v];[v][h]amix=inputs=2:duration=first:dropout_transition=0[a]',
+     '-filter_complex',f'[2:a]volume=0.10,afade=t=out:st={DUR-3}:d=3[h];[1:a]volume=1.0[v];[v][h]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[a]',
      '-map','0:v','-map','[a]','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-t',str(DUR),OUT+'.tmp.mp4']
 QU=os.environ.get('QUADROS')
 if not QU: pr=subprocess.Popen(cmd,stdin=subprocess.PIPE)
