@@ -1530,7 +1530,7 @@ function jdFim(jogo, ok, pts){ const d=jdHoje(); d[jogo]=Object.assign(d[jogo]||
   const h=hojeStr(); if(!DIA_JOGO&&G.jdSeq.ult!==h){ G.jdSeq.atual = G.jdSeq.ult&&diasEntre(G.jdSeq.ult,h)===1 ? G.jdSeq.atual+1 : 1; G.jdSeq.ult=h; G.jdSeq.max=Math.max(G.jdSeq.max,G.jdSeq.atual); }
   if(pts>0){ G.pts+=pts; G.total+=pts; G.hist.unshift({d:Date.now(), n:pts, m:'desafio: '+jogo}); }
   gSave(); atualizaChip(); checaConquistas(); if(pts>0) toast(`+${pts} pontos no desafio`); }
-const DESAF=[['conexoes','Conexões alvinegras','Separe 16 jogadores em 4 grupos com algo em comum.'],['impostor','Impostor','Uma categoria e 10 jogadores: marque quem se encaixa e fuja dos impostores.'],['carreira','Adivinhe pela carreira','Descubra o jogador pelos números da passagem dele pelo Galo.'],['galodle','Galodle','Adivinhe o jogador em 6 chutes. O nome pode ter qualquer tamanho.'],['quem','Quem é?','Descubra o jogador do dia pelas pistas: época, gols, jogos e raridade.'],['placar','Placar do dia','Acerte o placar de um jogo histórico em 3 chutes.'],['maismenos','Mais ou menos','Quem fez mais gols pelo Galo? Faça a maior sequência.'],['escalacao','Complete a escalação','Um jogo marcante deste século com o time titular inteiro escondido.']];
+const DESAF=[['conexoes','Conexões alvinegras','Separe 16 jogadores em 4 grupos com algo em comum.'],['impostor','Impostor','Uma categoria e 10 jogadores: marque quem se encaixa e fuja dos impostores.'],['carreira','Adivinhe pela carreira','Descubra o jogador pelos números da passagem dele pelo Galo.'],['galodle','Galodle','Adivinhe o jogador em 6 chutes. O nome pode ter qualquer tamanho.'],['quem','Quem é?','Descubra o jogador do dia pelas pistas: época, gols, jogos e raridade.'],['linha','Linha do tempo','De 1908 a 2027: onde entra cada carta? Vale até errar 3.'],['maismenos','Mais ou menos','Quem fez mais gols pelo Galo? Faça a maior sequência.'],['escalacao','Complete a escalação','Um jogo marcante deste século com o time titular inteiro escondido.']];
 function vDesafios(){ const d=jdHoje();
   const dias=[]; for(let d=new Date(LANC_DESAF+'T12:00:00'); ; d.setDate(d.getDate()+1)){ const k=d.toISOString().slice(0,10); if(k>=hojeStr()) break; dias.push(k); }
   const arq=dias.length?`<h2>Jogar dias anteriores</h2><p class="count">Os desafios de cada dia continuam disponíveis. Jogar o arquivo dá Metricoins, mas não entra no ranking da semana.</p><div class="arq-dias">${dias.reverse().map(k=>{ const x=G.jd[k]||{}, v=DESAF.filter(([c])=>x[c]&&x[c].ok).length, f=DESAF.filter(([c])=>x[c]&&x[c].fim).length; return `<a class="arq-dia${k===DIA_JOGO?' on':''}" href="#desafios?dia=${k}"><b>${fmtD(k).slice(0,5)}</b><small>${f?`${v}/${DESAF.length} vencidos`:'não jogado'}</small></a>`; }).join('')}</div>`:'';
@@ -1618,6 +1618,66 @@ function vMaisMenos(){
   <p class="classico-num"><b>${st.seq}</b> acertos seguidos${st.ult?` · último: ${esc(st.ult)}`:''}</p>
   ${st.fim?`<div class="desaf-fim"><p class="osw">${st.ok?'★ Boa sequência!':'Fim de jogo.'} Você fez ${st.seq} ${st.seq===1?'acerto':'acertos'}.</p><button type="button" class="more" id="mmshare">Copiar resultado</button><a class="ghost tw" id="mmtw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>${artBtn({t:'desafio',nome:'Mais ou menos',res:st.seq+' acertos',ok:st.ok})}</div>`
    :`<div class="mm">${lado(a,'a')}<span class="mm-x">×</span>${lado(b,'b')}</div>`}`;
+}
+
+/* ---------- Linha do tempo: de 1908 a 2027, uma carta por vez; vale até errar 3 ----------
+   Cartas: estreias de jogadores marcantes e de técnicos, presidentes, títulos, estádios e jogos históricos.
+   A dificuldade sobe com o tempo: no começo as cartas caem longe das que já estão na linha; depois, cada vez mais perto.
+   Mesmo ano: decide o mês (quando a carta só tem o ano, como as dos presidentes, vale qualquer lado do mesmo ano). */
+let LT_CARTAS=null;
+function ltCartas(){ if(LT_CARTAS) return LT_CARTAS;
+  const L=[], JI={}; J.forEach(j=>JI[j.id]=j); const dataDe=ids=>{ const ds=(ids||[]).map(i=>JI[i]&&JI[i].data).filter(Boolean).sort(); return ds[ds.length-1]||null; };
+  const add=(id,t,d,cat)=>{ if(d&&/^\d{4}/.test(d)) L.push({id,t,d:String(d).slice(0,10),cat}); };
+  figuras().forEach(f=>{ if(!(f.r==='lendaria'||(f.r==='brilhante'&&fConhecido(f)))) return; const p=pjDe(f.nome); if(p&&p.primeiro) add('j:'+f.nome, `${nomeV(f.nome)} estreia pelo Galo`, p.primeiro, 'jogador'); });
+  (D.tecnicos||[]).forEach(t=>{ if((t.jogos||0)>=80&&t.primeiro) add('t:'+t.nome, `${t.nome} estreia como técnico do Galo`, t.primeiro, 'técnico'); });
+  Object.entries((D.bios&&D.bios.presidentes)||{}).forEach(([k,B])=>{ const a=presAnos(PRES_FIX[k]||B.periodo); if(a.length&&(B.titulos||[]).some(x=>!/Ta[cç]a|Torneio|Copa Centen/i.test(x))) add('p:'+k, `${B.conhecido||k} assume a presidência do Galo`, String(a[0]), 'presidente'); });
+  (D.finais_outras||[]).forEach(f=>{ if(f.res!=='titulo') return; let t, d=dataDe(f.ids);
+    if(f.ano===1937) t='Galo campeão do Torneio dos Campeões (título brasileiro reconhecido pela CBF)';
+    else if(f.comp==='Campeonato Brasileiro'&&f.ano===2021){ t='Galo campeão brasileiro com a virada sobre o Bahia'; d='2021-12-02'; }
+    else t=`Galo campeão da ${f.comp.replace('Campeonato Brasileiro','Brasileirão')} na final contra o ${f.adversario}`;
+    if(f.comp==='Campeonato Brasileiro'&&f.ano===1971) t='Galo campeão brasileiro na final contra o Botafogo, gol do Dadá';
+    add('f:'+f.comp+f.ano, t, d, 'título'); });
+  (D.finais_mineiro||[]).forEach(f=>{ if(!f.titulo||f.adversario_id==='cruzeiro mg') return; add('m:'+f.ano, `Galo campeão mineiro na final contra o ${f.adversario}`, dataDe(f.ids), 'título'); });
+  ['Independência','Mineirão','Arena MRV'].forEach(e=>{ const j=J.filter(x=>x.estadio===e&&x.resultado).sort((a,b)=>a.data<b.data?-1:1)[0]; if(j) add('e:'+e, `Primeiro jogo do Galo ${e.startsWith('Arena')?'na':'no'} ${e}`, j.data, 'estádio'); });
+  J.forEach(j=>{ if(j.adversario==='Sel. Brasil'&&j.resultado==='V') add('s:'+j.id, `Galo ${j.gp} x ${j.gc} Seleção Brasileira`, j.data, 'jogo'); });
+  // título repetido (ex.: duas finais contra o mesmo clube) fica de fora: a carta tem que ser de um fato só
+  const n={}; L.forEach(c=>n[c.t]=(n[c.t]||0)+1);
+  return LT_CARTAS=L.filter(c=>n[c.t]===1);
+}
+const LT_ANC=[{id:'a:1908',t:'Fundação do Galo',d:'1908-03-25',cat:'clube',anc:1},{id:'a:2027',t:'Começa a temporada 2027',d:'2027-01',cat:'clube',anc:1}];
+const ltDias=d=>{ const [y,m,dd]=String(d).split('-').map(Number); return y*365.25+((m||7)-1)*30.4+(dd||15); };
+// compara pelo ano e, no mesmo ano, pelo mês; se uma das cartas só tem o ano, o mesmo ano vale dos dois lados
+function ltCmp(a,b){ const ya=+a.d.slice(0,4), yb=+b.d.slice(0,4); if(ya!==yb) return ya<yb?-1:1; if(a.d.length<7||b.d.length<7) return 0; const ma=+a.d.slice(5,7), mb=+b.d.slice(5,7); return ma===mb?0:ma<mb?-1:1; }
+function ltOrdena(l){ return l.slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0); }
+function ltProxima(st){ const C=ltCartas(), por={}; C.forEach(c=>por[c.id]=c); const usadas=new Set(st.linha);
+  const linha=st.linha.map(id=>por[id]||LT_ANC.find(a=>a.id===id)); const n=st.linha.length-2; const r=rngDia('linha|'+n);
+  const gap=c=>Math.min(...linha.map(x=>Math.abs(ltDias(c.d)-ltDias(x.d))));
+  let livres=C.filter(c=>!usadas.has(c.id)); if(!livres.length) return null;
+  // sorteia o tipo de carta antes (para não vir só estreia de jogador): jogador 40%, títulos/jogos/estádios 25%, técnico 20%, presidente 15%
+  const x=r(), tipo=x<0.4?['jogador']:x<0.65?['título','jogo','estádio']:x<0.85?['técnico']:['presidente']; const dt=livres.filter(c=>tipo.includes(c.cat)); if(dt.length) livres=dt;
+  const thr=Math.max(0,3650*(1-n/12)); let cand=livres.filter(c=>gap(c)>=thr); if(!cand.length) cand=livres;
+  if(n>=8){ const am=[]; for(let i=0;i<6;i++) am.push(cand[Math.floor(r()*cand.length)]); am.sort((a,b)=>gap(a)-gap(b)); return am[0].id; }
+  return cand[Math.floor(r()*cand.length)].id; }
+function vLinha(){
+  const C=ltCartas(), por={}; C.forEach(c=>por[c.id]=c); LT_ANC.forEach(a=>por[a.id]=a);
+  const st=(jdHoje().linha ||= {linha:LT_ANC.map(a=>a.id), erros:[], vidas:3, ok:0, fim:false});
+  if(!st.fim&&!st.cur){ st.cur=ltProxima(st); if(!st.cur){ st.fim=true; st.ok=st.ok>=6; } gSave(); }
+  const linha=ltOrdena(st.linha.map(id=>por[id]).filter(Boolean)), c=st.cur&&por[st.cur];
+  const anoTxt=x=>{ const y=x.d.slice(0,4); const dup=linha.filter(o=>o.d.slice(0,4)===y).length>1; return dup&&x.d.length>=7?`${x.d.slice(5,7)}/${y}`:y; };
+  setTimeout(()=>{ document.querySelectorAll('[data-lt]').forEach(bt=>bt.onclick=()=>{ if(st.fim||!c) return; const i=+bt.dataset.lt, a=linha[i-1], b=linha[i];
+      const certo=ltCmp(a,c)<=0&&ltCmp(c,b)<=0; st.linha.push(c.id); st.ult={t:c.t, certo};
+      if(certo) st.ok++; else { st.erros.push(c.id); st.vidas--; }
+      st.cur=null; if(st.vidas<=0){ st.fim=true; jdFim('linha', st.ok>=6, Math.min(25,st.ok*2)); } else gSave();
+      route.keep=true; route(); });
+    const s=$('#ltshare'); if(s){ const _t=()=>textoRank('Linha do tempo', st.ok+(st.ok===1?' carta':' cartas'), st.ok); s.onclick=()=>compartilha(_t()); autoRank(_t()); const w=document.getElementById(s.id.replace('share','tw')); if(w) w.href=twHref(_t()); } });
+  const vidas=[0,1,2].map(i=>`<span class="lt-v${i<st.vidas?' on':''}"></span>`).join('');
+  const itens=linha.map((x,i)=>`${i>0&&!st.fim&&c?`<button type="button" class="lt-slot" data-lt="${i}">aqui</button>`:''}<div class="lt-it${x.anc?' anc':''}${st.erros.includes(x.id)?' err':''}${st.ult&&st.ult.t===x.t?' lt-novo':''}"><b>${anoTxt(x)}</b><span>${esc(x.t)}<small>${esc(x.cat)}</small></span></div>`).join('');
+  return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Linha do tempo</h1>
+  <p class="count">De 1908 a 2027: chega uma carta por vez (estreias de ídolos e técnicos, presidentes, títulos, estádios, jogos históricos). Toque no espaço da linha onde ela entra. No mesmo ano, decide o mês. Vale até errar 3 vezes, e fica mais difícil a cada acerto. Com 6 acertos ou mais, conta como vitória. As cartas do dia são iguais para todo mundo.</p>
+  <p class="classico-num"><b>${st.ok}</b> ${st.ok===1?'acerto':'acertos'} <span class="lt-vidas" aria-label="${st.vidas} vidas">${vidas}</span>${st.ult?` · última: ${esc(st.ult.t)} ${st.ult.certo?'✓':'✗'}`:''}</p>
+  ${st.fim?`<div class="desaf-fim"><p class="osw">${st.ok>=6?'★ Boa linha!':'Fim de jogo.'} Você acertou ${st.ok} ${st.ok===1?'carta':'cartas'}.</p><button type="button" class="more" id="ltshare">Copiar resultado</button><a class="ghost tw" id="lttw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>${artBtn({t:'desafio',nome:'Linha do tempo',res:st.ok+' acertos',ok:st.ok>=6})}</div>`
+   :`<div class="lt-carta"><small>${esc(c.cat)}</small><b>${esc(c.t)}</b><span>Onde ela entra? Toque num espaço da linha.</span></div>`}
+  <div class="lt-linha">${itens}</div>`;
 }
 
 /* ---------- Posição dos jogadores ---------- */
@@ -2375,6 +2435,7 @@ function route(){
   else if(h.startsWith('torcedor-')) html=vTorcedor(h.slice(9));
   else if(h==='desafio-quem') {html=vQuem(); sec='desafios';}
   else if(h==='desafio-placar') {html=vPlacar(); sec='desafios';}
+  else if(h==='desafio-linha') {html=vLinha(); sec='desafios';}
   else if(h==='desafio-maismenos') {html=vMaisMenos(); sec='desafios';}
   else if(h==='desafio-conexoes') {html=vConexoes(); sec='desafios';}
   else if(h==='desafio-impostor') {html=vImpostor(); sec='desafios';}

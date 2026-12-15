@@ -7,6 +7,12 @@ Leia tudo antes de criar qualquer post. Estas regras foram definidas pelo dono d
 - Em dia de jogo do Galo, não publicar durante a partida. Prefira 3 horas antes do jogo (pré-jogo) ou a manhã seguinte.
 - O plano gratuito do Buffer permite no máximo 10 posts agendados ao mesmo tempo.
 
+## Reel diário dos Desafios (pedido do dono em 15/12/2026)
+- Todo dia, às 10h00 (horário de Brasília), um Reel de desafio, publicado direto (schedulingType automatic). Além do post normal de 2 em 2 dias.
+- Revezar os formatos nesta ordem: Mais ou menos (quiz.py), Galodle, Quem é?, Pela carreira, Conexões, Impostor, Escalação, Linha do tempo (desafio.py). Placar do dia não entra.
+- A rotina da manhã já deixa o Reel do DIA SEGUINTE agendado para 10h00 (assim não corre contra o relógio). Conteúdo novo a cada vez, seguindo FORMATOS.md; registrar em historico.json com formato "reel desafio: <jogo>".
+- Limite do Buffer gratuito: 10 agendados ao mesmo tempo. Se estiver cheio, o Reel de desafio tem prioridade sobre posts normais marcados para depois de 7 dias (que podem esperar).
+
 ## Notícias
 - Antes de decidir o post, pesquise as notícias do Galo dos últimos 2 dias (jogos, contratações, marcos, aniversários de ídolos, datas históricas).
 - Se houver algo especial (jogo grande, marco histórico, contratação de peso, aniversário redondo), o post do dia deve falar disso, mesmo fora do dia normal.
