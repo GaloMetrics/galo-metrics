@@ -1685,22 +1685,26 @@ function ltProxima(st){ const C=ltCartas(), por={}; C.forEach(c=>por[c.id]=c); c
 function vLinha(){
   const C=ltCartas(), por={}; C.forEach(c=>por[c.id]=c); LT_ANC.forEach(a=>por[a.id]=a);
   const st=(jdHoje().linha ||= {linha:LT_ANC.map(a=>a.id), erros:[], vidas:3, ok:0, fim:false});
-  if(!st.fim&&!st.cur){ st.cur=ltProxima(st); if(!st.cur){ st.fim=true; st.ok=st.ok>=6; } gSave(); }
+  // acertos contados pela própria linha (st.ok vira true/false quando o jogo termina)
+  const nAc=()=>Math.max(0,st.linha.length-LT_ANC.length-st.erros.length);
+  if(!st.fim&&!st.cur){ st.cur=ltProxima(st); if(!st.cur){ st.fim=true; jdFim('linha', nAc()>=6, Math.min(25,nAc()*2)); } else gSave(); }
+  const n=nAc();
   const linha=ltOrdena(st.linha.map(id=>por[id]).filter(Boolean)), c=st.cur&&por[st.cur];
   const anoTxt=x=>{ const y=x.d.slice(0,4); const dup=linha.filter(o=>o.d.slice(0,4)===y).length>1; return dup&&x.d.length>=7?`${x.d.slice(5,7)}/${y}`:y; };
-  setTimeout(()=>{ document.querySelectorAll('[data-lt]').forEach(bt=>bt.onclick=()=>{ if(st.fim||!c) return; const i=+bt.dataset.lt, a=linha[i-1], b=linha[i];
+  setTimeout(()=>{ try{ const hd=document.querySelector('header'); if(hd&&getComputedStyle(hd).position==='sticky') document.documentElement.style.setProperty('--lt-top',(hd.offsetHeight+6)+'px'); }catch(e){}
+    document.querySelectorAll('[data-lt]').forEach(bt=>bt.onclick=()=>{ if(st.fim||!c) return; const i=+bt.dataset.lt, a=linha[i-1], b=linha[i];
       const certo=ltCmp(a,c)<=0&&ltCmp(c,b)<=0; st.linha.push(c.id); st.ult={t:c.t, certo};
-      if(certo) st.ok++; else { st.erros.push(c.id); st.vidas--; }
-      st.cur=null; if(st.vidas<=0){ st.fim=true; jdFim('linha', st.ok>=6, Math.min(25,st.ok*2)); } else gSave();
+      if(!certo){ st.erros.push(c.id); st.vidas--; }
+      st.cur=null; if(st.vidas<=0){ st.fim=true; jdFim('linha', nAc()>=6, Math.min(25,nAc()*2)); } else gSave();
       route.keep=true; route(); });
-    const s=$('#ltshare'); if(s){ const _t=()=>textoRank('Linha do tempo', st.ok+(st.ok===1?' carta':' cartas'), st.ok); s.onclick=()=>compartilha(_t()); autoRank(_t()); const w=document.getElementById(s.id.replace('share','tw')); if(w) w.href=twHref(_t()); } });
+    const s=$('#ltshare'); if(s){ const _t=()=>textoRank('Linha do tempo', n+(n===1?' carta':' cartas'), n); s.onclick=()=>compartilha(_t()); autoRank(_t()); const w=document.getElementById(s.id.replace('share','tw')); if(w) w.href=twHref(_t()); } });
   const vidas=[0,1,2].map(i=>`<span class="lt-v${i<st.vidas?' on':''}"></span>`).join('');
-  const itens=linha.map((x,i)=>`${i>0&&!st.fim&&c?`<button type="button" class="lt-slot" data-lt="${i}">aqui</button>`:''}<div class="lt-it${x.anc?' anc':''}${st.erros.includes(x.id)?' err':''}${st.ult&&st.ult.t===x.t?' lt-novo':''}"><b>${anoTxt(x)}</b><span>${esc(x.t)}<small>${esc(x.cat)}</small></span></div>`).join('');
+  const itens=linha.map((x,i)=>`${i>0&&!st.fim&&c?`<button type="button" class="lt-slot" data-lt="${i}" aria-label="Entra aqui">entra aqui</button>`:''}<div class="lt-it${x.anc?' anc':''}${st.erros.includes(x.id)?' err':''}${st.ult&&st.ult.t===x.t?' lt-novo':''}"><b>${anoTxt(x)}</b><span>${esc(x.t)}<small>${esc(x.cat)}</small></span></div>`).join('');
   return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Linha do tempo</h1>
   <p class="count">De 1908 a 2027: chega uma carta por vez (estreias de ídolos e técnicos, títulos, viradas, goleadas, marcos, estádios). Toque no espaço da linha onde ela entra. No mesmo ano, decide o mês. Vale até errar 3 vezes, e fica mais difícil a cada acerto. Com 6 acertos ou mais, conta como vitória. As cartas do dia são iguais para todo mundo.</p>
-  <p class="classico-num"><b>${st.ok}</b> ${st.ok===1?'acerto':'acertos'} <span class="lt-vidas" aria-label="${st.vidas} vidas">${vidas}</span>${st.ult?` · última: ${esc(st.ult.t)} ${st.ult.certo?'✓':'✗'}`:''}</p>
-  ${st.fim?`<div class="desaf-fim"><p class="osw">${st.ok>=6?'★ Boa linha!':'Fim de jogo.'} Você acertou ${st.ok} ${st.ok===1?'carta':'cartas'}.</p><button type="button" class="more" id="ltshare">Copiar resultado</button><a class="ghost tw" id="lttw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>${artBtn({t:'desafio',nome:'Linha do tempo',res:st.ok+' acertos',ok:st.ok>=6})}</div>`
-   :`<div class="lt-carta"><small>${esc(c.cat)}</small><b>${esc(c.t)}</b><span>Onde ela entra? Toque num espaço da linha.</span></div>`}
+  <p class="classico-num"><b>${n}</b> ${n===1?'acerto':'acertos'} <span class="lt-vidas" aria-label="${st.vidas} vidas">${vidas}</span>${st.ult?` · última: ${esc(st.ult.t)} ${st.ult.certo?'✓':'✗'}`:''}</p>
+  ${st.fim?`<div class="desaf-fim"><p class="osw">${n>=6?'★ Boa linha!':'Fim de jogo.'} Você acertou ${n} ${n===1?'carta':'cartas'}.</p><button type="button" class="more" id="ltshare">Copiar resultado</button><a class="ghost tw" id="lttw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>${artBtn({t:'desafio',nome:'Linha do tempo',res:n+' acertos',ok:n>=6})}</div>`
+   :`<div class="lt-carta"><small>${esc(c.cat)}</small><b>${esc(c.t)}</b><span>Toque no + onde ela entra.</span></div>`}
   <div class="lt-linha">${itens}</div>`;
 }
 
