@@ -1703,7 +1703,7 @@ function vLinha(){
   return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Linha do tempo</h1>
   <p class="count">De 1908 a 2027: chega uma carta por vez (estreias de ídolos e técnicos, títulos, viradas, goleadas, marcos, estádios). Toque no espaço da linha onde ela entra. No mesmo ano, decide o mês. Vale até errar 3 vezes, e fica mais difícil a cada acerto. Com 6 acertos ou mais, conta como vitória. As cartas do dia são iguais para todo mundo.</p>
   <p class="classico-num"><b>${n}</b> ${n===1?'acerto':'acertos'} <span class="lt-vidas" aria-label="${st.vidas} vidas">${vidas}</span>${st.ult?` · última: ${esc(st.ult.t)} ${st.ult.certo?'✓':'✗'}`:''}</p>
-  ${st.fim?`<div class="desaf-fim"><p class="osw">${n>=6?'★ Boa linha!':'Fim de jogo.'} Você acertou ${n} ${n===1?'carta':'cartas'}.</p><button type="button" class="more" id="ltshare">Copiar resultado</button><a class="ghost tw" id="lttw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>${artBtn({t:'desafio',nome:'Linha do tempo',res:n+' acertos',ok:n>=6})}</div>`
+  ${st.fim?`<div class="desaf-fim"><p class="osw">${n>=6?'★ Boa linha!':'Fim de jogo.'} Você acertou ${n} ${n===1?'carta':'cartas'}.</p><button type="button" class="more" id="ltshare">Copiar resultado</button><a class="ghost tw" id="lttw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>${artBtn({t:'desafio',nome:'Linha do tempo',res:n+' acertos',ok:n>=6,lt:linha.map(x=>({a:x.d.slice(0,4),t:x.t,k:x.anc?'anc':st.erros.includes(x.id)?'x':'v'}))})}</div>`
    :`<div class="lt-carta"><small>${esc(c.cat)}</small><b>${esc(c.t)}</b><span>Toque no + onde ela entra.</span></div>`}
   <div class="lt-linha">${itens}</div>`;
 }
@@ -2387,6 +2387,14 @@ async function desenhaArte(s){
     Tm(String(s.res),W/2,y+160,130,W-2*P-60,'center'); y+=300;
     if(s.grade){ const rows=s.grade.split('\n').filter(Boolean); const n=Math.max(...rows.map(r=>[...r].length)); const sq=Math.min(92,(W-2*P)/n-12, (A.BOT-y-150)/rows.length-12); const gx=(W-n*(sq+12)+12)/2;
       rows.forEach((r,ri)=>[...r].forEach((c,ci)=>{ x.fillStyle=c==='v'?'#2f7d47':c==='a'?'#D9A21B':'#555'; A.rr(gx+ci*(sq+12),y+ri*(sq+12),sq,sq,8); x.fill(); })); y+=rows.length*(sq+12)+40; }
+    if(s.lt&&s.lt.length){ // Linha do tempo: a linha montada, com acertos (verde), erros (vermelho) e marcos fixos (preto)
+      const L=s.lt, tot=A.BOT-150-y, rh=Math.max(30,Math.min(56,tot/L.length)), fs=Math.max(17,Math.min(26,rh*0.5)), xT=P+150, mw=W-P-xT;
+      x.strokeStyle=A.LINHA||'#555'; x.lineWidth=3; x.beginPath(); x.moveTo(P+18,y-rh*0.35); x.lineTo(P+18,y+(L.length-1)*rh); x.stroke();
+      L.forEach((it,i)=>{ const yy=y+i*rh; x.beginPath(); x.arc(P+18,yy-fs*0.35,it.k==='anc'?7:12,0,Math.PI*2); x.fillStyle=it.k==='v'?'#2f7d47':it.k==='x'?'#c0392b':INK; x.fill();
+        T(String(it.a),P+44,yy,'mono',fs,it.k==='anc'?CINZA:GOLD,'left');
+        let t=String(it.t); x.font=A.F('cas',fs); while(t.length>8&&x.measureText(t).width>mw){ t=t.slice(0,-2).trimEnd(); } if(t!==String(it.t)) t=t.replace(/[\s,.]+$/,'')+'…';
+        T(t,xT,yy,'cas',fs,it.k==='anc'?CINZA:INK,'left'); });
+      y+=L.length*rh+10; }
     const ap=(G.perfil&&G.perfil.apelido)||''; if(ap) T(ap,P,Math.min(y+30,A.BOT-90),'osw',36,INK,'left',W-2*P-380);
     carimbo(s.ok?'VENCI!':'AMANHÃ TEM MAIS',W-P-190,A.BOT-70,-0.08,40);
   }
