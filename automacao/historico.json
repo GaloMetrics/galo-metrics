@@ -114,7 +114,8 @@
    "tema": "Quiz 01: Marques x Tardelli, Ronaldinho x Réver, final Hulk 140 x Guilherme 139",
    "status": "pronto, esperando aprovação do dono (Buffer deu erro ao criar o rascunho em 15/12)",
    "arquivo": "assets/reels/quiz-ep01-2026-12-15.mp4",
-   "buffer_asset": "6b215c26403b4f3d93120ac1"
+   "buffer_asset": null,
+   "obs": "refeito em 15/12 sem o ano de estreia nos cartões; subir de novo no Buffer quando aprovado"
   }
  ],
  "metricas": [
