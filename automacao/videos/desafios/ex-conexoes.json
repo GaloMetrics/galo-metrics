@@ -1,0 +1,42 @@
+{
+ "jogo": "conexoes",
+ "pergunta": "O QUE ELES TÊM EM COMUM?",
+ "grupos": [
+  {
+   "tema": "Mais de 150 gols pelo Galo",
+   "nomes": [
+    "Reinaldo",
+    "Dario",
+    "Mário de Castro",
+    "Guará"
+   ]
+  },
+  {
+   "tema": "Goleiros com 400 jogos ou mais",
+   "nomes": [
+    "João Leite",
+    "Kafunga",
+    "Victor",
+    "Everson"
+   ]
+  },
+  {
+   "tema": "Titulares na final da Libertadores 2013",
+   "nomes": [
+    "Ronaldinho",
+    "Jô",
+    "Réver",
+    "Bernard"
+   ]
+  },
+  {
+   "tema": "Estrangeiros",
+   "nomes": [
+    "Cazares",
+    "Vargas",
+    "Zaracho",
+    "Alonso"
+   ]
+  }
+ ]
+}

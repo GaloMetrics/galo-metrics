@@ -1,0 +1,18 @@
+{
+ "jogo": "placar",
+ "pergunta": "QUAL FOI O PLACAR?",
+ "mandante": "Bahia",
+ "visitante": "Galo",
+ "placar": [
+  2,
+  3
+ ],
+ "contexto": [
+  "BRASILEIRÃO 2021 · 2 DE DEZEMBRO",
+  "Arena Fonte Nova: o jogo do título"
+ ],
+ "gols": [
+  "Bahia: Luiz Otávio 61' e Gilberto 65'",
+  "Galo: Hulk 71' (pênalti), Keno 73' e 77'"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "jogo": "quem",
+ "pergunta": "QUEM É?",
+ "jogador": "Éder Aleixo",
+ "pistas": [
+  [
+   "Posição",
+   "Atacante"
+  ],
+  [
+   "Estreia",
+   "1980"
+  ],
+  [
+   "Jogos pelo Galo",
+   "369"
+  ],
+  [
+   "Gols pelo Galo",
+   "122"
+  ],
+  [
+   "Figurinha no álbum",
+   "Lendária"
+  ]
+ ]
+}

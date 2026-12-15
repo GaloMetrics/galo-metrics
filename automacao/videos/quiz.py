@@ -59,7 +59,8 @@ for r in SPEC['rodadas']:
         va,vb=a[tp],b[tp]; ga=va>vb; u=lambda v:f'{v:,}'.replace(',','.')+(' gols' if tp=='gols' else ' jogos'); ra,rb=u(va),u(vb)
     assert va!=vb, f'empate em {r}'
     ff=tem_foto(a['nome']) and tem_foto(b['nome'])
-    ROD.append(dict(r,A=dict(a,val=ra,foto=ff),B=dict(b,val=rb,foto=ff),ganha='a' if ga else 'b'))
+    oc=tp=='estreia'
+    ROD.append(dict(r,A=dict(a,val=ra,foto=ff,oculta=oc),B=dict(b,val=rb,foto=ff,oculta=oc),ganha='a' if ga else 'b'))
     print(f"{r['pergunta']} {a['nome']} {ra} x {rb} {b['nome']} -> {'a' if ga else 'b'}")
 
 # ---------- tempos
@@ -100,7 +101,8 @@ def cartao(p,estado,rev):
     fill=OURO if gan else CARD
     d.rounded_rectangle([0,0,CW-1,CH-1],radius=38,fill=fill+(255,),outline=(OURO if not gan else (250,214,110))+(255,),width=5 if not per else 3)
     # escudo da época
-    hh=300; cr=foto(p['nome'],330) if p.get('foto') else crest(int((p['a1']+min(p['a2'],p['a1']+4))/2),hh)
+    hh=300; esconde=p.get('oculta') and rev<=0  # pergunta de estreia: nada de ano nem escudo da época antes de revelar
+    cr=foto(p['nome'],330) if p.get('foto') else crest(9999 if p.get('oculta') else int((p['a1']+min(p['a2'],p['a1']+4))/2),hh)
     if not gan:
         hal=Image.new('RGBA',(CW,CH),(0,0,0,0)); ImageDraw.Draw(hal).ellipse([CW/2-170,70,CW/2+170,410],fill=OURO+(40,))
         hal=hal.filter(ImageFilter.GaussianBlur(40)); im.alpha_composite(hal); d=ImageDraw.Draw(im)
@@ -110,7 +112,8 @@ def cartao(p,estado,rev):
     while L(d,nm,fo)>CW-50: fo=arch(fo.size-2,880,66)
     cor_t=TINTA if gan else PAPEL
     d.text((CW/2-L(d,nm,fo)/2,418),nm,font=fo,fill=cor_t)
-    fp=cour(30); d.text((CW/2-L(d,p['periodo'],fp)/2,500),p['periodo'],font=fp,fill=(70,58,20) if gan else CINZA)
+    per_t='' if esconde else p['periodo']
+    fp=cour(30); d.text((CW/2-L(d,per_t,fp)/2,500),per_t,font=fp,fill=(70,58,20) if gan else CINZA)
     # pílula do valor
     pw,ph=CW-90,88; px,py=45,CH-130
     d.rounded_rectangle([px,py,px+pw,py+ph],radius=22,fill=TINTA if gan else (8,8,8),outline=None if gan else LINHA,width=3)

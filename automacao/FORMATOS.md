@@ -76,3 +76,22 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
 - Episódios prontos na fila: automacao/videos/quiz/ep02.json a ep05.json. Ao usar um, confira se os números do site não mudaram (o script imprime cada rodada) e anote em historico.json.
 - Frequência: 1 por semana, de preferência no lugar do tapa-buraco. Legenda: desafio para comentar o placar ("Fez quantas? Comenta 3/3") + "Tem 8 desafios novos todo dia no site: galometrics.com.br (link na bio, menu Desafios)".
 - Fotos: se existir recorte em automacao/fotos/recortes/<slug>.png para os DOIS jogadores da rodada, o cartão usa a foto; senão, o escudo do Galo da época do jogador.
+
+## Reels dos Desafios: um formato para cada joguinho (exemplos em automacao/videos/desafios/ex-*.json)
+`python3 automacao/videos/desafio.py automacao/videos/desafios/<spec>.json assets/reels/<nome>-<AAAA-MM-DD>.mp4` (12 a 15 s, mesma linguagem do quiz: pergunta, cronômetro, revelação, cartão final com o desafio em destaque, loop).
+- galodle: grade do Galodle com 3 chutes coloridos e a resposta no fim (verde no lugar, amarelo existe, cinza não tem).
+- quem: 5 pistas (posição, estreia, jogos, gols, raridade da figurinha) e o cartão com o nome.
+- carreira: gols por temporada em barras + 3 pistas, e o nome.
+- placar: contexto do jogo, placar com "?" e revelação com os gols. Adversário sem escudo (só a inicial), porque muitos escudos têm azul.
+- conexoes: 16 nomes embaralhados e os 4 grupos se formando um a um (dourado, laranja, verde, cinza claro).
+- impostor: categoria + 10 nomes; na revelação, os números e os impostores em laranja.
+- escalacao: campo com 11 "?" e os nomes aparecendo; posições só ilustrativas, sem número de camisa.
+- linha (Linha do tempo, "O que veio primeiro?"): 4 cartões embaralhados que se ordenam numa linha do tempo com o ano.
+- Mais ou menos continua em quiz.py. Em rodada de estreia, o cartão não mostra período nem escudo da época antes da revelação (entregaria a resposta).
+- Conferir sempre os números no site antes de usar (os specs de gols/jogos do quiz e do impostor já leem a página do jogador).
+
+## Linha do tempo: plano (pedido do dono em 15/12/2026)
+1. Começa com jogadores e técnicos (estreia no Galo, fonte: data/galo.json, jogadores[].primeiro e tecnicos[].primeiro). 4 itens por vídeo, pelo menos 2 épocas misturadas, nunca dois do mesmo ano.
+   Ideias: ídolos de cada década (Reinaldo, Éder, Marques, Tardelli); técnicos campeões (Telê, Procópio, Levir, Cuca); camisas 10; goleiros (Kafunga, João Leite, Victor, Everson); estrangeiros (Cazares, Pratto, Vargas, Zaracho).
+2. Depois, camisas do Galo: o dono manda as fotos em automacao/fotos/camisas/ (fundo liso ou recortado, uma por arquivo, nome com o ano: 1971-titular.png). Cada item do spec usa "imagem": "automacao/fotos/camisas/<arquivo>" e "ano" da camisa; fonte do ano no rodapé da legenda. Também dá para usar as camisas no Mais ou menos ("Qual camisa é mais antiga?").
+3. Outras linhas: estádios (Antônio Carlos, Independência, Mineirão, Arena MRV), títulos, escudos (escudos/galo/ já tem todas as épocas).

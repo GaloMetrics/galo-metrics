@@ -1,0 +1,66 @@
+{
+ "jogo": "escalacao",
+ "pergunta": "COMPLETE A ESCALAÇÃO",
+ "contexto": [
+  "FINAL DA LIBERTADORES 2013",
+  "Galo 2 x 0 Olimpia (4 a 3 nos pênaltis), Mineirão"
+ ],
+ "tecnico": "Cuca",
+ "jogadores": [
+  [
+   "Victor",
+   0.5,
+   1.0
+  ],
+  [
+   "Michel",
+   0.92,
+   0.74
+  ],
+  [
+   "Réver",
+   0.64,
+   0.8
+  ],
+  [
+   "Leonardo Silva",
+   0.36,
+   0.8
+  ],
+  [
+   "Júnior César",
+   0.08,
+   0.74
+  ],
+  [
+   "Pierre",
+   0.3,
+   0.55
+  ],
+  [
+   "Josué",
+   0.7,
+   0.55
+  ],
+  [
+   "Diego Tardelli",
+   0.1,
+   0.27
+  ],
+  [
+   "Ronaldinho",
+   0.5,
+   0.3
+  ],
+  [
+   "Bernard",
+   0.9,
+   0.27
+  ],
+  [
+   "Jô",
+   0.5,
+   0.03
+  ]
+ ]
+}

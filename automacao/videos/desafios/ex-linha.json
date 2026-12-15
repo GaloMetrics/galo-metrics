@@ -1,0 +1,31 @@
+{
+ "jogo": "linha",
+ "pergunta": "QUEM CHEGOU PRIMEIRO?",
+ "sub": "estreias no Galo, da mais antiga para a mais recente",
+ "chamada": [
+  "ACERTOU",
+  "A ORDEM?"
+ ],
+ "itens": [
+  {
+   "nome": "Marques",
+   "ano": 1997,
+   "rotulo": "jogador"
+  },
+  {
+   "nome": "Telê Santana",
+   "ano": 1970,
+   "rotulo": "técnico"
+  },
+  {
+   "nome": "Levir Culpi",
+   "ano": 1994,
+   "rotulo": "técnico"
+  },
+  {
+   "nome": "Reinaldo",
+   "ano": 1973,
+   "rotulo": "jogador"
+  }
+ ]
+}
