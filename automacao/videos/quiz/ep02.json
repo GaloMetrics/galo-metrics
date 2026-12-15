@@ -1,0 +1,24 @@
+{
+ "titulo": "Quiz 02",
+ "rodadas": [
+  {
+   "pergunta": "QUEM FEZ MAIS GOLS?",
+   "tipo": "gols",
+   "a": "Juan Cazares",
+   "b": "Ricardo Oliveira"
+  },
+  {
+   "pergunta": "QUEM ESTREOU PRIMEIRO?",
+   "tipo": "estreia",
+   "a": "Bernard",
+   "b": "Marcos Rocha"
+  },
+  {
+   "pergunta": "QUEM FEZ MAIS GOLS?",
+   "tipo": "gols",
+   "a": "Paulinho",
+   "b": "Luan",
+   "final": true
+  }
+ ]
+}

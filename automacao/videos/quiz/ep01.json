@@ -1,0 +1,24 @@
+{
+ "titulo": "Quiz 01",
+ "rodadas": [
+  {
+   "pergunta": "QUEM FEZ MAIS GOLS?",
+   "tipo": "gols",
+   "a": "Marques",
+   "b": "Diego Tardelli"
+  },
+  {
+   "pergunta": "QUEM ESTREOU PRIMEIRO?",
+   "tipo": "estreia",
+   "a": "Ronaldinho Gaúcho",
+   "b": "Réver"
+  },
+  {
+   "pergunta": "QUEM FEZ MAIS GOLS?",
+   "tipo": "gols",
+   "a": "Hulk",
+   "b": "Guilherme",
+   "final": true
+  }
+ ]
+}

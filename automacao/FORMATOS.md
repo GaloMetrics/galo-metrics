@@ -68,3 +68,11 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
 - Legenda da série: "Toda semana, um jogador do Galo que teve um ano melhor que um craque lá de fora" (não usar "um ano melhor que..." solto, parece que é sempre contra o mesmo jogador).
 - Escalações: nunca numerar de 1 a 11 (parece número de camisa). Só mostrar número se for o da camisa, com fonte (campo "numeros_camisa").
 - Posição de jogador: a ficha da base é buscada pelo nome e pode ser de um homônimo de outra época. Confira o período da ficha com o período do jogador antes de usar a posição.
+
+## Quiz dos Desafios (Reel, carro-chefe para levar gente aos jogos do site) — pedido do dono em 15/12/2026
+- Referência: quiz "isso ou aquilo" em 3 rodadas (cronômetro, revelação com o cartão do certo em dourado e o errado apagado; a 3ª é a "FINAL · O MAIS APERTADO", com diferença de 1 a 4), cartão final "Quantas você acertou?" com os 8 desafios e galometrics.com.br, e volta para o começo em loop.
+- Gerar: `python3 automacao/videos/quiz.py automacao/videos/quiz/epNN.json assets/reels/quiz-epNN-<AAAA-MM-DD>.mp4` (~19 s). Conferência: `QUADROS=1.5,4.2,17 python3 ... x.png`.
+- Rodadas: tipo "gols" (pergunta QUEM FEZ MAIS GOLS?, é o desafio Mais ou menos), "jogos" (QUEM JOGOU MAIS VEZES?) ou "estreia" (QUEM ESTREOU PRIMEIRO?). Os números saem da página do jogador no site (contagem aceita). Só jogadores conhecidos (de 1970 para cá); alternar o lado do certo; nada de clássico.
+- Episódios prontos na fila: automacao/videos/quiz/ep02.json a ep05.json. Ao usar um, confira se os números do site não mudaram (o script imprime cada rodada) e anote em historico.json.
+- Frequência: 1 por semana, de preferência no lugar do tapa-buraco. Legenda: desafio para comentar o placar ("Fez quantas? Comenta 3/3") + "Tem 8 desafios novos todo dia no site: galometrics.com.br (link na bio, menu Desafios)".
+- Fotos: se existir recorte em automacao/fotos/recortes/<slug>.png para os DOIS jogadores da rodada, o cartão usa a foto; senão, o escudo do Galo da época do jogador.

@@ -1,0 +1,24 @@
+{
+ "titulo": "Quiz 03",
+ "rodadas": [
+  {
+   "pergunta": "QUEM FEZ MAIS GOLS?",
+   "tipo": "gols",
+   "a": "Paulo Isidoro",
+   "b": "Renato Morungaba"
+  },
+  {
+   "pergunta": "QUEM ESTREOU PRIMEIRO?",
+   "tipo": "estreia",
+   "a": "Jô",
+   "b": "Luan"
+  },
+  {
+   "pergunta": "QUEM JOGOU MAIS VEZES?",
+   "tipo": "jogos",
+   "a": "Toninho Cerezo",
+   "b": "Everson",
+   "final": true
+  }
+ ]
+}

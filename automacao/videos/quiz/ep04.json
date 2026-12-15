@@ -1,0 +1,24 @@
+{
+ "titulo": "Quiz 04",
+ "rodadas": [
+  {
+   "pergunta": "QUEM JOGOU MAIS VEZES?",
+   "tipo": "jogos",
+   "a": "Júnior Alonso",
+   "b": "Guilherme Arana"
+  },
+  {
+   "pergunta": "QUEM ESTREOU PRIMEIRO?",
+   "tipo": "estreia",
+   "a": "Taffarel",
+   "b": "Marques"
+  },
+  {
+   "pergunta": "QUEM FEZ MAIS GOLS?",
+   "tipo": "gols",
+   "a": "Bernard",
+   "b": "Jô",
+   "final": true
+  }
+ ]
+}
