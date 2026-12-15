@@ -99,51 +99,137 @@ def resolve(nome,v):
         fam=[c for c in out if c in FAMOSOS]; out=(fam+[c for c in out if c not in fam])[:3]
         return ', '.join(out[:-1])+' e '+out[-1] if len(out)>1 else ''.join(out)
     if v=='@titulos': return f"{sum(len(re.findall(r'\d{4}',t)) for t in b.get('titulos',[]))} títulos"
+    if v=='@estreia': return str(P['a1'])
+    if v=='@clubes2':  # 2 clubes sorteados (fixos por jogador) entre os que ele defendeu, sem Galo e Cruzeiro
+        import random
+        cs=[]
+        for c in b.get('clubes',[]):
+            c2=clube(c)
+            if c!='ATLÉTICO' and not c.startswith('Cruzeiro') and c2 not in cs: cs.append(c2)
+        cs=random.Random(nome).sample(cs,min(2,len(cs))); return ' e '.join(cs)
     if v=='@gols': return N(P['gols'])
     if v=='@jogos': return N(P['jogos'])
     return v
-def pistas(S,jogo,grafico=False):
-    P=site(S['jogador']); pis=[(r,resolve(S['jogador'],v)) for r,v in S['pistas']]
-    for r,v in pis: print(f'  pista {r}: {v}'); T0=0.6; PT=0.75 if not grafico else 0.7
-    T_TIM=T0+len(pis)*PT+(1.0 if grafico else 0); T_REV=T_TIM+TIMER; T_CTA=T_REV+2.6; dur=T_CTA+CTA
-    serie=S.get('serie') or {}
+J_ALL=None
+def serie_gols(nome):
+    """gols por temporada como o site calcula (data/galo.json + data/esc.json)"""
+    global J_ALL
+    if J_ALL is None:
+        d=json.load(open(R+'/data/galo.json')); e=json.load(open(R+'/data/esc.json')); J_ALL=({j['id']:j for j in d['jogos']},e)
+    JJ,E=J_ALL; c={}
+    for k,v in E.items():
+        if not isinstance(v,list) or int(k) not in JJ: continue
+        j=JJ[int(k)]; g=v[0] or {}; ent=nome in g.get('titulares',[]) or any(x.get('entrou')==nome for x in g.get('substituicoes',[]))
+        gl=sum(1 for x in (v[2] if len(v)>2 and v[2] else []) if x.get('lado')=='galo' and x.get('jogador')==nome and 'contra' not in str(x.get('tipo') or ''))
+        if ent or gl: c[j['temporada']]=c.get(j['temporada'],0)+gl
+    return dict(sorted(c.items()))
+
+def dicas(S,jogo):
+    """Pela carreira: dicas numeradas, uma de cada vez, com pausa para a galera palpitar ("em qual dica você acertou?")"""
+    nome=S['jogador']; P=site(nome); DT=S.get('intervalo',2.6)
+    its=[]
+    for x in S['dicas']:
+        if x[1]=='@grafico': its.append((x[0],serie_gols(nome),True))
+        else: its.append((x[0],resolve(nome,x[1]),False))
+    for r,v,g in its: print(f'  dica {r}: {v}')
+    T0=0.6; n=len(its); T_TIM=T0+n*DT; TF=3.0; T_REV=T_TIM+TF; T_CTA=T_REV+2.8; dur=T_CTA+CTA
+    alt=[300 if g else 100 for _,_,g in its]; ys=[]; y=480
+    for h in alt: ys.append(y); y+=h+14
+    def q(t):
+        im=BASE.copy().convert('RGBA')
+        if t>=T_CTA: cta(im,t-T_CTA,CTA,jogo,('EM QUAL DICA','VOCÊ ACERTOU?')); return im
+        if T0<=t<T_REV: chute(im,ys[-1]+alt[-1]+20,t,T0,T_REV,'EM QUAL DICA','VOCÊ ACERTOU?')
+        else: rodape(im,1560)
+        cabeca(im,jogo,S.get('pergunta','QUEM É O JOGADOR?'),t)
+        barra(im,1 if t<T0 else max(0,1-(t-T0)/(T_REV-T0)),410)
+        for i,(rot,val,g) in enumerate(its):
+            a=ease((t-T0-DT*i)/0.35)
+            if a<=0: continue
+            w=W-180; h=alt[i]; lay=Image.new('RGBA',(w,h),(0,0,0,0)); ld=ImageDraw.Draw(lay)
+            ld.rounded_rectangle([0,0,w-1,h-1],radius=24,fill=CARD+(255,),outline=(OURO if T0+DT*i<=t<T0+DT*(i+1) else LINHA)+(255,),width=3)
+            ld.rounded_rectangle([18,18,118,62],radius=22,fill=OURO+(255,)); ld.text((32,22),f'DICA {i+1}',font=arch(26,900,72),fill=TINTA)
+            ld.text((136,24),rot.upper(),font=arch(30,850,72),fill=CINZA)
+            if g:
+                ks=list(val); mx=max(val.values()) or 1; bw=min(90,int((w-60)/len(ks))-10); x0=(w-len(ks)*(bw+10)+10)/2; by=h-42
+                for k_,yr in enumerate(ks):
+                    bb=ease((t-T0-DT*i-0.1-0.06*k_)/0.4); hh=140*val[yr]/mx*bb; xx=x0+k_*(bw+10)
+                    ld.rounded_rectangle([xx,by-max(5,hh),xx+bw,by],radius=6,fill=OURO+(255,))
+                    if bb>0.9: centro(ld,str(val[yr]),by-hh-40,arch(32),PAPEL,x=xx+bw/2)
+                    centro(ld,"'"+str(yr)[2:],by+6,cour(26),CINZA,x=xx+bw/2)
+            else:
+                fv=fit(ld,str(val),w-360,54,900,66); ld.text((w-30-L(ld,str(val),fv),h/2-fv.size*0.62),str(val),font=fv,fill=OURO)
+            lay.putalpha(lay.getchannel('A').point(lambda v:int(v*a))); im.paste(lay,(90,int(ys[i]+(1-a)*30)),lay)
+        if t>=T_REV:
+            a=back((t-T_REV)/0.4); dim=Image.new('RGBA',(W,H),(0,0,0,int(170*min(1,(t-T_REV)/0.3)))); im.alpha_composite(dim)
+            h=300; w=820; lay=Image.new('RGBA',(w,h),(0,0,0,0)); ld=ImageDraw.Draw(lay)
+            ld.rounded_rectangle([0,0,w-1,h-1],radius=36,fill=OURO+(255,)); cr=crest(9999,200); lay.alpha_composite(cr,(40,int(h/2-100)))
+            fo=fit(ld,P['nome'],w-300,100,900,62); ld.text((260,h/2-fo.size*0.95),P['nome'],font=fo,fill=TINTA)
+            ld.text((262,h/2+22),P['periodo'],font=cour(38),fill=(70,58,20))
+            lay=lay.resize((max(1,int(w*a)),max(1,int(h*a))),Image.LANCZOS)
+            im.paste(lay,(int(W/2-lay.width/2),int(960-lay.height/2)),lay)
+        return im
+    ev=[[0,'whoosh',0.7]]+[[T0+DT*i,'pop',0.55] for i in range(n)]; ticks(ev,T_TIM,T_REV); revela_som(ev,T_REV); cta_som(ev,T_CTA)
+    return q,dur,ev
+
+def info_tab(nome):
+    """atributos da tabela do Quem é? do site"""
+    b=bio(nome); P=site(nome); d=json.load(open(R+'/data/galo.json')) if 'POS' not in globals() else None
+    global POS
+    if d: POS={p['nome']:p.get('posicao','') for p in d['jogadores']}
+    nat=b.get('naturalidade',''); m=re.match(r'(.*) - ([A-Z]{2,3})$',nat); cidade,uf=(m[1],m[2]) if m else (nat,'')
+    c=b.get('clubes',[]); i=c.index('ATLÉTICO') if 'ATLÉTICO' in c else -1
+    org='Base do Galo' if i==0 else (c[i-1] if i>0 else '?'); ouf=re.search(r'-([A-Z]{2,3})$',org); ouf=ouf[1] if ouf else ''
+    return dict(nome=P['nome'],ano=P['a1'],gols=P['gols'],jogos=P['jogos'],pos=POS.get(nome,''),cidade=cidade,uf=uf,org=clube(org) if org!='Base do Galo' else org,ouf=ouf)
+
+def quem_tabela(S,jogo='Quem é?'):
+    A=info_tab(S['jogador']); G=[info_tab(n) for n in S['chutes']]+[A]; n=len(S['chutes'])
+    for g in G: print('  ',g)
+    def celulas(B):
+        def seta(x,y): return ('v','') if x==y else ('a' if abs(x-y)<=3 else 'x','up' if y>x else 'dn')
+        def seta2(x,y): return ('v','') if x==y else ('x','up' if y>x else 'dn')
+        e=seta(B['ano'],A['ano']); gl=seta2(B['gols'],A['gols']); jg=seta2(B['jogos'],A['jogos'])
+        return [('ESTREIA',str(B['ano']),)+e,('GOLS',str(B['gols']))+gl,('JOGOS',str(B['jogos']))+jg,
+                ('POSIÇÃO',B['pos'],'v' if B['pos']==A['pos'] else 'x',''),
+                ('NASCEU EM',f"{B['cidade']} ({B['uf']})",'v' if (B['cidade'],B['uf'])==(A['cidade'],A['uf']) else ('a' if B['uf']==A['uf'] else 'x'),''),
+                ('VEIO DO',B['org'],'v' if B['org']==A['org'] else ('a' if B['ouf'] and B['ouf']==A['ouf'] else 'x'),'')]
+    RT=1.9; T0=0.6; T_TIM=T0+n*RT; T_REV=T_TIM+TIMER; T_CTA=T_REV+2.8; dur=T_CTA+CTA
+    cw=int((W-120-5*8)/6); ch=128; BH=50+ch+22; gy=470
     def q(t):
         im=BASE.copy().convert('RGBA')
         if t>=T_CTA: cta(im,t-T_CTA,CTA,jogo); return im
-        rodape_ou_chute(im,1560 if grafico else 1500,t,T_TIM,T_REV); cabeca(im,jogo,S.get('pergunta','QUEM É?'),t)
-        barra(im,1 if t<T_TIM else max(0,1-(t-T_TIM)/TIMER),410)
-        d=ImageDraw.Draw(im); y=480
-        if grafico:  # barras de gols por temporada
-            ks=list(serie); mx=max(serie.values()) or 1; bw=min(110,int((W-220)/len(ks))-16); x0=(W-len(ks)*(bw+16)+16)/2; base_y=y+330
-            d.text((110,y),S.get('rotulo_serie','GOLS POR TEMPORADA'),font=arch(34,850,72),fill=CINZA)
-            for i,k in enumerate(ks):
-                a=ease((t-T0-0.12*i)/0.5); hh=250*serie[k]/mx*a; x=x0+i*(bw+16)
-                d.rounded_rectangle([x,base_y-max(6,hh),x+bw,base_y],radius=8,fill=OURO)
-                if a>0.9: centro(d,str(serie[k]),base_y-hh-50,arch(40),PAPEL,x=x+bw/2)
-                centro(d,"'"+str(k)[2:],base_y+12,cour(30),CINZA,x=x+bw/2)
-            y=base_y+80; t0p=T0+1.0
-        else: t0p=T0
-        for i,(rot,val) in enumerate(pis):
-            a=ease((t-t0p-PT*i)/0.35)
+        rodape_ou_chute(im,gy+4*BH+10,t,T_TIM,T_REV); cabeca(im,jogo,S.get('pergunta','QUEM É?'),t)
+        barra(im,1 if t<T_TIM else max(0,1-(t-T_TIM)/TIMER),410); d=ImageDraw.Draw(im)
+        for r,B in enumerate(G):
+            ini=T0+r*RT if r<n else T_REV
+            a=ease((t-ini)/0.3)
             if a<=0: continue
-            yy=y+i*118+(1-a)*30
-            lay=Image.new('RGBA',(W-180,100),(0,0,0,0)); ld=ImageDraw.Draw(lay)
-            ld.rounded_rectangle([0,0,lay.width-1,99],radius=24,fill=CARD+(255,),outline=LINHA+(255,),width=3)
-            ld.text((30,30),rot.upper(),font=arch(32,850,72),fill=CINZA)
-            fv=fit(ld,val,lay.width-360,50,900,66); ld.text((lay.width-30-L(ld,val,fv),50-fv.size*0.62),val,font=fv,fill=OURO)
-            lay.putalpha(lay.getchannel('A').point(lambda v:int(v*a))); im.paste(lay,(90,int(yy)),lay)
-        if t>=T_REV:
-            a=back((t-T_REV)/0.4); h=260; w=760; yc=y+len(pis)*118+30+h/2
-            lay=Image.new('RGBA',(w,h),(0,0,0,0)); ld=ImageDraw.Draw(lay)
-            ld.rounded_rectangle([0,0,w-1,h-1],radius=36,fill=OURO+(255,))
-            cr=crest(9999,180); lay.alpha_composite(cr,(40,int(h/2-90)))
-            fo=fit(ld,P['nome'],w-300,96,900,62); ld.text((250,h/2-fo.size*0.9),P['nome'],font=fo,fill=TINTA)
-            ld.text((252,h/2+20),P['periodo'],font=cour(36),fill=(70,58,20))
-            lay=lay.resize((max(1,int(w*a)),max(1,int(h*a))),Image.LANCZOS); g=glow(w,h,OURO,int(140*min(1,a)))
-            im.paste(g,(int(W/2-w/2-60),int(yc-h/2-60)),g); im.paste(lay,(int(W/2-lay.width/2),int(yc-lay.height/2)),lay)
+            y=gy+r*BH; certo=r==n
+            nm=('CHUTE %d: '%(r+1)+B['nome'].upper()) if not certo else 'É ELE: '+B['nome'].upper()
+            d.text((60,y+4),nm,font=arch(38,900,68),fill=OURO if certo else PAPEL)
+            for i,(rot,val,cor,ar) in enumerate(celulas(B)):
+                x=60+i*(cw+8); yy=y+50; fl=(t-(ini+0.15+0.12*i))/0.2
+                fill={'v':VERDE,'a':AMARELO,'x':CINZAESC}[cor] if fl>0 else CARD
+                sh=abs(math.cos(min(1,max(0,fl))*math.pi)) if 0<fl<1 else 1; hh=ch*sh
+                d.rounded_rectangle([x,yy+(ch-hh)/2,x+cw,yy+(ch+hh)/2],radius=12,fill=fill,outline=LINHA if fl<=0 else fill,width=3)
+                if hh<ch*0.6: continue
+                centro(d,rot,yy+10,arch(20,850,78),PAPEL if fl>0 else CINZA,x=x+cw/2)
+                if fl>0:
+                    words=val.split(' '); lines=[val]
+                    fo=fit(d,val,cw-14,36,880,62)
+                    if fo.size<26 and len(words)>1:
+                        mid=len(words)//2; lines=[' '.join(words[:mid]),' '.join(words[mid:])]; fo=arch(min(fit(d,lines[0],cw-14,30,880,62).size,fit(d,lines[1],cw-14,30,880,62).size),880,62)
+                    for li,l in enumerate(lines): centro(d,l,yy+44+li*(fo.size+2)-(len(lines)-1)*10,fo,PAPEL,x=x+cw/2)
+                    if ar:
+                        cx=x+cw/2; cy=yy+ch-22
+                        if ar=='up': d.polygon([(cx-14,cy+7),(cx+14,cy+7),(cx,cy-9)],fill=PAPEL)
+                        else: d.polygon([(cx-14,cy-7),(cx+14,cy-7),(cx,cy+9)],fill=PAPEL)
+        if t<T_REV and t>=T_TIM:
+            y=gy+n*BH; d.rounded_rectangle([60,y+50,W-60,y+50+ch],radius=14,fill=CARD,outline=OURO,width=3)
+            centro(d,'QUEM É?',y+50+ch/2-36,arch(60),OURO)
         return im
-    ev=[[0,'whoosh',0.7]]+[[T0+(1.0 if grafico else 0)+PT*i,'pop',0.5] for i in range(len(pis))]
-    ticks(ev,T_TIM,T_REV); revela_som(ev,T_REV); cta_som(ev,T_CTA)
+    ev=[[0,'whoosh',0.7]]
+    for r in range(n): ev+=[[T0+r*RT+0.15+0.12*i,'tick',0.35] for i in range(6)]
+    ticks(ev,T_TIM,T_REV); ev+=[[T_REV+0.15+0.12*i,'pop',0.4] for i in range(6)]; ev.append([T_REV+0.9,'brilho',0.6]); cta_som(ev,T_CTA)
     return q,dur,ev
 
 # ------------------------------------------------------------------ PLACAR DO DIA
@@ -220,7 +306,8 @@ def conexoes(S):
 
 # ------------------------------------------------------------------ IMPOSTOR
 def impostor(S):
-    it=[(n,site(n)[S.get('campo','gols')]) for n in S['nomes']]; corte=S['corte']
+    it=[((n[1] if isinstance(n,list) else n),site(n[0] if isinstance(n,list) else n)[S.get('campo','gols')]) for n in S['nomes']]; corte=S['corte']
+    for x in it: print('  ',x)
     T0=0.7; T_TIM=T0+1.3; T_REV=T_TIM+TIMER; T_CTA=T_REV+3.2; dur=T_CTA+CTA
     def q(t):
         im=BASE.copy().convert('RGBA')
@@ -288,9 +375,12 @@ def escalacao(S):
 # ------------------------------------------------------------------ LINHA DO TEMPO (1908 até hoje, uma carta por vez: onde ela entra?)
 def linha(S):
     base=[dict(x,fixo=True) for x in S.get('ancoras',[{"titulo":"Fundação do Galo","ano":1908},{"titulo":"Hoje","ano":2027}])]
-    cartas=S['cartas']; TM=S.get('timer',TIMER); RD=0.7+TM+1.6
-    ini=[0.5+k*RD for k in range(len(cartas))]; T_CTA=0.5+len(cartas)*RD+0.3; dur=T_CTA+CTA
-    RH,SH,Y0=104,50,770
+    cartas=S['cartas']; TM=S.get('timer',TIMER)
+    tms=[0 if k==0 else TM for k in range(len(cartas))]  # a primeira carta só tem um lugar possível: entra direto
+    ini=[0.5]
+    for k in range(1,len(cartas)): ini.append(ini[-1]+0.7+tms[k-1]+(1.2 if k==1 else 1.6))
+    T_CTA=ini[-1]+0.7+tms[-1]+1.9; dur=T_CTA+CTA
+    RH,SH,Y0=86,42,690
     def lay(itens,slots):
         ys=[]; y=Y0
         for i,it in enumerate(itens):
@@ -310,18 +400,18 @@ def linha(S):
         x0,x1=90,W-90
         d.rounded_rectangle([x0,y,x1,y+RH],radius=10,fill=(22,22,20))
         d.rectangle([x0,y,x0+8,y+RH],fill=OURO if not it.get('fixo') else PAPEL)
-        d.text((x0+34,y+RH/2-38),str(it['ano']),font=arch(64,900,64),fill=OURO if novo else PAPEL)
-        fo=fit(d,it['titulo'],x1-x0-260,46,750,78); d.text((x0+220,y+RH/2-fo.size*0.6),it['titulo'],font=fo,fill=PAPEL)
+        d.text((x0+34,y+RH/2-32),str(it['ano']),font=arch(54,900,64),fill=OURO if novo else PAPEL)
+        fo=fit(d,it['titulo'],x1-x0-240,42,750,78); d.text((x0+200,y+RH/2-fo.size*0.6),it['titulo'],font=fo,fill=PAPEL)
     def q(t):
         im=BASE.copy().convert('RGBA')
         if t>=T_CTA: cta(im,t-T_CTA,CTA,None,S.get('chamada',('ACERTOU','A ORDEM?'))); return im
         k=max([i for i in range(len(cartas)) if ini[i]<=t] or [0]); c=cartas[k]
-        e=ini[k]; tt=e+0.7; rv=tt+TM; m=eio((t-rv)/0.7)
-        rodape_ou_chute(im,1600,t,tt,rv)
+        e=ini[k]; tt=e+0.7; rv=tt+tms[k]; m=eio((t-rv)/0.7)
+        rodape_ou_chute(im,1560,t,tt,rv)
         pill(im,'DESAFIO · LINHA DO TEMPO',W/2,205,min(1,t/0.3),cor=PAPEL,fg=TINTA,size=30)
         titulo(im,S.get('pergunta','ONDE ELE ENTRA?'),min(1,t/0.35),y=300,sz=96)
         d=ImageDraw.Draw(im); centro(d,f'Carta {k+1} de {len(cartas)}  ·  1908 a 2027',398,arch(36,700,80),CINZA)
-        barra(im,1 if t<tt else max(0,1-(t-tt)/TM) if t<rv else 0,450)
+        barra(im,1 if t<tt else max(0,1-(t-tt)/max(0.01,tms[k])) if t<rv else 0,450)
         antes=sorted(base+cartas[:k],key=lambda x:x['ano']); depois=sorted(antes+[c],key=lambda x:x['ano'])
         ya=lay(antes,t>=tt and t<rv); yd=lay(depois,False); sl=ease((t-tt)/0.3)*(1-ease((t-rv)/0.2))
         ya_slots=lay(antes,True); ya0=lay(antes,False)
@@ -337,26 +427,26 @@ def linha(S):
                 centro(dl,'AQUI?',SH/2-17,cour(30),OURO,x=(W-180)/2); im.paste(dd,(90,int(y)),dd); d=ImageDraw.Draw(im)
         # carta da vez
         a=ease((t-e)/0.4)
-        if m<=0: card(im,c,90,520+(1-a)*40,W-180,200,a)
+        if m<=0: card(im,c,90,490+(1-a)*40,W-180,170,a)
         else:
             yt=yd[depois.index(c)]
-            if m<1: card(im,c,90,lerp(520,yt,m),W-180,int(lerp(200,RH,m)),1-m*0.6)
+            if m<1: card(im,c,90,lerp(490,yt,m),W-180,int(lerp(170,RH,m)),1-m*0.6)
             d=ImageDraw.Draw(im)
             if m>0.6: linha_item(d,c,yt,novo=1)
             if m>=1:
-                ok=ease((t-rv-0.7)/0.3); centro(d,'✓ '+str(c['ano']) if False else str(c['ano']),520+60-(1-ok)*20,arch(120,900,60),OURO) if ok>0 else None
-                if ok>0 and c.get('fato'): centro(d,c['fato'],520+60+130,fit(d,c['fato'],W-180,40,700,80),PAPEL)
+                ok=ease((t-rv-0.7)/0.3); centro(d,str(c['ano']),490+10-(1-ok)*20,arch(110,900,60),OURO) if ok>0 else None
+                if ok>0 and c.get('fato'): centro(d,c['fato'],490+130,fit(d,c['fato'],W-180,40,700,80),PAPEL)
         return im
     ev=[]
     for k in range(len(cartas)):
-        e=ini[k]; tt=e+0.7; rv=tt+TM; ev+=[[e,'whoosh',0.6],[e+0.3,'pop',0.4]]; ticks(ev,tt,rv); ev+=[[rv,'whoosh',0.5],[rv+0.7,'carimbo',0.8],[rv+0.72,'brilho',0.5]]
+        e=ini[k]; tt=e+0.7; rv=tt+tms[k]; ev+=[[e,'whoosh',0.6],[e+0.3,'pop',0.4]]; ticks(ev,tt,rv); ev+=[[rv,'whoosh',0.5],[rv+0.7,'carimbo',0.8],[rv+0.72,'brilho',0.5]]
     cta_som(ev,T_CTA)
     return q,dur,ev
 
 J=SPEC['jogo']
 if J=='galodle': q,dur,ev=galodle(SPEC)
-elif J=='quem': q,dur,ev=pistas(SPEC,'Quem é?')
-elif J=='carreira': q,dur,ev=pistas(SPEC,'Pela carreira',grafico=True)
+elif J=='quem': q,dur,ev=quem_tabela(SPEC)
+elif J=='carreira': q,dur,ev=dicas(SPEC,'Pela carreira')
 elif J=='placar': q,dur,ev=placar(SPEC)
 elif J=='conexoes': q,dur,ev=conexoes(SPEC)
 elif J=='impostor': q,dur,ev=impostor(SPEC)

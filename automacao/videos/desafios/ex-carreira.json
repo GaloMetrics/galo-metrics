@@ -1,26 +1,32 @@
 {
  "jogo": "carreira",
- "pergunta": "ADIVINHE PELA CARREIRA",
- "jogador": "Juan Cazares",
- "serie": {
-  "2016": 10,
-  "2017": 9,
-  "2018": 11,
-  "2019": 10,
-  "2020": 0
- },
- "pistas": [
+ "pergunta": "QUEM É O JOGADOR?",
+ "jogador": "Éder Aleixo",
+ "intervalo": 2.6,
+ "dicas": [
   [
    "Posição",
-   "Meia"
+   "@posicao"
   ],
   [
-   "No Galo",
-   "2016–2020"
+   "Gols por temporada",
+   "@grafico"
   ],
   [
-   "Total",
-   "40 gols · 205 jogos"
+   "Também jogou no",
+   "@clubes2"
+  ],
+  [
+   "Nasceu em",
+   "@naturalidade"
+  ],
+  [
+   "Gols pelo Galo",
+   "@gols"
+  ],
+  [
+   "Estreou pelo Galo em",
+   "@estreia"
   ]
  ]
 }

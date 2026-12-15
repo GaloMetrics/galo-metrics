@@ -1,19 +1,22 @@
 {
  "jogo": "impostor",
  "pergunta": "QUEM FEZ 100 GOLS PELO GALO?",
- "sub": "Tem 3 impostores no meio. Achou?",
+ "sub": "Tem 4 impostores no meio. Achou?",
  "campo": "gols",
  "corte": 100,
  "nomes": [
-  "Marques",
-  "Paulinho",
-  "Reinaldo",
-  "Éder Aleixo",
-  "Ronaldinho Gaúcho",
-  "Hulk",
-  "Diego Tardelli",
-  "Luan",
   "Guilherme",
-  "Dario"
+  "Paulo Isidoro",
+  "Marques",
+  "Campos",
+  "Éder Aleixo",
+  "Gérson",
+  "Diego Tardelli",
+  "Everton",
+  [
+   "Marcelo",
+   "Marcelo Oliveira"
+  ],
+  "Hulk"
  ]
 }

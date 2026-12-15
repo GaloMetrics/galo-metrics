@@ -1,27 +1,10 @@
 {
  "jogo": "quem",
  "pergunta": "QUEM É?",
- "jogador": "Éder Aleixo",
- "pistas": [
-  [
-   "Posição",
-   "@posicao"
-  ],
-  [
-   "Nasceu em",
-   "@naturalidade"
-  ],
-  [
-   "Revelado no",
-   "@base"
-  ],
-  [
-   "Também jogou no",
-   "@clubes"
-  ],
-  [
-   "Gols pelo Galo",
-   "@gols"
-  ]
+ "jogador": "Guilherme",
+ "chutes": [
+  "Éder Aleixo",
+  "Diego Tardelli",
+  "Ricardo Oliveira"
  ]
 }

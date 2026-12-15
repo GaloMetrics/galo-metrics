@@ -80,13 +80,13 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
 ## Reels dos Desafios: um formato para cada joguinho (exemplos em automacao/videos/desafios/ex-*.json)
 `python3 automacao/videos/desafio.py automacao/videos/desafios/<spec>.json assets/reels/<nome>-<AAAA-MM-DD>.mp4` (20 a 30 s, mesma linguagem do quiz: pergunta, cronômetro, revelação, cartão final com o desafio em destaque, loop).
 - galodle: grade do Galodle com 3 chutes coloridos e a resposta no fim (verde no lugar, amarelo existe, cinza não tem).
-- quem: 5 pistas e o cartão com o nome. Pistas automáticas da ficha do jogador (data/galo.json, bios): @posicao, @naturalidade, @base (onde foi revelado), @clubes (3 clubes por onde passou, os mais conhecidos primeiro, sem Cruzeiro), @titulos, @gols, @jogos; ou texto escrito à mão. O script imprime cada pista: conferir antes de publicar. Não usar raridade da figurinha (ninguém sabe o que é).
-- carreira: gols por temporada em barras + 3 pistas, e o nome.
+- quem: igual ao Quem é? do site: 3 chutes errados viram linhas coloridas (estreia, gols, jogos com setas; posição; nasceu em; veio do), cronômetro e o chute certo todo verde. Spec: jogador + chutes (escolha chutes que deem pistas: mesma posição, mesmo estado, estreia perto).
+- carreira (Pela carreira): dicas numeradas, uma de cada vez (2,6 s cada), com a faixa "EM QUAL DICA VOCÊ ACERTOU?". A última dica é sempre "Estreou pelo Galo em" (dá a noção de época). Dicas automáticas: @posicao, @grafico (gols por temporada), @clubes2 (2 clubes sorteados, sem Cruzeiro), @naturalidade, @base, @gols, @jogos, @estreia. Não é o mesmo jogo do Quem é?: lá são chutes com cores, aqui são dicas.
 - placar (SUSPENSO: o dono achou o Placar do dia fraco, não fazer Reel dele): contexto do jogo, placar com "?" e revelação com os gols. Escudo do adversário em "escudos" (azul em escudo de clube pode).
 - conexoes: um grupo por vez: os 4 nomes já juntos numa linha, cronômetro, e o tema aparece; depois a próxima linha (dourado, laranja, verde, cinza claro).
-- impostor: categoria + 10 nomes; na revelação, os números e os impostores em laranja.
+- impostor: categoria + 10 nomes; na revelação, os números e os impostores em laranja. Tem que ser difícil: impostores logo abaixo do corte (ex.: 90 a 98 gols para "100 gols") e verdadeiros pouco acima. Nome exibido diferente do site: ["Marcelo","Marcelo Oliveira"].
 - escalacao: campo com 11 "?" e os nomes aparecendo; posições só ilustrativas, sem número de camisa.
-- linha (Linha do tempo de 1908 a 2027): começa só com as âncoras (fundação e temporada 2027); entra uma carta por vez, aparecem os espaços "AQUI?" e a carta cai no lugar certo com o ano. 3 cartas por vídeo.
+- linha (Linha do tempo de 1908 a 2027): começa só com as âncoras (fundação e temporada 2027); entra uma carta por vez, aparecem os espaços "AQUI?" e a carta cai no lugar certo com o ano. 5 cartas por vídeo, de anos próximos (ex.: 1968 a 1973). A primeira carta entra direto, sem cronômetro (só tem um lugar possível).
 - Mais ou menos continua em quiz.py. Em rodada de estreia, o cartão não mostra período nem escudo da época antes da revelação (entregaria a resposta).
 - Conferir sempre os números no site antes de usar (os specs de gols/jogos do quiz e do impostor já leem a página do jogador).
 
@@ -99,3 +99,6 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
 ## Ritmo (pedido do dono em 15/12/2026)
 - Dar tempo de palpitar: cronômetro de 5 s (TIMER em desafio_lib.py) e, durante ele, a faixa dourada "DÊ SEU CHUTE NOS COMENTÁRIOS" no lugar do rodapé. Só depois vem a resposta.
 - Linha do tempo como joguinho do site (1908 a 2027, uma carta por vez, sem fim, com limite de erros): ideia do dono, ainda não existe no site. Enquanto não existir, o Reel não promete o jogo; o cartão final mostra os 8 desafios.
+
+- Mais ou menos: a final "o mais apertado" não pode ser um número famoso (Hulk x Guilherme a galera já sabe). Prefira duplas improváveis com 1 gol de diferença (ex.: Leonardo Silva 36 x Ricardo Oliveira 37).
+- Site: no Pela carreira, a 4ª pista virou "Também jogou no" com 2 clubes sorteados do dia (sem Cruzeiro); quando a ficha não tem 2 clubes, continua o técnico com quem mais jogou.

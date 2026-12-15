@@ -17,22 +17,34 @@
  ],
  "cartas": [
   {
+   "titulo": "Dario estreia no Galo",
+   "rotulo": "jogador",
+   "ano": 1968,
+   "fato": "Galo 1 x 0 Uberaba, Mineirão"
+  },
+  {
+   "titulo": "Telê Santana estreia como técnico",
+   "rotulo": "técnico",
+   "ano": 1970,
+   "fato": "Galo 1 x 1 America-RJ, Mineirão"
+  },
+  {
+   "titulo": "Galo 2 x 1 Seleção de Pelé",
+   "rotulo": "jogo",
+   "ano": 1969,
+   "fato": "3 de setembro de 1969, Mineirão"
+  },
+  {
+   "titulo": "Galo campeão brasileiro",
+   "rotulo": "título",
+   "ano": 1971,
+   "fato": "Botafogo 0 x 1 Galo, Maracanã"
+  },
+  {
    "titulo": "Reinaldo estreia no Galo",
    "rotulo": "jogador",
    "ano": 1973,
    "fato": "28 de janeiro de 1973"
-  },
-  {
-   "titulo": "Primeiro jogo do Galo no Mineirão",
-   "rotulo": "estádio",
-   "ano": 1965,
-   "fato": "Galo 2 x 1 Siderúrgica"
-  },
-  {
-   "titulo": "Primeiro jogo na Arena MRV",
-   "rotulo": "estádio",
-   "ano": 2023,
-   "fato": "Galo 2 x 0 Santos"
   }
  ]
 }

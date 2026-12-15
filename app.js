@@ -1840,12 +1840,16 @@ function vCarreira(){
   // parceiro mais frequente (só jogadores conhecidos, para ajudar) e técnico com quem mais jogou
   const parc={}, tec={}; list.forEach(j=>{ const e=j.escalacao_galo; if(!e) return; [...e.titulares,...e.substituicoes.map(x=>x.entrou)].forEach(n=>{ if(n&&n!==nome&&FIGN[n]&&fConhecido(FIGN[n])) parc[n]=(parc[n]||0)+1; }); if(j.tecnico_galo) tec[j.tecnico_galo]=(tec[j.tecnico_galo]||0)+1; });
   const tp=Object.entries(parc).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([n])=>esc(nomeV(n))), tt=top(tec);
+  // 2 clubes sorteados (iguais para todo mundo no dia) entre os que ele defendeu, sem o Galo e sem o Cruzeiro (ficha em D.bios)
+  const clubesCr=(()=>{ const B=((D.bios&&D.bios.jogadores)||{})[nome]; if(!B||!Array.isArray(B.clubes)) return []; const NOMEC={'América-MG':'América Mineiro','Internacional-SP':'Inter de Limeira','Athlético-PR':'Athletico','Atlético-PR':'Athletico','Vasco da Gama-RJ':'Vasco','Atlético-GO':'Atlético Goianiense'};
+    const l=[]; B.clubes.forEach(c=>{ if(!c||c==='ATLÉTICO'||/^Cruzeiro/.test(c)) return; const n=NOMEC[c]||String(c).replace(/-[A-Z]{2,3}$/,''); if(!l.includes(n)) l.push(n); });
+    const r=rngDia('carreira-clubes'); for(let i=l.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [l[i],l[j]]=[l[j],l[i]]; } return l.slice(0,2); })();
   const pistas=[
     ['Período e posição', `${alvo.periodo} · ${ys.length} temporadas · ${posTxt(nome)||'posição não registrada'}`],
     ['Números no Galo', `${gl(golsBest(p))}${jg?` · ${N(jg)} jogos${antes30(p)?` desde ${D.meta.escalacoes_desde.slice(0,4)}`:''}`:''}`],
     poucos?['Jogos por temporada', `<div class="cr-bars">${ys.map(y=>`<span title="${y}: ${anos[y].j} jogos"><i style="height:${Math.max(2,70*anos[y].j/mxj)}px"></i><small>${y.slice(2)}</small></span>`).join('')}</div>`]
       :['Gols por temporada', `<div class="cr-bars">${ys.map(y=>`<span title="${y}: ${anos[y].g} gols"><i style="height:${Math.max(2,70*anos[y].g/mx)}px"></i><small>${y.slice(2)}</small></span>`).join('')}</div>`],
-    tt?['Técnico com quem mais jogou', `${esc(tt[0])} (${N(tt[1])} jogos)`]:['Onde mais marcou', top(comp)?`${esc(top(comp)[0])} (${gl(top(comp)[1])})`:'não marcou gols'],
+    clubesCr.length>=2?['Também jogou no', clubesCr.map(esc).join(' e ')]:tt?['Técnico com quem mais jogou', `${esc(tt[0])} (${N(tt[1])} jogos)`]:['Onde mais marcou', top(comp)?`${esc(top(comp)[0])} (${gl(top(comp)[1])})`:'não marcou gols'],
     tp.length?['Jogou muito ao lado de', tp.join(' e ')]:['Vítima preferida', top(vit)?`${esc(top(vit)[0])} (${gl(top(vit)[1])})`:'não marcou gols'],
     ['Inicial do nome', `${semAc(alvo.nomeV)[0]} · ${alvo.nomeV.length} letras`],
   ];
