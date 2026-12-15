@@ -107,6 +107,14 @@
    "status": "publicado (shareNow pelo Buffer em 14/12 18:01)",
    "buffer_post": "6b204e18c69d1b4d44e5dcf5",
    "obs": "Buffer mostra o Reel do time dos artilheiros enviado 3 vezes em 14/12 (18:01 e 18:16 por shareNow: 6b204e18 e 6b205bfa; 19:32 agendado: 6b2016293). Conferir duplicados no Instagram."
+  },
+  {
+   "data": "pendente",
+   "formato": "reel quiz dos desafios",
+   "tema": "Quiz 01: Marques x Tardelli, Ronaldinho x Réver, final Hulk 140 x Guilherme 139",
+   "status": "pronto, esperando aprovação do dono (Buffer deu erro ao criar o rascunho em 15/12)",
+   "arquivo": "assets/reels/quiz-ep01-2026-12-15.mp4",
+   "buffer_asset": "6b215c26403b4f3d93120ac1"
   }
  ],
  "metricas": [
