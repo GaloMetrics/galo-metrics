@@ -414,7 +414,7 @@ def linha(S):
         fo=fit(d,it['titulo'],x1-x0-240,42,750,78); d.text((x0+200,y+RH/2-fo.size*0.6),it['titulo'],font=fo,fill=PAPEL)
     def q(t):
         im=BASE.copy().convert('RGBA')
-        if t>=T_CTA: cta(im,t-T_CTA,CTA,None,S.get('chamada',('ACERTOU','A ORDEM?'))); return im
+        if t>=T_CTA: cta(im,t-T_CTA,CTA,'Linha do tempo',S.get('chamada',('ACERTOU','A ORDEM?'))); return im
         k=max([i for i in range(len(cartas)) if ini[i]<=t] or [0]); c=cartas[k]
         e=ini[k]; tt=e+0.7; rv=tt+tms[k]; m=eio((t-rv)/0.7)
         rodape_ou_chute(im,1560,t,tt,rv)

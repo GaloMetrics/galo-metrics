@@ -99,7 +99,7 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
 ## Ritmo e marca (pedidos do dono em 15/12/2026)
 - Escudo do Galo em TODOS os Reels, dentro da pílula do topo (pill() em desafio_lib.py) e no cartão final. Não colocar nada acima da pílula: o Instagram cobre o topo da tela. É sobre o Galo.
 - Dar tempo de palpitar: cronômetro de 5 s (TIMER em desafio_lib.py) e, durante ele, a faixa dourada "DÊ SEU CHUTE NOS COMENTÁRIOS" no lugar do rodapé. Só depois vem a resposta.
-- Linha do tempo como joguinho do site (1908 a 2027, uma carta por vez, sem fim, com limite de erros): ideia do dono, ainda não existe no site. Enquanto não existir, o Reel não promete o jogo; o cartão final mostra os 8 desafios.
+- Linha do tempo como joguinho do site (1908 a 2027, uma carta por vez, sem fim, com limite de erros): ideia do dono, ainda não existe no site. Já existe no site desde 15/12/2026 (desafio "linha", no lugar do Placar do dia).
 
 - Mais ou menos: a final "o mais apertado" não pode ser um número famoso (Hulk x Guilherme a galera já sabe). Prefira duplas improváveis com 1 gol de diferença (ex.: Leonardo Silva 36 x Ricardo Oliveira 37).
 - Site: no Pela carreira, a 4ª pista virou "Também jogou no" com 2 clubes sorteados do dia (sem Cruzeiro); quando a ficha não tem 2 clubes, continua o técnico com quem mais jogou.

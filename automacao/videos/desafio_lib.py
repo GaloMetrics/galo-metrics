@@ -7,7 +7,7 @@ R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); 
 W,H,FPS=1080,1920,30
 OURO=(229,181,47); PAPEL=(244,241,234); CINZA=(142,140,134); PRETO=(12,12,11); LINHA=(52,51,47); CARD=(28,27,24); TINTA=(14,14,13)
 LARANJA=(214,90,40); VERDE=(62,140,72); AMARELO=(201,160,40); CINZAESC=(58,57,53)
-DESAFIOS=['Mais ou menos','Galodle','Quem é?','Placar do dia','Conexões','Impostor','Pela carreira','Escalação']
+DESAFIOS=['Mais ou menos','Galodle','Quem é?','Linha do tempo','Conexões','Impostor','Pela carreira','Escalação']
 
 @lru_cache(maxsize=None)
 def _arch(sz,w,wd):
