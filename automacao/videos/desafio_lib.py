@@ -16,6 +16,7 @@ def arch(sz,w=900,wd=62): return _arch(max(6,int(sz)),w,wd)
 @lru_cache(maxsize=None)
 def cour(sz): return ImageFont.truetype(F+'courier.ttf',int(sz))
 def L(d,t,fo): return d.textlength(t,font=fo)
+TIMER=5.0  # tempo para a galera chutar antes da resposta
 def ease(t): t=max(0.,min(1.,t)); return 1-(1-t)**3
 def eio(t): t=max(0.,min(1.,t)); return t*t*(3-2*t)
 def back(t):
@@ -96,6 +97,26 @@ def barra(im,frac,y=440):
 def rodape(im,y=1285):
     im.paste(LOGO,(int(W/2-LOGO.width/2),y),LOGO); d=ImageDraw.Draw(im)
     centro(d,'JOGUE TODO DIA NO SITE',y+85,arch(40,850,70),PAPEL); centro(d,'galometrics.com.br',y+143,cour(38),OURO)
+
+def seta(d,cx,cy,s,cor):
+    d.polygon([(cx-s,cy-s*0.3),(cx+s,cy-s*0.3),(cx,cy+s*0.7)],fill=cor)
+def chute(im,y,t,ini,fim):
+    """faixa "dê seu chute nos comentários" no lugar do rodapé, durante o cronômetro"""
+    a=ease((t-ini)/0.3)*(1-eio((t-(fim-0.2))/0.2))
+    if a<=0: return
+    lay=Image.new('RGBA',(W,200),(0,0,0,0)); ld=ImageDraw.Draw(lay)
+    s1='DÊ SEU CHUTE'; s2='NOS COMENTÁRIOS'; f1=arch(64,900,64); f2=arch(46,850,72)
+    w=max(L(ld,s1,f1),L(ld,s2,f2))+120; x0=(W-w)/2
+    ld.rounded_rectangle([x0,10,x0+w,190],radius=36,fill=OURO+(255,))
+    centro(ld,s1,26,f1,TINTA); centro(ld,s2,104,f2,TINTA)
+    pul=1+0.04*math.sin((t-ini)*7)
+    seta(ld,x0+w-48,100,16,TINTA); seta(ld,x0+48,100,16,TINTA)
+    lay=lay.resize((int(W*pul*(0.9+0.1*a)),int(200*pul*(0.9+0.1*a))),Image.LANCZOS)
+    lay.putalpha(lay.getchannel('A').point(lambda v:int(v*a)))
+    im.paste(lay,(int(W/2-lay.width/2),int(y+80-lay.height/2)),lay)
+def rodape_ou_chute(im,y,t,ini,fim):
+    if ini<=t<fim: chute(im,y,t,ini,fim)
+    else: rodape(im,y)
 
 def cabeca(im,jogo,pergunta,t,sai=0,y=300):
     """pílula com o nome do desafio + pergunta"""

@@ -1,31 +1,38 @@
 {
  "jogo": "linha",
- "pergunta": "QUEM CHEGOU PRIMEIRO?",
- "sub": "estreias no Galo, da mais antiga para a mais recente",
+ "pergunta": "ONDE ESSA CARTA ENTRA?",
  "chamada": [
   "ACERTOU",
   "A ORDEM?"
  ],
- "itens": [
+ "ancoras": [
   {
-   "nome": "Marques",
-   "ano": 1997,
-   "rotulo": "jogador"
+   "titulo": "Fundação do Galo",
+   "ano": 1908
   },
   {
-   "nome": "Telê Santana",
-   "ano": 1970,
-   "rotulo": "técnico"
-  },
+   "titulo": "Começa a temporada 2027",
+   "ano": 2027
+  }
+ ],
+ "cartas": [
   {
-   "nome": "Levir Culpi",
-   "ano": 1994,
-   "rotulo": "técnico"
-  },
-  {
-   "nome": "Reinaldo",
+   "titulo": "Reinaldo estreia no Galo",
+   "rotulo": "jogador",
    "ano": 1973,
-   "rotulo": "jogador"
+   "fato": "28 de janeiro de 1973"
+  },
+  {
+   "titulo": "Primeiro jogo do Galo no Mineirão",
+   "rotulo": "estádio",
+   "ano": 1965,
+   "fato": "Galo 2 x 1 Siderúrgica"
+  },
+  {
+   "titulo": "Primeiro jogo na Arena MRV",
+   "rotulo": "estádio",
+   "ano": 2023,
+   "fato": "Galo 2 x 0 Santos"
   }
  ]
 }

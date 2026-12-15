@@ -24,7 +24,7 @@ Leia tudo antes de criar qualquer post. Estas regras foram definidas pelo dono d
 - Chamar o clube de "Galo" (não "Atlético"). Pode usar #AtléticoMineiro nas hashtags.
 - Nomes de clubes como se fala: "América Mineiro", "Athletico", "Vasco".
 - Nunca usar travessão (—). Use vírgula ou dois-pontos.
-- Nunca usar azul em nenhuma arte.
+- Nunca usar azul em nenhuma arte (exceção: escudos de clubes podem aparecer com as cores deles, inclusive azul).
 - Visual: fundo preto, títulos condensados, detalhes dourados, sem faixa listrada no topo, galometrics.com.br no rodapé.
 - Legenda curta: gancho de uma frase, 2 ou 3 frases com os números, uma pergunta para comentar, "galometrics.com.br (link na bio)", 3 a 5 hashtags.
 - Números: os da base. Quando o número aceito (data/aceitos.json, ou o que o site mostra) for diferente, cite o aceito na legenda. Ex.: Reinaldo tem 255 gols pela contagem aceita (251 na base de jogos).

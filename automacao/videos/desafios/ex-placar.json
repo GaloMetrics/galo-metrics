@@ -14,5 +14,8 @@
  "gols": [
   "Bahia: Luiz Otávio 61' e Gilberto 65'",
   "Galo: Hulk 71' (pênalti), Keno 73' e 77'"
- ]
+ ],
+ "escudos": {
+  "Bahia": "escudos/bahia-ba.webp"
+ }
 }

@@ -8,7 +8,7 @@ sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__
 from desafio_lib import *
 
 SPEC=json.load(open(sys.argv[1])); OUT=sys.argv[2]
-CTA=3.6; TIMER=3.0
+CTA=3.6
 
 def cartao_nome(im,cx,y,w,h,nome,sub,rev,acesso=True,cr=None):
     """cartão vertical com escudo; antes da revelação mostra '?'"""
@@ -44,7 +44,7 @@ def galodle(S):
     def q(t):
         im=BASE.copy().convert('RGBA')
         if t>=T_CTA: cta(im,t-T_CTA,CTA,'Galodle'); return im
-        rodape(im,1420); cabeca(im,'Galodle',S.get('pergunta','QUEM É O JOGADOR?'),t)
+        rodape_ou_chute(im,1420,t,T_TIM,T_REV); cabeca(im,'Galodle',S.get('pergunta','QUEM É O JOGADOR?'),t)
         barra(im,1 if t<T_TIM else max(0,1-(t-T_TIM)/TIMER),410)
         d=ImageDraw.Draw(im)
         for r in range(6):
@@ -80,7 +80,7 @@ def pistas(S,jogo,grafico=False):
     def q(t):
         im=BASE.copy().convert('RGBA')
         if t>=T_CTA: cta(im,t-T_CTA,CTA,jogo); return im
-        rodape(im,1560 if grafico else 1500); cabeca(im,jogo,S.get('pergunta','QUEM É?'),t)
+        rodape_ou_chute(im,1560 if grafico else 1500,t,T_TIM,T_REV); cabeca(im,jogo,S.get('pergunta','QUEM É?'),t)
         barra(im,1 if t<T_TIM else max(0,1-(t-T_TIM)/TIMER),410)
         d=ImageDraw.Draw(im); y=480
         if grafico:  # barras de gols por temporada
@@ -123,7 +123,7 @@ def placar(S):
     def q(t):
         im=BASE.copy().convert('RGBA')
         if t>=T_CTA: cta(im,t-T_CTA,CTA,'Placar do dia'); return im
-        rodape(im,1500); cabeca(im,'Placar do dia',S.get('pergunta','QUAL FOI O PLACAR?'),t)
+        rodape_ou_chute(im,1500,t,T_TIM,T_REV); cabeca(im,'Placar do dia',S.get('pergunta','QUAL FOI O PLACAR?'),t)
         barra(im,1 if t<T_TIM else max(0,1-(t-T_TIM)/TIMER),410)
         d=ImageDraw.Draw(im)
         a=ease((t-T0)/0.4)
@@ -135,8 +135,8 @@ def placar(S):
             d.rounded_rectangle([90,y,W-90,y+bh],radius=40,fill=CARD,outline=OURO,width=5)
             for k,(nm,gl) in enumerate([(m,gm),(v,gv)]):
                 cx=90+(W-180)*(0.22 if k==0 else 0.78)
-                if nm=='Galo': cr=crest(9999,150); im.paste(cr,(int(cx-cr.width/2),y+50),cr); d=ImageDraw.Draw(im)
-                else: d.rounded_rectangle([cx-75,y+50,cx+75,y+200],radius=75,fill=(10,10,10),outline=LINHA,width=3); centro(d,nm[0],y+70,arch(90),CINZA,x=cx)
+                cr=crest(9999,150) if nm=='Galo' else imagem(S['escudos'][nm],150,150)
+                im.paste(cr,(int(cx-cr.width/2),int(y+125-cr.height/2)),cr); d=ImageDraw.Draw(im)
                 centro(d,nm.upper(),y+225,fit(d,nm.upper(),300,48,900,66),PAPEL,x=cx)
                 rv=ease((t-T_REV-0.15*k)/0.3)
                 txt=str(gl) if rv>0 else '?'; fo=arch(170,900,60)
@@ -150,49 +150,42 @@ def placar(S):
     ev=[[0,'whoosh',0.7],[T0,'pop',0.5]]; ticks(ev,T_TIM,T_REV); revela_som(ev,T_REV); ev.append([T_REV+0.6,'pop',0.4]); cta_som(ev,T_CTA)
     return q,dur,ev
 
-# ------------------------------------------------------------------ CONEXÕES
+# ------------------------------------------------------------------ CONEXÕES (um grupo por vez: os 4 já juntos, a galera adivinha o que têm em comum)
 def conexoes(S):
     G=S['grupos']; cores=[OURO,LARANJA,VERDE,(214,210,200)]
-    nomes=[(gi,n) for gi,g in enumerate(G) for n in g['nomes']]
-    ordem=S.get('ordem') or [5,12,0,9,14,3,7,10,1,15,6,11,4,8,13,2]
-    emb=[nomes[i] for i in ordem]
-    T0=0.6; T_TIM=T0+1.2; T_REV=T_TIM+TIMER+1.0; GT=1.0; T_CTA=T_REV+len(G)*GT+1.8; dur=T_CTA+CTA
-    cw,ch,gap=215,120,14; gx=(W-(4*cw+3*gap))/2; gy=520
-    def pos_emb(k): return gx+(k%4)*(cw+gap), gy+(k//4)*(ch+gap)
+    T0=0.5; TM=S.get('timer',4.5); RD=0.6+TM+1.3; ini=[T0+k*RD for k in range(len(G))]
+    T_CTA=T0+len(G)*RD+0.4; dur=T_CTA+CTA
+    cw,ch,gap=220,122,12; gx=(W-(4*cw+3*gap))/2; gy=500; BH=ch+100
+    def fases(k): a=ini[k]; return a, a+0.6, a+0.6+TM   # entra, começa cronômetro, revela
     def q(t):
         im=BASE.copy().convert('RGBA')
         if t>=T_CTA: cta(im,t-T_CTA,CTA,'Conexões'); return im
-        rodape(im,1340); cabeca(im,'Conexões',S.get('pergunta','O QUE ELES TÊM EM COMUM?'),t)
+        k=min(len(G)-1,max(i for i in range(len(G)) if ini[i]<=t) if t>=ini[0] else 0)
+        e,tt,rv=fases(k)
+        rodape_ou_chute(im,1480,t,tt,rv); cabeca(im,'Conexões',S.get('pergunta','O QUE ELES TÊM EM COMUM?'),t)
+        barra(im,1 if t<tt else max(0,1-(t-tt)/TM) if t<rv else 0,410)
         d=ImageDraw.Draw(im)
-        if t<T_REV: barra(im,1 if t<T_TIM else max(0,1-(t-T_TIM)/(TIMER+1.0)),410)
-        else: centro(d,'4 grupos de 4',405,arch(40,700,80),CINZA)
-        feitos=int((t-T_REV)//GT)+1 if t>=T_REV else 0
-        # linhas já resolvidas ficam no topo; o resto reorganiza embaixo
-        rest=[x for x in emb if x[0]>=feitos]
-        for gi in range(min(feitos,len(G))):
-            a=ease((t-T_REV-gi*GT)/0.45); y=gy+gi*(ch+gap)
-            if a>=0.99:
-                d.rounded_rectangle([gx,y,W-gx,y+ch],radius=18,fill=cores[gi])
-                fo=fit(d,G[gi]['tema'].upper(),W-2*gx-40,40,900,68); centro(d,G[gi]['tema'].upper(),y+16,fo,TINTA)
-                tx=' · '.join(G[gi]['nomes']); f2=fit(d,tx,W-2*gx-40,32,700,72); centro(d,tx,y+70,f2,TINTA)
-            else:
-                for j,n in enumerate(G[gi]['nomes']):
-                    k0=emb.index((gi,n)); x0,y0=pos_emb(k0) if gi==0 else pos_emb(k0)
-                    x1,y1=gx+j*(cw+gap),y; x=lerp(x0,x1,a); yy=lerp(y0,y1,a)
-                    d.rounded_rectangle([x,yy,x+cw,yy+ch],radius=18,fill=mix(CARD,cores[gi],a),outline=cores[gi],width=4)
-                    fo=fit(d,n,cw-24,40,850,62); centro(d,n,yy+ch/2-fo.size*0.62,fo,mix(PAPEL,TINTA,a),x=x+cw/2)
-        for k,(gi,n) in enumerate(rest):
-            if gi<feitos: continue
-            kk=k+4*feitos if t>=T_REV else emb.index((gi,n))
-            x,y=pos_emb(kk); a=ease((t-T0-0.04*emb.index((gi,n)))/0.35)
+        for g in range(k+1):
+            ge,gt,gr=fases(g); a=ease((t-ge)/0.4); y=gy+g*BH+(1-a)*60
             if a<=0: continue
-            y+= (1-a)*40
-            d.rounded_rectangle([x,y,x+cw,y+ch],radius=18,fill=CARD,outline=LINHA,width=3)
-            fo=fit(d,n,cw-24,40,850,62); centro(d,n,y+ch/2-fo.size*0.62,fo,PAPEL,x=x+cw/2)
+            r=ease((t-gr)/0.35); cor=cores[g]
+            # faixa do tema
+            if r>0:
+                tx=G[g]['tema'].upper(); fo=fit(d,tx,W-2*gx-40,40,900,68)
+                d.rounded_rectangle([gx,y,W-gx,y+62],radius=16,fill=cor); centro(d,tx,y+31-fo.size*0.62,fo,TINTA)
+            else:
+                d.rounded_rectangle([gx,y,W-gx,y+62],radius=16,fill=CARD,outline=LINHA,width=3)
+                centro(d,f'GRUPO {g+1} · ?',y+10,arch(40,900,68),OURO)
+            for j,n in enumerate(G[g]['nomes']):
+                aa=ease((t-ge-0.07*j)/0.3); x=gx+j*(cw+gap); yy=y+74+(1-aa)*30
+                if aa<=0: continue
+                d.rounded_rectangle([x,yy,x+cw,yy+ch],radius=16,fill=mix(CARD,cor,0.25*r),outline=cor if r>0 else OURO,width=4)
+                fo=fit(d,n,cw-22,46,850,62); centro(d,n,yy+ch/2-fo.size*0.62,fo,PAPEL,x=x+cw/2)
         return im
-    ev=[[0,'whoosh',0.7]]+[[T0+0.04*k,'tick',0.3] for k in range(16)]; ticks(ev,T_TIM,T_REV,0.33)
-    for gi in range(len(G)): ev+= [[T_REV+gi*GT,'whoosh',0.4],[T_REV+gi*GT+0.45,'carimbo',0.7]]
-    ev.append([T_REV+len(G)*GT-0.5,'brilho',0.6]); cta_som(ev,T_CTA)
+    ev=[]
+    for k in range(len(G)):
+        e,tt,rv=fases(k); ev+=[[e,'whoosh',0.6]]+[[e+0.07*j,'pop',0.35] for j in range(4)]; ticks(ev,tt,rv); revela_som(ev,rv)
+    cta_som(ev,T_CTA)
     return q,dur,ev
 
 # ------------------------------------------------------------------ IMPOSTOR
@@ -202,7 +195,7 @@ def impostor(S):
     def q(t):
         im=BASE.copy().convert('RGBA')
         if t>=T_CTA: cta(im,t-T_CTA,CTA,'Impostor'); return im
-        rodape(im,1500); cabeca(im,'Impostor',S['pergunta'],t)
+        rodape_ou_chute(im,1500,t,T_TIM,T_REV); cabeca(im,'Impostor',S['pergunta'],t)
         barra(im,1 if t<T_TIM else max(0,1-(t-T_TIM)/TIMER),410); d=ImageDraw.Draw(im)
         a0=ease((t-T0)/0.3)
         if a0>0: centro(d,S['sub'],470,arch(40,700,80),CINZA)
@@ -234,7 +227,7 @@ def escalacao(S):
         im=BASE.copy().convert('RGBA')
         if t>=T_CTA: cta(im,t-T_CTA,CTA,'Escalação'); return im
         cabeca(im,'Escalação',S.get('pergunta','COMPLETE A ESCALAÇÃO'),t)
-        barra(im,1 if t<T_TIM else max(0,1-(t-T_TIM)/TIMER),410); d=ImageDraw.Draw(im)
+        barra(im,1 if t<T_TIM else max(0,1-(t-T_TIM)/TIMER),410); chute(im,1440,t,T_TIM,T_REV) if T_TIM<=t<T_REV else None; d=ImageDraw.Draw(im)
         for i,l in enumerate(S['contexto']):
             aa=ease((t-T0-0.2*i)/0.3)
             if aa>0: centro(d,l,470+i*54,arch(42 if i==0 else 38,850 if i==0 else 700,72 if i==0 else 80),OURO if i==0 else PAPEL)
@@ -262,52 +255,72 @@ def escalacao(S):
     ev+= [[T_REV+ST*k,'pop',0.45] for k in range(len(jog))]; ev.append([T_REV+len(jog)*ST,'brilho',0.6]); cta_som(ev,T_CTA)
     return q,dur,ev
 
-# ------------------------------------------------------------------ LINHA DO TEMPO (o que veio primeiro?)
+# ------------------------------------------------------------------ LINHA DO TEMPO (1908 até hoje, uma carta por vez: onde ela entra?)
 def linha(S):
-    it=S['itens']  # {nome, ano, rotulo, imagem opcional}
-    ordem=sorted(range(len(it)),key=lambda i:it[i]['ano']); n=len(it)
-    T0=0.6; T_TIM=T0+0.4*n+0.4; T_REV=T_TIM+TIMER+0.5; MV=0.9; T_CTA=T_REV+MV+0.6*n+1.6; dur=T_CTA+CTA
-    cw,ch=440,300; gx=(W-2*cw-30)/2; gy=520
-    def p_emb(k): return gx+(k%2)*(cw+30), gy+(k//2)*(ch+30)
-    lh=150; ly0=520
-    def p_lin(r): return 250, ly0+r*(lh+28)
+    base=[dict(x,fixo=True) for x in S.get('ancoras',[{"titulo":"Fundação do Galo","ano":1908},{"titulo":"Hoje","ano":2027}])]
+    cartas=S['cartas']; TM=S.get('timer',TIMER); RD=0.7+TM+1.6
+    ini=[0.5+k*RD for k in range(len(cartas))]; T_CTA=0.5+len(cartas)*RD+0.3; dur=T_CTA+CTA
+    RH,SH,Y0=104,50,770
+    def lay(itens,slots):
+        ys=[]; y=Y0
+        for i,it in enumerate(itens):
+            if slots and i>0: y+=SH+8
+            ys.append(y); y+=RH+8
+        return ys
+    def card(im,c,x,y,w,h,a=1):
+        l=Image.new('RGBA',(w,h),(0,0,0,0)); ld=ImageDraw.Draw(l)
+        ld.rounded_rectangle([0,0,w-1,h-1],radius=22,fill=(16,16,15,255),outline=PAPEL+(255,),width=4)
+        img=imagem(c['imagem'],int(h*0.8),int(h*0.8)) if c.get('imagem') else crest(9999,int(h*0.62))
+        l.alpha_composite(img,(26,int(h/2-img.height/2)))
+        tx0=50+img.width; centro(ld,c.get('rotulo','').upper(),18,cour(26),CINZA,x=(tx0+w)/2)
+        fo=fit(ld,c['titulo'],w-tx0-30,50,880,62); centro(ld,c['titulo'],62,fo,PAPEL,x=(tx0+w)/2)
+        if c.get('sub'): centro(ld,c['sub'],62+fo.size+10,arch(30,600,80),CINZA,x=(tx0+w)/2)
+        l.putalpha(l.getchannel('A').point(lambda v:int(v*a))); im.paste(l,(int(x),int(y)),l)
+    def linha_item(d,it,y,novo=0):
+        x0,x1=90,W-90
+        d.rounded_rectangle([x0,y,x1,y+RH],radius=10,fill=(22,22,20))
+        d.rectangle([x0,y,x0+8,y+RH],fill=OURO if not it.get('fixo') else PAPEL)
+        d.text((x0+34,y+RH/2-38),str(it['ano']),font=arch(64,900,64),fill=OURO if novo else PAPEL)
+        fo=fit(d,it['titulo'],x1-x0-260,46,750,78); d.text((x0+220,y+RH/2-fo.size*0.6),it['titulo'],font=fo,fill=PAPEL)
     def q(t):
         im=BASE.copy().convert('RGBA')
-        if t>=T_CTA: cta(im,t-T_CTA,CTA,None,S.get('chamada')); return im
-        rodape(im,1500); cabeca(im,'Linha do tempo',S.get('pergunta','O QUE VEIO PRIMEIRO?'),t)
+        if t>=T_CTA: cta(im,t-T_CTA,CTA,None,S.get('chamada',('ACERTOU','A ORDEM?'))); return im
+        k=max([i for i in range(len(cartas)) if ini[i]<=t] or [0]); c=cartas[k]
+        e=ini[k]; tt=e+0.7; rv=tt+TM; m=eio((t-rv)/0.7)
+        rodape_ou_chute(im,1600,t,tt,rv)
+        pill(im,'DESAFIO · LINHA DO TEMPO',W/2,205,min(1,t/0.3),cor=PAPEL,fg=TINTA,size=30)
+        titulo(im,S.get('pergunta','ONDE ELE ENTRA?'),min(1,t/0.35),y=300,sz=96)
+        d=ImageDraw.Draw(im); centro(d,f'Carta {k+1} de {len(cartas)}  ·  1908 a 2027',398,arch(36,700,80),CINZA)
+        barra(im,1 if t<tt else max(0,1-(t-tt)/TM) if t<rv else 0,450)
+        antes=sorted(base+cartas[:k],key=lambda x:x['ano']); depois=sorted(antes+[c],key=lambda x:x['ano'])
+        ya=lay(antes,t>=tt and t<rv); yd=lay(depois,False); sl=ease((t-tt)/0.3)*(1-ease((t-rv)/0.2))
+        ya_slots=lay(antes,True); ya0=lay(antes,False)
         d=ImageDraw.Draw(im)
-        if t<T_REV: barra(im,1 if t<T_TIM else max(0,1-(t-T_TIM)/(TIMER+0.5)),410)
-        else: centro(d,S.get('sub','do mais antigo para o mais recente'),405,arch(38,700,80),CINZA)
-        m=ease((t-T_REV)/MV)
-        if m>0:
-            d.line([170,ly0+20,170,ly0+n*(lh+28)-40],fill=OURO,width=6)
-        for k,i in enumerate(range(n)):
-            x0,y0=p_emb(k); r=ordem.index(i); x1,y1=p_lin(r)
-            a=ease((t-T0-0.4*k)/0.35)
-            if a<=0: continue
-            w=lerp(cw,W-340,m); h=lerp(ch,lh,m); x=lerp(x0,x1,m); y=lerp(y0,y1,m)+(1-a)*40
-            lay=Image.new('RGBA',(int(w),int(h)),(0,0,0,0)); ld=ImageDraw.Draw(lay)
-            ld.rounded_rectangle([0,0,int(w)-1,int(h)-1],radius=26,fill=CARD+(255,),outline=(OURO if m>0.9 else LINHA)+(255,),width=4)
-            ih=int(h*0.55) if m<0.5 else int(h*0.75)
-            img=imagem(it[i]['imagem'],int(w*0.5),ih) if it[i].get('imagem') else crest(9999,ih)
-            if m<0.5:
-                lay.alpha_composite(img,(int(w/2-img.width/2),int(h*0.08)))
-                fo=fit(ld,it[i]['nome'],w-40,48,880,64); centro(ld,it[i]['nome'],h*0.66,fo,PAPEL,x=w/2)
-                centro(ld,it[i].get('rotulo',''),h*0.66+fo.size+8,cour(28),CINZA,x=w/2)
-            else:
-                lay.alpha_composite(img,(24,int(h/2-img.height/2)))
-                fo=fit(ld,it[i]['nome'],w-330,52,880,64); ld.text((40+img.width,h/2-fo.size*0.95),it[i]['nome'],font=fo,fill=PAPEL)
-                ld.text((42+img.width,h/2+12),it[i].get('rotulo',''),font=cour(28),fill=CINZA)
-                ya=ease((t-T_REV-MV-0.6*r)/0.3)
-                if ya>0:
-                    ft=arch(64,900,64); s=str(it[i]['ano']); ld.text((w-30-L(ld,s,ft),h/2-42),s,font=ft,fill=OURO)
-            im.paste(lay,(int(x),int(y)),lay)
-            if m>0.9:
-                ya=ease((t-T_REV-MV-0.6*r)/0.3); d=ImageDraw.Draw(im)
-                d.ellipse([170-18,y+h/2-18,170+18,y+h/2+18],fill=OURO if ya>0 else CARD,outline=OURO,width=4)
+        for i,it in enumerate(antes):
+            y_a=lerp(ya0[i],ya_slots[i],sl) if t<rv else ya0[i]
+            y=lerp(y_a,yd[depois.index(it)],m); linha_item(d,it,y)
+        if sl>0 and t<rv+0.2:
+            for i in range(1,len(antes)):
+                y=lerp(ya0[i],ya_slots[i],sl)-SH-8
+                dd=Image.new('RGBA',(W-180,SH),(0,0,0,0)); dl=ImageDraw.Draw(dd)
+                for xx in range(0,W-180,24): dl.line([xx,0,xx+12,0],fill=OURO+(int(200*sl),),width=2); dl.line([xx,SH-2,xx+12,SH-2],fill=OURO+(int(200*sl),),width=2)
+                centro(dl,'AQUI?',SH/2-17,cour(30),OURO,x=(W-180)/2); im.paste(dd,(90,int(y)),dd); d=ImageDraw.Draw(im)
+        # carta da vez
+        a=ease((t-e)/0.4)
+        if m<=0: card(im,c,90,520+(1-a)*40,W-180,200,a)
+        else:
+            yt=yd[depois.index(c)]
+            if m<1: card(im,c,90,lerp(520,yt,m),W-180,int(lerp(200,RH,m)),1-m*0.6)
+            d=ImageDraw.Draw(im)
+            if m>0.6: linha_item(d,c,yt,novo=1)
+            if m>=1:
+                ok=ease((t-rv-0.7)/0.3); centro(d,'✓ '+str(c['ano']) if False else str(c['ano']),520+60-(1-ok)*20,arch(120,900,60),OURO) if ok>0 else None
+                if ok>0 and c.get('fato'): centro(d,c['fato'],520+60+130,fit(d,c['fato'],W-180,40,700,80),PAPEL)
         return im
-    ev=[[0,'whoosh',0.7]]+[[T0+0.4*k,'pop',0.45] for k in range(n)]; ticks(ev,T_TIM,T_REV)
-    ev.append([T_REV,'whoosh',0.7]); ev+= [[T_REV+MV+0.6*r,'carimbo',0.7] for r in range(n)]; ev.append([T_REV+MV+0.6*n,'brilho',0.6]); cta_som(ev,T_CTA)
+    ev=[]
+    for k in range(len(cartas)):
+        e=ini[k]; tt=e+0.7; rv=tt+TM; ev+=[[e,'whoosh',0.6],[e+0.3,'pop',0.4]]; ticks(ev,tt,rv); ev+=[[rv,'whoosh',0.5],[rv+0.7,'carimbo',0.8],[rv+0.72,'brilho',0.5]]
+    cta_som(ev,T_CTA)
     return q,dur,ev
 
 J=SPEC['jogo']
