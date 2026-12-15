@@ -82,7 +82,7 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
 - galodle: grade do Galodle com 3 chutes coloridos e a resposta no fim (verde no lugar, amarelo existe, cinza não tem).
 - quem: 5 pistas (posição, estreia, jogos, gols, competição em que mais marcou) e o cartão com o nome. Não usar raridade da figurinha (ninguém sabe o que é).
 - carreira: gols por temporada em barras + 3 pistas, e o nome.
-- placar: contexto do jogo, placar com "?" e revelação com os gols. Escudo do adversário em "escudos" (azul em escudo de clube pode).
+- placar (SUSPENSO: o dono achou o Placar do dia fraco, não fazer Reel dele): contexto do jogo, placar com "?" e revelação com os gols. Escudo do adversário em "escudos" (azul em escudo de clube pode).
 - conexoes: um grupo por vez: os 4 nomes já juntos numa linha, cronômetro, e o tema aparece; depois a próxima linha (dourado, laranja, verde, cinza claro).
 - impostor: categoria + 10 nomes; na revelação, os números e os impostores em laranja.
 - escalacao: campo com 11 "?" e os nomes aparecendo; posições só ilustrativas, sem número de camisa.
