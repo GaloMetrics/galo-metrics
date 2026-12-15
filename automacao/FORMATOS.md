@@ -69,7 +69,7 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
 - Escalações: nunca numerar de 1 a 11 (parece número de camisa). Só mostrar número se for o da camisa, com fonte (campo "numeros_camisa").
 - Posição de jogador: a ficha da base é buscada pelo nome e pode ser de um homônimo de outra época. Confira o período da ficha com o período do jogador antes de usar a posição.
 
-## Quiz dos Desafios (Reel, carro-chefe para levar gente aos jogos do site) — pedido do dono em 15/12/2026
+## Quiz dos Desafios (Reel, carro-chefe para levar gente aos jogos do site), pedido do dono em 15/12/2026
 - Referência: quiz "isso ou aquilo" em 3 rodadas (cronômetro, revelação com o cartão do certo em dourado e o errado apagado; a 3ª é a "FINAL · O MAIS APERTADO", com diferença de 1 a 4), cartão final "Quantas você acertou?" com os 8 desafios e galometrics.com.br, e volta para o começo em loop.
 - Gerar: `python3 automacao/videos/quiz.py automacao/videos/quiz/epNN.json assets/reels/quiz-epNN-<AAAA-MM-DD>.mp4` (~19 s). Conferência: `QUADROS=1.5,4.2,17 python3 ... x.png`.
 - Rodadas: tipo "gols" (pergunta QUEM FEZ MAIS GOLS?, é o desafio Mais ou menos), "jogos" (QUEM JOGOU MAIS VEZES?) ou "estreia" (QUEM ESTREOU PRIMEIRO?). Os números saem da página do jogador no site (contagem aceita). Só jogadores conhecidos (de 1970 para cá); alternar o lado do certo; nada de clássico.
