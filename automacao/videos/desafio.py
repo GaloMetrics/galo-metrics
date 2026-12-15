@@ -193,12 +193,15 @@ def quem_tabela(S,jogo='Quem é?'):
                 ('NASCEU EM',f"{B['cidade']} ({B['uf']})",'v' if (B['cidade'],B['uf'])==(A['cidade'],A['uf']) else ('a' if B['uf']==A['uf'] else 'x'),''),
                 ('VEIO DO',B['org'],'v' if B['org']==A['org'] else ('a' if B['ouf'] and B['ouf']==A['ouf'] else 'x'),'')]
     RT=1.9; T0=0.6; T_TIM=T0+n*RT; T_REV=T_TIM+TIMER; T_CTA=T_REV+2.8; dur=T_CTA+CTA
-    cw=int((W-120-5*8)/6); ch=128; BH=50+ch+22; gy=470
+    cw=int((W-120-5*8)/6); ch=140; BH=50+ch+16; gy=530
     def q(t):
         im=BASE.copy().convert('RGBA')
         if t>=T_CTA: cta(im,t-T_CTA,CTA,jogo); return im
         rodape_ou_chute(im,gy+4*BH+10,t,T_TIM,T_REV); cabeca(im,jogo,S.get('pergunta','QUEM É?'),t)
         barra(im,1 if t<T_TIM else max(0,1-(t-T_TIM)/TIMER),410); d=ImageDraw.Draw(im)
+        if t>=0.3:
+            centro(d,'Cada chute comparado com o jogador escondido:',448,arch(30,700,80),CINZA)
+            centro(d,'DEPOIS = ele estreou depois · MAIS = ele fez mais · verde = igual · amarelo = perto',486,arch(26,700,82),CINZA)
         for r,B in enumerate(G):
             ini=T0+r*RT if r<n else T_REV
             a=ease((t-ini)/0.3)
@@ -218,11 +221,15 @@ def quem_tabela(S,jogo='Quem é?'):
                     fo=fit(d,val,cw-14,36,880,62)
                     if fo.size<26 and len(words)>1:
                         mid=len(words)//2; lines=[' '.join(words[:mid]),' '.join(words[mid:])]; fo=arch(min(fit(d,lines[0],cw-14,30,880,62).size,fit(d,lines[1],cw-14,30,880,62).size),880,62)
-                    for li,l in enumerate(lines): centro(d,l,yy+44+li*(fo.size+2)-(len(lines)-1)*10,fo,PAPEL,x=x+cw/2)
-                    if ar:
-                        cx=x+cw/2; cy=yy+ch-22
-                        if ar=='up': d.polygon([(cx-14,cy+7),(cx+14,cy+7),(cx,cy-9)],fill=PAPEL)
-                        else: d.polygon([(cx-14,cy-7),(cx+14,cy-7),(cx,cy+9)],fill=PAPEL)
+                    for li,l in enumerate(lines): centro(d,l,yy+40+li*(fo.size+2)-(len(lines)-1)*10,fo,PAPEL,x=x+cw/2)
+                    if ar:  # no Reel, a seta vem escrita: o escondido estreou DEPOIS / fez MAIS
+                        pal={'ESTREIA':('DEPOIS','ANTES'),'GOLS':('MAIS','MENOS'),'JOGOS':('MAIS','MENOS')}[rot][0 if ar=='up' else 1]
+                        fo2=arch(24,900,72); tw=L(d,pal,fo2)+26; cx=x+cw/2; cy=yy+ch-26
+                        d.rounded_rectangle([cx-tw/2,cy-15,cx+tw/2,cy+15],radius=15,fill=(10,10,10))
+                        ax=cx-tw/2+11
+                        if ar=='up': d.polygon([(ax-7,cy+5),(ax+7,cy+5),(ax,cy-7)],fill=OURO)
+                        else: d.polygon([(ax-7,cy-5),(ax+7,cy-5),(ax,cy+7)],fill=OURO)
+                        d.text((ax+12,cy-14),pal,font=fo2,fill=PAPEL)
         if t<T_REV and t>=T_TIM:
             y=gy+n*BH; d.rounded_rectangle([60,y+50,W-60,y+50+ch],radius=14,fill=CARD,outline=OURO,width=3)
             centro(d,'QUEM É?',y+50+ch/2-36,arch(60),OURO)
