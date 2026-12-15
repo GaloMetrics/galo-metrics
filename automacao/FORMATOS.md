@@ -105,7 +105,7 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
 - Site: no Pela carreira, a 4ª pista virou "Também jogou no" com 2 clubes sorteados do dia (sem Cruzeiro); quando a ficha não tem 2 clubes, continua o técnico com quem mais jogou.
 
 ## Linha do tempo como jogo do site (ideia do dono, 15/12/2026, ainda não construído)
-- 1908 a 2027, uma carta por vez, sem fim, até errar 3 vezes (vidas).
+- 1908 a 2027, uma carta por vez, sem fim, até errar 3 vezes (vidas). Cartas: estreias de jogadores marcantes e de técnicos (80+ jogos), títulos, estádios, jogos históricos. Sem presidentes por enquanto (pouco conhecidos).
 - Dificuldade crescente: as primeiras cartas vêm de épocas bem distantes (fácil achar o espaço); a cada acerto, o sorteio passa a preferir cartas que caem entre anos já ocupados e cada vez mais perto deles. Cartas do mesmo ano se ordenam pelo mês (cada carta guarda a data completa; a linha mostra mês e ano quando há empate no ano). Só no mesmo mês e ano vale dos dois lados.
 - Cada carta tem que ser de um fato só, sem ambiguidade: nada de "Galo campeão brasileiro" (1937, 1971 ou 2021?). Identifique pelo jogo ou pelo herói ("Galo campeão brasileiro com gol do Dadá", "Botafogo 0 x 1 Galo"). Nunca "primeiro título brasileiro" nem "primeiro Brasileirão": a torcida conta 1937 e vai ler como desprezo ao título.
 - No Reel pode ser o contrário: cartas de anos próximos desde o começo, para render discussão.

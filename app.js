@@ -1630,7 +1630,7 @@ function ltCartas(){ if(LT_CARTAS) return LT_CARTAS;
   const add=(id,t,d,cat)=>{ if(d&&/^\d{4}/.test(d)) L.push({id,t,d:String(d).slice(0,10),cat}); };
   figuras().forEach(f=>{ if(!(f.r==='lendaria'||(f.r==='brilhante'&&fConhecido(f)))) return; const p=pjDe(f.nome); if(p&&p.primeiro) add('j:'+f.nome, `${nomeV(f.nome)} estreia pelo Galo`, p.primeiro, 'jogador'); });
   (D.tecnicos||[]).forEach(t=>{ if((t.jogos||0)>=80&&t.primeiro) add('t:'+t.nome, `${t.nome} estreia como técnico do Galo`, t.primeiro, 'técnico'); });
-  Object.entries((D.bios&&D.bios.presidentes)||{}).forEach(([k,B])=>{ const a=presAnos(PRES_FIX[k]||B.periodo); if(a.length&&(B.titulos||[]).some(x=>!/Ta[cç]a|Torneio|Copa Centen/i.test(x))) add('p:'+k, `${B.conhecido||k} assume a presidência do Galo`, String(a[0]), 'presidente'); });
+  // presidentes ficam de fora por enquanto (pedido do dono: pouco conhecidos, difícil demais)
   (D.finais_outras||[]).forEach(f=>{ if(f.res!=='titulo') return; let t, d=dataDe(f.ids);
     if(f.ano===1937) t='Galo campeão do Torneio dos Campeões (título brasileiro reconhecido pela CBF)';
     else if(f.comp==='Campeonato Brasileiro'&&f.ano===2021){ t='Galo campeão brasileiro com a virada sobre o Bahia'; d='2021-12-02'; }
@@ -1653,8 +1653,8 @@ function ltProxima(st){ const C=ltCartas(), por={}; C.forEach(c=>por[c.id]=c); c
   const linha=st.linha.map(id=>por[id]||LT_ANC.find(a=>a.id===id)); const n=st.linha.length-2; const r=rngDia('linha|'+n);
   const gap=c=>Math.min(...linha.map(x=>Math.abs(ltDias(c.d)-ltDias(x.d))));
   let livres=C.filter(c=>!usadas.has(c.id)); if(!livres.length) return null;
-  // sorteia o tipo de carta antes (para não vir só estreia de jogador): jogador 40%, títulos/jogos/estádios 25%, técnico 20%, presidente 15%
-  const x=r(), tipo=x<0.4?['jogador']:x<0.65?['título','jogo','estádio']:x<0.85?['técnico']:['presidente']; const dt=livres.filter(c=>tipo.includes(c.cat)); if(dt.length) livres=dt;
+  // sorteia o tipo de carta antes (para não vir só estreia de jogador): jogador 50%, títulos/jogos/estádios 30%, técnico 20%
+  const x=r(), tipo=x<0.5?['jogador']:x<0.8?['título','jogo','estádio']:['técnico']; const dt=livres.filter(c=>tipo.includes(c.cat)); if(dt.length) livres=dt;
   const thr=Math.max(0,3650*(1-n/12)); let cand=livres.filter(c=>gap(c)>=thr); if(!cand.length) cand=livres;
   if(n>=8){ const am=[]; for(let i=0;i<6;i++) am.push(cand[Math.floor(r()*cand.length)]); am.sort((a,b)=>gap(a)-gap(b)); return am[0].id; }
   return cand[Math.floor(r()*cand.length)].id; }
@@ -1673,7 +1673,7 @@ function vLinha(){
   const vidas=[0,1,2].map(i=>`<span class="lt-v${i<st.vidas?' on':''}"></span>`).join('');
   const itens=linha.map((x,i)=>`${i>0&&!st.fim&&c?`<button type="button" class="lt-slot" data-lt="${i}">aqui</button>`:''}<div class="lt-it${x.anc?' anc':''}${st.erros.includes(x.id)?' err':''}${st.ult&&st.ult.t===x.t?' lt-novo':''}"><b>${anoTxt(x)}</b><span>${esc(x.t)}<small>${esc(x.cat)}</small></span></div>`).join('');
   return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Linha do tempo</h1>
-  <p class="count">De 1908 a 2027: chega uma carta por vez (estreias de ídolos e técnicos, presidentes, títulos, estádios, jogos históricos). Toque no espaço da linha onde ela entra. No mesmo ano, decide o mês. Vale até errar 3 vezes, e fica mais difícil a cada acerto. Com 6 acertos ou mais, conta como vitória. As cartas do dia são iguais para todo mundo.</p>
+  <p class="count">De 1908 a 2027: chega uma carta por vez (estreias de ídolos e técnicos, títulos, estádios, jogos históricos). Toque no espaço da linha onde ela entra. No mesmo ano, decide o mês. Vale até errar 3 vezes, e fica mais difícil a cada acerto. Com 6 acertos ou mais, conta como vitória. As cartas do dia são iguais para todo mundo.</p>
   <p class="classico-num"><b>${st.ok}</b> ${st.ok===1?'acerto':'acertos'} <span class="lt-vidas" aria-label="${st.vidas} vidas">${vidas}</span>${st.ult?` · última: ${esc(st.ult.t)} ${st.ult.certo?'✓':'✗'}`:''}</p>
   ${st.fim?`<div class="desaf-fim"><p class="osw">${st.ok>=6?'★ Boa linha!':'Fim de jogo.'} Você acertou ${st.ok} ${st.ok===1?'carta':'cartas'}.</p><button type="button" class="more" id="ltshare">Copiar resultado</button><a class="ghost tw" id="lttw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>${artBtn({t:'desafio',nome:'Linha do tempo',res:st.ok+' acertos',ok:st.ok>=6})}</div>`
    :`<div class="lt-carta"><small>${esc(c.cat)}</small><b>${esc(c.t)}</b><span>Onde ela entra? Toque num espaço da linha.</span></div>`}
