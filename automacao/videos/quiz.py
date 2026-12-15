@@ -8,7 +8,7 @@ Spec: {"rodadas":[{"pergunta":"QUEM FEZ MAIS GOLS?","tipo":"gols"|"jogos"|"estre
 Os números vêm da página do jogador no site (jogador/<slug>/index.html), que já usa a contagem aceita.
 tipo gols/jogos: ganha quem tem mais. estreia: ganha quem estreou antes (pergunta "QUEM ESTREOU PRIMEIRO?")."""
 import json, sys, os, re, math, subprocess, unicodedata
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from desafio_lib import chute
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from desafio_lib import chute, marca
 from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); F=R+'/automacao/fonts/'
@@ -231,16 +231,16 @@ def cta(im,t):
 
 def quadro(t):
     im=BASE.copy().convert('RGBA')
-    if t>=T_CTA: cta(im,t-T_CTA)
+    if t>=T_CTA: cta(im,t-T_CTA); return marca(im).convert('RGB')
     else:
         i=max(k for k,s in enumerate(starts) if s<=t); r=ROD[i]; tt=t-starts[i]
         if r.get('final'):
-            if tt<INTRO_FINAL: rodape(im); intro_final(im,tt); return im.convert('RGB')
+            if tt<INTRO_FINAL: rodape(im); intro_final(im,tt); return marca(im).convert('RGB')
             tt-=INTRO_FINAL
         if 0.45<=tt<T_REV: chute(im,1310,tt,0.45,T_REV)
         else: rodape(im)
         rodada(im,r,i,tt)
-    return im.convert('RGB')
+    return marca(im).convert('RGB')
 
 # ---------- som: tique-taque do cronômetro, whoosh na entrada, carimbo e brilho na revelação
 ev=[]

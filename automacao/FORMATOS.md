@@ -96,7 +96,8 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
 2. Depois, camisas do Galo: o dono manda as fotos em automacao/fotos/camisas/ (fundo liso ou recortado, uma por arquivo, nome com o ano: 1971-titular.png). Cada item do spec usa "imagem": "automacao/fotos/camisas/<arquivo>" e "ano" da camisa; fonte do ano no rodapé da legenda. Também dá para usar as camisas no Mais ou menos ("Qual camisa é mais antiga?").
 3. Outras linhas: estádios (Antônio Carlos, Independência, Mineirão, Arena MRV), títulos, escudos (escudos/galo/ já tem todas as épocas).
 
-## Ritmo (pedido do dono em 15/12/2026)
+## Ritmo e marca (pedidos do dono em 15/12/2026)
+- Escudo do Galo fixo no topo de TODOS os Reels (marca() em desafio_lib.py; o quiz.py também usa). É sobre o Galo.
 - Dar tempo de palpitar: cronômetro de 5 s (TIMER em desafio_lib.py) e, durante ele, a faixa dourada "DÊ SEU CHUTE NOS COMENTÁRIOS" no lugar do rodapé. Só depois vem a resposta.
 - Linha do tempo como joguinho do site (1908 a 2027, uma carta por vez, sem fim, com limite de erros): ideia do dono, ainda não existe no site. Enquanto não existir, o Reel não promete o jogo; o cartão final mostra os 8 desafios.
 

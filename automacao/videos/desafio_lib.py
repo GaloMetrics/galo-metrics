@@ -160,7 +160,13 @@ def ticks(ev,ini,fim,passo=0.25):
 def revela_som(ev,t): ev.append([t,'carimbo',0.9]); ev.append([t+0.02,'brilho',0.6])
 def cta_som(ev,t): ev.append([t,'whoosh',0.7]); ev.extend([[t+0.15+0.06*k,'pop',0.35] for k in range(8)]); ev.append([t+0.7,'impacto',0.7])
 
+MARCA=crest(9999,96)
+def marca(im):
+    """escudo do Galo fixo no topo de todos os Reels (pedido do dono: é sobre o Galo)"""
+    g=glow(MARCA.width,MARCA.height,OURO,60,r=40,blur=22); im.paste(g,(int(W/2-MARCA.width/2-60),62-60),g)
+    im.paste(MARCA,(int(W/2-MARCA.width/2),62),MARCA); return im
 def grava(quadro,dur,ev,out):
+    quadro0=quadro; quadro=lambda t: marca(quadro0(t).convert('RGBA'))
     """quadro(t)->Image RGB. QUADROS=1.5,4 exporta só esses instantes em PNG (out .png)."""
     qu=os.environ.get('QUADROS')
     if qu:

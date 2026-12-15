@@ -201,7 +201,7 @@ def quem_tabela(S,jogo='Quem é?'):
         barra(im,1 if t<T_TIM else max(0,1-(t-T_TIM)/TIMER),410); d=ImageDraw.Draw(im)
         if t>=0.3:
             centro(d,'Cada chute comparado com o jogador escondido:',448,arch(30,700,80),CINZA)
-            centro(d,'DEPOIS = ele estreou depois · MAIS = ele fez mais · verde = igual · amarelo = perto',486,arch(26,700,82),CINZA)
+            centro(d,'DEPOIS = ele estreou depois · MAIS = ele fez mais · verde = igual · amarelo = perto/mesmo estado',486,arch(26,700,82),CINZA)
         for r,B in enumerate(G):
             ini=T0+r*RT if r<n else T_REV
             a=ease((t-ini)/0.3)
@@ -222,6 +222,9 @@ def quem_tabela(S,jogo='Quem é?'):
                     if fo.size<26 and len(words)>1:
                         mid=len(words)//2; lines=[' '.join(words[:mid]),' '.join(words[mid:])]; fo=arch(min(fit(d,lines[0],cw-14,30,880,62).size,fit(d,lines[1],cw-14,30,880,62).size),880,62)
                     for li,l in enumerate(lines): centro(d,l,yy+40+li*(fo.size+2)-(len(lines)-1)*10,fo,PAPEL,x=x+cw/2)
+                    if cor=='a' and rot in ('NASCEU EM','VEIO DO'):
+                        fo2=arch(20,900,74); pal='MESMO ESTADO'; tw=L(d,pal,fo2)+16; cx=x+cw/2; cy=yy+ch-17
+                        d.rounded_rectangle([cx-tw/2,cy-13,cx+tw/2,cy+13],radius=13,fill=(10,10,10)); centro(d,pal,cy-12,fo2,OURO,x=cx)
                     if ar:  # no Reel, a seta vem escrita: o escondido estreou DEPOIS / fez MAIS
                         pal={'ESTREIA':('DEPOIS','ANTES'),'GOLS':('MAIS','MENOS'),'JOGOS':('MAIS','MENOS')}[rot][0 if ar=='up' else 1]
                         fo2=arch(24,900,72); tw=L(d,pal,fo2)+26; cx=x+cw/2; cy=yy+ch-26
