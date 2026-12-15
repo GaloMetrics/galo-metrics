@@ -11,6 +11,7 @@ Leia tudo antes de criar qualquer post. Estas regras foram definidas pelo dono d
 - Todo dia, às 10h00 (horário de Brasília), um Reel de desafio, publicado direto (schedulingType automatic). Além do post normal de 2 em 2 dias.
 - Revezar os formatos nesta ordem: Mais ou menos (quiz.py), Galodle, Quem é?, Pela carreira, Conexões, Impostor, Escalação, Linha do tempo (desafio.py). Placar do dia não entra.
 - A rotina da manhã já deixa o Reel do DIA SEGUINTE agendado para 10h00 (assim não corre contra o relógio). Conteúdo novo a cada vez, seguindo FORMATOS.md; registrar em historico.json com formato "reel desafio: <jogo>".
+- Primeiro episódio de cada formato: usar o exemplo já revisado pelo dono (automacao/videos/desafios/ex-<jogo>.json) e marcar em historico.json "desafios_reels.exemplos_usados". Depois, conteúdo novo.
 - Limite do Buffer gratuito: 10 agendados ao mesmo tempo. Se estiver cheio, o Reel de desafio tem prioridade sobre posts normais marcados para depois de 7 dias (que podem esperar).
 
 ## Notícias
