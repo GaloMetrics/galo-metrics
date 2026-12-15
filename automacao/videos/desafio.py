@@ -418,7 +418,7 @@ def linha(S):
         k=max([i for i in range(len(cartas)) if ini[i]<=t] or [0]); c=cartas[k]
         e=ini[k]; tt=e+0.7; rv=tt+tms[k]; m=eio((t-rv)/0.7)
         rodape_ou_chute(im,1560,t,tt,rv)
-        pill(im,'DESAFIO · LINHA DO TEMPO',W/2,205,min(1,t/0.3),cor=PAPEL,fg=TINTA,size=30)
+        pill(im,'DESAFIO · LINHA DO TEMPO',W/2,205,min(1,t/0.3),cor=PAPEL,fg=TINTA,size=36)
         titulo(im,S.get('pergunta','ONDE ELE ENTRA?'),min(1,t/0.35),y=300,sz=96)
         d=ImageDraw.Draw(im); centro(d,f'Carta {k+1} de {len(cartas)}  ·  1908 a 2027',398,arch(36,700,80),CINZA)
         barra(im,1 if t<tt else max(0,1-(t-tt)/max(0.01,tms[k])) if t<rv else 0,450)

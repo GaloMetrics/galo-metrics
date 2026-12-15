@@ -152,15 +152,7 @@ def titulo(im,txt,a,y=300):
     al=lay.getchannel('A').point(lambda v:int(v*min(1,a*1.5))); lay.putalpha(al)
     im.paste(lay,(int(W/2-lay.width/2),int(y-lay.height/2+40)),lay)
 
-def pill(im,txt,x,y,a,cor=OURO,fg=TINTA,size=34,rot=0):
-    if a<=0: return
-    fo=arch(size,900,72); tmp=ImageDraw.Draw(im); tw=L(tmp,txt,fo)
-    lay=Image.new('RGBA',(int(tw+60),int(size*1.9)),(0,0,0,0)); ld=ImageDraw.Draw(lay)
-    ld.rounded_rectangle([0,0,lay.width-1,lay.height-1],radius=lay.height//2,fill=cor+(255,))
-    ld.text((30,lay.height/2-size*0.62),txt,font=fo,fill=fg)
-    s=back(a); lay=lay.resize((max(1,int(lay.width*s)),max(1,int(lay.height*s))),Image.LANCZOS)
-    if rot: lay=lay.rotate(rot,expand=True,resample=Image.BICUBIC)
-    im.paste(lay,(int(x-lay.width/2),int(y-lay.height/2)),lay)
+from desafio_lib import pill  # mesma pílula dos outros Reels, com o escudo do Galo
 
 def barra(im,frac,y=440):
     d=ImageDraw.Draw(im); x0,x1=90,W-90
@@ -178,8 +170,8 @@ def rodada(im,r,i,t):
     # entrada
     e_t=ease(t/0.45); sai=eio((t-(RD-0.32))/0.32)
     titulo(im,r['pergunta'],min(1,t/0.35)*(1-sai))
-    if r.get('final'): pill(im,'FINAL · O MAIS APERTADO',W/2,205,min(1,t/0.3)*(1-sai),cor=(214,90,40),fg=PAPEL,size=32,rot=2)
-    else: pill(im,f'{i+1}/{n}',W/2,205,min(1,t/0.3)*(1-sai),cor=PAPEL,fg=TINTA,size=30)
+    if r.get('final'): pill(im,'FINAL · O MAIS APERTADO',W/2,205,min(1,t/0.3)*(1-sai),cor=(214,90,40),fg=PAPEL,size=36,rot=2)
+    else: pill(im,f'MAIS OU MENOS · {i+1}/{n}',W/2,205,min(1,t/0.3)*(1-sai),cor=PAPEL,fg=TINTA,size=36)
     barra(im,0 if t>=T_REV else 1-max(0,(t-0.45))/(T_REV-0.45)) if sai<1 else None
     rev=0 if t<T_REV else ease((t-T_REV)/0.35)
     for k,(p,x0) in enumerate([(r['A'],X_A),(r['B'],X_B)]):
@@ -199,35 +191,8 @@ def intro_final(im,t):
     a=back(t/0.3); out=eio((t-(INTRO_FINAL-0.2))/0.2)
     pill(im,'FINAL · O MAIS APERTADO',W/2,H/2-200,a*(1-out)*1.0,cor=(214,90,40),fg=PAPEL,size=62,rot=4)
 
-def cta(im,t):
-    d=ImageDraw.Draw(im); a=ease(t/0.4); out=eio((t-(CTA-0.45))/0.45)
-    lay=Image.new('RGBA',(W,H),(0,0,0,0)); ld=ImageDraw.Draw(lay)
-    f1=arch(118,900,64); s1='QUANTAS VOCÊ'; s2='ACERTOU?'
-    ld.text((W/2-L(ld,s1,f1)/2,300),s1,font=f1,fill=PAPEL); ld.text((W/2-L(ld,s2,f1)/2,430),s2,font=f1,fill=OURO)
-    f3=arch(48,700,80); s3='Tem 8 desafios novos todo dia no site'
-    ld.text((W/2-L(ld,s3,f3)/2,610),s3,font=f3,fill=PAPEL)
-    jogos=['Mais ou menos','Galodle','Quem é?','Placar do dia','Conexões','Impostor','Pela carreira','Escalação']
-    fj=arch(40,850,72); y=720; linha=[]; rows=[]
-    for j in jogos:
-        linha.append(j)
-        if sum(L(ld,x,fj)+70 for x in linha)>W-140: rows.append(linha[:-1]); linha=[j]
-    rows.append(linha)
-    for ri,row in enumerate(rows):
-        tw=sum(L(ld,x,fj)+56 for x in row)+18*(len(row)-1); x=(W-tw)/2
-        for ci,j in enumerate(row):
-            k=ri*4+ci; aa=ease((t-0.15-0.06*k)/0.3)
-            if aa<=0: x+=L(ld,j,fj)+56+18; continue
-            w=L(ld,j,fj)+56; yy=y+ri*100+(1-aa)*40
-            ld.rounded_rectangle([x,yy,x+w,yy+76],radius=38,fill=CARD+(255,),outline=OURO+(255,),width=3)
-            ld.text((x+28,yy+14),j,font=fj,fill=PAPEL); x+=w+18
-    yb=1000; ab=back((t-0.7)/0.35)
-    if ab>0:
-        s4='galometrics.com.br'; f4=arch(70,900,68); w4=L(ld,s4,f4)+90
-        bt=Image.new('RGBA',(int(w4),130),(0,0,0,0)); bd=ImageDraw.Draw(bt); bd.rounded_rectangle([0,0,bt.width-1,129],radius=65,fill=OURO+(255,))
-        bd.text((45,22),s4,font=f4,fill=TINTA); bt=bt.resize((max(1,int(bt.width*ab)),max(1,int(130*ab))),Image.LANCZOS)
-        lay.paste(bt,(int(W/2-bt.width/2),int(yb+65-bt.height/2)),bt)
-    f5=cour(36); s5='link na bio · menu Desafios'; ld.text((W/2-L(ld,s5,f5)/2,1160),s5,font=f5,fill=CINZA)
-    al=lay.getchannel('A').point(lambda v:int(v*a*(1-out))); lay.putalpha(al); im.paste(lay,(0,0),lay)
+from desafio_lib import cta as _cta
+def cta(im,t): _cta(im,t,CTA,'Mais ou menos')  # cartão final igual aos outros Reels
 
 def quadro(t):
     im=BASE.copy().convert('RGBA')

@@ -79,12 +79,15 @@ def titulo(im,txt,a,y=300,cor=PAPEL,sz=104):
     lay.putalpha(lay.getchannel('A').point(lambda v:int(v*min(1,a*1.5))))
     im.paste(lay,(int(W/2-lay.width/2),int(y-lay.height/2+40)),lay)
 
-def pill(im,txt,x,y,a,cor=OURO,fg=TINTA,size=34,rot=0):
+def pill(im,txt,x,y,a,cor=OURO,fg=TINTA,size=34,rot=0,escudo=True):
+    """pílula com o escudo do Galo à esquerda (o escudo fica sempre visível, fora da área que o Instagram cobre)"""
     if a<=0: return
-    fo=arch(size,900,72); tw=L(ImageDraw.Draw(im),txt,fo)
-    lay=Image.new('RGBA',(int(tw+60),int(size*1.9)),(0,0,0,0)); ld=ImageDraw.Draw(lay)
+    fo=arch(size,900,72); tw=L(ImageDraw.Draw(im),txt,fo); ph=int(size*2.3); cr=crest(9999,int(ph*0.82)) if escudo else None
+    ex=(cr.width+14) if cr else 0
+    lay=Image.new('RGBA',(int(tw+60+ex),ph),(0,0,0,0)); ld=ImageDraw.Draw(lay)
     ld.rounded_rectangle([0,0,lay.width-1,lay.height-1],radius=lay.height//2,fill=cor+(255,))
-    ld.text((30,lay.height/2-size*0.62),txt,font=fo,fill=fg)
+    if cr: lay.alpha_composite(cr,(26,int(ph/2-cr.height/2))); ld=ImageDraw.Draw(lay)
+    ld.text((30+ex,lay.height/2-size*0.62),txt,font=fo,fill=fg)
     s=back(a); lay=lay.resize((max(1,int(lay.width*s)),max(1,int(lay.height*s))),Image.LANCZOS)
     if rot: lay=lay.rotate(rot,expand=True,resample=Image.BICUBIC)
     im.paste(lay,(int(x-lay.width/2),int(y-lay.height/2)),lay)
@@ -121,12 +124,13 @@ def rodape_ou_chute(im,y,t,ini,fim,**kw):
 def cabeca(im,jogo,pergunta,t,sai=0,y=300):
     """pílula com o nome do desafio + pergunta"""
     a=min(1,t/0.3)*(1-sai)
-    pill(im,'DESAFIO · '+jogo.upper(),W/2,y-95,a,cor=PAPEL,fg=TINTA,size=30)
+    pill(im,'DESAFIO · '+jogo.upper(),W/2,y-95,a,cor=PAPEL,fg=TINTA,size=36)
     titulo(im,pergunta,min(1,t/0.35)*(1-sai),y=y)
 
 def cta(im,t,dur,destaque=None,chamada=None):
     a=ease(t/0.4); out=eio((t-(dur-0.45))/0.45)
     lay=Image.new('RGBA',(W,H),(0,0,0,0)); ld=ImageDraw.Draw(lay)
+    cr=crest(9999,120); lay.alpha_composite(cr,(int(W/2-cr.width/2),165)); ld=ImageDraw.Draw(lay)
     l1,l2=chamada or ('QUANTAS VOCÊ','ACERTOU?')
     f1=fit(ld,l1,W-120,118,900,64); f2=fit(ld,l2,W-120,118,900,64)
     centro(ld,l1,300,f1,PAPEL); centro(ld,l2,430,f2,OURO)
@@ -162,9 +166,8 @@ def cta_som(ev,t): ev.append([t,'whoosh',0.7]); ev.extend([[t+0.15+0.06*k,'pop',
 
 MARCA=crest(9999,96)
 def marca(im):
-    """escudo do Galo fixo no topo de todos os Reels (pedido do dono: é sobre o Galo)"""
-    g=glow(MARCA.width,MARCA.height,OURO,60,r=40,blur=22); im.paste(g,(int(W/2-MARCA.width/2-60),62-60),g)
-    im.paste(MARCA,(int(W/2-MARCA.width/2),62),MARCA); return im
+    """o escudo do Galo vai na pílula do topo (abaixo da área que o Instagram cobre) e no cartão final; aqui não desenha mais nada"""
+    return im
 def grava(quadro,dur,ev,out):
     quadro0=quadro; quadro=lambda t: marca(quadro0(t).convert('RGBA'))
     """quadro(t)->Image RGB. QUADROS=1.5,4 exporta só esses instantes em PNG (out .png)."""

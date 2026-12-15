@@ -97,7 +97,7 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
 3. Outras linhas: estádios (Antônio Carlos, Independência, Mineirão, Arena MRV), títulos, escudos (escudos/galo/ já tem todas as épocas).
 
 ## Ritmo e marca (pedidos do dono em 15/12/2026)
-- Escudo do Galo fixo no topo de TODOS os Reels (marca() em desafio_lib.py; o quiz.py também usa). É sobre o Galo.
+- Escudo do Galo em TODOS os Reels, dentro da pílula do topo (pill() em desafio_lib.py) e no cartão final. Não colocar nada acima da pílula: o Instagram cobre o topo da tela. É sobre o Galo.
 - Dar tempo de palpitar: cronômetro de 5 s (TIMER em desafio_lib.py) e, durante ele, a faixa dourada "DÊ SEU CHUTE NOS COMENTÁRIOS" no lugar do rodapé. Só depois vem a resposta.
 - Linha do tempo como joguinho do site (1908 a 2027, uma carta por vez, sem fim, com limite de erros): ideia do dono, ainda não existe no site. Enquanto não existir, o Reel não promete o jogo; o cartão final mostra os 8 desafios.
 
@@ -107,5 +107,5 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
 ## Linha do tempo como jogo do site (ideia do dono, 15/12/2026, ainda não construído)
 - 1908 a 2027, uma carta por vez, sem fim, até errar 3 vezes (vidas).
 - Dificuldade crescente: as primeiras cartas vêm de épocas bem distantes (fácil achar o espaço); a cada acerto, o sorteio passa a preferir cartas que caem entre anos já ocupados e cada vez mais perto deles. Cartas do mesmo ano se ordenam pelo mês (cada carta guarda a data completa; a linha mostra mês e ano quando há empate no ano). Só no mesmo mês e ano vale dos dois lados.
-- Cada carta tem que ser de um fato só, sem ambiguidade: nada de "Galo campeão brasileiro" (1937, 1971 ou 2021?). Escreva qual: "campeão do primeiro Brasileirão", "bicampeão brasileiro".
+- Cada carta tem que ser de um fato só, sem ambiguidade: nada de "Galo campeão brasileiro" (1937, 1971 ou 2021?). Identifique pelo jogo ou pelo herói ("Galo campeão brasileiro com gol do Dadá", "Botafogo 0 x 1 Galo"). Nunca "primeiro título brasileiro" nem "primeiro Brasileirão": a torcida conta 1937 e vai ler como desprezo ao título.
 - No Reel pode ser o contrário: cartas de anos próximos desde o começo, para render discussão.
