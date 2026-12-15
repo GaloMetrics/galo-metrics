@@ -3,7 +3,7 @@ Uso: python3 automacao/videos/desafio.py automacao/videos/desafios/<spec>.json s
      QUADROS=2,6,9 python3 ... saida.png   (só exporta quadros para conferir)
 O "Mais ou menos" (isso ou aquilo em 3 rodadas) fica em quiz.py.
 Tipos (campo "jogo"): galodle, quem, carreira, placar, conexoes, impostor, escalacao, linha. Exemplos em automacao/videos/desafios/."""
-import sys, json, math
+import sys, json, math, re
 sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from desafio_lib import *
 
@@ -73,8 +73,38 @@ def galodle(S):
     return q,dur,ev
 
 # ------------------------------------------------------------------ QUEM É? e CARREIRA (pistas)
+BIOS=None
+def bio(nome):
+    global BIOS
+    if BIOS is None: BIOS=json.load(open(R+'/data/galo.json'))['bios']['jogadores']
+    return BIOS.get(nome) or {}
+CLUBE_NOME={'América-MG':'América Mineiro','Internacional-SP':'Inter de Limeira','Athlético-PR':'Athletico','Atlético-PR':'Athletico','Vasco da Gama-RJ':'Vasco',
+ 'América-RJ':'America-RJ','América-SP':'América de Rio Preto','Botafogo-SP':'Botafogo-SP','Atlético-GO':'Atlético Goianiense','Paraná-PR':'Paraná Clube','Internacional-RS':'Internacional'}
+FAMOSOS={'Flamengo','Fluminense','Vasco','Botafogo','Corinthians','Palmeiras','São Paulo','Santos','Grêmio','Internacional','Bahia','Vitória','Sport','Athletico','Coritiba','Goiás',
+ 'Barcelona','Real Madrid','Milan','Inter de Milão','Juventus','Porto','Benfica','Paris Saint-Germain','PSV Eindhoven','Zenit','Shanghai SIPG','Boca Juniors','River Plate','Real Betis','Roma','Lazio'}
+def clube(c): return CLUBE_NOME.get(c) or re.sub(r'-([A-Z]{2,3})$','',c)
+def resolve(nome,v):
+    """pistas automáticas da ficha (data/galo.json bios): @posicao @naturalidade @base @clubes @titulos @gols @jogos"""
+    if not isinstance(v,str) or not v.startswith('@'): return v
+    b=bio(nome); P=site(nome)
+    if v=='@posicao': return b.get('posicao','')
+    if v=='@naturalidade': return re.sub(r' - ([A-Z]{2,3})$',r' (\1)',b.get('naturalidade',''))
+    if v=='@base': bs=[clube(c) for c in b.get('base',[]) if c!='ATLÉTICO']; return bs[-1] if bs else 'Galo'
+    if v=='@clubes':
+        out=[]
+        for c in b.get('clubes',[]):
+            c2=clube(c)
+            if c=='ATLÉTICO' or c.startswith('Cruzeiro') or c2 in out or c in b.get('base',[]): continue
+            out.append(c2)
+        fam=[c for c in out if c in FAMOSOS]; out=(fam+[c for c in out if c not in fam])[:3]
+        return ', '.join(out[:-1])+' e '+out[-1] if len(out)>1 else ''.join(out)
+    if v=='@titulos': return f"{sum(len(re.findall(r'\d{4}',t)) for t in b.get('titulos',[]))} títulos"
+    if v=='@gols': return N(P['gols'])
+    if v=='@jogos': return N(P['jogos'])
+    return v
 def pistas(S,jogo,grafico=False):
-    P=site(S['jogador']); pis=S['pistas']; T0=0.6; PT=0.75 if not grafico else 0.7
+    P=site(S['jogador']); pis=[(r,resolve(S['jogador'],v)) for r,v in S['pistas']]
+    for r,v in pis: print(f'  pista {r}: {v}'); T0=0.6; PT=0.75 if not grafico else 0.7
     T_TIM=T0+len(pis)*PT+(1.0 if grafico else 0); T_REV=T_TIM+TIMER; T_CTA=T_REV+2.6; dur=T_CTA+CTA
     serie=S.get('serie') or {}
     def q(t):

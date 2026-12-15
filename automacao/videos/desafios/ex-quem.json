@@ -5,23 +5,23 @@
  "pistas": [
   [
    "Posição",
-   "Atacante"
+   "@posicao"
   ],
   [
-   "Estreia",
-   "1980"
+   "Nasceu em",
+   "@naturalidade"
   ],
   [
-   "Jogos pelo Galo",
-   "369"
+   "Revelado no",
+   "@base"
+  ],
+  [
+   "Também jogou no",
+   "@clubes"
   ],
   [
    "Gols pelo Galo",
-   "122"
-  ],
-  [
-   "Competição com mais gols",
-   "Mineiro (56)"
+   "@gols"
   ]
  ]
 }

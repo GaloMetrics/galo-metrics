@@ -80,7 +80,7 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
 ## Reels dos Desafios: um formato para cada joguinho (exemplos em automacao/videos/desafios/ex-*.json)
 `python3 automacao/videos/desafio.py automacao/videos/desafios/<spec>.json assets/reels/<nome>-<AAAA-MM-DD>.mp4` (20 a 30 s, mesma linguagem do quiz: pergunta, cronômetro, revelação, cartão final com o desafio em destaque, loop).
 - galodle: grade do Galodle com 3 chutes coloridos e a resposta no fim (verde no lugar, amarelo existe, cinza não tem).
-- quem: 5 pistas (posição, estreia, jogos, gols, competição em que mais marcou) e o cartão com o nome. Não usar raridade da figurinha (ninguém sabe o que é).
+- quem: 5 pistas e o cartão com o nome. Pistas automáticas da ficha do jogador (data/galo.json, bios): @posicao, @naturalidade, @base (onde foi revelado), @clubes (3 clubes por onde passou, os mais conhecidos primeiro, sem Cruzeiro), @titulos, @gols, @jogos; ou texto escrito à mão. O script imprime cada pista: conferir antes de publicar. Não usar raridade da figurinha (ninguém sabe o que é).
 - carreira: gols por temporada em barras + 3 pistas, e o nome.
 - placar (SUSPENSO: o dono achou o Placar do dia fraco, não fazer Reel dele): contexto do jogo, placar com "?" e revelação com os gols. Escudo do adversário em "escudos" (azul em escudo de clube pode).
 - conexoes: um grupo por vez: os 4 nomes já juntos numa linha, cronômetro, e o tema aparece; depois a próxima linha (dourado, laranja, verde, cinza claro).
