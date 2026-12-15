@@ -969,7 +969,7 @@ const animOn=()=>lsGet(GMA)!=='0' && !(window.matchMedia&&matchMedia('(prefers-r
 function aplicaAnim(){ document.documentElement.classList.toggle('gm-anim', animOn()); }
 
 /* figurinhas: todos os jogadores da base */
-let FIG=null, FIGN={}; let GM_PRONTO=false; let ESC_OK=false, ESC_P=Promise.resolve();
+let FIG=null, FIGN={}; let GM_PRONTO=false, DESAF_OK=false; let ESC_OK=false, ESC_P=Promise.resolve();
 function figuras(){
   if(FIG) return FIG;
   const lend=new Set(['Ronaldinho Gaúcho','Hulk']);
@@ -1228,9 +1228,10 @@ const DESAF_VER='2026-11-16b'; // trocar este valor zera os desafios do dia para
 async function gmInit(){
   gLoad(); aplicaAnim(); atualizaChip();
   try{ gExtra(); if(G.jdVer!==DESAF_VER){ delete G.jd[hojeStr()]; G.jdVer=DESAF_VER; gSave(); } }catch(e){}
+  setTimeout(()=>{ if(!DESAF_OK){ DESAF_OK=true; if(/^#desafio-/.test(location.hash)) route(); } }, 4000);
   setTimeout(()=>{ if(!GM_PRONTO){ GM_PRONTO=true; route(); } }, 8000);
   if(window.GM_BACKEND_READY){ try{ await window.GM_BACKEND_READY; }catch(e){} }
-  if(!window.claude||!window.claude.use){ GM_PRONTO=true; route(); return; }
+  if(!window.claude||!window.claude.use){ DESAF_OK=true; GM_PRONTO=true; route(); return; }
   try{ GUSER=await window.claude.use('user'); }catch(e){ GUSER=null; }
   try{ GDB=await window.claude.use('db'); }catch(e){ GDB=null; }
   try{ DONO=GUSER?!!(await GUSER.isOwner()):false; }catch(e){ DONO=false; }
@@ -1240,10 +1241,15 @@ async function gmInit(){
   contaBotao();
   if(GDB){ try{ const s=await GDB.doc('site/config').get(); if(s.exists){ aplicaCfg(JSON.parse(s.data().json||'{}')); } }catch(e){} }
   if(DONO&&GDB&&GUID&&CFG.criador!==GUID){ try{ const s=await GDB.doc('site/config').get(); const c=s.exists?JSON.parse(s.data().json||'{}'):{}; c.criador=GUID; await GDB.doc('site/config').set({json:JSON.stringify(c), em:Date.now()}); CFG.criador=GUID; }catch(e){} }
-  try{ await ESC_P; }catch(e){}
-  await carregaEdicoes(); await carregaRanking(); try{ await carregaVotos(); }catch(e){} await carregaAval(); try{ await carregaColab(); }catch(e){} try{ await carregaPresentes(); }catch(e){} try{ registraPerfil(); }catch(e){} try{ checaPrimeiros(); }catch(e){} try{ if(GUID) trk('login'); }catch(e){} try{ publicaResumo(); }catch(e){}
-  NUVEM = lsGet('gm-nuvem')!=='0' && !!GDB && !!GUID; if(NUVEM){ await nuvemCarrega(); gExtra(); gSave(); }
+  // Fase 1 (o que os desafios precisam): escalações, edições do dono e o progresso salvo na nuvem, tudo em paralelo
+  NUVEM = lsGet('gm-nuvem')!=='0' && !!GDB && !!GUID;
+  await Promise.all([ESC_P.catch(()=>{}), carregaEdicoes().catch(()=>{}), NUVEM?nuvemCarrega().catch(()=>{}):null]);
+  if(NUVEM){ gExtra(); gSave(); }
   try{ aplicaFinal(); }catch(e){}
+  DESAF_OK=true; if(/^#desafio-/.test(location.hash)){ atualizaChip(); route(); }
+  // Fase 2: ranking, votos, avaliações, colaboradores e presentes, em paralelo
+  await Promise.all([carregaRanking(), carregaVotos(), carregaAval(), carregaColab(), carregaPresentes()].map(p=>Promise.resolve(p).catch(()=>{})));
+  try{ registraPerfil(); }catch(e){} try{ checaPrimeiros(); }catch(e){} try{ if(GUID) trk('login'); }catch(e){} try{ publicaResumo(); }catch(e){}
   GM_PRONTO=true; atualizaChip(); route();
 }
 
@@ -1280,15 +1286,19 @@ function aplicaEdicao(id, e){
 function reordena(){ J.sort((a,b)=>a.data<b.data?-1:a.data>b.data?1:a.id-b.id); ADV=null; COMP_INIT=false; FIG=null; if(typeof COMPS!=='undefined') COMPS.splice(0,COMPS.length, ...COMPS.filter(c=>!c.sub)); }
 async function carregaEdicoes(){
   if(!GDB) return;
-  try{ const s=await GDB.collection('edicoes').limit(1000).get(); s.docs.forEach(d=>{ EDIC[d.id]=d.data(); }); }catch(e){}
-  try{ const s=await GDB.collection('notas').limit(1000).get(); s.docs.forEach(d=>{ NOTAS[d.id]=d.data().texto||''; }); }catch(e){}
   const leJx=async()=>{ const s=await GDB.collection('jogadoresx').limit(1000).get(); const m={}; s.docs.forEach(d=>{ m[d.id]=d.data(); }); return m; };
-  try{ JOGX=await leJx(); }catch(e){ console.warn('jogadoresx',e); setTimeout(async()=>{ try{ JOGX=await leJx(); FIG=null; route.keep=true; route(); }catch(_){} },4000); }
-  try{ const s=await GDB.doc('site/escudosx').get(); if(s.exists) ESCX=s.data().map||{}; }catch(e){}
+  const q=f=>f().catch(e=>{ console.warn(e); return null; });
+  const [sE,sN,jx,sEsc,sEsp,sClu]=await Promise.all([
+    q(()=>GDB.collection('edicoes').limit(1000).get()), q(()=>GDB.collection('notas').limit(1000).get()), leJx().catch(e=>e),
+    q(()=>GDB.doc('site/escudosx').get()), q(()=>GDB.doc('site/especiais').get()), q(()=>GDB.doc('site/clubesx').get()),
+    (async()=>{ try{ if(typeof carregaListasX==='function') await carregaListasX(); }catch(e){} })() ]);
+  try{ if(sE) sE.docs.forEach(d=>{ EDIC[d.id]=d.data(); }); }catch(e){}
+  try{ if(sN) sN.docs.forEach(d=>{ NOTAS[d.id]=d.data().texto||''; }); }catch(e){}
+  if(jx instanceof Error){ console.warn('jogadoresx',jx); setTimeout(async()=>{ try{ JOGX=await leJx(); FIG=null; route.keep=true; route(); }catch(_){} },4000); } else JOGX=jx;
+  try{ if(sEsc&&sEsc.exists) ESCX=sEsc.data().map||{}; }catch(e){}
   try{ const fx={}; Object.entries(JOGX).forEach(([k,v])=>{ if(v&&v.foto) fx[k]={foto:v.foto}; }); lsSet('gm-fotosx',JSON.stringify({f:fx,e:ESCX})); }catch(e){}
-  try{ const s=await GDB.doc('site/especiais').get(); if(s.exists) ESP=s.data().itens||[]; }catch(e){}
-  try{ const s=await GDB.doc('site/clubesx').get(); if(s.exists) CLUBX=s.data().map||{}; }catch(e){}
-  try{ if(typeof carregaListasX==='function') await carregaListasX(); }catch(e){}
+  try{ if(sEsp&&sEsp.exists) ESP=sEsp.data().itens||[]; }catch(e){}
+  try{ if(sClu&&sClu.exists) CLUBX=sClu.data().map||{}; }catch(e){}
   try{ if(typeof carregaClima==='function') carregaClima().then(()=>{ if(/^#jogo-/.test(location.hash)||/^\/jogo\//.test(location.pathname)){ route.keep=true; route(); } }); }catch(e){}
   Object.keys(EDIC).sort((a,b)=>+a-+b).forEach(id=>aplicaEdicao(id, EDIC[id])); aplicaClubes(); reordena();
 }
@@ -2442,7 +2452,7 @@ function route(){
   else if(h==='diario') {html=vDiario(); sec='perfil';}
   else if(h==='palpites') {html=vPalpites(); sec='desafios';}
   else if(h==='desafios') html=vDesafios();
-  else if(/^desafio-/.test(h)&&!GM_PRONTO) {html='<div class="kicker">Desafio do dia</div><p class="count" style="margin:60px 0">Carregando o desafio de hoje…</p>'; sec='desafios';}
+  else if(/^desafio-/.test(h)&&!DESAF_OK&&!GM_PRONTO) {html='<div class="kicker">Desafio do dia</div><p class="count" style="margin:60px 0">Carregando o desafio de hoje…</p>'; sec='desafios';}
   else if(h==='desafio-galodle') {html=vGalodle(); sec='desafios';}
   else if(h==='desafio-escalacao') {html=vEscalacao(); sec='desafios';}
   else if(h==='torcedores') html=vTorcedores();
