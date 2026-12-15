@@ -2519,3 +2519,4 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .lt-it.anc{border-left-color:var(--ink)}.lt-it.err{border-left-color:#c0392b}.lt-it.lt-novo{outline:2px solid var(--gold)}
 .lt-slot{border:2px dashed var(--gold);background:none;color:var(--goldt);font-family:'Courier Prime',monospace;text-transform:uppercase;padding:6px;cursor:pointer}.lt-slot:hover,.lt-slot:focus-visible{background:var(--gold);color:var(--ink)}
 .lt-vidas{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}.lt-v{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);display:inline-block}.lt-v.on{background:var(--gold)}
+.gm-desaf-teaser img{object-fit:contain!important;object-position:center!important;background:#171714!important;padding:16px!important;box-sizing:border-box}

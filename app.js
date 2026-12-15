@@ -1640,6 +1640,20 @@ function ltCartas(){ if(LT_CARTAS) return LT_CARTAS;
   (D.finais_mineiro||[]).forEach(f=>{ if(!f.titulo||f.adversario_id==='cruzeiro mg') return; add('m:'+f.ano, `Galo campeão mineiro na final contra o ${f.adversario}`, dataDe(f.ids), 'título'); });
   ['Independência','Mineirão','Arena MRV'].forEach(e=>{ const j=J.filter(x=>x.estadio===e&&x.resultado).sort((a,b)=>a.data<b.data?-1:1)[0]; if(j) add('e:'+e, `Primeiro jogo do Galo ${e.startsWith('Arena')?'na':'no'} ${e}`, j.data, 'estádio'); });
   J.forEach(j=>{ if(j.adversario==='Sel. Brasil'&&j.resultado==='V') add('s:'+j.id, `Galo ${j.gp} x ${j.gc} Seleção Brasileira`, j.data, 'jogo'); });
+  const nmAdv=j=>(typeof FR_NM!=='undefined'&&FR_NM[j.adversario_id])||j.adversario;
+  // viradas: o Galo perdia por 2 gols ou mais e venceu (jogos oficiais com todos os gols e minutos na base)
+  J.forEach(j=>{ if(j.resultado!=='V'||j.grupo==='Amistoso'||j.gp==null) return; const G=(j.gols||[]).filter(g=>g.lado==='galo'||g.lado==='adv');
+    if(G.filter(g=>g.lado==='galo').length!==j.gp||G.filter(g=>g.lado==='adv').length!==j.gc||G.some(g=>g.minuto==null)) return;
+    let sc=0, mn=0; G.slice().sort((x,y)=>x.minuto-y.minuto).forEach(g=>{ sc+=g.lado==='galo'?1:-1; mn=Math.min(mn,sc); });
+    if(mn<=-2) add('v:'+j.id, `Galo perdia por ${-mn} gols e virou para ${j.gp} a ${j.gc} sobre o ${nmAdv(j)}`, j.data, 'virada'); });
+  // goleadas marcantes: 5 gols de diferença ou mais no Brasileirão e nas copas sul-americanas
+  J.forEach(j=>{ if(j.resultado!=='V'||j.gp==null||j.gp-j.gc<5) return; const gr=j.grupo||'';
+    const comp=/Brasileiro/.test(gr)?'Brasileirão':/Libertadores/.test(gr)?'Libertadores':/Sul-Americana|Conmebol|CONMEBOL/.test(gr+(j.competicao||''))?'copa sul-americana':''; if(!comp) return;
+    add('g:'+j.id, `Galo ${j.gp} x ${j.gc} ${nmAdv(j)}, pelo ${comp}`.replace('pelo Libertadores','pela Libertadores').replace('pelo copa','pela copa'), j.data, 'goleada'); });
+  // marcos: 100º gol pelo Galo (só quando a contagem da base bate com a aceita)
+  D.jogadores.forEach(p=>{ if((p.gols||0)<100||golsBest(p)!==p.gols) return; let n=0, d=null;
+    J.slice().sort((x,y)=>x.data<y.data?-1:1).forEach(j=>{ if(d) return; (j.gols||[]).forEach(g=>{ if(!d&&isGoal(g)&&g.jogador===p.nome){ n++; if(n===100) d=j.data; } }); });
+    if(d) add('c:'+p.nome, `${nomeV(p.nome)} marca o 100º gol pelo Galo`, d, 'marco'); });
   // título repetido (ex.: duas finais contra o mesmo clube) fica de fora: a carta tem que ser de um fato só
   const n={}; L.forEach(c=>n[c.t]=(n[c.t]||0)+1);
   return LT_CARTAS=L.filter(c=>n[c.t]===1);
@@ -1653,8 +1667,8 @@ function ltProxima(st){ const C=ltCartas(), por={}; C.forEach(c=>por[c.id]=c); c
   const linha=st.linha.map(id=>por[id]||LT_ANC.find(a=>a.id===id)); const n=st.linha.length-2; const r=rngDia('linha|'+n);
   const gap=c=>Math.min(...linha.map(x=>Math.abs(ltDias(c.d)-ltDias(x.d))));
   let livres=C.filter(c=>!usadas.has(c.id)); if(!livres.length) return null;
-  // sorteia o tipo de carta antes (para não vir só estreia de jogador): jogador 50%, títulos/jogos/estádios 30%, técnico 20%
-  const x=r(), tipo=x<0.5?['jogador']:x<0.8?['título','jogo','estádio']:['técnico']; const dt=livres.filter(c=>tipo.includes(c.cat)); if(dt.length) livres=dt;
+  // sorteia o tipo de carta antes (para não vir só estreia de jogador): jogador 45%, títulos/jogos/estádios/viradas/goleadas/marcos 45%, técnico 10%
+  const x=r(), tipo=x<0.45?['jogador']:x<0.9?['título','jogo','estádio','virada','goleada','marco']:['técnico']; const dt=livres.filter(c=>tipo.includes(c.cat)); if(dt.length) livres=dt;
   const thr=Math.max(0,3650*(1-n/12)); let cand=livres.filter(c=>gap(c)>=thr); if(!cand.length) cand=livres;
   if(n>=8){ const am=[]; for(let i=0;i<6;i++) am.push(cand[Math.floor(r()*cand.length)]); am.sort((a,b)=>gap(a)-gap(b)); return am[0].id; }
   return cand[Math.floor(r()*cand.length)].id; }
@@ -1673,7 +1687,7 @@ function vLinha(){
   const vidas=[0,1,2].map(i=>`<span class="lt-v${i<st.vidas?' on':''}"></span>`).join('');
   const itens=linha.map((x,i)=>`${i>0&&!st.fim&&c?`<button type="button" class="lt-slot" data-lt="${i}">aqui</button>`:''}<div class="lt-it${x.anc?' anc':''}${st.erros.includes(x.id)?' err':''}${st.ult&&st.ult.t===x.t?' lt-novo':''}"><b>${anoTxt(x)}</b><span>${esc(x.t)}<small>${esc(x.cat)}</small></span></div>`).join('');
   return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Linha do tempo</h1>
-  <p class="count">De 1908 a 2027: chega uma carta por vez (estreias de ídolos e técnicos, títulos, estádios, jogos históricos). Toque no espaço da linha onde ela entra. No mesmo ano, decide o mês. Vale até errar 3 vezes, e fica mais difícil a cada acerto. Com 6 acertos ou mais, conta como vitória. As cartas do dia são iguais para todo mundo.</p>
+  <p class="count">De 1908 a 2027: chega uma carta por vez (estreias de ídolos e técnicos, títulos, viradas, goleadas, marcos, estádios). Toque no espaço da linha onde ela entra. No mesmo ano, decide o mês. Vale até errar 3 vezes, e fica mais difícil a cada acerto. Com 6 acertos ou mais, conta como vitória. As cartas do dia são iguais para todo mundo.</p>
   <p class="classico-num"><b>${st.ok}</b> ${st.ok===1?'acerto':'acertos'} <span class="lt-vidas" aria-label="${st.vidas} vidas">${vidas}</span>${st.ult?` · última: ${esc(st.ult.t)} ${st.ult.certo?'✓':'✗'}`:''}</p>
   ${st.fim?`<div class="desaf-fim"><p class="osw">${st.ok>=6?'★ Boa linha!':'Fim de jogo.'} Você acertou ${st.ok} ${st.ok===1?'carta':'cartas'}.</p><button type="button" class="more" id="ltshare">Copiar resultado</button><a class="ghost tw" id="lttw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>${artBtn({t:'desafio',nome:'Linha do tempo',res:st.ok+' acertos',ok:st.ok>=6})}</div>`
    :`<div class="lt-carta"><small>${esc(c.cat)}</small><b>${esc(c.t)}</b><span>Onde ela entra? Toque num espaço da linha.</span></div>`}
@@ -4431,7 +4445,12 @@ function artePlaca(grande,peq,w=640,h=400){ const e=t=>String(t).replace(/&/g,'&
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); }
 function capa9x2(){ const md=hojeStr().slice(5); if(md<'11-25'||md>'12-04') return ''; const h=hojeStr(); let n=+h.slice(0,4)-1927; if(h.slice(5)<'11-27') n--;
   return `<a class="gm-duplas-teaser" href="#9x2" aria-label="Abrir o dossiê dos ${n} anos do 9 x 2"><img class="gm-nx-img" src="assets/9x2/trio-maldito.jpg" alt="Said, Jairo e Mário de Castro, o trio maldito"><span class="gm-duplas-copy"><small>★ NOVIDADE <i>03 · ESPECIAL</i></small><strong>${n} anos do 9x2</strong><span>27/11/1927: Galo 9 x 2 Palestra, a maior goleada do clássico. Jornais da época, gol a gol e o caso Ninão.</span><b>VER O DOSSIÊ ↗︎</b></span></a>`; }
-function capaDuplas(){ const ge=typeof capaGelo==='function'?capaGelo():''; if(ge) return ge; const ev=typeof capaEv400==='function'?capaEv400():''; if(ev) return ev; const nx=capa9x2(); if(nx) return nx; if(typeof mrv100Ativo==='function'&&mrv100Ativo()){ const L=J.filter(j=>j.estadio==='Arena MRV').sort((a,b)=>a.data<b.data?-1:1), j100=L[99];
+function capaDesafios(){ if(typeof DESAF==='undefined') return ''; let d={}; try{ d=jdHoje(); }catch(e){}
+  const venc=DESAF.filter(([k])=>d[k]&&d[k].ok).length, jog=DESAF.filter(([k])=>d[k]&&d[k].fim).length;
+  const st=jog?`Hoje: ${venc} de ${DESAF.length} vencidos${jog<DESAF.length?' · faltam '+(DESAF.length-jog):''}`:'Os de hoje já estão no ar';
+  return `<a class="gm-duplas-teaser gm-desaf-teaser" href="#desafios" aria-label="Jogar os desafios do dia"><img class="gm-mrv-img" src="${galoEsc(hojeStr())}" alt=""><span class="gm-duplas-copy"><small>★ TODO DIA TEM JOGO <i>NOVO</i></small><strong>Desafios do dia</strong><span>${DESAF.map(x=>esc(x[1])).join(' · ')}. Oito joguinhos novos por dia, iguais para todo mundo, com ranking da semana. ${st}.</span><b>JOGAR AGORA ↗︎</b></span></a>`; }
+function capaDuplas(){ return capaDesafios()+capaDuplas0(); }
+function capaDuplas0(){ const ge=typeof capaGelo==='function'?capaGelo():''; if(ge) return ge; const ev=typeof capaEv400==='function'?capaEv400():''; if(ev) return ev; const nx=capa9x2(); if(nx) return nx; if(typeof mrv100Ativo==='function'&&mrv100Ativo()){ const L=J.filter(j=>j.estadio==='Arena MRV').sort((a,b)=>a.data<b.data?-1:1), j100=L[99];
     const sub=j100&&j100.resultado?`Jogo 100: Galo ${j100.gp} x ${j100.gc} ${esc(j100.adversario)}. O dossiê completo da casa do Galo.`:`Jogo 100: Galo x ${j100?esc(j100.adversario):''}. O dossiê completo da casa do Galo.`;
     return `<a class="gm-duplas-teaser" href="#arena-mrv-100" aria-label="Abrir o dossiê 100 jogos na Arena MRV"><img class="gm-mrv-img" src="${artePlaca('100','ARENA MRV')}" alt=""><span class="gm-duplas-copy"><small>★ NOVIDADE <i>02 · ESPECIAL</i></small><strong>100 jogos na Arena MRV</strong><span>${sub}</span><b>VER O DOSSIÊ ↗︎</b></span></a>`.replace(/^/,nx); }
   return `<a class="gm-duplas-teaser" href="#duplas" aria-label="Abrir Duplas e Trios"><img src="${artePlaca('2+3','DUPLAS E TRIOS')}" alt=""><span class="gm-duplas-copy"><small>★ NOVIDADE <i>01 · ESPECIAL</i></small><strong>Duplas e trios</strong><span>Quem mais jogou junto pelo Galo? Descubra as parcerias que marcaram época.</span><b>EXPLORAR A SEÇÃO ↗︎</b></span></a>`; }
