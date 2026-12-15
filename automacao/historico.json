@@ -109,13 +109,14 @@
    "obs": "Buffer mostra o Reel do time dos artilheiros enviado 3 vezes em 14/12 (18:01 e 18:16 por shareNow: 6b204e18 e 6b205bfa; 19:32 agendado: 6b2016293). Conferir duplicados no Instagram."
   },
   {
-   "data": "pendente",
-   "formato": "reel quiz dos desafios",
+   "data": "2026-12-16 10:00",
+   "formato": "reel desafio: Mais ou menos",
    "tema": "Quiz 01: Marques x Tardelli, Ronaldinho x Réver, final Hulk 140 x Guilherme 139",
-   "status": "pronto, esperando aprovação do dono (Buffer deu erro ao criar o rascunho em 15/12)",
+   "status": "agendado",
    "arquivo": "assets/reels/quiz-ep01-2026-12-15.mp4",
-   "buffer_asset": null,
-   "obs": "refeito em 15/12 sem o ano de estreia nos cartões; subir de novo no Buffer quando aprovado"
+   "buffer_asset": "6b2169064a64cb109b888bfa",
+   "obs": "primeiro Reel diário dos Desafios (10h)",
+   "buffer_post": "6b21690e1629a3ea57d31136"
   }
  ],
  "metricas": [
@@ -189,5 +190,22 @@
    "decisao": "sem post novo",
    "motivo": "post do dia já agendado (funil Hulk 2021, 19:30) e calendário coberto até 31/12; 9 de 10 vagas do Buffer ocupadas; entressafra sem jogo até 06/01; notícias: renovações de Gabriel Delfim (até 2030) e Cuello, nada especial"
   }
- ]
+ ],
+ "desafios_reels": {
+  "ordem": [
+   "Mais ou menos",
+   "Galodle",
+   "Quem é?",
+   "Pela carreira",
+   "Conexões",
+   "Impostor",
+   "Escalação",
+   "Linha do tempo"
+  ],
+  "ultimo": "Mais ou menos",
+  "quiz_ep_usados": [
+   "ep01"
+  ],
+  "exemplos_usados": []
+ }
 }
