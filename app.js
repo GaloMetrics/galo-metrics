@@ -107,7 +107,7 @@ function proxJogo(j, hoje){
        ${art.length?`<p class="count">Artilheiros do Galo no confronto: ${art.map(([n,g])=>`${esc(nomeV(n))} (${g})`).join(', ')}</p>`:''}`
        :`<p class="classico-num"><b>Primeiro encontro</b> da história contra o ${esc(j.adversario)}.</p>`}
      </div>
-     <div><h3>Galo na ${esc(j.competicao||'competição')}</h3>
+     <div><h3>Galo ${(w=>w==='Amistosos'||w==='Amistoso'?'em':['Copa','Taça','Recopa','Supercopa','Florida'].includes(w)?'na':'no')(String(j.competicao||'').split(' ')[0])} ${esc(j.competicao||'competição')}</h3>
        <p class="classico-num"><b>${N(rc.n)}</b> jogos · ${aprov(rc)} de aproveitamento</p>${rc.n?resultBar(rc):''}
        ${ed.length?`<p class="count">Campanha em ${j.temporada}: ${rec(ed).V}V ${rec(ed).E}E ${rec(ed).D}D</p><div class="boxes">${ed.map(box).join('')}</div>`:''}
        <h3 style="margin-top:18px">Últimos 5 jogos</h3><div class="boxes">${forma.map(box).join('')}</div>
@@ -1226,7 +1226,11 @@ const DESAF_VER='2026-11-16b'; // trocar este valor zera os desafios do dia para
 async function gmInit(){
   gLoad(); aplicaAnim(); atualizaChip();
   try{ gExtra(); if(G.jdVer!==DESAF_VER){ delete G.jd[hojeStr()]; G.jdVer=DESAF_VER; gSave(); } }catch(e){}
-  setTimeout(()=>{ if(!DESAF_OK){ DESAF_OK=true; if(/^#desafio-/.test(location.hash)) route(); } }, 4000);
+  // Desafios: não esperam login, ranking nem nuvem. Usam as edições guardadas no aparelho (da última visita) e abrem assim que as escalações chegam.
+  const marcaDesaf=()=>{ if(DESAF_OK) return; DESAF_OK=true; if(/^#desafio-/.test(location.hash)){ atualizaChip(); route.keep=true; route(); } };
+  let edCache=null; try{ edCache=JSON.parse(lsGet('gm-edic')||'null'); }catch(e){ edCache=null; }
+  ESC_P.then(()=>{ if(edCache&&edCache.e&&!Object.keys(EDIC).length){ try{ Object.assign(EDIC,edCache.e); if(edCache.c) CLUBX=edCache.c; Object.keys(EDIC).sort((a,b)=>+a-+b).forEach(id=>{ try{ aplicaEdicao(id,EDIC[id]); }catch(e){} }); aplicaClubes(); reordena(); }catch(e){} marcaDesaf(); } else if(!(edCache&&edCache.e)) setTimeout(marcaDesaf,2500); });
+  setTimeout(marcaDesaf, 4000);
   setTimeout(()=>{ if(!GM_PRONTO){ GM_PRONTO=true; route(); } }, 8000);
   if(window.GM_BACKEND_READY){ try{ await window.GM_BACKEND_READY; }catch(e){} }
   if(!window.claude||!window.claude.use){ DESAF_OK=true; GM_PRONTO=true; route(); return; }
@@ -1241,10 +1245,10 @@ async function gmInit(){
   if(DONO&&GDB&&GUID&&CFG.criador!==GUID){ try{ const s=await GDB.doc('site/config').get(); const c=s.exists?JSON.parse(s.data().json||'{}'):{}; c.criador=GUID; await GDB.doc('site/config').set({json:JSON.stringify(c), em:Date.now()}); CFG.criador=GUID; }catch(e){} }
   // Fase 1 (o que os desafios precisam): escalações, edições do dono e o progresso salvo na nuvem, tudo em paralelo
   NUVEM = lsGet('gm-nuvem')!=='0' && !!GDB && !!GUID;
-  await Promise.all([ESC_P.catch(()=>{}), carregaEdicoes().catch(()=>{}), NUVEM?nuvemCarrega().catch(()=>{}):null]);
-  if(NUVEM){ gExtra(); gSave(); }
+  await Promise.all([ESC_P.catch(()=>{}), carregaEdicoes().catch(()=>{})]);
+  marcaDesaf();
+  if(NUVEM){ const antes=JSON.stringify((G.jd||{})[hojeStr()]||{}); try{ await nuvemCarrega(); }catch(e){} gExtra(); gSave(); if(/^#desafio/.test(location.hash)&&JSON.stringify((G.jd||{})[hojeStr()]||{})!==antes){ atualizaChip(); route.keep=true; route(); } }
   try{ aplicaFinal(); }catch(e){}
-  DESAF_OK=true; if(/^#desafio-/.test(location.hash)){ atualizaChip(); route(); }
   // Fase 2: ranking, votos, avaliações, colaboradores e presentes, em paralelo
   await Promise.all([carregaRanking(), carregaVotos(), carregaAval(), carregaColab(), carregaPresentes()].map(p=>Promise.resolve(p).catch(()=>{})));
   try{ registraPerfil(); }catch(e){} try{ checaPrimeiros(); }catch(e){} try{ if(GUID) trk('login'); }catch(e){} try{ publicaResumo(); }catch(e){}
@@ -1298,7 +1302,9 @@ async function carregaEdicoes(){
   try{ if(sEsp&&sEsp.exists) ESP=sEsp.data().itens||[]; }catch(e){}
   try{ if(sClu&&sClu.exists) CLUBX=sClu.data().map||{}; }catch(e){}
   try{ if(typeof carregaClima==='function') carregaClima().then(()=>{ if(/^#jogo-/.test(location.hash)||/^\/jogo\//.test(location.pathname)){ route.keep=true; route(); } }); }catch(e){}
+  try{ await ESC_P; }catch(e){} // as edições descontam a contribuição antiga do jogo, que precisa das escalações já carregadas
   Object.keys(EDIC).sort((a,b)=>+a-+b).forEach(id=>aplicaEdicao(id, EDIC[id])); aplicaClubes(); reordena();
+  try{ lsSet('gm-edic',JSON.stringify({e:EDIC,c:CLUBX,t:Date.now()})); }catch(e){}
 }
 /* Edições de clubes feitas pelo dono: nome, UF/país e "é o mesmo clube que" */
 function destinoClube(id){ let k=id, n=0; while(CLUBX[k]&&CLUBX[k].junta&&CLUBX[k].junta!==k&&n++<6) k=CLUBX[k].junta; return k; }
@@ -7271,7 +7277,8 @@ window.gmSeoTudo=function(){
     add('tecnico-'+s,'tecnico',{titulo:`${t.nome}: técnico do Galo`, desc:lead+' Jogos, aproveitamento e títulos.', h1:t.nome, kicker:'Técnico do Galo', lead, blocos:[]}); });
   if(typeof COMPS!=='undefined') COMPS.forEach(c=>{ const l=J.filter(c.m); if(!l.length) return; const r=rec(l), nt=(c.t||[]).length;
     const lead=`O Galo disputou ${pl(l.filter(j=>j.resultado).length,'jogo','jogos')} de ${c.nome}: ${pl(r.V,'vitória','vitórias')}, ${pl(r.E,'empate','empates')} e ${pl(r.D,'derrota','derrotas')}.${nt?` ${nt===1?'Título':'Títulos'}: ${c.t.join(', ')}.`:''}`;
-    add('competicao-'+c.id,'competicao',{titulo:`Galo na ${c.nome}: jogos e títulos`, desc:lead, h1:c.nome, kicker:'Competição', lead, blocos:[]}); });
+    const prepC=n=>{ const w=String(n).split(' ')[0]; return w==='Amistosos'?'nos':['Copa','Taça','Recopa','Supercopa','Florida'].includes(w)?'na':'no'; };
+    add('competicao-'+c.id,'competicao',{titulo:`Galo ${prepC(c.nome)} ${c.nome}: jogos e títulos`, desc:lead, h1:c.nome, kicker:'Competição', lead, blocos:[]}); });
   J.filter(gmJogoTemPagina).forEach(j=>{ const data=fmtD(j.data,j.data_aprox), comp=j.competicao||'', pelo=!comp?'':(j.grupo==='Amistoso'||/^Amistoso/.test(comp)?'em amistoso':'pelo '+comp);
     const gs={}; j.gols.forEach(g=>{ if(isGoal(g)&&g.lado!=='adv') gs[g.jogador]=(gs[g.jogador]||0)+1; });
     const glist=Object.entries(gs).map(([n,g])=>g>1?`${n} (${g})`:n);
