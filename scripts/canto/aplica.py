@@ -34,16 +34,18 @@ for nome,u in acc.items():
     tot=c['tot'] or ''; g=re.search(r'Gols:\s*(\d+)',tot); j=re.match(r'(\d+)',tot)
     tt=re.split(r'Primeiro e [ÚU]ltimo|Estat[íi]stica|Carreira:',c['tit'])[0]; tit=[] if re.match(r'Nenhum',tt.strip()) else [l.strip() for l in tt.split('\n') if l.strip() and l.strip()!='.']
     base,cl=carreira(c['car']); ds=re.findall(r'(\d\d/\d\d/\d{4})',c['pu'].split('Estatística')[0])
-    BJ[nome]={'nome_completo':nome_comp(c['t']),'conhecido':re.sub(r'\s*\(.*?\)','',nome),'posicao':pos(c['pos']),'falecimento':iso(c['fal']),'nascimento':iso(c['nasc']),
+    BJ[nome]={'nome_completo':nome_comp(c['t']),'conhecido':re.sub(r'\s*\(.*?\)','',nome),'posicao':(json.load(open(BASE+'/data/correcoes.json')).get('posicoes_dono',{}).get(nome) or pos(c['pos'])),'falecimento':iso(c['fal']),'nascimento':iso(c['nasc']),
       'naturalidade':c['nat'] or None,'periodo':c['per'] or None,'titulos':tit,'primeiro':iso(ds[0]) if ds else None,'ultimo':iso(ds[-1]) if ds else None,
       'jogos_canto':int(j.group(1)) if j else None,'gols_canto':int(g.group(1)) if g else 0,'base':base,'clubes':cl,'clube_atual_desde':None,'fonte_url':u}
     novos+=1
 # posições: padroniza e confere com o Canto nos já fichados
 R=json.load(open(''+WORK+'/match.json')); mud=[]
+DONO=json.load(open(BASE+'/data/correcoes.json')).get('posicoes_dono',{})  # posição definida pelo dono vale mais que o Canto
 for r in R:
     m=r['m']
     if r['bio'] and m and m['ns']>0 and r['nome'] in BJ:
         np=pos(C[m['u']]['pos']); op=BJ[r['nome']].get('posicao')
+        if r['nome'] in DONO: np=DONO[r['nome']]
         if op and op!=np: mud.append((r['nome'],op,np)); BJ[r['nome']]['posicao']=np
 L=open(P).read().split('\n'); ib=L.index('"bios":{'); assert L[ib+1].startswith('"jogadores":{')
 fim=',' if L[ib+1].endswith(',') else ''
