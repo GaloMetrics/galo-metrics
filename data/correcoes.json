@@ -221,6 +221,41 @@
    "ate": "2014-12-31",
    "novo": "Paulinho (2014)",
    "motivo": "Jogador da base que atuou em 2 jogos de 2014; não é o Paulinho de 2023-24."
+  },
+  {
+   "nome": "Ulisses",
+   "de": "1969-01-01",
+   "ate": "1969-12-31",
+   "novo": "Ulisses (1969)",
+   "motivo": "Ponta-direita de 1969 (Ulisses Pernambucano, ficha no Canto do Galo); não é o Ulisses dos anos 1940."
+  },
+  {
+   "nome": "Cristovão",
+   "de": "1961-01-01",
+   "ate": "1961-12-31",
+   "novo": "Cristovão (1961)",
+   "motivo": "Jogou 1 partida em 1961; não é o Cristóvão Borges de 1993."
+  },
+  {
+   "nome": "Marco Antônio",
+   "de": "1962-01-01",
+   "ate": "1962-12-31",
+   "novo": "Marco Antônio (1962)",
+   "motivo": "Marcou em 1962; não é o Marco Antônio de 2004."
+  },
+  {
+   "nome": "Marco Antônio",
+   "de": "1981-01-01",
+   "ate": "1981-12-31",
+   "novo": "Marco Antônio (1981)",
+   "motivo": "Jogou em 1981; não é o Marco Antônio de 2004."
+  },
+  {
+   "nome": "Marco Antônio",
+   "de": "1986-01-01",
+   "ate": "1986-12-31",
+   "novo": "Marco Antônio (1986)",
+   "motivo": "Jogou em 1986; não é o Marco Antônio de 2004."
   }
  ]
 }
