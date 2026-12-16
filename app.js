@@ -7299,12 +7299,12 @@ window.gmSeoTudo=function(){
     const prepC=n=>{ const w=String(n).split(' ')[0]; return w==='Amistosos'?'nos':['Copa','Taça','Recopa','Supercopa','Florida'].includes(w)?'na':'no'; };
     add('competicao-'+c.id,'competicao',{titulo:`Galo ${prepC(c.nome)} ${c.nome}: jogos e títulos`, desc:lead, h1:c.nome, kicker:'Competição', lead, blocos:[]}); });
   J.filter(gmJogoTemPagina).forEach(j=>{ const data=fmtD(j.data,j.data_aprox), comp=j.competicao||'', pelo=!comp?'':(j.grupo==='Amistoso'||/^Amistoso/.test(comp)?'em amistoso':'pelo '+comp);
-    const gs={}; j.gols.forEach(g=>{ if(isGoal(g)&&g.lado!=='adv') gs[g.jogador]=(gs[g.jogador]||0)+1; });
-    const glist=Object.entries(gs).map(([n,g])=>g>1?`${n} (${g})`:n);
+    const gs={}; j.gols.forEach(g=>{ if(isGoal(g)&&g.lado!=='adv') (gs[g.jogador] ||= []).push(g.minuto!=null?g.minuto+"'":''); });
+    const glist=Object.entries(gs).map(([n,m])=>{ const mm=m.filter(Boolean); return mm.length===m.length&&mm.length?`${n} ${mm.join(', ')}`:(m.length>1?`${n} (${m.length})`:n); });
     const ad=advRows().find(x=>x.id===j.adversario_id);
     if(j.resultado){ const pl2=`Galo ${j.gp} x ${j.gc} ${j.adversario}`;
       const lead=`${pl2}, em ${data}${pelo?`, ${pelo}${j.fase?' ('+j.fase+')':''}`:''}${j.estadio?`, no estádio ${j.estadio}`:''}.${glist.length?` Gols do Galo: ${glist.join(', ')}.`:''}${j.publico?` Público: ${N0(j.publico)}.`:''}`;
-      add('jogo-'+j.id,'jogo',{titulo:`${pl2} (${data})`, desc:lead+' Ficha completa, escalações e gols.', h1:pl2, kicker:`${comp}${comp?' · ':''}${data}`, lead,
+      add('jogo-'+j.id,'jogo',{titulo:`${pl2} (${data}): ficha técnica`, desc:lead+' Ficha completa, escalações e gols.', h1:pl2, kicker:`${comp}${comp?' · ':''}${data}`, lead,
         blocos:[...(j.escalacao_galo&&j.escalacao_galo.titulares&&j.escalacao_galo.titulares.length?[{h:'Escalação do Galo',itens:[...j.escalacao_galo.titulares.map(n=>({t:n,r:linkJog(n)})),...(j.escalacao_galo.substituicoes||[]).filter(x=>x.entrou).map(x=>({t:`${x.entrou} (entrou${x.saiu?' no lugar de '+x.saiu:''})`,r:linkJog(x.entrou)}))]}]:[]),...(ad?[{h:'Confronto',itens:[{t:`Galo x ${ad.nome}: ${pl(ad.J,'jogo','jogos')}, ${ad.V}V ${ad.E}E ${ad.D}D`,r:'adversario-'+slug(ad.id)}]}]:[])],
         og:(GM_FINAIS_IDS.has(j.id)||j.temporada>=2020)&&{k:comp||'Jogo do Galo',t:`Galo x ${j.adversario}`,n:[[`${j.gp} x ${j.gc}`,'placar'],[data,'data'],...(j.publico?[[N0(j.publico),'público']]:[])],s:glist.length?'Gols do Galo: '+glist.join(', '):''}});
     } else { const pl2=`Galo x ${j.adversario}`;
