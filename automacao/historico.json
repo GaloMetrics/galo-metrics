@@ -9,16 +9,16 @@
    "publicado_em": "2026-12-13 15:19",
    "formato": "reel corrida",
    "metricas": {
-    "atualizado": "2026-12-15",
-    "alcance": 8209,
-    "visualizacoes": 12897,
-    "compartilhamentos": 117,
-    "salvamentos": 28,
-    "comentarios": 17,
-    "curtidas": 463,
+    "atualizado": "2026-12-16",
+    "alcance": 9632,
+    "visualizacoes": 15286,
+    "compartilhamentos": 128,
+    "salvamentos": 33,
+    "comentarios": 20,
+    "curtidas": 534,
     "seguidores": null,
-    "engajamento_pct": 7.76,
-    "tempo_medio_s": 27.2,
+    "engajamento_pct": 7.56,
+    "tempo_medio_s": 26.65,
     "obs": "Buffer não informa seguidores para este Reel"
    }
   },
@@ -81,18 +81,31 @@
    "arquivo": "assets/reels/time-dos-artilheiros-2026-12-14.mp4",
    "publicado_em": "2026-12-14 19:32",
    "metricas": {
-    "atualizado": "2026-12-15",
-    "status": "Buffer ainda sem métricas"
+    "atualizado": "2026-12-16",
+    "status": "Buffer sem métricas para este envio (as métricas do Reel ficaram no envio 6b205bfa)"
    }
   },
   {
    "data": "2026-12-15 14:00",
    "formato": "arte funil (troféus)",
    "tema": "Hulk 2021: único artilheiro e campeão do Brasileirão e da Copa do Brasil na mesma temporada (5 anos do título da Copa do Brasil)",
-   "status": "agendado",
+   "status": "publicado",
    "buffer_post": "6b2018e61dbe0d41261c2cc4",
    "arquivo": "assets/posts/auto/funil-hulk-2021-2026-12-15.png",
-   "obs": "antecipado de 19:30 para 14:00 a pedido do dono"
+   "obs": "antecipado de 19:30 para 14:00 a pedido do dono",
+   "publicado_em": "2026-12-15 14:08",
+   "metricas": {
+    "atualizado": "2026-12-16",
+    "alcance": 92,
+    "visualizacoes": 205,
+    "compartilhamentos": 1,
+    "salvamentos": 0,
+    "comentarios": 0,
+    "curtidas": 17,
+    "seguidores": 0,
+    "engajamento_pct": 19.57,
+    "obs": "métricas lidas 1h depois da publicação (Buffer atualizou em 15/12 18:08)"
+   }
   },
   {
    "data": "2026-12-26 12:30",
@@ -107,7 +120,11 @@
    "tema": "Time dos artilheiros",
    "status": "publicado (shareNow pelo Buffer em 14/12 18:01)",
    "buffer_post": "6b204e18c69d1b4d44e5dcf5",
-   "obs": "Buffer mostra o Reel do time dos artilheiros enviado 3 vezes em 14/12 (18:01 e 18:16 por shareNow: 6b204e18 e 6b205bfa; 19:32 agendado: 6b2016293). Conferir duplicados no Instagram."
+   "obs": "Buffer mostra o Reel do time dos artilheiros enviado 3 vezes em 14/12 (18:01 e 18:16 por shareNow: 6b204e18 e 6b205bfa; 19:32 agendado: 6b2016293). Conferir duplicados no Instagram.",
+   "metricas": {
+    "atualizado": "2026-12-16",
+    "status": "Buffer sem métricas"
+   }
   },
   {
    "data": "2026-12-16 10:00",
@@ -118,6 +135,17 @@
    "buffer_asset": "6b2169064a64cb109b888bfa",
    "obs": "primeiro Reel diário dos Desafios (10h)",
    "buffer_post": "6b21690e1629a3ea57d31136"
+  },
+  {
+   "data": "2026-12-17 10:00",
+   "formato": "reel desafio: Galodle",
+   "tema": "Galodle 01: resposta PRATTO (Lucas Pratto), chutes Cuello, Vargas, Victor",
+   "status": "agendado",
+   "arquivo": "assets/reels/galodle-01-2026-12-17.mp4",
+   "spec": "automacao/videos/desafios/galodle-2026-12-17.json",
+   "buffer_asset": "6b228135a106f329c14e19a6",
+   "buffer_post": "6b22813bda34eb853dbb130c",
+   "obs": "conteúdo novo em vez do exemplo ex-galodle (Marques), porque Marques apareceu no Mais ou menos de 16/12"
   }
  ],
  "metricas": [
@@ -126,26 +154,26 @@
    "buffer_post": "6b1ede98f839790dea28f89e",
    "formato": "carrossel história (manual)",
    "tema": "Vavá, último Campeão do Gelo",
-   "alcance": 5842,
-   "visualizacoes": 9597,
+   "alcance": 5857,
+   "visualizacoes": 9648,
    "compartilhamentos": 21,
    "salvamentos": 25,
    "seguidores": 13,
    "engajamento_pct": 10.9,
-   "atualizado": "2026-12-15"
+   "atualizado": "2026-12-16"
   },
   {
    "data": "2026-12-03",
    "buffer_post": "6b1ede98f839790dea28f8b8",
    "formato": "carrossel (manual)",
    "tema": "Boa noite.",
-   "alcance": 9295,
-   "visualizacoes": 24868,
+   "alcance": 9335,
+   "visualizacoes": 24987,
    "compartilhamentos": 13,
    "salvamentos": 9,
    "seguidores": 2,
-   "engajamento_pct": 4.24,
-   "atualizado": "2026-12-15"
+   "engajamento_pct": 4.26,
+   "atualizado": "2026-12-16"
   },
   {
    "data": "2026-11-30",
@@ -165,24 +193,40 @@
    "buffer_post": "6b20182c160d9901a2717802",
    "formato": "story (manual)",
    "tema": "story em vídeo",
-   "alcance": 306,
-   "visualizacoes": 391,
+   "alcance": 312,
+   "visualizacoes": 404,
    "compartilhamentos": null,
    "seguidores": null,
    "engajamento_pct": 7.52,
-   "atualizado": "2026-12-15"
+   "atualizado": "2026-12-16"
   },
   {
    "data": "2026-12-14",
    "buffer_post": "6b206327da73c081d283a3a1",
    "formato": "story (manual)",
    "tema": "story em vídeo",
-   "alcance": 98,
-   "visualizacoes": 123,
+   "alcance": 132,
+   "visualizacoes": 159,
    "compartilhamentos": null,
    "seguidores": null,
    "engajamento_pct": 0,
-   "atualizado": "2026-12-15"
+   "atualizado": "2026-12-16"
+  },
+  {
+   "data": "2026-12-14",
+   "buffer_post": "6b205bfa8e94aac05a3c2af9",
+   "formato": "reel narrado (shareNow 18:16)",
+   "tema": "Time dos artilheiros",
+   "alcance": 9415,
+   "visualizacoes": 14094,
+   "compartilhamentos": 75,
+   "salvamentos": 31,
+   "comentarios": 18,
+   "curtidas": 747,
+   "seguidores": null,
+   "engajamento_pct": 9.38,
+   "tempo_medio_s": 26.88,
+   "atualizado": "2026-12-16"
   }
  ],
  "execucoes": [
@@ -190,6 +234,12 @@
    "data": "2026-12-15 09:13",
    "decisao": "sem post novo",
    "motivo": "post do dia já agendado (funil Hulk 2021, 19:30) e calendário coberto até 31/12; 9 de 10 vagas do Buffer ocupadas; entressafra sem jogo até 06/01; notícias: renovações de Gabriel Delfim (até 2030) e Cuello, nada especial"
+  },
+  {
+   "data": "2026-12-16 09:13",
+   "decisao": "sem post normal; Reel Galodle 01 agendado para 17/12 10:00",
+   "motivo": "último post normal em 15/12 (funil Hulk), calendário coberto até 31/12; Buffer com 10 de 10 agendados até o quiz de hoje sair às 10h; sem jogo até 06/01 (Minas do Sul, Arena MRV); notícias sem nada especial",
+   "metricas": "Reels de dados seguem na frente: corrida do Brasileirão 9,6 mil de alcance e 128 compartilhamentos, time dos artilheiros 9,4 mil e 75; funil do Hulk ainda com 92 de alcance (lido 1h após publicar)"
   }
  ],
  "desafios_reels": {
@@ -203,10 +253,34 @@
    "Escalação",
    "Linha do tempo"
   ],
-  "ultimo": "Mais ou menos",
+  "ultimo": "Galodle",
   "quiz_ep_usados": [
    "ep01"
   ],
-  "exemplos_usados": []
+  "exemplos_usados": [],
+  "jogadores_usados": [
+   {
+    "data": "2026-12-16",
+    "jogo": "Mais ou menos",
+    "nomes": [
+     "Marques",
+     "Diego Tardelli",
+     "Ronaldinho",
+     "Réver",
+     "Hulk",
+     "Guilherme"
+    ]
+   },
+   {
+    "data": "2026-12-17",
+    "jogo": "Galodle",
+    "nomes": [
+     "Lucas Pratto",
+     "Tomás Cuello",
+     "Eduardo Vargas",
+     "Victor"
+    ]
+   }
+  ]
  }
 }
