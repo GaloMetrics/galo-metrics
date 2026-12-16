@@ -1224,7 +1224,7 @@ function contaBotao(){
 }
 const DESAF_VER='2026-11-16b'; // trocar este valor zera os desafios do dia para todo mundo (usado quando um desafio muda no meio do dia)
 async function gmInit(){
-  gLoad(); aplicaAnim(); atualizaChip();
+  try{ gLoad(); }catch(e){ console.error(e); } try{ aplicaAnim(); }catch(e){ console.error(e); } try{ atualizaChip(); }catch(e){ console.error(e); }
   try{ gExtra(); if(G.jdVer!==DESAF_VER){ delete G.jd[hojeStr()]; G.jdVer=DESAF_VER; gSave(); } }catch(e){}
   // Desafios: não esperam login, ranking nem nuvem. Usam as edições guardadas no aparelho (da última visita) e abrem assim que as escalações chegam.
   const marcaDesaf=()=>{ if(DESAF_OK) return; DESAF_OK=true; if(/^#desafio-/.test(location.hash)){ atualizaChip(); route.keep=true; route(); } };
@@ -2432,7 +2432,11 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
   abreArte(s); });
 document.addEventListener('click',e=>{ document.querySelectorAll('#nav details[open]').forEach(d=>{ if(!d.contains(e.target)) d.removeAttribute('open'); }); });
 
-function route(){
+function route(){ try{ return route0(); }catch(e){ console.error('route',e);
+  const h=location.hash.slice(1), k=(h.match(/^desafio-(\w+)/)||[])[1];
+  window.__gmRecomeca=()=>{ try{ const d=(G.jd||{})[hojeStr()]; if(d&&k) delete d[k]; gSave(); }catch(_){} location.reload(); };
+  try{ $('#app').innerHTML=`<p class="empty" style="margin:48px 0">Não foi possível abrir esta página.</p><p>${k?'<button class="btn" onclick="__gmRecomeca()">Recomeçar o desafio de hoje</button> ':''}<button class="btn" onclick="location.reload()">Tentar de novo</button></p>`; }catch(_){} } }
+function route0(){
   document.body.classList.remove('navopen'); const nb=document.getElementById('navbtn'); if(nb) nb.setAttribute('aria-expanded','false');
   try{ sincronizaVivo(); }catch(e){}
   try{ if(location.pathname!=='/'&&location.hash) history.replaceState(null,'','/'+location.hash); }catch(e){}
@@ -2543,7 +2547,11 @@ const inline=document.getElementById('db');
   const FONTES=[['O Canto do Galo','https://galopedia.blogspot.com'],['RSSSF Brasil','https://www.rsssfbrasil.com'],['Futebol80','https://www.futebol80.com.br'],['Enciclopédia Galo Digital','https://www.galodigital.com.br/enciclopedia/'],['ogol','https://www.ogol.com.br'],['Transfermarkt','https://www.transfermarkt.com.br'],['pesquisas pessoais',null]];
   $('#foot').innerHTML=`Galo Metrics · versão beta · ${N(J.length)} jogos · Atualizado em ${fmtD(d.meta.gerado_em)}<br>Fontes: ${FONTES.map(([n,u])=>u?`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)).join(' · ')}<br><a href="#sugestoes">Sugestões, correções, escudos e fotos</a> · <a href="#colaboradores">Colaboradores</a> · <a href="#apoie">♥ Apoie o Galo Metrics</a>`;
   gLoad(); window.addEventListener('hashchange',route); window.addEventListener('popstate',()=>{ if(!location.hash) route(); });
-  route(); gmInit();
+  route();
+  // rede de segurança: se algo travar no login/nuvem, os desafios abrem mesmo assim
+  setTimeout(()=>{ if(!DESAF_OK){ DESAF_OK=true; if(/^#desafio-/.test(location.hash)){ route.keep=true; route(); } } }, 3000);
+  setTimeout(()=>{ if(!GM_PRONTO){ GM_PRONTO=true; route.keep=true; route(); } }, 8000);
+  gmInit().catch(e=>{ console.error('gmInit',e); DESAF_OK=true; GM_PRONTO=true; route.keep=true; route(); });
 }).catch(e=>{console.error(e);$('#app').innerHTML='<p class="empty">Não foi possível carregar a base de dados.</p>';});
 
 /* temporada em andamento: ano atual com jogo ainda por disputar */
