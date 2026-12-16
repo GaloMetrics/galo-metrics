@@ -2571,3 +2571,14 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .pir-acoes{text-align:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .pir-res{columns:2;font-size:15px;margin:12px 0}.pir-res b{font-family:Oswald,sans-serif;text-transform:uppercase}
 @media(max-width:480px){.pir-l{gap:6px}.pir{gap:6px}.pir-c b{font-size:12px}.pir-cat b{font-size:19px}.pir-res{columns:1}}
+/* campo de chute com sugestões (Quem é?, Carreira) */
+.chute-w{position:relative}.chute-w input{width:100%}
+.chute-sug{position:absolute;left:0;right:0;top:100%;z-index:30;background:#f5f2ea;border:2px solid #171714;border-top:0;max-height:320px;overflow:auto}
+.chute-sug button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:9px 12px;border:0;border-bottom:1px solid rgba(23,23,20,.1);background:none;font:inherit;cursor:pointer;color:#171714}
+.chute-sug button b{font-weight:600}.chute-sug button small{font:500 12px 'IBM Plex Mono',monospace;color:#6b665a;white-space:nowrap}
+.chute-sug button.on,.chute-sug button:hover{background:#fbf0cf}
+.chute-sug{min-width:min(88vw,360px)}
+.chute-sug button{flex-direction:column;align-items:flex-start;gap:2px}
+.chute-sug button b{font:600 16px/1.2 Oswald,sans-serif;text-transform:uppercase}
+.chute-sug button small{white-space:normal}
+.pir-c.ok{cursor:default}

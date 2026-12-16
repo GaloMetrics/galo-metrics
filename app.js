@@ -1563,15 +1563,19 @@ function compartilha(txt){ try{ navigator.clipboard.writeText(txt).then(()=>toas
 const GD_TENT=6;
 function galodleResp(){ return memoDia('galodle',galodleResp0); }
 function galodleResp0(){ const cabe=f=>{ const n=normNome(f.nomeV).replace(/ /g,''); return n.length>=4&&n.length<=14; }; if(diaDesafio()<='2026-11-17'){ const l=figuras().filter(f=>cabe(f)&&fConhecido(f)); return escolheDia(l,'galodle',f=>f.nome); } return rodizio(poolConhecidos().filter(cabe),'galodle',[carreiraResp(),quemResp()]); }
-let GD_NOMES=null; const gdNomes=()=>GD_NOMES||(GD_NOMES=new Set(figuras().map(f=>normNome(f.nomeV).replace(/ /g,''))));
+let GD_NOMES=null; const gdNomes=()=>{ if(GD_NOMES) return GD_NOMES; GD_NOMES=new Set();
+  figuras().forEach(f=>{ const n=normNome(f.nomeV); GD_NOMES.add(n.replace(/ /g,'')); n.split(' ').forEach(w=>{ if(w.length>=4) GD_NOMES.add(w); }); });
+  Object.keys(APELIDOS).forEach(a=>{ const k=semAc(a).replace(/[^A-Z]/g,''); if(k.length>=3) GD_NOMES.add(k); }); return GD_NOMES; };
+// apelidos que valem como acerto do jogador do dia (ex.: RONALDINHO para Ronaldinho Gaúcho, PRATTO para Lucas Pratto)
+const gdAlt=f=>new Set(Object.entries(APELIDOS).filter(([a,n])=>n===f.nome&&/^[a-zà-ú ]{5,}$/.test(a)).map(([a])=>semAc(a).replace(/[^A-Z]/g,'')));
 function gdMarca(g,alvo){ const res=Array(g.length).fill('x'), sobra={}; [...alvo].forEach((c,i)=>{ if(g[i]===c) res[i]='v'; else sobra[c]=(sobra[c]||0)+1; }); [...g].forEach((c,i)=>{ if(res[i]!=='v'&&sobra[c]){ res[i]='a'; sobra[c]--; } }); return res; }
 function vGalodle(){
   const f=galodleResp(), alvo=normNome(f.nomeV).replace(/ /g,''); let st=jdHoje().galodle; if(!st||st.v!==2) st=jdHoje().galodle={v:2, t:[], fim:false, ok:false};
   const linha=g=>{ const m=gdMarca(g,alvo), fim=g.length===alvo.length; return `<div class="gd-row lt" role="row">${[...g].map((c,k)=>`<span class="gd-c ${m[k]}${fim&&k===g.length-1?' fimp':''}" role="gridcell" style="animation-delay:${k*0.07}s">${c}</span>`).join('')}${fim?'<small class="gd-fim">tamanho certo</small>':''}</div>`; };
   setTimeout(()=>{ if(st.fim) return; let cur='';
     const draw=()=>{ const row=document.querySelector('.gd-row.cur'); if(row) row.innerHTML=[...cur].map(c=>`<span class="gd-c">${c}</span>`).join('')+'<span class="gd-cursor"></span>'; };
-    const envia=()=>{ if(cur.length<3){ toast('Digite o nome do jogador.'); return; } if(!gdNomes().has(cur)){ toast('Não é um jogador do Galo. Escreva o nome sem espaço.'); return; } if(st.t.includes(cur)){ toast('Você já tentou esse.'); return; }
-      st.t.push(cur); const ok=cur===alvo; if(ok||st.t.length>=GD_TENT){ st.fim=true; st.ok=ok; jdFim('galodle', ok, ok?Math.max(8,22-3*st.t.length):0); } else gSave(); route.keep=true; route(); };
+    const envia=()=>{ if(cur.length<3){ toast('Digite o nome do jogador.'); return; } if(!gdNomes().has(cur)){ toast('Não é um jogador do Galo. Escreva o nome sem espaço (pode ser só o sobrenome ou o apelido).'); return; } if(st.t.includes(cur)){ toast('Você já tentou esse.'); return; }
+      if(cur!==alvo&&gdAlt(f).has(cur)) cur=alvo; st.t.push(cur); const ok=cur===alvo; if(ok||st.t.length>=GD_TENT){ st.fim=true; st.ok=ok; jdFim('galodle', ok, ok?Math.max(8,22-3*st.t.length):0); } else gSave(); route.keep=true; route(); };
     const tecla=k=>{ if(st.fim) return; if(k==='ENTER') return envia(); if(k==='DEL'){ cur=cur.slice(0,-1); return draw(); } if(/^[A-Z]$/.test(k)&&cur.length<18){ cur+=k; draw(); } };
     document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>tecla(b.dataset.k));
     const kd=e=>{ if(!location.hash.startsWith('#desafio-galodle')){ document.removeEventListener('keydown',kd); return; } if(e.target.closest&&e.target.closest('input,textarea')) return; const k=e.key==='Enter'?'ENTER':e.key==='Backspace'?'DEL':semAc(e.key); if(k==='ENTER'||k==='DEL'||/^[A-Z]$/.test(k)){ e.preventDefault(); tecla(k); } };
@@ -1580,11 +1584,46 @@ function vGalodle(){
   const kb=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'];
   const grade=()=>st.t.map(g=>gdMarca(g,alvo).map(m=>m==='v'?'🟩':m==='a'?'🟨':'⬛').join('')+(g.length===alvo.length?'🏁':'')).join('\n');
   setTimeout(()=>{ const s=$('#gdshare'); if(s) { const _t=()=>textoRank('Galodle', (st.ok?st.t.length:'X')+'/'+GD_TENT+'\n'+grade(), st.ok?7-st.t.length:0); s.onclick=()=>compartilha(_t()); autoRank(_t()); const w=document.getElementById(s.id.replace('share','tw')); if(w) w.href=twHref(_t()); } });
-  return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Galodle</h1><p class="count">Descubra o jogador do Galo em ${GD_TENT} chutes. O nome pode ter qualquer tamanho: escreva o nome sem espaço (ex.: DIEGOTARDELLI). Verde: letra no lugar certo. Amarelo: a letra existe em outra posição. Quando o chute tem o tamanho certo, a última letra ganha a bandeirinha de fim.</p>
+  return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Galodle</h1><p class="count">Descubra o jogador do Galo em ${GD_TENT} chutes. O nome pode ter qualquer tamanho: escreva o nome sem espaço (ex.: DIEGOTARDELLI); sobrenome e apelido também valem como chute (TARDELLI, PRATTO). Verde: letra no lugar certo. Amarelo: a letra existe em outra posição. Quando o chute tem o tamanho certo, a última letra ganha a bandeirinha de fim.</p>
   <div class="gd-board lt" role="grid" aria-label="Tentativas">${st.t.map(linha).join('')}${st.fim?'':`<div class="gd-row lt cur" role="row"></div>`}<p class="count" style="text-align:center">${st.fim?'':`${GD_TENT-st.t.length} ${GD_TENT-st.t.length===1?'chute restante':'chutes restantes'}`}</p></div>
   ${st.fim?`<div class="desaf-fim"><p class="osw">${st.ok?`★ Acertou em ${st.t.length}!`:'Não foi hoje.'} O jogador era:</p>${figHTML(f,'a-flip')}<button type="button" class="more" id="gdshare">Copiar resultado</button><a class="ghost tw" id="gdtw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a></div>`
    :`<div class="gd-kb">${kb.map((r,i)=>`<div>${i===2?'<button type="button" class="gd-k wide" data-k="ENTER">Enviar</button>':''}${[...r].map(c=>`<button type="button" class="gd-k ${usadas[c]||''}" data-k="${c}">${c}</button>`).join('')}${i===2?'<button type="button" class="gd-k wide" data-k="DEL" aria-label="Apagar">⌫</button>':''}</div>`).join('')}</div>`}`;
 }
+
+
+/* ---------- Nomes: apelidos e homônimos ----------
+   APELIDOS: como a torcida chama o jogador -> nome na base. Os chutes (Quem é?, Carreira, Galodle) aceitam esses nomes.
+   nomeU(n): nome para mostrar nos jogos; se outro jogador conhecido tem o mesmo nome, acrescenta a posição (ou a época). */
+const APELIDOS={'bruninho':'Bruno Roberto','pratto':'Lucas Pratto','ronaldinho':'Ronaldinho Gaúcho','r10':'Ronaldinho Gaúcho','tardelli':'Diego Tardelli','dt9':'Diego Tardelli','rei':'Reinaldo','dadá':'Dario','dada':'Dario','dadá maravilha':'Dario','dada maravilha':'Dario','cazares':'Cazares','hulk':'Hulk','victor':'Victor','everson':'Everson','rever':'Réver','jo':'Jô','paulinho':'Paulinho','vargas':'Eduardo Vargas','savarino':'Jefferson Savarino','keno':'Keno','nacho':'Nacho Fernández','zaracho':'Matías Zaracho','arana':'Guilherme Arana','guga':'Guga','jair':'Jair','sasha':'Eduardo Sasha','fred':'Fred','luan':'Luan','otero':'Rómulo Otero','elias':'Elias','leo silva':'Leonardo Silva','leonardo silva':'Leonardo Silva','marques':'Marques','toninho cerezo':'Toninho Cerezo','cerezo':'Toninho Cerezo','eder':'Éder Aleixo','eder aleixo':'Éder Aleixo','joao leite':'João Leite','luizinho':'Luisinho','luisinho':'Luisinho','nelinho':'Nelinho','alvinho':'Alvinho','bernard':'Bernard','ricardo oliveira':'Ricardo Oliveira','rafael carioca':'Rafael Carioca','pierre':'Pierre'};
+let _HOMO=null;
+function homonimos(){ if(_HOMO) return _HOMO; _HOMO={}; const fam=new Set(figuras().map(f=>f.nome));
+  D.jogadores.forEach(p=>{ if(!((p.jogos||0)>=10||fam.has(p.nome))) return; const k=nrm(nomeV(p.nome)); (_HOMO[k] ||= []).push(p.nome); }); return _HOMO; }
+function posCurta(n){ const b=D.bios&&D.bios.jogadores&&D.bios.jogadores[n]; const x=(b&&b.posicao)||posTxt(n)||''; return x.toLowerCase(); }
+function anosJ(n){ const p=pjDe(n)||{}; const a=String(p.primeiro||'').slice(0,4), b=String(p.ultimo||'').slice(0,4); return a?(a===b?a:a+'–'+b.slice(2)):''; }
+// semAno: nunca mostra a época (para a Linha do tempo, onde a época é a resposta); devolve null se não der para diferenciar
+function nomeU(n, semAno){ const v=nomeV(n), l=(homonimos()[nrm(v)]||[]).filter(x=>x!==n); if(!l.length) return v;
+  const ps=posCurta(n); if(ps&&!l.some(x=>posCurta(x)===ps)) return `${v} (${ps})`; return semAno?null:`${v} (${anosJ(n)})`; }
+// chute digitado -> lista de jogadores possíveis (sem acento; aceita apelido, nome do meio/sobrenome e começo do nome)
+function candidatosChute(txt, lista){ const t=nrm(txt).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); if(t.length<2) return [];
+  const L=lista||figuras().map(f=>f.nome), set=new Set(L);
+  if(set.has(txt.trim())) return [txt.trim()];
+  const ex=L.filter(n=>nrm(nomeV(n))===t), out=new Set(ex);
+  const ap=APELIDOS[t]; if(ap&&set.has(ap)) out.add(ap);
+  if(out.size) return [...out];
+  L.forEach(n=>{ const v=nrm(nomeV(n)); if(v.startsWith(t)||v.split(' ').some(w=>w.length>=3&&w.startsWith(t))) out.add(n); });
+  Object.entries(APELIDOS).forEach(([a,n])=>{ if(a.startsWith(t)&&set.has(n)) out.add(n); });
+  return [...out].sort((a,b)=>((pjDe(b)||{}).jogos||0)-((pjDe(a)||{}).jogos||0)); }
+// campo de chute com sugestões que mostram posição e época (substitui a lista nativa, que não diferenciava homônimos)
+function campoChute(id, ph='nome do jogador'){ return `<div class="chute-w"><input id="${id}" placeholder="${ph}" autocomplete="off" autocapitalize="words" spellcheck="false"><div class="chute-sug" id="${id}-sug" role="listbox" hidden></div></div>`; }
+function ligaChute(id, onEscolha, lista){ const inp=$('#'+id), box=$('#'+id+'-sug'); if(!inp||!box) return; let C=[], ativo=-1;
+  const desenha=()=>{ C=candidatosChute(inp.value, lista).slice(0,8); ativo=C.length===1?0:-1; box.hidden=!C.length||!inp.value.trim();
+    box.innerHTML=C.map((n,i)=>`<button type="button" role="option" data-i="${i}" class="${i===ativo?'on':''}"><b>${esc(nomeV(n))}</b><small>${esc([posCurta(n),anosJ(n)].filter(Boolean).join(' · '))}</small></button>`).join('');
+    box.querySelectorAll('[data-i]').forEach(b=>b.onmousedown=e=>{ e.preventDefault(); escolhe(C[+b.dataset.i]); }); };
+  const escolhe=n=>{ inp.value=''; box.hidden=true; onEscolha(n); };
+  inp.oninput=desenha; inp.onblur=()=>setTimeout(()=>{ box.hidden=true; },150); inp.onfocus=()=>{ if(inp.value.trim()) desenha(); };
+  inp.onkeydown=e=>{ if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); if(!C.length) return; ativo=(ativo+(e.key==='ArrowDown'?1:-1)+C.length)%C.length; box.querySelectorAll('[data-i]').forEach((b,i)=>b.classList.toggle('on',i===ativo)); }
+    else if(e.key==='Enter'){ e.preventDefault(); if(ativo>=0&&C[ativo]) escolhe(C[ativo]); else if(C.length>1){ box.hidden=false; toast('Tem mais de um jogador com esse nome: escolha na lista.'); } else if(!C.length) toast('Não achei esse jogador. Tente outro nome.'); } };
+  return ()=>{ if(ativo>=0&&C[ativo]) return escolhe(C[ativo]); if(C.length===1) return escolhe(C[0]); if(C.length>1){ box.hidden=false; toast('Tem mais de um jogador com esse nome: escolha na lista.'); } else toast('Escolha um nome da lista.'); }; }
 
 /* Quem é? */
 function quemResp(){ return memoDia('quem',quemResp0); }
@@ -1593,15 +1632,15 @@ function infoJ(nome){ const p=D.jogadores.find(x=>x.nome===nome), f=FIGN[nome]; 
 function vQuem(){
   const alvo=quemResp(), A=infoJ(alvo.nome); if(jdHoje().quem&&!jdHoje().quem.fim&&jdHoje().quem.alvo&&jdHoje().quem.alvo!==alvo.nome) delete jdHoje().quem; const st=(jdHoje().quem ||= {t:[], fim:false, ok:false, alvo:alvo.nome});
   const seta=(a,b)=>a===b?['v','=']:a<b?['a','↑']:['a','↓'];
-  setTimeout(()=>{ const b=$('#qmenv'); if(!b) return; const go=()=>{ const v=$('#qmin').value.trim(); if(!FIGN[v]){ $('#qmerr').textContent='Escolha um nome da lista.'; return; } if(st.t.includes(v)){ $('#qmerr').textContent='Você já tentou esse.'; return; }
+  setTimeout(()=>{ const b=$('#qmenv'); if(!b) return; const go=v=>{ if(!FIGN[v]){ $('#qmerr').textContent='Escolha um nome da lista.'; return; } if(st.t.includes(v)){ $('#qmerr').textContent='Você já tentou esse.'; return; }
       st.t.push(v); const ok=v===alvo.nome; if(ok||st.t.length>=8){ st.fim=true; st.ok=ok; jdFim('quem', ok, ok?Math.max(6,24-2*st.t.length):0); } else gSave(); route.keep=true; route(); };
-    b.onclick=go; $('#qmin').onkeydown=e=>{ if(e.key==='Enter') go(); }; $('#qmin').oninput=()=>{ $('#qmerr').textContent=''; }; $('#qmin').focus(); });
+    const envia=ligaChute('qmin', go); b.onclick=envia; $('#qmin').focus(); });
   setTimeout(()=>{ const s=$('#qmshare'); if(s) { const _t=()=>textoRank('Quem é?', (st.ok?st.t.length:'X')+'/8', st.ok?9-st.t.length:0); s.onclick=()=>compartilha(_t()); autoRank(_t()); const w=document.getElementById(s.id.replace('share','tw')); if(w) w.href=twHref(_t()); }; });
   const decTxt=d=>d<1910?'1900s':`anos ${String(d).slice(2)}`;
   return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Quem é?</h1><p class="count">Chute qualquer jogador da base. As setas dizem se o jogador do dia estreou depois (↑) ou antes (↓) e se tem mais ou menos gols e jogos. Verde é acerto. Amarelo: na estreia, errou por até 3 anos; na cidade natal, nasceu no mesmo estado (ou no mesmo país, se for estrangeiro). Na origem, aparece se o jogador foi revelado pelo Galo ou de qual clube profissional ele veio; amarelo quer dizer clube do mesmo estado (ou do mesmo país, se for estrangeiro). Você tem 8 chutes.</p>
-  ${st.fim?'':`<div class="filters"><label>Seu chute<input id="qmin" list="qml" placeholder="nome do jogador" autocomplete="off"></label><button type="button" class="more" id="qmenv" style="align-self:flex-end">Chutar</button></div><datalist id="qml">${figuras().map(f=>`<option value="${esc(f.nome)}">`).join('')}</datalist><p id="qmerr" class="count" role="alert" style="color:var(--d)"></p>`}
+  ${st.fim?'':`<div class="filters"><label>Seu chute${campoChute('qmin')}</label><button type="button" class="more" id="qmenv" style="align-self:flex-end">Chutar</button></div><p id="qmerr" class="count" role="alert" style="color:var(--d)"></p>`}
   <table class="qm"><thead><tr><th>Jogador</th><th>Estreia</th><th class="n">Gols</th><th class="n">Jogos</th><th>Posição</th><th>Nasceu em</th><th>Origem</th><th>Inicial</th></tr></thead><tbody>${st.t.slice().reverse().map(n=>{ const B=infoJ(n); const ya=+(FIGN[alvo.nome].a1)||0, yb=+(FIGN[n].a1)||0; const e=ya===yb?['v','=']:[Math.abs(ya-yb)<=3?'a':'x', yb<ya?'↑':'↓'], g=seta(B.gols,A.gols), jj=seta(B.jogos,A.jogos);
-    return `<tr class="a-flip"><td><b>${esc(nomeV(n))}</b></td><td class="qc ${e[0]}">${yb||'?'} ${e[1]}</td><td class="qc n ${g[0]}">${B.gols} ${g[1]}</td><td class="qc n ${jj[0]}">${B.jogos} ${jj[1]}</td><td class="qc ${B.pos===A.pos?'v':'x'}">${esc(B.pos||'?')}</td><td class="qc ${B.nasc&&A.nasc?(B.nasc.k===A.nasc.k?'v':B.nasc.r&&B.nasc.r===A.nasc.r?'a':'x'):'x'}">${esc(B.nasc?B.nasc.txt:'?')}</td><td class="qc ${B.cl&&A.cl?(B.cl.k===A.cl.k?'v':B.cl.r&&B.cl.r===A.cl.r?'a':'x'):'x'}">${esc(B.cl?B.cl.txt:'?')}</td><td class="qc ${B.ini===A.ini?'v':'x'}">${B.ini}</td></tr>`; }).join('')}</tbody></table>
+    return `<tr class="a-flip"><td><b>${esc(nomeU(n))}</b></td><td class="qc ${e[0]}">${yb||'?'} ${e[1]}</td><td class="qc n ${g[0]}">${B.gols} ${g[1]}</td><td class="qc n ${jj[0]}">${B.jogos} ${jj[1]}</td><td class="qc ${B.pos===A.pos?'v':'x'}">${esc(B.pos||'?')}</td><td class="qc ${B.nasc&&A.nasc?(B.nasc.k===A.nasc.k?'v':B.nasc.r&&B.nasc.r===A.nasc.r?'a':'x'):'x'}">${esc(B.nasc?B.nasc.txt:'?')}</td><td class="qc ${B.cl&&A.cl?(B.cl.k===A.cl.k?'v':B.cl.r&&B.cl.r===A.cl.r?'a':'x'):'x'}">${esc(B.cl?B.cl.txt:'?')}</td><td class="qc ${B.ini===A.ini?'v':'x'}">${B.ini}</td></tr>`; }).join('')}</tbody></table>
   <p class="count">${st.t.length} de 8 chutes.</p>
   ${st.fim?`<div class="desaf-fim"><p class="osw">${st.ok?`★ Acertou em ${st.t.length}!`:'Não foi hoje.'} O jogador era:</p>${figHTML(alvo,'a-flip')}<button type="button" class="more" id="qmshare">Copiar resultado</button><a class="ghost tw" id="qmtw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>${artBtn({t:'desafio',nome:'Quem é?',res:(st.ok?st.t.length:'X')+'/8',ok:st.ok})}</div>`:''}`;
 }
@@ -1628,8 +1667,8 @@ function vMaisMenos(){
   const L=mmLista(), st=(jdHoje().maismenos ||= {i:0, fim:false, ok:false, seq:0});
   const a=L[st.i], b=L[st.i+1];
   setTimeout(()=>{ document.querySelectorAll('[data-mm]').forEach(bt=>bt.onclick=()=>{ const esc_=bt.dataset.mm==='a'?a:b, outro=bt.dataset.mm==='a'?b:a; const ok=esc_.g>=outro.g;
-    if(ok){ st.seq++; st.i++; st.ult=`${nomeV(a.f.nome)} ${a.g} × ${b.g} ${nomeV(b.f.nome)}`; if(st.i>=L.length-1){ st.fim=true; st.ok=true; jdFim('maismenos', true, Math.min(25,st.seq*2)); } else gSave(); }
-    else { st.fim=true; st.ok=st.seq>=5; st.ult=`${nomeV(a.f.nome)} ${a.g} × ${b.g} ${nomeV(b.f.nome)}`; jdFim('maismenos', st.ok, Math.min(25,st.seq*2)); }
+    if(ok){ st.seq++; st.i++; st.ult=`${nomeU(a.f.nome)} ${a.g} × ${b.g} ${nomeU(b.f.nome)}`; if(st.i>=L.length-1){ st.fim=true; st.ok=true; jdFim('maismenos', true, Math.min(25,st.seq*2)); } else gSave(); }
+    else { st.fim=true; st.ok=st.seq>=5; st.ult=`${nomeU(a.f.nome)} ${a.g} × ${b.g} ${nomeU(b.f.nome)}`; jdFim('maismenos', st.ok, Math.min(25,st.seq*2)); }
     route.keep=true; route(); }); const s=$('#mmshare'); if(s) { const _t=()=>textoRank('Mais ou menos', 'sequência de '+st.seq, st.seq); s.onclick=()=>compartilha(_t()); autoRank(_t()); const w=document.getElementById(s.id.replace('share','tw')); if(w) w.href=twHref(_t()); }; });
   const lado=(x,k)=>`<button type="button" class="mm-op" data-mm="${k}">${figHTML({...x.f, r:'comum', stat:'? gols'}).replace(/^<a /,'<span ').replace(/<\/a>$/,'</span>').replace(/ href="[^"]*"/,'')}<span class="osw">${k==='a'?'Este fez mais':'Este fez mais'}</span></button>`;
   return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Mais ou menos</h1><p class="count">Quem fez mais gols pelo Galo? Cada acerto aumenta a sequência; o primeiro erro encerra o jogo do dia. Com 5 acertos ou mais, conta como vitória. Gols pelo número aceito, quando existe.</p>
@@ -1641,7 +1680,7 @@ function vMaisMenos(){
 
 /* ---------- Pirâmide: uma categoria por dia e 10 jogadores conhecidos; montar do maior (topo) para o menor ----------
    Os 10 não são o top 10: são sorteados entre os conhecidos da torcida, sempre com números diferentes entre si.
-   Nada de números do clássico contra o Cruzeiro (regra do dono). */
+   Números contra o Cruzeiro liberados aqui pelo dono em 16/12/2026. */
 function pirCats(){
   const gl=(f)=>{ const c={}; J.forEach(j=>{ if(!f(j)) return; (j.gols||[]).forEach(g=>{ if(g.lado==='galo'&&isGoal(g)) c[g.jogador]=(c[g.jogador]||0)+1; }); }); return c; };
   const jg=(f)=>{ const c={}; J.forEach(j=>{ if(!f(j)) return; const e=j.escalacao_galo; if(!e) return; new Set([...(e.titulares||[]),...(e.substituicoes||[]).map(x=>x.entrou)]).forEach(n=>{ if(n) c[n]=(c[n]||0)+1; }); }); return c; };
@@ -1653,7 +1692,8 @@ function pirCats(){
     {id:'gols', nome:'Gols pelo Galo', un:'gols', v:tot, min:5},
     {id:'jogos', nome:'Jogos pelo Galo', un:'jogos', v:jog, min:20},
     {id:'bra', nome:'Gols no Campeonato Brasileiro', un:'gols', v:()=>gl(j=>j.grupo==='Campeonato Brasileiro'), min:3},
-    {id:'min', nome:'Gols no Campeonato Mineiro', un:'gols', v:()=>gl(j=>j.grupo==='Campeonato Mineiro'&&j.adversario_id!=='cruzeiro mg'), min:3, nota:'sem os jogos contra o Cruzeiro'},
+    {id:'min', nome:'Gols no Campeonato Mineiro', un:'gols', v:()=>gl(j=>j.grupo==='Campeonato Mineiro'), min:3},
+    {id:'cru', nome:'Gols contra o Cruzeiro', un:'gols', v:()=>gl(j=>j.adversario_id==='cruzeiro mg'), min:1},
     {id:'sula', nome:'Gols em Libertadores e Sul-Americana', un:'gols', v:()=>gl(j=>['Libertadores','Sul-Americana','Outras Conmebol'].includes(j.grupo)), min:1},
     {id:'cdb', nome:'Gols na Copa do Brasil', un:'gols', v:()=>gl(j=>j.grupo==='Copa do Brasil'), min:1},
     {id:'ame', nome:'Gols contra o América', un:'gols', v:()=>gl(j=>j.adversario_id==='america mg'), min:1},
@@ -1677,33 +1717,34 @@ function piramideDia0(){
 function piramideDia(){ return diaMemo('piramide', piramideDia0); }
 function vPiramide(){
   const P=piramideDia(); if(!P) return `<a class="back" href="#desafios">← Desafios</a><p class="empty">Sem pirâmide hoje.</p>`;
-  let st=jdHoje().piramide; if(!st||st.k!==P.id) st=jdHoje().piramide={k:P.id, pos:Array(10).fill(null), sel:null, ajuda:false, fim:false, ok:false};
+  let st=jdHoje().piramide; if(!st||st.k!==P.id) st=jdHoje().piramide={k:P.id, pos:Array(10).fill(null), sel:null, conf:0, marc:null, fim:false, ok:false};
   const certo=P.L.map(x=>x.n), val=Object.fromEntries(P.L.map(x=>[x.n,x.v]));
   const prox=P.ordem.find(n=>!st.pos.includes(n));
-  const nOk=()=>st.pos.filter((n,i)=>n&&n===certo[i]).length;
+  const nOk=()=>st.pos.filter((n,i)=>n&&n===certo[i]).length, PIR_TENT=3;
+  const travado=i=>!!(st.marc&&st.marc[i]&&st.pos[i]===certo[i]); // verde fica no lugar
   setTimeout(()=>{
-    document.querySelectorAll('[data-pir]').forEach(b=>b.onclick=()=>{ if(st.fim) return; const i=+b.dataset.pir;
-      if(st.sel!=null){ if(st.sel!==i){ const t=st.pos[i]; st.pos[i]=st.pos[st.sel]; st.pos[st.sel]=t; } st.sel=null; }
+    document.querySelectorAll('[data-pir]').forEach(b=>b.onclick=()=>{ if(st.fim) return; const i=+b.dataset.pir; if(travado(i)) return;
+      if(st.sel!=null){ if(st.sel!==i){ const t=st.pos[i]; st.pos[i]=st.pos[st.sel]; st.pos[st.sel]=t; if(st.marc){ st.marc[i]=null; st.marc[st.sel]=null; } } st.sel=null; }
       else if(!st.pos[i]&&prox){ st.pos[i]=prox; }
       else if(st.pos[i]){ st.sel=i; }
       gSave(); route.keep=true; route(); });
-    const a=$('#pirajuda'); if(a) a.onclick=()=>{ st.ajuda=true; gSave(); route.keep=true; route(); };
-    const c=$('#pirconf'); if(c) c.onclick=()=>{ st.fim=true; st.sel=null; const n=nOk(); st.ok=n>=6; st.n=n; jdFim('piramide', st.ok, Math.min(25, n*2+(n===10?5:0))); route.keep=true; route(); };
+    const c=$('#pirconf'); if(c) c.onclick=()=>{ st.sel=null; st.conf=(st.conf||0)+1; st.marc=st.pos.map((n,i)=>n===certo[i]); const n=nOk();
+      if(n===10||st.conf>=PIR_TENT){ st.fim=true; st.ok=n>=6; st.n=n; jdFim('piramide', st.ok, Math.min(25, n*2+(n===10?Math.max(1,7-2*st.conf):0))); } else gSave(); route.keep=true; route(); };
     const s=$('#pirshare'); if(s){ const _t=()=>textoRank('Pirâmide', `${st.n} de 10`, st.n); s.onclick=()=>compartilha(_t()); autoRank(_t()); const w=$('#pirtw'); if(w) w.href=twHref(_t()); }
   });
-  const caixa=i=>{ const n=st.pos[i], ok=st.fim||st.ajuda?(n&&n===certo[i]):null;
-    return `<button type="button" class="pir-c${n?' cheio':''}${st.sel===i?' sel':''}${ok===true?' ok':''}${st.fim&&n&&!ok?' erro':''}" data-pir="${i}" aria-label="Posição ${i+1}${n?': '+esc(nomeV(n)):''}"><i>${i+1}</i>${n?`<b>${esc(nomeV(n))}</b>`:''}${st.fim&&n?`<small>${N(val[n])}</small>`:''}</button>`; };
+  const caixa=i=>{ const n=st.pos[i], m=st.fim?(n&&n===certo[i]):(st.marc?st.marc[i]:null);
+    return `<button type="button" class="pir-c${n?' cheio':''}${st.sel===i?' sel':''}${m===true?' ok':''}${n&&m===false?' erro':''}" data-pir="${i}" aria-label="Posição ${i+1}${n?': '+esc(nomeU(n)):''}"><i>${i+1}</i>${n?`<b>${esc(nomeU(n))}</b>`:''}${st.fim&&n?`<small>${N(val[n])}</small>`:''}</button>`; };
   const linhas=[[0],[1,2],[3,4,5],[6,7,8,9]].map(l=>`<div class="pir-l">${l.map(caixa).join('')}</div>`).join('');
   const cheio=st.pos.every(Boolean);
   return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Pirâmide</h1>
-  <p class="count">Dez jogadores aparecem um de cada vez. Coloque cada um no lugar dele na pirâmide: o maior número no topo, o menor na base. Para trocar dois de lugar, toque num e depois no outro. A ajuda mostra uma vez quem já está no lugar certo. Com 6 ou mais no lugar certo, conta como vitória.</p>
+  <p class="count">Dez jogadores aparecem um de cada vez. Coloque cada um no lugar dele na pirâmide: o maior número no topo, o menor na base. Para trocar dois de lugar, toque num e depois no outro. Com a pirâmide cheia, toque em Conferir: verde está no lugar certo (e fica travado), vermelho não. Você tem 3 conferências; os números só aparecem no fim. Com 6 ou mais no lugar certo, conta como vitória.</p>
   <div class="pir-cat"><small>Categoria de hoje</small><b>${esc(P.nome)}</b>${P.nota?`<span>${esc(P.nota)}</span>`:''}</div>
-  ${st.fim?'':`<p class="pir-prox">${prox?`Próximo: <b>${esc(nomeV(prox))}</b>`:'Todos na pirâmide. Confira a ordem e toque em Conferir.'}</p>`}
+  ${st.fim?'':`<p class="pir-prox">${prox?`Próximo: <b>${esc(nomeU(prox))}</b>`:st.conf?`${nOk()} no lugar certo. Troque os vermelhos e confira de novo.`:'Todos na pirâmide. Confira a ordem e toque em Conferir.'}</p>`}
   <div class="pir">${linhas}</div>
-  ${st.fim?`<div class="desaf-fim"><p class="osw">${st.ok?'★ Boa pirâmide!':'Fim de jogo.'} ${st.n} de 10 no lugar certo.</p>
-    <ol class="pir-res">${P.L.map(x=>`<li><b>${esc(nomeV(x.n))}</b> ${N(x.v)} ${P.un}</li>`).join('')}</ol>
+  ${st.fim?`<div class="desaf-fim"><p class="osw">${st.ok?'★ Boa pirâmide!':'Fim de jogo.'} ${st.n} de 10 no lugar certo${st.n===10?` em ${st.conf} ${st.conf===1?'conferência':'conferências'}`:''}.</p>
+    <ol class="pir-res">${P.L.map(x=>`<li><b>${esc(nomeU(x.n))}</b> ${N(x.v)} ${P.un}</li>`).join('')}</ol>
     <button type="button" class="more" id="pirshare">Copiar resultado</button><a class="ghost tw" id="pirtw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>${artBtn({t:'desafio',nome:'Pirâmide',res:`${st.n} de 10`,ok:st.ok})}</div>`
-   :`<p class="pir-acoes">${!st.ajuda&&st.pos.some(Boolean)?'<button type="button" class="ghost" id="pirajuda">Ajuda (1 vez)</button> ':''}${cheio?'<button type="button" class="more" id="pirconf">Conferir</button>':''}</p>`}
+   :`<p class="pir-acoes">${cheio?`<button type="button" class="more" id="pirconf">Conferir (${PIR_TENT-(st.conf||0)} ${PIR_TENT-(st.conf||0)===1?'restante':'restantes'})</button>`:''}</p>`}
   <p class="count">Números da base Galo Metrics, jogo a jogo${P.id==='gols'?' (gols pelo número aceito, quando existe)':''}.</p>`;
 }
 
@@ -1715,7 +1756,7 @@ let LT_CARTAS=null;
 function ltCartas(){ if(LT_CARTAS) return LT_CARTAS;
   const L=[], JI={}; J.forEach(j=>JI[j.id]=j); const dataDe=ids=>{ const ds=(ids||[]).map(i=>JI[i]&&JI[i].data).filter(Boolean).sort(); return ds[ds.length-1]||null; };
   const add=(id,t,d,cat)=>{ if(d&&/^\d{4}/.test(d)) L.push({id,t,d:String(d).slice(0,10),cat}); };
-  figuras().forEach(f=>{ if(!(f.r==='lendaria'||(f.r==='brilhante'&&fConhecido(f)))) return; const p=pjDe(f.nome); if(p&&p.primeiro) add('j:'+f.nome, `${nomeV(f.nome)} estreia pelo Galo`, p.primeiro, 'jogador'); });
+  figuras().forEach(f=>{ if(!(f.r==='lendaria'||(f.r==='brilhante'&&fConhecido(f)))) return; const p=pjDe(f.nome), nu=nomeU(f.nome,true); if(p&&p.primeiro&&nu) add('j:'+f.nome, `${nu} estreia pelo Galo`, p.primeiro, 'jogador'); });
   (D.tecnicos||[]).forEach(t=>{ if((t.jogos||0)>=80&&t.primeiro) add('t:'+t.nome, `${t.nome} estreia como técnico do Galo`, t.primeiro, 'técnico'); });
   // presidentes ficam de fora por enquanto (pedido do dono: pouco conhecidos, difícil demais)
   (D.finais_outras||[]).forEach(f=>{ if(f.res!=='titulo') return; let t, d=dataDe(f.ids);
@@ -1927,8 +1968,8 @@ function vConexoes(){
   });
   return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Conexões alvinegras</h1>
   <p class="count">Separe os 16 jogadores em 4 grupos de 4 que têm algo em comum. Você pode errar 3 vezes.</p>
-  <div class="cx">${resolvidos.map((g,i)=>`<div class="cx-ok a-flip" style="background:${CORES[G4.indexOf(g)]};color:${G4.indexOf(g)===3?'#F5F2EA':'#111'}"><b>${esc(g.nome)}</b><span>${g.m.map(n=>esc(nomeV(n))).join(' · ')}</span></div>`).join('')}
-  ${st.fim?'':`<div class="cx-grid">${resta.map(n=>`<button type="button" class="cx-t ${st.sel.includes(n)?'on':''}" data-cx="${esc(n)}" aria-pressed="${st.sel.includes(n)}">${esc(nomeV(n))}</button>`).join('')}</div>`}</div>
+  <div class="cx">${resolvidos.map((g,i)=>`<div class="cx-ok a-flip" style="background:${CORES[G4.indexOf(g)]};color:${G4.indexOf(g)===3?'#F5F2EA':'#111'}"><b>${esc(g.nome)}</b><span>${g.m.map(n=>esc(nomeU(n))).join(' · ')}</span></div>`).join('')}
+  ${st.fim?'':`<div class="cx-grid">${resta.map(n=>`<button type="button" class="cx-t ${st.sel.includes(n)?'on':''}" data-cx="${esc(n)}" aria-pressed="${st.sel.includes(n)}">${esc(nomeU(n))}</button>`).join('')}</div>`}</div>
   ${st.fim?`<div class="desaf-fim"><p class="osw">${st.ok?`★ Fechou os 4 grupos com ${st.erros} ${st.erros===1?'erro':'erros'}!`:'Não foi hoje. Os grupos estão acima.'}</p><button type="button" class="more" id="cxshare">Copiar resultado</button><a class="ghost tw" id="cxtw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>${artBtn({t:'desafio',nome:'Conexões',res:st.ok?st.erros+' erros':'X',ok:st.ok})}</div>`
   :`<p class="count">Erros restantes: ${'● '.repeat(4-st.erros)}${'○ '.repeat(st.erros)}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="more" id="cxenv">Enviar grupo</button><button type="button" class="ghost" id="cxmix">Embaralhar</button><button type="button" class="ghost" id="cxlimpa">Limpar seleção</button></div>`}`;
 }
@@ -1971,12 +2012,12 @@ function vImpostor(){
   const rod=R[Math.min(st.r,R.length-1)], vidas=IMP_VIDAS-st.err.length, total=R.reduce((s,x)=>s+x.m.length,0), achTot=st.ach.length;
   setTimeout(()=>{ document.querySelectorAll('[data-imp]').forEach(b=>b.onclick=()=>{ if(st.fim) return; const n=b.dataset.imp; const key=st.r+'|'+n; if(st.ach.includes(key)||st.err.includes(key)) return;
       if(rod.m.includes(n)){ st.ach.push(key); if(rod.m.every(x=>st.ach.includes(st.r+'|'+x))){ toast('Rodada completa!'); st.r++; } }
-      else { st.err.push(key); toast(`${nomeV(n)} é impostor!`); }
+      else { st.err.push(key); toast(`${nomeU(n)} é impostor!`); }
       if(st.r>=R.length||st.err.length>=IMP_VIDAS){ st.fim=true; st.ok=st.r>=R.length; jdFim('impostor', st.ok, st.ach.length); } else gSave();
       route.keep=true; route(); });
     const s=$('#imshare'); if(s) { const g=R.map((x,i)=>x.m.map(n=>st.ach.includes(i+'|'+n)?'🟩':'⬛').join('')).join('\n')+(st.err.length?'\n'+'❌'.repeat(st.err.length):''); const _t=()=>textoRank('Impostor', `${st.ach.length}/${total}\n${g}`, st.ach.length); s.onclick=()=>compartilha(_t()); autoRank(_t()); } });
   const bt=n=>{ const key=st.r+'|'+n, ok=st.ach.includes(key), er=st.err.includes(key), rev=st.fim&&rod.m.includes(n)&&!ok;
-    return `<button type="button" class="imp-p${ok?' ok':''}${er?' er':''}${rev?' rev':''}" data-imp="${esc(n)}"${ok||er||st.fim?' disabled':''}><span class="imp-av" aria-hidden="true">${esc(nomeV(n).trim()[0]||'?').toUpperCase()}</span><b>${esc(nomeV(n))}</b>${st.fim?`<small>${esc(FIGN[n]?FIGN[n].periodo:'')}</small>`:''}</button>`; };
+    return `<button type="button" class="imp-p${ok?' ok':''}${er?' er':''}${rev?' rev':''}" data-imp="${esc(n)}"${ok||er||st.fim?' disabled':''}><span class="imp-av" aria-hidden="true">${esc(nomeU(n).trim()[0]||'?').toUpperCase()}</span><b>${esc(nomeU(n))}</b>${st.fim?`<small>${esc(FIGN[n]?FIGN[n].periodo:'')}</small>`:''}</button>`; };
   const meio=Math.ceil(rod.nomes.length/2);
   return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Impostor</h1>
   <p class="count">Em cada rodada aparece uma categoria e 10 jogadores. Toque em todos que se encaixam e fuja dos impostores: você tem ${IMP_VIDAS} vidas para as ${R.length} rodadas.</p>
@@ -2024,16 +2065,16 @@ function vCarreira(){
     ['Inicial do nome', `${semAc(alvo.nomeV)[0]} · ${alvo.nomeV.length} letras`],
   ];
   const ab=st.fim?pistas.length:Math.min(pistas.length, st.t.length+1);
-  setTimeout(()=>{ const b=$('#crenv'); if(b){ const go=()=>{ const v=$('#crin').value.trim(); if(!FIGN[v]){ $('#crerr').textContent='Escolha um nome da lista.'; return; } if(st.t.includes(v)){ $('#crerr').textContent='Você já tentou esse.'; return; }
+  setTimeout(()=>{ const b=$('#crenv'); if(b){ const go=v=>{ if(!FIGN[v]){ $('#crerr').textContent='Escolha um nome da lista.'; return; } if(st.t.includes(v)){ $('#crerr').textContent='Você já tentou esse.'; return; }
       st.t.push(v); const ok=v===nome; if(ok||st.t.length>=6){ st.fim=true; st.ok=ok; jdFim('carreira', ok, ok?Math.max(6,24-3*st.t.length):0); } else gSave(); route.keep=true; route(); };
-    b.onclick=go; $('#crin').onkeydown=e=>{ if(e.key==='Enter') go(); }; $('#crin').oninput=()=>{ $('#crerr').textContent=''; }; }
+    const envia=ligaChute('crin', go); b.onclick=envia; }
     const s=$('#crshare'); if(s) { const _t=()=>textoRank('Adivinhe pela carreira', st.ok?`${st.t.length}/6`:'X/6', st.ok?7-st.t.length:0); s.onclick=()=>compartilha(_t()); autoRank(_t()); const w=document.getElementById(s.id.replace('share','tw')); if(w) w.href=twHref(_t()); }; });
   return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Adivinhe pela carreira</h1>
   <p class="count">Uma pista nova a cada chute errado. Você tem 6 chutes.</p>
   <div class="cr-pistas">${pistas.slice(0,ab).map(([t,v],i)=>`<div class="cr-p a-up" style="animation-delay:${i===ab-1?0:0}s"><span class="osw">Pista ${i+1} · ${t}</span><div>${v}</div></div>`).join('')}${pistas.slice(ab).map((x,i)=>`<div class="cr-p fechada"><span class="osw">Pista ${ab+i+1}</span><div>?</div></div>`).join('')}</div>
   ${st.t.length?`<p class="count">Chutes: ${st.t.map(n=>`<s>${esc(nomeV(n))}</s>`).join(', ').replace(`<s>${esc(nomeV(nome))}</s>`,`<b>${esc(nomeV(nome))}</b>`)}</p>`:''}
   ${st.fim?`<div class="desaf-fim"><p class="osw">${st.ok?`★ Acertou em ${st.t.length}!`:'Não foi hoje.'} Era:</p>${figHTML(alvo,'a-flip')}<button type="button" class="more" id="crshare">Copiar resultado</button><a class="ghost tw" id="crtw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>${artBtn({t:'desafio',nome:'Carreira',res:(st.ok?st.t.length:'X')+'/6',ok:st.ok})}</div>`
-  :`<div class="filters"><label>Seu chute<input id="crin" list="crl" placeholder="nome do jogador" autocomplete="off"></label><button type="button" class="more" id="crenv" style="align-self:flex-end">Chutar (${6-st.t.length} ${6-st.t.length===1?'restante':'restantes'})</button></div><datalist id="crl">${figuras().map(f=>`<option value="${esc(f.nome)}">`).join('')}</datalist><p id="crerr" class="count" role="alert" style="color:var(--d)"></p>`}`;
+  :`<div class="filters"><label>Seu chute${campoChute('crin')}</label><button type="button" class="more" id="crenv" style="align-self:flex-end">Chutar (${6-st.t.length} ${6-st.t.length===1?'restante':'restantes'})</button></div><p id="crerr" class="count" role="alert" style="color:var(--d)"></p>`}`;
 }
 
 /* ---------- Ranking (com código de conferência) ---------- */
@@ -2088,7 +2129,7 @@ function vRanking(){
   ${tab(rankGeral())}
   ${DONO?`<details class="dono-ed"><summary>✎ Lançar resultados recebidos por mensagem (só você vê)</summary><div class="dono"><label>Cole aqui um ou vários resultados<textarea id="rktxt" rows="6" style="width:100%"></textarea></label><p id="rkmsg" class="count" role="status"></p><button type="button" class="more" id="rkadd">Conferir e lançar</button></div></details>
   <details class="dono-ed"><summary>✎ Zerar o ranking desta semana (só você vê)</summary><div class="dono"><p class="count">Apaga todos os resultados da semana de ${fmtD(sem)} de todos os torcedores. As outras semanas não mudam. Não dá para desfazer.</p><p id="rkzmsg" class="count" role="status"></p><button type="button" class="more" id="rkzera">Zerar a semana de ${fmtD(sem)}</button></div></details>`:''}
-  <p class="count">Pontos por desafio: Galodle 7 menos as tentativas, Quem é? 9 menos os chutes, Placar do dia 4 menos os chutes, Mais ou menos 1 por acerto, Conexões 5 menos os erros, Impostor 1 por impostor achado, Carreira 7 menos os chutes, Pirâmide 2 por jogador no lugar certo (5 de bônus com 10). Para aparecer com outro nome, defina um apelido no <a href="#perfil">Perfil</a> antes de jogar.</p>`;
+  <p class="count">Pontos por desafio: Galodle 7 menos as tentativas, Quem é? 9 menos os chutes, Placar do dia 4 menos os chutes, Mais ou menos 1 por acerto, Conexões 5 menos os erros, Impostor 1 por impostor achado, Carreira 7 menos os chutes, Pirâmide 2 por jogador no lugar certo (bônus de 5, 3 ou 1 com os 10 certos na 1ª, 2ª ou 3ª conferência). Para aparecer com outro nome, defina um apelido no <a href="#perfil">Perfil</a> antes de jogar.</p>`;
 }
 
 /* ---------- Pronto para tweet ---------- */
