@@ -25,6 +25,35 @@ def iso_br(d):
     m = re.match(r'(\d{4})-(\d\d)-(\d\d)', d or '')
     return f'{m.group(3)}/{m.group(2)}/{m.group(1)}' if m else ''
 
+def gera_llms(resumo, hoje):
+    def rk(o):
+        m = re.search(r'o (\d+)º maior artilheiro|(o maior artilheiro)', o['lead'])
+        return 1 if m and m.group(2) else int(m.group(1)) if m else 999
+    jog = sorted([x for x in resumo if x[0] == 'jogador' and rk(x[1]) < 999], key=lambda x: rk(x[1]))[:30]
+    def nj(o):
+        m = re.search(r'tem ([\d.]+) jogos', o['lead']); return int(m.group(1).replace('.', '')) if m else 0
+    adv = sorted([x for x in resumo if x[0] == 'adversario'], key=lambda x: -nj(x[1]))[:25]
+    comp = [x for x in resumo if x[0] == 'competicao']
+    L = ['# Galo Metrics', '',
+         '> Arquivo estatístico do Clube Atlético Mineiro (o Galo): todos os jogos desde 1908, com placar, gols, escalações, artilheiros, técnicos e o retrospecto contra cada adversário. Site em português, feito por torcedores.', '',
+         'Como os números são contados: a base é jogo a jogo (cada gol e cada escalação vêm de um jogo registrado). Para os maiores artilheiros, o site mostra a contagem aceita pelo clube e pela imprensa quando ela existe. Gols contra e jogos de times de transição (Sub-23, Galo B) não entram. Fontes: O Canto do Galo, RSSSF Brasil, Futebol80, Enciclopédia Galo Digital, ogol, Transfermarkt e pesquisa própria.',
+         f'Atualizado em {iso_br(hoje)}.', '',
+         '## Páginas principais',
+         f'- [Início]({SITE}/): resumo da história do Galo em números',
+         f'- [Mapa do site]({SITE}/sitemap.xml): todas as páginas de jogadores, jogos, adversários, temporadas, técnicos e competições', '',
+         '## Maiores artilheiros']
+    L += [f'- [{o["h1"]}]({u}): {o["lead"]}' for t, o, u in jog]
+    L += ['', '## Confrontos com mais jogos']
+    L += [f'- [{o["h1"]}]({u}): {o["lead"].split(" Próximo jogo")[0]}' for t, o, u in adv]
+    L += ['', '## Competições']
+    L += [f'- [{o["h1"]}]({u}): {o["lead"]}' for t, o, u in comp]
+    L += ['', '## Endereços das páginas',
+          f'- Jogador: {SITE}/jogador/<nome-sem-acento>/ (ex.: {SITE}/jogador/reinaldo/)',
+          f'- Adversário: {SITE}/adversario/<clube>-<uf>/ (ex.: {SITE}/adversario/flamengo-rj/)',
+          f'- Temporada: {SITE}/temporada/<ano>/ (ex.: {SITE}/temporada/1971/)',
+          f'- Técnico: {SITE}/tecnico/<nome>/', f'- Competição: {SITE}/competicao/<nome>/', '']
+    open('llms.txt', 'w').write('\n'.join(L))
+
 def main():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORTA)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
@@ -46,7 +75,7 @@ def main():
     if os.path.exists('sitemap.xml'):
         for loc, lm in re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', open('sitemap.xml').read()):
             antigos[loc] = lm
-    escritas = novas = 0; urls = [(SITE + '/', hoje)]
+    escritas = novas = 0; urls = [(SITE + '/', hoje)]; resumo = []
     for o in paginas:
         tipo, path = o['tipo'], o['path']; url = SITE + path
         og = f"{SITE}/assets/og/{tipo}_{path.strip('/').split('/')[-1]}.jpg"
@@ -92,22 +121,26 @@ def main():
                 f'<meta property="og:url" content="{url}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{og}">'
                 f'<link rel="canonical" href="{url}">'
                 + ('<meta name="robots" content="noindex">' if tipo == 'temporada' and ' fez 0 jogos' in o['lead'] else '')
-                + ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld))
+                + ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+                + '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":' + json.dumps(tit, ensure_ascii=False) + ',"url":"' + url + '","inLanguage":"pt-BR","dateModified":"__ATUALIZADO__","isPartOf":{"@type":"WebSite","name":"Galo Metrics","url":"' + SITE + '/"}}</script>')
         corpo = ''.join(f"<h2>{esc(bl['h'])}</h2><ul>" + ''.join(
             (f"<li><a href=\"/{it['r'].split('-',1)[0]}/{it['r'].split('-',1)[1]}/\">{esc(it['t'])}</a></li>" if it.get('r') and not it['r'].startswith('jogo-')
              else (f"<li><a href=\"{next((x['path'] for x in paginas if x['rota']==it['r']), '#'+it['r'])}\">{esc(it['t'])}</a></li>" if it.get('r') else f"<li>{esc(it['t'])}</li>"))
             for it in bl['itens']) + '</ul>' for bl in blocos)
         art = (f'<main id="app"><article class="seo-pre"><a class="back" href="{LISTA[tipo][0]}">← {LISTA[tipo][1]}</a><div class="kicker">{esc(o["kicker"])}</div>'
-               f'<h1>{esc(o["h1"])}</h1><p>{esc(o["lead"])}</p>{corpo}<p><a href="{path}">Abrir a página completa no Galo Metrics →</a></p></article></main>')
+               f'<h1>{esc(o["h1"])}</h1><p>{esc(o["lead"])}</p>{corpo}<p class="fonte">Números da base Galo Metrics, jogo a jogo desde 1908. Atualizado em __ATUALIZADO_BR__.</p><p><a href="{path}">Abrir a página completa no Galo Metrics →</a></p></article></main>')
         out = base.replace(linha_meta, meta)
         out = re.sub(r'<main id="app">.*?</main>', lambda m: art, out, count=1, flags=re.S)
         arq = path.strip('/') + '/index.html'
         velho = open(arq).read() if os.path.exists(arq) else None
         if velho is None: novas += 1
-        mudou = velho is None or re.sub(r'\?v=\d+|GM_BUILD=\'\d+\'', '', velho) != re.sub(r'\?v=\d+|GM_BUILD=\'\d+\'', '', out)
+        norm = lambda t: re.sub(r'\?v=\d+|GM_BUILD=\'\d+\'|Atualizado em \d\d/\d\d/\d{4}|"dateModified":"[\d-]+"|__ATUALIZADO(_BR)?__', '', t or '')
+        mudou = velho is None or norm(velho) != norm(out)
+        lm = hoje if mudou else antigos.get(url, hoje)
+        out = out.replace('__ATUALIZADO_BR__', iso_br(lm)).replace('__ATUALIZADO__', lm)
         if velho != out:
             os.makedirs(os.path.dirname(arq), exist_ok=True); open(arq, 'w').write(out); escritas += 1
-        urls.append((url, hoje if mudou else antigos.get(url, hoje)))
+        urls.append((url, lm)); resumo.append((tipo, o, url))
     atuais0 = {o['path'].strip('/') for o in paginas}
     for t in LISTA:
         for x in sorted(os.listdir(t)):
@@ -116,6 +149,7 @@ def main():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
          ''.join(f'<url><loc>{u}</loc><lastmod>{lm}</lastmod></url>\n' for u, lm in urls) + '</urlset>\n'
     open('sitemap.xml', 'w').write(sm)
+    gera_llms(resumo, hoje)
     atuais = {o['path'].strip('/') for o in paginas}
     orfas = [d for t in LISTA for d in (f'{t}/{x}' for x in os.listdir(t)) if os.path.isdir(d) and d not in atuais] if True else []
     print(f'{len(paginas)} páginas | {escritas} gravadas | {novas} novas | sitemap {len(urls)} URLs | sem dado novo (mantidas): {len(orfas)}')
