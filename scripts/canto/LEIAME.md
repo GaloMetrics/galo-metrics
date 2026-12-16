@@ -6,6 +6,7 @@
    (liga cada jogador da base à ficha pelas datas de primeiro/último jogo + nome)
 3. `... python3 <repo>/scripts/canto/passo2.py` → aceitos.json (novas fichas aceitas: nome tem que bater; só data não basta)
 4. `... python3 <repo>/scripts/canto/aplica.py` → grava bios.jogadores em data/galo.json (só a linha "jogadores" dentro de "bios") e resumo.json
+5. Depois de gravar, rode `python3 scripts/seo/gerar_paginas.py` na raiz do repositório: refaz as páginas fixas (SEO) e o sitemap com as fichas novas.
 Regras: ficha só entra com nome compatível; homônimos de épocas diferentes se separam em data/correcoes.json > jogadores_por_data (e esc.json/galo.json).
 
 Extração (javascript, na página do blog):
