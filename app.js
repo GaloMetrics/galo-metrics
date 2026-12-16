@@ -1239,6 +1239,9 @@ async function gmInit(){
   try{ DONO=GUSER?!!(await GUSER.isOwner()):false; }catch(e){ DONO=false; }
   try{ GUID=GUSER?await GUSER.id():null; }catch(e){ GUID=null; }
   const nd=document.getElementById('navdono'); if(nd) nd.hidden=!DONO;
+  // o dono testa os desafios e sabe as respostas: fica fora do ranking (e some de lá o que já tinha entrado)
+  if(DONO&&GDB&&GUID){ (async()=>{ try{ const r=GDB.doc('site/rkocultos'); const s=await r.get(); const l=(s.exists&&s.data().uids)||[]; if(!l.includes(GUID)) await r.set({uids:[...l,GUID]}); RK_OCULTOS.add(GUID); delete RKU[GUID]; }catch(e){ console.warn('rkocultos',e); }
+    try{ await GDB.doc('rankuser/'+GUID).delete(); }catch(e){} })(); }
   if(DONO&&GDB){ setTimeout(()=>{ try{ carregaSugestoes(); }catch(e){} },1500); setInterval(()=>{ if(!document.hidden) try{ carregaSugestoes(); }catch(e){} },120000); }
   contaBotao();
   if(GDB){ try{ const s=await GDB.doc('site/config').get(); if(s.exists){ aplicaCfg(JSON.parse(s.data().json||'{}')); } }catch(e){} }
@@ -1975,11 +1978,13 @@ const semanaDe=dstr=>{ const [dd,mm,yy]=dstr.split('/').map(Number); const d=new
 let RANK={};
 let RKU={};
 async function carregaRanking(){ if(!GDB) return; try{ const s=await GDB.collection('ranking').limit(60).get(); s.docs.forEach(d=>{ RANK[d.id]=d.data(); }); }catch(e){}
-  try{ const s=await GDB.collection('rankuser').limit(1000).get(); RKU={}; s.docs.forEach(d=>{ RKU[d.id]=d.data(); }); }catch(e){}
+  try{ const s=await GDB.doc('site/rkocultos').get(); RK_OCULTOS=new Set((s.exists&&s.data().uids)||[]); }catch(e){}
+  try{ const s=await GDB.collection('rankuser').limit(1000).get(); RKU={}; s.docs.forEach(d=>{ if(!RK_OCULTOS.has(d.id)) RKU[d.id]=d.data(); }); }catch(e){}
   try{ if(window.GM_CADASTROS) CAD=await window.GM_CADASTROS(); }catch(e){ CAD=null; } }
+let RK_OCULTOS=new Set(); // uids fora do ranking (o dono do site, que testa os desafios)
 let CAD=null; // uid -> horário do cadastro dado pelo servidor (não dá para forjar)
 /* Resultado entra sozinho no ranking quando a pessoa está logada */
-async function autoRank(txt){ if(!GDB||!GUID||DIA_JOGO) return; const it=leTextoRank(txt).filter(x=>x.ok); if(!it.length) return; G.rkEnv ||= {};
+async function autoRank(txt){ if(!GDB||!GUID||DIA_JOGO||DONO) return; const it=leTextoRank(txt).filter(x=>x.ok); if(!it.length) return; G.rkEnv ||= {};
   const novos=it.filter(x=>G.rkEnv[x.jogo+' '+x.d]!==x.pts); if(!novos.length) return;
   try{ const ref=GDB.doc('rankuser/'+GUID); const s=await ref.get(); const o=s.exists?s.data():{res:{}}; o.res ||= {};
     novos.forEach(x=>{ o.res[x.jogo+' '+x.d]={jogo:x.jogo,d:x.d,ap:x.ap,pts:x.pts,cod:hashTxt([RK_SAL,x.ap,x.d,x.jogo,x.pts].join('|'))}; });
