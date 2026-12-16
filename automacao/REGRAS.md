@@ -12,6 +12,7 @@ Leia tudo antes de criar qualquer post. Estas regras foram definidas pelo dono d
 - Revezar os formatos nesta ordem: Mais ou menos (quiz.py), Galodle, Quem é?, Pela carreira, Conexões, Impostor, Escalação, Linha do tempo (desafio.py). Placar do dia não entra.
 - A rotina da manhã já deixa o Reel do DIA SEGUINTE agendado para 10h00 (assim não corre contra o relógio). Conteúdo novo a cada vez, seguindo FORMATOS.md; registrar em historico.json com formato "reel desafio: <jogo>".
 - Primeiro episódio de cada formato: usar o exemplo já revisado pelo dono (automacao/videos/desafios/ex-<jogo>.json) e marcar em historico.json "desafios_reels.exemplos_usados". Depois, conteúdo novo.
+- Seguir os ajustes de 16/12/2026 em FORMATOS.md (seção "Reels dos Desafios"): gancho no primeiro segundo, até 20 s, pergunta de resposta curta. Em 30/12/2026, comparar o alcance médio dos Reels de desafio com o dos outros posts e avisar o dono no resumo.
 - Limite do Buffer gratuito: 10 agendados ao mesmo tempo. Se estiver cheio, o Reel de desafio tem prioridade sobre posts normais marcados para depois de 7 dias (que podem esperar).
 
 ## Notícias

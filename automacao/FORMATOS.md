@@ -2,7 +2,27 @@
 
 Base: análise dos 50 últimos posts da página (métricas do Buffer, dez/2026) e referências de perfis de estatística (Opta/Stats Perform, OptaJoe, perfis de dados brasileiros).
 
-## O que mais funcionou na própria página
+## Desempenho recente (posts da automação, 17/11 a 16/12/2026, métricas do Buffer)
+| Post | Formato | Alcance | Compart. | Salvos | Coment. |
+|---|---|---|---|---|---|
+| GTA x retrospecto do Galo (18/11) | imagem, assunto pop | 19.455 | 387 | 36 | 12 |
+| 100 jogos na Arena MRV (26/11) | carrossel com fotos | 12.388 | 33 | 24 | 23 |
+| 9x2, 99 anos (27/11) | carrossel de história | 11.920 | 611 | 57 | 46 |
+| Time dos artilheiros (14/12) | Reel narrado e animado | 11.257 | 92 | 39 | 20 |
+| Corrida dos artilheiros (13/12) | Reel gráfico animado | 9.911 | 129 | 33 | 21 |
+| Vavá, Campeão do Gelo (05/12) | carrossel de história com foto | 5.894 | 21 | 25 | 3 (13 seguidores) |
+| Duplas do século (24/11) | imagem só com números | 4.664 | 2 | 11 | 3 |
+| 400 jogos de Everson (30/11) | carrossel só com números | 2.963 | 1 | 1 | 6 |
+| Reels de desafio (14 e 16/12) | quiz do desafio | 130 a 980 | 0 | 0 a 2 | 0 |
+
+Conclusões (valem até a próxima revisão):
+1. Reels animados (gráfico que sobe, time montado em campo, narração) são o formato que mais alcança com conteúdo próprio: 10 a 11 mil de alcance e 90 a 130 compartilhamentos cada. Subiu para 2 por semana.
+2. O que mais se compartilha é história com emoção (9x2: 611) e número ligado a assunto pop ou do momento (GTA: 387). Priorizar esses temas quando houver gancho.
+3. Imagem ou carrossel só com números (sem foto, sem animação) rende 3 a 5 vezes menos. Não usar mais esse formato puro: número sempre com foto, mapa, escudos ou animação.
+4. Os Reels de desafio ainda não pegaram: menos de 1 mil de alcance e nenhum comentário, mesmo pedindo o chute. Seguir as regras novas da seção "Reels dos Desafios" e revisar em 30/12/2026; se continuarem abaixo de 1 mil de alcance, propor ao dono passar para 3 por semana.
+5. Seguidores vêm da série "um ano melhor que..." (até 32 num post em 2025) e de história com foto (Vavá: 13). Manter a série semanal.
+
+## O que mais funcionou na própria página (posts de 2025)
 - Reação a assunto quente com número (ex.: comentário do Leo Bertozzi): 98 mil de alcance, o maior de todos.
 - Rankings e listas: "mais vitórias de virada no Brasileirão" (26 mil de alcance, 488 compartilhamentos), "3 gols ou mais no século 21" (30 mil), "jogadores com mais gols no mundo em 1969" (30 mil).
 - Curiosidades do tipo "o Galo é o único clube...": 36 mil de alcance.
@@ -21,13 +41,13 @@ Base: análise dos 50 últimos posts da página (métricas do Buffer, dez/2026) 
 ## Cardápio (um post a cada 2 dias, alternando)
 | Formato | Ferramenta | Frequência | Quando |
 |---|---|---|---|
-| Gráfico animado (Reel) | corrida.py + temas.json | 1 por semana | qualquer semana |
+| Reel animado (gráfico que sobe, time em campo, ranking animado) | corrida.py + temas.json ou videos/ | 2 por semana | um no meio da semana, um no fim de semana |
 | Série "Toda semana um jogador do Galo com um ano melhor que...": temporada de um jogador do Galo x a mesma temporada de um craque gringo da mesma posição (ex.: Réver 2013 x Sergio Ramos 2013, Cazares 2018 x Modric 2018) | arte.py tipo comparativo | 1 por semana | fixo, mesmo dia da semana |
 | Ranking top 10 (viradas, goleadas, artilheiros por competição ou estádio, jogos sem sofrer gol, mais jogos) | arte.py tipo ranking | 1 por semana | qualquer semana |
 | Pré-jogo (retrospecto contra o adversário, artilheiros do Galo no confronto, marcos à vista) | arte.py tipo numeros ou ranking | extra | dia de jogo, 3 horas antes; nunca contra o Cruzeiro |
 | Pós-jogo com marco (chegou a 100 jogos, sequência, recorde) | arte.py tipo numeros | extra | manhã seguinte ao jogo |
 | Neste dia na história / aniversário de ídolo | arte.py tipo numeros ou texto | quando houver data redonda | no dia |
-| Curiosidade "Você sabia?" | arte.py tipo texto | tapa-buraco | semana sem assunto |
+| Curiosidade "Você sabia?" | arte.py tipo texto, sempre com foto ou escudos | tapa-buraco | semana sem assunto |
 | Assunto quente com número | arte.py (qualquer tipo) | quando aparecer | rápido, no mesmo dia; polêmica vai como rascunho |
 | Datas temáticas (Páscoa, Dia do Goleiro 26/04, Natal, aniversário do clube 25/03) | arte.py | na data | no dia |
 
@@ -38,7 +58,9 @@ Base: análise dos 50 últimos posts da página (métricas do Buffer, dez/2026) 
 - Sempre olhe a arte pronta (abra o PNG ou 2 a 3 quadros do vídeo) antes de agendar.
 
 ## Aprender com as métricas
-- Em cada execução, leia no Buffer (list_posts com includeMetrics) os posts dos últimos 14 dias e anote em historico.json o alcance, compartilhamentos e seguidores de cada um.
+- Em cada execução, leia no Buffer (list_posts com includeMetrics) os posts dos últimos 14 dias e anote em historico.json o alcance, compartilhamentos, salvos, comentários e seguidores de cada um.
+- Compare formatos por compartilhamentos e salvos a cada 1.000 de alcance (some os números do grupo e divida pela soma do alcance), além do alcance bruto. Só compare posts com pelo menos 3 dias.
+- Toda segunda-feira, atualize a tabela "Desempenho recente" acima com os posts da semana e ajuste o cardápio se um formato ficar 2 semanas seguidas abaixo da metade da média.
 - Dê preferência aos formatos que tiveram mais alcance e seguidores nas últimas semanas, sem abandonar a variedade.
 
 ## Série "um ano melhor que..." (regras)
@@ -89,6 +111,12 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
 - linha (Linha do tempo de 1908 a 2027): começa só com as âncoras (fundação e temporada 2027); entra uma carta por vez, aparecem os espaços "AQUI?" e a carta cai no lugar certo com o ano. 5 cartas por vídeo, de anos próximos (ex.: 1968 a 1973). A primeira carta entra direto, sem cronômetro (só tem um lugar possível).
 - Mais ou menos continua em quiz.py. Em rodada de estreia, o cartão não mostra período nem escudo da época antes da revelação (entregaria a resposta).
 - Conferir sempre os números no site antes de usar (os specs de gols/jogos do quiz e do impostor já leem a página do jogador).
+- Ajustes depois das primeiras métricas (16/12/2026: menos de 1 mil de alcance e nenhum comentário):
+  - Gancho no primeiro segundo: a pergunta já aparece grande no primeiro quadro, com um nome muito conhecido da torcida (Hulk, Reinaldo, Dario, Victor, Ronaldinho, Tardelli). Nada de abertura com logo ou título do desafio.
+  - Curto: no máximo 20 s. Se o formato passar disso, cortar rodadas.
+  - Pergunta de resposta curta para comentar: "Responde com o número da dica", "Comenta 1 ou 2", "Quem é? Comenta o nome". Evitar pedidos genéricos ("dê seu chute").
+  - Legenda com a pergunta na primeira linha e só depois o convite para o site.
+  - Pelo menos 1 vez por semana, usar como tema um assunto da semana (jogador que fez gol, aniversário, contratação), que é o que puxa compartilhamento nos outros posts.
 
 ## Linha do tempo: plano (pedido do dono em 15/12/2026)
 1. Começa com jogadores e técnicos (estreia no Galo, fonte: data/galo.json, jogadores[].primeiro e tecnicos[].primeiro). 4 itens por vídeo, pelo menos 2 épocas misturadas, nunca dois do mesmo ano.
