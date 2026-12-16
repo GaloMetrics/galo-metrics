@@ -75,6 +75,7 @@ def main():
     if os.path.exists('sitemap.xml'):
         for loc, lm in re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', open('sitemap.xml').read()):
             antigos[loc] = lm
+    ROTA = {x['rota']: x['path'] for x in paginas}
     escritas = novas = 0; urls = [(SITE + '/', hoje)]; resumo = []
     for o in paginas:
         tipo, path = o['tipo'], o['path']; url = SITE + path
@@ -125,7 +126,7 @@ def main():
                 + '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":' + json.dumps(tit, ensure_ascii=False) + ',"url":"' + url + '","inLanguage":"pt-BR","dateModified":"__ATUALIZADO__","isPartOf":{"@type":"WebSite","name":"Galo Metrics","url":"' + SITE + '/"}}</script>')
         corpo = ''.join(f"<h2>{esc(bl['h'])}</h2><ul>" + ''.join(
             (f"<li><a href=\"/{it['r'].split('-',1)[0]}/{it['r'].split('-',1)[1]}/\">{esc(it['t'])}</a></li>" if it.get('r') and not it['r'].startswith('jogo-')
-             else (f"<li><a href=\"{next((x['path'] for x in paginas if x['rota']==it['r']), '#'+it['r'])}\">{esc(it['t'])}</a></li>" if it.get('r') else f"<li>{esc(it['t'])}</li>"))
+             else (f"<li><a href=\"{ROTA.get(it['r'], '#'+it['r'])}\">{esc(it['t'])}</a></li>" if it.get('r') else f"<li>{esc(it['t'])}</li>"))
             for it in bl['itens']) + '</ul>' for bl in blocos)
         art = (f'<main id="app"><article class="seo-pre"><a class="back" href="{LISTA[tipo][0]}">← {LISTA[tipo][1]}</a><div class="kicker">{esc(o["kicker"])}</div>'
                f'<h1>{esc(o["h1"])}</h1><p>{esc(o["lead"])}</p>{corpo}<p class="fonte">Números da base Galo Metrics, jogo a jogo desde 1908. Atualizado em __ATUALIZADO_BR__.</p><p><a href="{path}">Abrir a página completa no Galo Metrics →</a></p></article></main>')
