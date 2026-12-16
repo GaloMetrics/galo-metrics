@@ -2552,3 +2552,22 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .gm-home .gm-columns>section>.gm-section-head,.gm-home .gm-season>.gm-section-head{margin-top:0}
 .gm-home .gm-desaf-teaser{box-shadow:none!important}
 @media(max-width:700px){.gm-home .gm-next .prox-vs{font-size:26px!important;gap:6px 8px;flex-wrap:wrap}.gm-home .gm-next .prox-vs .crb{width:40px;height:40px}.gm-home .gm-next .prox-vs .crb2{width:32px;height:32px}}
+
+/* Pirâmide (desafio) */
+.pir-cat{border:3px solid var(--ink,#171714);background:var(--paper,#f5f2ea);padding:10px 14px;margin:14px 0 8px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.pir-cat small{font:500 12px 'IBM Plex Mono',monospace;color:var(--mute,#6b665a)}.pir-cat b{font:700 22px/1.15 Oswald,sans-serif;text-transform:uppercase}.pir-cat span{font-size:13px;color:var(--mute,#6b665a)}
+.pir-prox{text-align:center;margin:10px 0;font-size:16px}.pir-prox b{font:700 20px Oswald,sans-serif;color:#8c2a20;text-transform:uppercase;margin-left:4px}
+.pir{display:flex;flex-direction:column;gap:8px;align-items:center;margin:12px 0 16px}
+.pir-l{display:flex;gap:8px;justify-content:center;width:100%}
+.pir-c{position:relative;flex:0 1 112px;min-width:0;aspect-ratio:1.15;border:2px dashed #b89b5e;background:var(--soft,#ece6d6);color:var(--ink,#171714);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;cursor:pointer;font:inherit;transition:background-color .15s,border-color .15s}
+.pir-c i{position:absolute;top:4px;left:6px;font:600 11px 'IBM Plex Mono',monospace;font-style:normal;color:#8c8371}
+.pir-c:not(.cheio) i{position:static;font:700 26px Oswald,sans-serif;color:#b3a98f}
+.pir-c b{font:700 14px/1.1 Oswald,sans-serif;text-transform:uppercase;text-align:center;overflow-wrap:anywhere}
+.pir-c small{font:600 12px 'IBM Plex Mono',monospace;color:#6b665a}
+.pir-c.cheio{border:2px solid #171714;background:#f5f2ea}
+.pir-c.sel{border-color:#e5b52f;background:#fbf0cf;outline:2px solid #e5b52f;outline-offset:1px}
+.pir-c.ok{border-color:#2f7d47;background:#e3f0e6}.pir-c.erro{border-color:#a33a2c;background:#f6e2de}
+.pir-c:hover{border-color:#171714}
+.pir-acoes{text-align:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pir-res{columns:2;font-size:15px;margin:12px 0}.pir-res b{font-family:Oswald,sans-serif;text-transform:uppercase}
+@media(max-width:480px){.pir-l{gap:6px}.pir{gap:6px}.pir-c b{font-size:12px}.pir-cat b{font-size:19px}.pir-res{columns:1}}

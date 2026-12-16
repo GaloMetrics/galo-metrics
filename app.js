@@ -1548,13 +1548,13 @@ function jdFim(jogo, ok, pts){ const d=jdHoje(); d[jogo]=Object.assign(d[jogo]||
   const h=hojeStr(); if(!DIA_JOGO&&G.jdSeq.ult!==h){ G.jdSeq.atual = G.jdSeq.ult&&diasEntre(G.jdSeq.ult,h)===1 ? G.jdSeq.atual+1 : 1; G.jdSeq.ult=h; G.jdSeq.max=Math.max(G.jdSeq.max,G.jdSeq.atual); }
   if(pts>0){ G.pts+=pts; G.total+=pts; G.hist.unshift({d:Date.now(), n:pts, m:'desafio: '+jogo}); }
   gSave(); atualizaChip(); checaConquistas(); if(pts>0) toast(`+${pts} pontos no desafio`); }
-const DESAF=[['conexoes','Conexões alvinegras','Separe 16 jogadores em 4 grupos com algo em comum.'],['impostor','Impostor','Uma categoria e 10 jogadores: marque quem se encaixa e fuja dos impostores.'],['carreira','Adivinhe pela carreira','Descubra o jogador pelos números da passagem dele pelo Galo.'],['galodle','Galodle','Adivinhe o jogador em 6 chutes. O nome pode ter qualquer tamanho.'],['quem','Quem é?','Descubra o jogador do dia pelas pistas: época, gols, jogos e raridade.'],['linha','Linha do tempo','De 1908 a 2027: onde entra cada carta? Vale até errar 3.'],['maismenos','Mais ou menos','Quem fez mais gols pelo Galo? Faça a maior sequência.'],['escalacao','Complete a escalação','Um jogo marcante deste século com o time titular inteiro escondido.']];
+const DESAF=[['conexoes','Conexões alvinegras','Separe 16 jogadores em 4 grupos com algo em comum.'],['impostor','Impostor','Uma categoria e 10 jogadores: marque quem se encaixa e fuja dos impostores.'],['carreira','Adivinhe pela carreira','Descubra o jogador pelos números da passagem dele pelo Galo.'],['galodle','Galodle','Adivinhe o jogador em 6 chutes. O nome pode ter qualquer tamanho.'],['quem','Quem é?','Descubra o jogador do dia pelas pistas: época, gols, jogos e raridade.'],['piramide','Pirâmide','Dez jogadores, uma categoria: monte a pirâmide do maior para o menor.'],['linha','Linha do tempo','De 1908 a 2027: onde entra cada carta? Vale até errar 3.'],['maismenos','Mais ou menos','Quem fez mais gols pelo Galo? Faça a maior sequência.'],['escalacao','Complete a escalação','Um jogo marcante deste século com o time titular inteiro escondido.']];
 function vDesafios(){ const d=jdHoje();
   const dias=[]; for(let d=new Date(LANC_DESAF+'T12:00:00'); ; d.setDate(d.getDate()+1)){ const k=d.toISOString().slice(0,10); if(k>=hojeStr()) break; dias.push(k); }
   const arq=dias.length?`<h2>Jogar dias anteriores</h2><p class="count">Os desafios de cada dia continuam disponíveis. Jogar o arquivo dá Metricoins, mas não entra no ranking.</p><div class="arq-dias">${dias.reverse().map(k=>{ const x=G.jd[k]||{}, v=DESAF.filter(([c])=>x[c]&&x[c].ok).length, f=DESAF.filter(([c])=>x[c]&&x[c].fim).length; return `<a class="arq-dia${k===DIA_JOGO?' on':''}" href="#desafios?dia=${k}"><b>${fmtD(k).slice(0,5)}</b><small>${f?`${v}/${DESAF.length} vencidos`:'não jogado'}</small></a>`; }).join('')}</div>`:'';
   if(DIA_JOGO) return `<a class="back" href="#desafios">← Desafios de hoje</a><div class="kicker">Arquivo</div><h1>Desafios de ${fmtD(DIA_JOGO)}</h1><p class="lede">Jogue os desafios desse dia. Vale Metricoins, mas não entra no ranking.</p>
   <div class="desaf-grid">${DESAF.map(([k,n,t])=>`<a class="desaf ${d[k]&&d[k].fim?(d[k].ok?'ok':'fim'):''}" href="#desafio-${k}"><span class="osw">${d[k]&&d[k].fim?(d[k].ok?'★ Vencido':'Jogado'):'Disponível'}</span><b>${n}</b><p>${t}</p></a>`).join('')}</div>${arq}`;
-  return `<div class="kicker">Todo dia tem jogo</div><h1>Desafios do dia</h1><p class="lede">Oito joguinhos novos a cada dia, iguais para todo mundo. Vencer dá pontos para o álbum, e o resultado copiado vale para o <a href="#ranking">ranking geral</a>.</p>
+  return `<div class="kicker">Todo dia tem jogo</div><h1>Desafios do dia</h1><p class="lede">Nove joguinhos novos a cada dia, iguais para todo mundo. Vencer dá pontos para o álbum, e o resultado copiado vale para o <a href="#ranking">ranking geral</a>.</p>
   <div class="desaf-grid">${DESAF.map(([k,n,t])=>`<a class="desaf ${d[k]&&d[k].fim?(d[k].ok?'ok':'fim'):''}" href="#desafio-${k}"><span class="osw">${d[k]&&d[k].fim?(d[k].ok?'★ Vencido hoje':'Jogado hoje'):'Disponível'}</span><b>${n}</b><p>${t}</p></a>`).join('')}</div>
   <p class="count">Sequência de dias jogando: ${G.jdSeq.atual} (recorde ${G.jdSeq.max}). Os desafios trocam à meia-noite.</p>${arq}`; }
 function compartilha(txt){ try{ navigator.clipboard.writeText(txt).then(()=>toast('Resultado copiado. Cole onde quiser.'),()=>toast('Não deu para copiar.')); }catch(e){ toast('Não deu para copiar.'); } }
@@ -1636,6 +1636,75 @@ function vMaisMenos(){
   <p class="classico-num"><b>${st.seq}</b> acertos seguidos${st.ult?` · último: ${esc(st.ult)}`:''}</p>
   ${st.fim?`<div class="desaf-fim"><p class="osw">${st.ok?'★ Boa sequência!':'Fim de jogo.'} Você fez ${st.seq} ${st.seq===1?'acerto':'acertos'}.</p><button type="button" class="more" id="mmshare">Copiar resultado</button><a class="ghost tw" id="mmtw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>${artBtn({t:'desafio',nome:'Mais ou menos',res:st.seq+' acertos',ok:st.ok})}</div>`
    :`<div class="mm">${lado(a,'a')}<span class="mm-x">×</span>${lado(b,'b')}</div>`}`;
+}
+
+
+/* ---------- Pirâmide: uma categoria por dia e 10 jogadores conhecidos; montar do maior (topo) para o menor ----------
+   Os 10 não são o top 10: são sorteados entre os conhecidos da torcida, sempre com números diferentes entre si.
+   Nada de números do clássico contra o Cruzeiro (regra do dono). */
+function pirCats(){
+  const gl=(f)=>{ const c={}; J.forEach(j=>{ if(!f(j)) return; (j.gols||[]).forEach(g=>{ if(g.lado==='galo'&&isGoal(g)) c[g.jogador]=(c[g.jogador]||0)+1; }); }); return c; };
+  const jg=(f)=>{ const c={}; J.forEach(j=>{ if(!f(j)) return; const e=j.escalacao_galo; if(!e) return; new Set([...(e.titulares||[]),...(e.substituicoes||[]).map(x=>x.entrou)]).forEach(n=>{ if(n) c[n]=(c[n]||0)+1; }); }); return c; };
+  const vit=()=>{ const c={}; J.forEach(j=>{ if(j.resultado!=='V') return; const e=j.escalacao_galo; if(!e) return; new Set([...(e.titulares||[]),...(e.substituicoes||[]).map(x=>x.entrou)]).forEach(n=>{ if(n) c[n]=(c[n]||0)+1; }); }); return c; };
+  const pen=()=>{ const c={}; J.forEach(j=>(j.gols||[]).forEach(g=>{ if(g.lado==='galo'&&isGoal(g)&&/p[eê]nalti/i.test(g.tipo||'')) c[g.jogador]=(c[g.jogador]||0)+1; })); return c; };
+  const tot=()=>{ const c={}; D.jogadores.forEach(p=>{ c[p.nome]=golsBest(p); }); return c; };
+  const jog=()=>{ const c={}; D.jogadores.forEach(p=>{ if(p.jogos) c[p.nome]=p.jogos; }); return c; };
+  return [
+    {id:'gols', nome:'Gols pelo Galo', un:'gols', v:tot, min:5},
+    {id:'jogos', nome:'Jogos pelo Galo', un:'jogos', v:jog, min:20},
+    {id:'bra', nome:'Gols no Campeonato Brasileiro', un:'gols', v:()=>gl(j=>j.grupo==='Campeonato Brasileiro'), min:3},
+    {id:'min', nome:'Gols no Campeonato Mineiro', un:'gols', v:()=>gl(j=>j.grupo==='Campeonato Mineiro'&&j.adversario_id!=='cruzeiro mg'), min:3, nota:'sem os jogos contra o Cruzeiro'},
+    {id:'sula', nome:'Gols em Libertadores e Sul-Americana', un:'gols', v:()=>gl(j=>['Libertadores','Sul-Americana','Outras Conmebol'].includes(j.grupo)), min:1},
+    {id:'cdb', nome:'Gols na Copa do Brasil', un:'gols', v:()=>gl(j=>j.grupo==='Copa do Brasil'), min:1},
+    {id:'ame', nome:'Gols contra o América', un:'gols', v:()=>gl(j=>j.adversario_id==='america mg'), min:1},
+    {id:'mineirao', nome:'Gols no Mineirão', un:'gols', v:()=>gl(j=>j.estadio==='Mineirão'), min:3},
+    {id:'fora', nome:'Gols fora de casa', un:'gols', v:()=>gl(j=>j.mando==='F'), min:3},
+    {id:'vit', nome:'Vitórias com a camisa do Galo', un:'vitórias', v:vit, min:15},
+    {id:'pen', nome:'Gols de pênalti', un:'gols', v:pen, min:1},
+    {id:'lib', nome:'Jogos de Libertadores', un:'jogos', v:()=>jg(j=>j.grupo==='Libertadores'), min:3},
+  ];
+}
+function piramideDia0(){
+  const r=rngDia('piramide'), C=pirCats(), fam=figuras().filter(fFamoso).map(f=>f.nome);
+  for(const c of embaralha(C,r)){
+    const V=c.v(); const pool=embaralha(fam.filter(n=>(V[n]||0)>=c.min),r);
+    const usados=new Set(), out=[];
+    for(const n of pool){ const v=V[n]; if(usados.has(v)) continue; usados.add(v); out.push({n, v}); if(out.length===10) break; }
+    if(out.length===10){ out.sort((a,b)=>b.v-a.v); return {id:c.id, nome:c.nome, un:c.un, nota:c.nota||'', L:out, ordem:embaralha(out.map(x=>x.n),r)}; }
+  }
+  return null;
+}
+function piramideDia(){ return diaMemo('piramide', piramideDia0); }
+function vPiramide(){
+  const P=piramideDia(); if(!P) return `<a class="back" href="#desafios">← Desafios</a><p class="empty">Sem pirâmide hoje.</p>`;
+  let st=jdHoje().piramide; if(!st||st.k!==P.id) st=jdHoje().piramide={k:P.id, pos:Array(10).fill(null), sel:null, ajuda:false, fim:false, ok:false};
+  const certo=P.L.map(x=>x.n), val=Object.fromEntries(P.L.map(x=>[x.n,x.v]));
+  const prox=P.ordem.find(n=>!st.pos.includes(n));
+  const nOk=()=>st.pos.filter((n,i)=>n&&n===certo[i]).length;
+  setTimeout(()=>{
+    document.querySelectorAll('[data-pir]').forEach(b=>b.onclick=()=>{ if(st.fim) return; const i=+b.dataset.pir;
+      if(st.sel!=null){ if(st.sel!==i){ const t=st.pos[i]; st.pos[i]=st.pos[st.sel]; st.pos[st.sel]=t; } st.sel=null; }
+      else if(!st.pos[i]&&prox){ st.pos[i]=prox; }
+      else if(st.pos[i]){ st.sel=i; }
+      gSave(); route.keep=true; route(); });
+    const a=$('#pirajuda'); if(a) a.onclick=()=>{ st.ajuda=true; gSave(); route.keep=true; route(); };
+    const c=$('#pirconf'); if(c) c.onclick=()=>{ st.fim=true; st.sel=null; const n=nOk(); st.ok=n>=6; st.n=n; jdFim('piramide', st.ok, Math.min(25, n*2+(n===10?5:0))); route.keep=true; route(); };
+    const s=$('#pirshare'); if(s){ const _t=()=>textoRank('Pirâmide', `${st.n} de 10`, st.n); s.onclick=()=>compartilha(_t()); autoRank(_t()); const w=$('#pirtw'); if(w) w.href=twHref(_t()); }
+  });
+  const caixa=i=>{ const n=st.pos[i], ok=st.fim||st.ajuda?(n&&n===certo[i]):null;
+    return `<button type="button" class="pir-c${n?' cheio':''}${st.sel===i?' sel':''}${ok===true?' ok':''}${st.fim&&n&&!ok?' erro':''}" data-pir="${i}" aria-label="Posição ${i+1}${n?': '+esc(nomeV(n)):''}"><i>${i+1}</i>${n?`<b>${esc(nomeV(n))}</b>`:''}${st.fim&&n?`<small>${N(val[n])}</small>`:''}</button>`; };
+  const linhas=[[0],[1,2],[3,4,5],[6,7,8,9]].map(l=>`<div class="pir-l">${l.map(caixa).join('')}</div>`).join('');
+  const cheio=st.pos.every(Boolean);
+  return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Pirâmide</h1>
+  <p class="count">Dez jogadores aparecem um de cada vez. Coloque cada um no lugar dele na pirâmide: o maior número no topo, o menor na base. Para trocar dois de lugar, toque num e depois no outro. A ajuda mostra uma vez quem já está no lugar certo. Com 6 ou mais no lugar certo, conta como vitória.</p>
+  <div class="pir-cat"><small>Categoria de hoje</small><b>${esc(P.nome)}</b>${P.nota?`<span>${esc(P.nota)}</span>`:''}</div>
+  ${st.fim?'':`<p class="pir-prox">${prox?`Próximo: <b>${esc(nomeV(prox))}</b>`:'Todos na pirâmide. Confira a ordem e toque em Conferir.'}</p>`}
+  <div class="pir">${linhas}</div>
+  ${st.fim?`<div class="desaf-fim"><p class="osw">${st.ok?'★ Boa pirâmide!':'Fim de jogo.'} ${st.n} de 10 no lugar certo.</p>
+    <ol class="pir-res">${P.L.map(x=>`<li><b>${esc(nomeV(x.n))}</b> ${N(x.v)} ${P.un}</li>`).join('')}</ol>
+    <button type="button" class="more" id="pirshare">Copiar resultado</button><a class="ghost tw" id="pirtw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>${artBtn({t:'desafio',nome:'Pirâmide',res:`${st.n} de 10`,ok:st.ok})}</div>`
+   :`<p class="pir-acoes">${!st.ajuda&&st.pos.some(Boolean)?'<button type="button" class="ghost" id="pirajuda">Ajuda (1 vez)</button> ':''}${cheio?'<button type="button" class="more" id="pirconf">Conferir</button>':''}</p>`}
+  <p class="count">Números da base Galo Metrics, jogo a jogo${P.id==='gols'?' (gols pelo número aceito, quando existe)':''}.</p>`;
 }
 
 /* ---------- Linha do tempo: de 1908 a 2027, uma carta por vez; vale até errar 3 ----------
@@ -2019,7 +2088,7 @@ function vRanking(){
   ${tab(rankGeral())}
   ${DONO?`<details class="dono-ed"><summary>✎ Lançar resultados recebidos por mensagem (só você vê)</summary><div class="dono"><label>Cole aqui um ou vários resultados<textarea id="rktxt" rows="6" style="width:100%"></textarea></label><p id="rkmsg" class="count" role="status"></p><button type="button" class="more" id="rkadd">Conferir e lançar</button></div></details>
   <details class="dono-ed"><summary>✎ Zerar o ranking desta semana (só você vê)</summary><div class="dono"><p class="count">Apaga todos os resultados da semana de ${fmtD(sem)} de todos os torcedores. As outras semanas não mudam. Não dá para desfazer.</p><p id="rkzmsg" class="count" role="status"></p><button type="button" class="more" id="rkzera">Zerar a semana de ${fmtD(sem)}</button></div></details>`:''}
-  <p class="count">Pontos por desafio: Galodle 7 menos as tentativas, Quem é? 9 menos os chutes, Placar do dia 4 menos os chutes, Mais ou menos 1 por acerto, Conexões 5 menos os erros, Impostor 1 por impostor achado, Carreira 7 menos os chutes. Para aparecer com outro nome, defina um apelido no <a href="#perfil">Perfil</a> antes de jogar.</p>`;
+  <p class="count">Pontos por desafio: Galodle 7 menos as tentativas, Quem é? 9 menos os chutes, Placar do dia 4 menos os chutes, Mais ou menos 1 por acerto, Conexões 5 menos os erros, Impostor 1 por impostor achado, Carreira 7 menos os chutes, Pirâmide 2 por jogador no lugar certo (5 de bônus com 10). Para aparecer com outro nome, defina um apelido no <a href="#perfil">Perfil</a> antes de jogar.</p>`;
 }
 
 /* ---------- Pronto para tweet ---------- */
@@ -2490,6 +2559,7 @@ function route0(){
   else if(h==='desafio-quem') {html=vQuem(); sec='desafios';}
   else if(h==='desafio-placar') {html=vPlacar(); sec='desafios';}
   else if(h==='desafio-linha') {html=vLinha(); sec='desafios';}
+  else if(h==='desafio-piramide') {html=vPiramide(); sec='desafios';}
   else if(h==='desafio-maismenos') {html=vMaisMenos(); sec='desafios';}
   else if(h==='desafio-conexoes') {html=vConexoes(); sec='desafios';}
   else if(h==='desafio-impostor') {html=vImpostor(); sec='desafios';}
@@ -4502,7 +4572,7 @@ function capa9x2(){ const md=hojeStr().slice(5); if(md<'11-25'||md>'12-04') retu
 function capaDesafios(){ if(typeof DESAF==='undefined') return ''; let d={}; try{ d=jdHoje(); }catch(e){}
   const venc=DESAF.filter(([k])=>d[k]&&d[k].ok).length, jog=DESAF.filter(([k])=>d[k]&&d[k].fim).length;
   const st=jog?`Hoje: ${venc} de ${DESAF.length} vencidos${jog<DESAF.length?' · faltam '+(DESAF.length-jog):''}`:'Os de hoje já estão no ar';
-  return `<a class="gm-duplas-teaser gm-desaf-teaser" href="#desafios" aria-label="Jogar os desafios do dia"><img class="gm-mrv-img" src="${galoEsc(hojeStr())}" alt=""><span class="gm-duplas-copy"><small>Todo dia tem jogo</small><strong>Desafios do dia</strong><span>Oito jogos novos por dia, iguais para todo mundo, com ranking geral. ${st}.</span><b>Jogar agora ↗︎</b></span></a>`; }
+  return `<a class="gm-duplas-teaser gm-desaf-teaser" href="#desafios" aria-label="Jogar os desafios do dia"><img class="gm-mrv-img" src="${galoEsc(hojeStr())}" alt=""><span class="gm-duplas-copy"><small>Todo dia tem jogo</small><strong>Desafios do dia</strong><span>Nove jogos novos por dia, iguais para todo mundo, com ranking geral. ${st}.</span><b>Jogar agora ↗︎</b></span></a>`; }
 function capaDuplas(){ return capaDesafios(); } // destaque da capa: só os Desafios do dia (capaDuplas0 guarda as faixas antigas: 400 jogos de Everson, 9 a 2, Arena MRV)
 function capaDuplas0(){ /* faixa do Campeões do Gelo saiu da capa a pedido do dono (o dossiê continua em #campeoes-do-gelo) */ const ev=typeof capaEv400==='function'?capaEv400():''; if(ev) return ev; const nx=capa9x2(); if(nx) return nx; if(typeof mrv100Ativo==='function'&&mrv100Ativo()){ const L=J.filter(j=>j.estadio==='Arena MRV').sort((a,b)=>a.data<b.data?-1:1), j100=L[99];
     const sub=j100&&j100.resultado?`Jogo 100: Galo ${j100.gp} x ${j100.gc} ${esc(j100.adversario)}. O dossiê completo da casa do Galo.`:`Jogo 100: Galo x ${j100?esc(j100.adversario):''}. O dossiê completo da casa do Galo.`;
