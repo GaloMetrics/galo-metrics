@@ -1737,14 +1737,16 @@ function vPiramide(){
   const linhas=[[0],[1,2],[3,4,5],[6,7,8,9]].map(l=>`<div class="pir-l">${l.map(caixa).join('')}</div>`).join('');
   const cheio=st.pos.every(Boolean);
   return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Pirâmide</h1>
-  <p class="count">Dez jogadores aparecem um de cada vez. Coloque cada um no lugar dele na pirâmide: o maior número no topo, o menor na base. Para trocar dois de lugar, toque num e depois no outro. Com a pirâmide cheia, toque em Conferir: verde está no lugar certo (e fica travado), vermelho não. Você tem 3 conferências; os números só aparecem no fim. Com 6 ou mais no lugar certo, conta como vitória.</p>
-  <div class="pir-cat"><small>Categoria de hoje</small><b>${esc(P.nome)}</b>${P.nota?`<span>${esc(P.nota)}</span>`:''}</div>
-  ${st.fim?'':`<p class="pir-prox">${prox?`Próximo: <b>${esc(nomeU(prox))}</b>`:st.conf?`${nOk()} no lugar certo. Troque os vermelhos e confira de novo.`:'Todos na pirâmide. Confira a ordem e toque em Conferir.'}</p>`}
-  <div class="pir">${linhas}</div>
+  <p class="count">Monte a pirâmide do maior (topo) para o menor (base). Para trocar dois, toque num e depois no outro. Com tudo montado, confira: verde fica travado, vermelho você troca. São 3 conferências, e os números só aparecem no fim. Com 6 ou mais no lugar certo, vale vitória.</p>
+  <div class="pir-cab"><small>Categoria de hoje</small><b>${esc(P.nome)}</b>${P.nota?`<span>${esc(P.nota)}</span>`:''}</div>
+  ${st.fim?'':(prox?`<div class="pir-prox"><img src="${galoEsc((pjDe(prox)||{}).primeiro)}" alt=""><div><small>Próximo · toque numa casa vazia</small><b>${esc(nomeU(prox))}</b><em>${esc([posCurta(prox),anosJ(prox)].filter(Boolean).join(' · '))}</em></div></div>`
+     :`<p class="pir-prox info">${st.conf?`<b style="display:inline;font-size:18px">${nOk()} de 10</b> no lugar certo. Troque os vermelhos e confira de novo.`:'Pirâmide montada. Revise a ordem e toque em Conferir.'}</p>`)}
+  <div class="pir-eixo"><span>▲ Maior</span><span>${esc(P.un)}</span></div>
+  <div class="pir">${linhas}</div><div class="pir-eixo"><span>▼ Menor</span><span></span></div>
   ${st.fim?`<div class="desaf-fim"><p class="osw">${st.ok?'★ Boa pirâmide!':'Fim de jogo.'} ${st.n} de 10 no lugar certo${st.n===10?` em ${st.conf} ${st.conf===1?'conferência':'conferências'}`:''}.</p>
     <ol class="pir-res">${P.L.map(x=>`<li><b>${esc(nomeU(x.n))}</b> ${N(x.v)} ${P.un}</li>`).join('')}</ol>
     <button type="button" class="more" id="pirshare">Copiar resultado</button><a class="ghost tw" id="pirtw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>${artBtn({t:'desafio',nome:'Pirâmide',res:`${st.n} de 10`,ok:st.ok})}</div>`
-   :`<p class="pir-acoes">${cheio?`<button type="button" class="more" id="pirconf">Conferir (${PIR_TENT-(st.conf||0)} ${PIR_TENT-(st.conf||0)===1?'restante':'restantes'})</button>`:''}</p>`}
+   :`<div class="pir-acoes">${cheio?'<button type="button" class="more" id="pirconf">Conferir</button>':''}<span class="pir-tent">${[0,1,2].map(k=>`<span class="${k<(st.conf||0)?'on':''}"></span>`).join('')} ${PIR_TENT-(st.conf||0)} de ${PIR_TENT} conferências</span></div>`}
   <p class="count">Números da base Galo Metrics, jogo a jogo${P.id==='gols'?' (gols pelo número aceito, quando existe)':''}.</p>`;
 }
 

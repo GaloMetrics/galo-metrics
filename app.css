@@ -2553,24 +2553,41 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .gm-home .gm-desaf-teaser{box-shadow:none!important}
 @media(max-width:700px){.gm-home .gm-next .prox-vs{font-size:26px!important;gap:6px 8px;flex-wrap:wrap}.gm-home .gm-next .prox-vs .crb{width:40px;height:40px}.gm-home .gm-next .prox-vs .crb2{width:32px;height:32px}}
 
-/* Pirâmide (desafio) */
-.pir-cat{border:3px solid var(--ink,#171714);background:var(--paper,#f5f2ea);padding:10px 14px;margin:14px 0 8px;text-align:center;display:flex;flex-direction:column;gap:2px}
-.pir-cat small{font:500 12px 'IBM Plex Mono',monospace;color:var(--mute,#6b665a)}.pir-cat b{font:700 22px/1.15 Oswald,sans-serif;text-transform:uppercase}.pir-cat span{font-size:13px;color:var(--mute,#6b665a)}
-.pir-prox{text-align:center;margin:10px 0;font-size:16px}.pir-prox b{font:700 20px Oswald,sans-serif;color:#8c2a20;text-transform:uppercase;margin-left:4px}
-.pir{display:flex;flex-direction:column;gap:8px;align-items:center;margin:12px 0 16px}
-.pir-l{display:flex;gap:8px;justify-content:center;width:100%}
-.pir-c{position:relative;flex:0 1 112px;min-width:0;aspect-ratio:1.15;border:2px dashed #b89b5e;background:var(--soft,#ece6d6);color:var(--ink,#171714);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;cursor:pointer;font:inherit;transition:background-color .15s,border-color .15s}
-.pir-c i{position:absolute;top:4px;left:6px;font:600 11px 'IBM Plex Mono',monospace;font-style:normal;color:#8c8371}
-.pir-c:not(.cheio) i{position:static;font:700 26px Oswald,sans-serif;color:#b3a98f}
-.pir-c b{font:700 14px/1.1 Oswald,sans-serif;text-transform:uppercase;text-align:center;overflow-wrap:anywhere}
-.pir-c small{font:600 12px 'IBM Plex Mono',monospace;color:#6b665a}
-.pir-c.cheio{border:2px solid #171714;background:#f5f2ea}
-.pir-c.sel{border-color:#e5b52f;background:#fbf0cf;outline:2px solid #e5b52f;outline-offset:1px}
-.pir-c.ok{border-color:#2f7d47;background:#e3f0e6}.pir-c.erro{border-color:#a33a2c;background:#f6e2de}
-.pir-c:hover{border-color:#171714}
-.pir-acoes{text-align:center;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* Pirâmide (desafio), v2: tarja escura da categoria, carta do próximo jogador, degraus pretos com número dourado */
+.pir-cab{background:#171714;color:#f5edda;border-left:8px solid #e5b52f;padding:14px 16px 16px;margin:16px 0 12px;background-image:radial-gradient(circle at 1px 1px,rgba(245,237,218,.18) .65px,transparent .9px);background-size:5px 5px}
+.pir-cab small{display:block;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:#e5b52f;text-transform:uppercase}
+.pir-cab b{display:block;font:700 28px/1.05 Oswald,sans-serif;text-transform:uppercase;margin-top:4px}
+.pir-cab span{display:block;font-size:13px;color:#c9bea6;margin-top:4px}
+.pir-prox{display:flex;align-items:center;gap:12px;background:#f5f2ea;border:2px solid #171714;padding:10px 14px;margin:0 0 14px;box-shadow:4px 4px 0 #e5b52f}
+.pir-prox img{width:40px;height:40px;object-fit:contain;flex:none}
+.pir-prox small{display:block;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:#8c8371;text-transform:uppercase}
+.pir-prox b{display:block;font:700 24px/1.05 Oswald,sans-serif;text-transform:uppercase;color:#171714}
+.pir-prox em{display:block;font-style:normal;font-size:13px;color:#6b665a}
+.pir-prox.info{display:block;text-align:center;box-shadow:none;border-style:dashed;font-size:15px}
+.pir-eixo{display:flex;justify-content:space-between;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;color:#8c8371;text-transform:uppercase;margin:4px 2px}
+.pir{display:flex;flex-direction:column;gap:6px;align-items:center;margin:4px 0 14px}
+.pir-l{display:grid;gap:6px;justify-content:center;width:100%}
+.pir-l:nth-child(1){grid-template-columns:minmax(0,1fr);max-width:25%}.pir-l:nth-child(2){grid-template-columns:repeat(2,minmax(0,1fr));max-width:50.5%}
+.pir-l:nth-child(3){grid-template-columns:repeat(3,minmax(0,1fr));max-width:75.5%}.pir-l:nth-child(4){grid-template-columns:repeat(4,minmax(0,1fr));max-width:100%}
+.pir-c{position:relative;min-height:64px;border:1.5px solid rgba(23,23,20,.18);background:rgba(23,23,20,.04);color:#171714;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:16px 4px 6px;cursor:pointer;font:inherit;transition:background-color .15s,border-color .15s,transform .1s}
+.pir-c:active{transform:scale(.97)}
+.pir-c i{position:absolute;top:4px;left:6px;font:700 12px 'IBM Plex Mono',monospace;font-style:normal;color:#8c8371}
+.pir-c:not(.cheio) i{position:static;font:700 22px Oswald,sans-serif;color:rgba(23,23,20,.22)}
+.pir-c:not(.cheio){padding:6px 4px}
+.pir-c:not(.cheio):hover{border-color:#e5b52f;background:rgba(229,181,47,.12)}
+.pir-c b{font:600 14px/1.1 Oswald,sans-serif;text-transform:uppercase;text-align:center;overflow-wrap:anywhere;letter-spacing:.01em}
+.pir-c small{font:600 12px 'IBM Plex Mono',monospace;color:#e5b52f}
+.pir-c.cheio{background:#171714;border-color:#171714;color:#f5edda}.pir-c.cheio i{color:#e5b52f}
+.pir-c.sel{outline:3px solid #e5b52f;outline-offset:1px}
+.pir-c.ok{background:#245c36;border-color:#245c36;cursor:default}.pir-c.ok i{color:#bfe3c8}
+.pir-c.erro{background:#8c2a20;border-color:#8c2a20}.pir-c.erro i{color:#f2c9c2}
+.pir-acoes{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0 10px}
+.pir-acoes .more{min-width:220px}
+.pir-tent{display:flex;gap:6px;align-items:center;font:500 12px 'IBM Plex Mono',monospace;color:#6b665a}
+.pir-tent span{width:10px;height:10px;border-radius:50%;border:1.5px solid #171714}.pir-tent span.on{background:#171714}
 .pir-res{columns:2;font-size:15px;margin:12px 0}.pir-res b{font-family:Oswald,sans-serif;text-transform:uppercase}
-@media(max-width:480px){.pir-l{gap:6px}.pir{gap:6px}.pir-c b{font-size:12px}.pir-cat b{font-size:19px}.pir-res{columns:1}}
+@media(max-width:480px){.pir-c{min-height:58px}.pir-c b{font-size:12.5px}.pir-cab b{font-size:24px}.pir-res{columns:1}}
+
 /* campo de chute com sugestões (Quem é?, Carreira) */
 .chute-w{position:relative}.chute-w input{width:100%}
 .chute-sug{position:absolute;left:0;right:0;top:100%;z-index:30;background:#f5f2ea;border:2px solid #171714;border-top:0;max-height:320px;overflow:auto}
