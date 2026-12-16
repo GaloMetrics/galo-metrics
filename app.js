@@ -1548,10 +1548,10 @@ function jdFim(jogo, ok, pts){ const d=jdHoje(); d[jogo]=Object.assign(d[jogo]||
 const DESAF=[['conexoes','Conexões alvinegras','Separe 16 jogadores em 4 grupos com algo em comum.'],['impostor','Impostor','Uma categoria e 10 jogadores: marque quem se encaixa e fuja dos impostores.'],['carreira','Adivinhe pela carreira','Descubra o jogador pelos números da passagem dele pelo Galo.'],['galodle','Galodle','Adivinhe o jogador em 6 chutes. O nome pode ter qualquer tamanho.'],['quem','Quem é?','Descubra o jogador do dia pelas pistas: época, gols, jogos e raridade.'],['linha','Linha do tempo','De 1908 a 2027: onde entra cada carta? Vale até errar 3.'],['maismenos','Mais ou menos','Quem fez mais gols pelo Galo? Faça a maior sequência.'],['escalacao','Complete a escalação','Um jogo marcante deste século com o time titular inteiro escondido.']];
 function vDesafios(){ const d=jdHoje();
   const dias=[]; for(let d=new Date(LANC_DESAF+'T12:00:00'); ; d.setDate(d.getDate()+1)){ const k=d.toISOString().slice(0,10); if(k>=hojeStr()) break; dias.push(k); }
-  const arq=dias.length?`<h2>Jogar dias anteriores</h2><p class="count">Os desafios de cada dia continuam disponíveis. Jogar o arquivo dá Metricoins, mas não entra no ranking da semana.</p><div class="arq-dias">${dias.reverse().map(k=>{ const x=G.jd[k]||{}, v=DESAF.filter(([c])=>x[c]&&x[c].ok).length, f=DESAF.filter(([c])=>x[c]&&x[c].fim).length; return `<a class="arq-dia${k===DIA_JOGO?' on':''}" href="#desafios?dia=${k}"><b>${fmtD(k).slice(0,5)}</b><small>${f?`${v}/${DESAF.length} vencidos`:'não jogado'}</small></a>`; }).join('')}</div>`:'';
-  if(DIA_JOGO) return `<a class="back" href="#desafios">← Desafios de hoje</a><div class="kicker">Arquivo</div><h1>Desafios de ${fmtD(DIA_JOGO)}</h1><p class="lede">Jogue os desafios desse dia. Vale Metricoins, mas não entra no ranking da semana.</p>
+  const arq=dias.length?`<h2>Jogar dias anteriores</h2><p class="count">Os desafios de cada dia continuam disponíveis. Jogar o arquivo dá Metricoins, mas não entra no ranking.</p><div class="arq-dias">${dias.reverse().map(k=>{ const x=G.jd[k]||{}, v=DESAF.filter(([c])=>x[c]&&x[c].ok).length, f=DESAF.filter(([c])=>x[c]&&x[c].fim).length; return `<a class="arq-dia${k===DIA_JOGO?' on':''}" href="#desafios?dia=${k}"><b>${fmtD(k).slice(0,5)}</b><small>${f?`${v}/${DESAF.length} vencidos`:'não jogado'}</small></a>`; }).join('')}</div>`:'';
+  if(DIA_JOGO) return `<a class="back" href="#desafios">← Desafios de hoje</a><div class="kicker">Arquivo</div><h1>Desafios de ${fmtD(DIA_JOGO)}</h1><p class="lede">Jogue os desafios desse dia. Vale Metricoins, mas não entra no ranking.</p>
   <div class="desaf-grid">${DESAF.map(([k,n,t])=>`<a class="desaf ${d[k]&&d[k].fim?(d[k].ok?'ok':'fim'):''}" href="#desafio-${k}"><span class="osw">${d[k]&&d[k].fim?(d[k].ok?'★ Vencido':'Jogado'):'Disponível'}</span><b>${n}</b><p>${t}</p></a>`).join('')}</div>${arq}`;
-  return `<div class="kicker">Todo dia tem jogo</div><h1>Desafios do dia</h1><p class="lede">Oito joguinhos novos a cada dia, iguais para todo mundo. Vencer dá pontos para o álbum, e o resultado copiado vale para o <a href="#ranking">ranking da semana</a>.</p>
+  return `<div class="kicker">Todo dia tem jogo</div><h1>Desafios do dia</h1><p class="lede">Oito joguinhos novos a cada dia, iguais para todo mundo. Vencer dá pontos para o álbum, e o resultado copiado vale para o <a href="#ranking">ranking geral</a>.</p>
   <div class="desaf-grid">${DESAF.map(([k,n,t])=>`<a class="desaf ${d[k]&&d[k].fim?(d[k].ok?'ok':'fim'):''}" href="#desafio-${k}"><span class="osw">${d[k]&&d[k].fim?(d[k].ok?'★ Vencido hoje':'Jogado hoje'):'Disponível'}</span><b>${n}</b><p>${t}</p></a>`).join('')}</div>
   <p class="count">Sequência de dias jogando: ${G.jdSeq.atual} (recorde ${G.jdSeq.max}). Os desafios trocam à meia-noite.</p>${arq}`; }
 function compartilha(txt){ try{ navigator.clipboard.writeText(txt).then(()=>toast('Resultado copiado. Cole onde quiser.'),()=>toast('Não deu para copiar.')); }catch(e){ toast('Não deu para copiar.'); } }
@@ -1982,21 +1982,21 @@ let CAD=null; // uid -> horário do cadastro dado pelo servidor (não dá para f
 async function autoRank(txt){ if(!GDB||!GUID||DIA_JOGO) return; const it=leTextoRank(txt).filter(x=>x.ok); if(!it.length) return; G.rkEnv ||= {};
   const novos=it.filter(x=>G.rkEnv[x.jogo+' '+x.d]!==x.pts); if(!novos.length) return;
   try{ const ref=GDB.doc('rankuser/'+GUID); const s=await ref.get(); const o=s.exists?s.data():{res:{}}; o.res ||= {};
-    const lim=new Date(Date.now()-35*864e5);
-    Object.keys(o.res).forEach(k=>{ const [dd,mm,yy]=o.res[k].d.split('/').map(Number); if(new Date(yy,mm-1,dd)<lim) delete o.res[k]; });
     novos.forEach(x=>{ o.res[x.jogo+' '+x.d]={jogo:x.jogo,d:x.d,ap:x.ap,pts:x.pts,cod:hashTxt([RK_SAL,x.ap,x.d,x.jogo,x.pts].join('|'))}; });
     o.ap=apAtual(o); o.em=new Date().toISOString(); await ref.set(o); RKU[GUID]=o;
-    novos.forEach(x=>{ G.rkEnv[x.jogo+' '+x.d]=x.pts; }); gSave(); toast('Resultado lançado no ranking da semana.'); }catch(e){ console.warn('autoRank',e); } }
+    novos.forEach(x=>{ G.rkEnv[x.jogo+' '+x.d]=x.pts; }); gSave(); toast('Resultado lançado no ranking.'); }catch(e){ console.warn('autoRank',e); } }
 // teto de pontos por desafio: resultado acima disso foi forjado e não entra no ranking
 const RK_TETO=j=>{ const s=String(j||'').toLowerCase(); return /galodle|carreira/.test(s)?7:/quem/.test(s)?9:/placar/.test(s)?4:/conex/.test(s)?5:/impostor/.test(s)?15:/escala/.test(s)?11:/mais ou menos/.test(s)?40:15; };
 const rkValido=x=>{ if(!x||!x.d||!(+x.pts>=0)||+x.pts>RK_TETO(x.jogo)) return false; const [dd,mm,yy]=String(x.d).split('/'); return `${yy}-${mm}-${dd}`<=hojeStr(); };
 function rankSemana(sem){ const doc=JSON.parse(JSON.stringify(RANK[sem]||{pessoas:{}})); doc.pessoas ||= {}; doc.uids={};
   Object.entries(RKU).forEach(([uid,u])=>Object.values(u.res||{}).forEach(x=>{ if(!rkValido(x)||semanaDe(x.d)!==sem) return; if(hashTxt([RK_SAL,x.ap,x.d,x.jogo,+x.pts].join('|'))!==x.cod) return; const nm=u.ap||x.ap; if(nm!==x.ap&&doc.pessoas[x.ap]){ doc.pessoas[nm]=Object.assign(doc.pessoas[nm]||{},doc.pessoas[x.ap]); delete doc.pessoas[x.ap]; } (doc.pessoas[nm] ||= {})[x.jogo+' '+x.d]=+x.pts; doc.uids[nm]=uid; }));
   return doc; }
+function rankGeral(){ const sems=new Set(Object.keys(RANK)); Object.values(RKU).forEach(u=>Object.values(u.res||{}).forEach(x=>{ if(x&&x.d) sems.add(semanaDe(x.d)); }));
+  const doc={pessoas:{}, uids:{}}; [...sems].forEach(sm=>{ const d=rankSemana(sm); Object.entries(d.pessoas||{}).forEach(([ap,x])=>Object.assign(doc.pessoas[ap] ||= {}, x)); Object.assign(doc.uids, d.uids||{}); }); return doc; }
 function vRanking(){
   const sem=semanaDe(fmtD(hojeStr())); const semSet=new Set(Object.keys(RANK)); Object.values(RKU).forEach(u=>Object.values(u.res||{}).forEach(x=>{ if(x&&x.d) semSet.add(semanaDe(x.d)); })); const semanas=[...semSet].sort().reverse(); const atual=rankSemana(sem);
   const tab=o=>{ const l=Object.entries(o.pessoas||{}).map(([ap,x])=>({ap, pts:Object.values(x).reduce((s,v)=>s+v,0), n:Object.keys(x).length})).sort((a,b)=>b.pts-a.pts);
-    return l.length?`<table><thead><tr><th>#</th><th>Torcedor</th><th class="n">Desafios</th><th class="n">Pontos</th></tr></thead><tbody>${l.map((x,i)=>`<tr><td class="mono">${i+1}</td><td>${i===0?'★ ':''}${esc(x.ap)}${ehCriador((o.uids||{})[x.ap])?' '+seloCriador():''}${seloPrimeiro(numPrimeiro((o.uids||{})[x.ap]))}</td><td class="n">${x.n}</td><td class="n"><b>${x.pts}</b></td></tr>`).join('')}</tbody></table>`:'<p class="empty">Ninguém no ranking desta semana ainda.</p>'; };
+    return l.length?`<table><thead><tr><th>#</th><th>Torcedor</th><th class="n">Desafios</th><th class="n">Pontos</th></tr></thead><tbody>${l.map((x,i)=>`<tr><td class="mono">${i+1}</td><td>${i===0?'★ ':''}${esc(x.ap)}${ehCriador((o.uids||{})[x.ap])?' '+seloCriador():''}${seloPrimeiro(numPrimeiro((o.uids||{})[x.ap]))}</td><td class="n">${x.n}</td><td class="n"><b>${x.pts}</b></td></tr>`).join('')}</tbody></table>`:'<p class="empty">Ninguém no ranking ainda.</p>'; };
   setTimeout(()=>{ const z=$('#rkzera'); if(z){ let arm=false; z.onclick=async()=>{ const msg=$('#rkzmsg');
       if(!arm){ arm=true; z.textContent='Clique de novo para confirmar'; msg.textContent='Tem certeza? Todos os resultados desta semana serão apagados.'; return; }
       z.disabled=true; msg.textContent='Zerando…'; let n=0, err=0;
@@ -2009,10 +2009,9 @@ function vRanking(){
     val.forEach(x=>{ const s=semanaDe(x.d); const doc=(por[s] ||= JSON.parse(JSON.stringify(RANK[s]||{pessoas:{}}))); const p=(doc.pessoas[x.ap] ||= {}); p[x.jogo+' '+x.d]=x.pts; });
     try{ for(const [s,doc] of Object.entries(por)){ await GDB.doc('ranking/'+s).set(doc); RANK[s]=doc; } msg.textContent=`${val.length} resultado(s) lançado(s)${inv?`, ${inv} com código inválido ignorado(s)`:''}.`; route.keep=true; route(); }
     catch(e){ msg.textContent='Não foi possível salvar agora.'; } }; });
-  return `<div class="kicker">Desafios</div><h1>Ranking da semana</h1>
-  <p class="lede">${GUID?'Jogue os desafios: com você conectado, cada resultado entra sozinho no ranking da semana (de segunda a domingo).':(window.GM_LOGIN?'Jogue os desafios e <a href="javascript:GM_LOGIN()">entre com sua conta Google</a>: assim cada resultado entra sozinho no ranking da semana (de segunda a domingo).':`Jogue os desafios, copie o resultado e mande para ${esc(CFG.contato||'o Galo Metrics')}. Cada resultado tem um código de conferência, e os pontos entram no ranking da semana (de segunda a domingo).`)}</p>
-  <h2>Semana de ${fmtD(sem)}</h2>${tab(atual)}
-  ${semanas.filter(s=>s!==sem).slice(0,4).map(s=>`<h2>Semana de ${fmtD(s)}</h2>${tab(rankSemana(s))}`).join('')}
+  return `<div class="kicker">Desafios</div><h1>Ranking geral</h1>
+  <p class="lede">${GUID?'Jogue os desafios: com você conectado, cada resultado entra sozinho no ranking geral.':(window.GM_LOGIN?'Jogue os desafios e <a href="javascript:GM_LOGIN()">entre com sua conta Google</a>: assim cada resultado entra sozinho no ranking geral.':`Jogue os desafios, copie o resultado e mande para ${esc(CFG.contato||'o Galo Metrics')}. Cada resultado tem um código de conferência, e os pontos entram no ranking geral.`)}</p>
+  ${tab(rankGeral())}
   ${DONO?`<details class="dono-ed"><summary>✎ Lançar resultados recebidos por mensagem (só você vê)</summary><div class="dono"><label>Cole aqui um ou vários resultados<textarea id="rktxt" rows="6" style="width:100%"></textarea></label><p id="rkmsg" class="count" role="status"></p><button type="button" class="more" id="rkadd">Conferir e lançar</button></div></details>
   <details class="dono-ed"><summary>✎ Zerar o ranking desta semana (só você vê)</summary><div class="dono"><p class="count">Apaga todos os resultados da semana de ${fmtD(sem)} de todos os torcedores. As outras semanas não mudam. Não dá para desfazer.</p><p id="rkzmsg" class="count" role="status"></p><button type="button" class="more" id="rkzera">Zerar a semana de ${fmtD(sem)}</button></div></details>`:''}
   <p class="count">Pontos por desafio: Galodle 7 menos as tentativas, Quem é? 9 menos os chutes, Placar do dia 4 menos os chutes, Mais ou menos 1 por acerto, Conexões 5 menos os erros, Impostor 1 por impostor achado, Carreira 7 menos os chutes. Para aparecer com outro nome, defina um apelido no <a href="#perfil">Perfil</a> antes de jogar.</p>`;
@@ -3298,7 +3297,7 @@ function blocoAjuste(){
   <div class="dono"><div class="dgrid">${L.length?`<label>Torcedor<select id="ajquem"><option value="">Escolha…</option>${L.map(p=>`<option value="${esc(p.uid)}">${esc(p.nome)}${p.det?' ('+esc(p.det)+')':''}${p.uid===GUID?' (você)':''}</option>`).join('')}</select></label>`:'<input type="hidden" id="ajquem" value="">'}<label>ou UID<input id="ajuid" placeholder="cole o UID do usuário" autocomplete="off"></label></div>
   <label>O que fazer<select id="ajacao"><option value="zera">Reiniciar os desafios de um dia</option><option value="zeratudo">Reiniciar todos os desafios (todos os dias)</option><option value="perfil">Corrigir o perfil (apelido, nome, aniversário, ídolo)</option><option value="est">Apagar as marcações de jogos no estádio</option></select></label>
   <div id="ajdiabox"><label>Dia<input id="ajdia" type="date" value="${hojeStr()}" max="${hojeStr()}"></label></div>
-  <label class="chk" id="ajrkbox" style="margin:8px 0"><input type="checkbox" id="ajrank" checked> Ao reiniciar, tirar também o resultado desse dia do ranking da semana</label>
+  <label class="chk" id="ajrkbox" style="margin:8px 0"><input type="checkbox" id="ajrank" checked> Ao reiniciar, tirar também o resultado desse dia do ranking</label>
   <div id="ajpfbox" hidden><p class="count" style="margin:6px 0">Deixe em branco o que não for mudar.</p><div class="dgrid"><label>Apelido<input id="ajap" maxlength="30"></label><label>Primeiro nome<input id="ajnome" maxlength="30"></label><label>Aniversário<input id="ajaniv" type="date"></label><label>Ídolo<input id="ajfav" list="ajfl" placeholder="nome do jogador"></label></div><datalist id="ajfl">${Object.keys(FIGN||{}).slice(0,3000).map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
   <label class="chk" style="margin-top:8px"><input type="checkbox" id="ajanivx"> Apagar o aniversário</label></div>
   <p id="ajmsg" class="count" role="status"></p><button type="button" class="more" id="ajok">Aplicar ajuste</button></div>
@@ -3524,7 +3523,7 @@ function vTorcedor(cod){
   const av=Object.entries(o.aval||{}).filter(([id,a])=>byId[id]&&(a.n||a.t)).sort((a,b)=>String(b[1].d||'').localeCompare(String(a[1].d||'')));
   const avj=Object.entries(o.avj||{}).filter(([id,a])=>a.n||a.t).sort((a,b)=>(b[1].n||0)-(a[1].n||0));
   const pj=id=>D.jogadores.find(x=>slug(x.nome)===id);
-  const sem=semanaDe(fmtD(hojeStr())); const rk=Object.values(o.res||{}).filter(x=>x&&x.d&&semanaDe(x.d)===sem).reduce((s,x)=>s+(+x.pts||0),0);
+  const rk=Object.values(o.res||{}).filter(x=>x&&x.d).reduce((s,x)=>s+(+x.pts||0),0);
   return `<a class="back" href="#torcedores">← Amigos</a><div class="kicker">Perfil do torcedor${uid===GUID?' · você':''}</div>
   <div class="trc-head">${p.foto?`<img src="${esc(p.foto)}" alt="" referrerpolicy="no-referrer">`:`<span class="torc-av" style="width:64px;height:64px;font-size:28px">${esc(o.ap.trim()[0]||'?').toUpperCase()}</span>`}<h1 style="margin:0">${esc(o.ap)}</h1>${ehCriador(uid)?seloCriador():''}${seloPrimeiro(numPrimeiro(uid))}</div>${blocoPrimeiro(numPrimeiro(uid))}
   <div class="perfil-top">${fav?figHTML(fav):''}<div style="flex:1;min-width:260px"><div class="tiles">
@@ -3532,7 +3531,7 @@ function vTorcedor(cod){
    <div class="tile"><b>${p.conq||0}</b><span>Conquistas</span></div>
    <div class="tile"><b>${p.est||0}</b><span>Jogos no estádio</span></div>
    <div class="tile"><b>${N(p.total||0)}</b><span>Metricoins no total</span></div>
-   <div class="tile"><b>${rk}</b><span>Pontos no ranking da semana</span></div>
+   <div class="tile"><b>${rk}</b><span>Pontos no ranking geral</span></div>
    <div class="tile"><b>${p.seq||0}</b><span>Recorde de dias seguidos</span></div></div></div></div>
   <h2>Notas para jogos</h2>${av.length?`<div class="aval-list">${av.slice(0,60).map(([id,a])=>{ const j=byId[id]; return `<a class="aval-it" href="#jogo-${j.id}"><span class="mono uf">${fmtD(j.data)}</span><span>${linha(j)}</span>${a.n?starsHTML(a.n,'stx-s'):''}${a.est?'<span class="tag light">no estádio</span>':''}${a.t?`<em>“${esc(a.t)}”</em>`:''}</a>`; }).join('')}</div>`:'<p class="count">Ainda não avaliou jogos.</p>'}
   <h2>Notas para jogadores</h2>${avj.length?`<table><tbody>${avj.slice(0,60).map(([id,a])=>{ const x=pj(id); return `<tr${x?` class="click" onclick="location.hash='jogador-${id}'"`:''}><td>${esc(x?nomeV(x.nome):id)}</td><td>${a.n?starsHTML(a.n,'stx-s'):''}</td><td>${a.t?esc(a.t):''}</td></tr>`; }).join('')}</tbody></table>`:'<p class="count">Ainda não avaliou jogadores.</p>'}`;
@@ -4498,7 +4497,7 @@ function capa9x2(){ const md=hojeStr().slice(5); if(md<'11-25'||md>'12-04') retu
 function capaDesafios(){ if(typeof DESAF==='undefined') return ''; let d={}; try{ d=jdHoje(); }catch(e){}
   const venc=DESAF.filter(([k])=>d[k]&&d[k].ok).length, jog=DESAF.filter(([k])=>d[k]&&d[k].fim).length;
   const st=jog?`Hoje: ${venc} de ${DESAF.length} vencidos${jog<DESAF.length?' · faltam '+(DESAF.length-jog):''}`:'Os de hoje já estão no ar';
-  return `<a class="gm-duplas-teaser gm-desaf-teaser" href="#desafios" aria-label="Jogar os desafios do dia"><img class="gm-mrv-img" src="${galoEsc(hojeStr())}" alt=""><span class="gm-duplas-copy"><small>Todo dia tem jogo</small><strong>Desafios do dia</strong><span>Oito jogos novos por dia, iguais para todo mundo, com ranking da semana. ${st}.</span><b>Jogar agora ↗︎</b></span></a>`; }
+  return `<a class="gm-duplas-teaser gm-desaf-teaser" href="#desafios" aria-label="Jogar os desafios do dia"><img class="gm-mrv-img" src="${galoEsc(hojeStr())}" alt=""><span class="gm-duplas-copy"><small>Todo dia tem jogo</small><strong>Desafios do dia</strong><span>Oito jogos novos por dia, iguais para todo mundo, com ranking geral. ${st}.</span><b>Jogar agora ↗︎</b></span></a>`; }
 function capaDuplas(){ return capaDesafios(); } // destaque da capa: só os Desafios do dia (capaDuplas0 guarda as faixas antigas: 400 jogos de Everson, 9 a 2, Arena MRV)
 function capaDuplas0(){ /* faixa do Campeões do Gelo saiu da capa a pedido do dono (o dossiê continua em #campeoes-do-gelo) */ const ev=typeof capaEv400==='function'?capaEv400():''; if(ev) return ev; const nx=capa9x2(); if(nx) return nx; if(typeof mrv100Ativo==='function'&&mrv100Ativo()){ const L=J.filter(j=>j.estadio==='Arena MRV').sort((a,b)=>a.data<b.data?-1:1), j100=L[99];
     const sub=j100&&j100.resultado?`Jogo 100: Galo ${j100.gp} x ${j100.gc} ${esc(j100.adversario)}. O dossiê completo da casa do Galo.`:`Jogo 100: Galo x ${j100?esc(j100.adversario):''}. O dossiê completo da casa do Galo.`;
