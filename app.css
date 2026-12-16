@@ -2599,3 +2599,66 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .chute-sug button b{font:600 16px/1.2 Oswald,sans-serif;text-transform:uppercase}
 .chute-sug button small{white-space:normal}
 .pir-c.ok{cursor:default}
+/* Pirâmide: o jogador cai na casa (queda curta + encaixe) e a troca pisca de leve */
+@keyframes pirCai{0%{transform:translateY(-26px) scale(.92);opacity:0}60%{transform:translateY(3px) scale(1.02);opacity:1}100%{transform:none}}
+@keyframes pirBrilho{0%{box-shadow:0 0 0 0 rgba(229,181,47,.0)}35%{box-shadow:0 0 0 4px rgba(229,181,47,.75)}100%{box-shadow:0 0 0 0 rgba(229,181,47,0)}}
+@keyframes pirTroca{0%{transform:scale(.9);opacity:.6}100%{transform:none;opacity:1}}
+.pir-c.caiu{animation:pirCai .32s cubic-bezier(.2,.8,.2,1),pirBrilho .6s .2s ease-out}
+.pir-c.troca{animation:pirTroca .22s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.pir-c.caiu,.pir-c.troca{animation:none}}
+
+/* ==== Padrão jornal profissional (16/12): desafios e páginas seguem a Pirâmide ==== */
+#app{--gm-ouro:#e5b52f;--gm-ok:#245c36;--gm-erro:#8c2a20}
+/* instrução dos desafios legível */
+#app.gm-desafio h1+p.count,#app.gm-desafio h1+.count{font:400 16px/1.55 'Libre Caslon Text',Georgia,serif;color:var(--ink2);max-width:640px;margin:12px 0 18px}
+/* botões: um primário e um secundário, mesma altura em todo o site */
+#app button.more,#app button.ghost{min-height:46px;padding:0 20px;font:600 14px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:0;cursor:pointer;vertical-align:middle;margin:10px 8px 0 0}
+#app button.more{background:var(--ink);color:var(--paper);-webkit-text-fill-color:var(--paper);border:0;box-shadow:inset 0 -3px 0 var(--gm-ouro)}
+#app button.more:hover{background:var(--ink2)}
+#app button.ghost{background:transparent;color:var(--ink);-webkit-text-fill-color:var(--ink);border:2px solid var(--ink)}
+#app button.ghost:hover{background:var(--soft)}
+#app button.more:focus-visible,#app button.ghost:focus-visible,#app input:focus-visible,#app select:focus-visible{outline:3px solid var(--gm-ouro);outline-offset:2px}
+#app button.more:disabled,#app button.ghost:disabled{opacity:.45;cursor:default}
+/* campo de chute: largura cheia, 48px, sem cantos */
+#app.gm-desafio input[type=text],#app.gm-desafio input:not([type]),#app.gm-desafio input[type=search]{width:100%;max-width:none;min-height:48px;box-sizing:border-box;font:400 17px 'Libre Caslon Text',Georgia,serif;border:2px solid var(--ink);border-radius:0;padding:0 12px;background:var(--paper);color:var(--ink)}
+#app.gm-desafio label:has(> input){display:block;flex:1 1 220px;min-width:0;width:100%}
+/* nomes de jogador: Oswald como na Pirâmide */
+#app .cx-t{font:600 15px/1.15 Oswald,sans-serif;letter-spacing:.01em;border:1.5px solid var(--ink);min-height:62px;overflow-wrap:anywhere;transition:background-color .15s,transform .1s}
+#app .cx-t:active,#app .imp-p:active{transform:scale(.97)}
+#app .cx-t.on{background:var(--ink);color:var(--paper);outline:3px solid var(--gm-ouro);outline-offset:1px}
+#app .imp-arena{grid-template-columns:minmax(0,1fr) minmax(180px,260px) minmax(0,1fr)}
+#app .imp-col,#app .imp-p{min-width:0}
+#app .imp-p{border:1.5px solid var(--ink);min-height:56px;font:600 15px/1.15 Oswald,sans-serif;text-transform:uppercase}
+#app .imp-p b,#app .imp-p span{min-width:0;overflow-wrap:break-word;hyphens:manual}
+@media(max-width:420px){#app .imp-p{padding:8px;gap:8px}#app .imp-p b{font-size:14px;letter-spacing:0}}
+@media(max-width:700px){#app .imp-arena{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* cabeçalho de categoria = tarja da Pirâmide */
+#app .imp-cat{background:#171714;color:#f5edda;border:0;border-left:8px solid var(--gm-ouro);align-items:flex-start;text-align:left;padding:14px 16px 16px;background-image:radial-gradient(circle at 1px 1px,rgba(245,237,218,.18) .65px,transparent .9px);background-size:5px 5px}
+/* Mais ou menos: o nome nunca é cortado */
+#app .mm-op .fig-nome{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.05;overflow-wrap:anywhere}
+/* Carreira: pista fechada discreta, pista aberta com sombra dourada */
+#app .cr-p{border:1.5px solid var(--ink)}
+#app .cr-p:not(.fechada){box-shadow:4px 4px 0 var(--gm-ouro)}
+#app .cr-p.fechada{border:1.5px dashed rgba(23,23,20,.28);background:rgba(23,23,20,.03)}
+/* Galodle: área do chute não fica vazia */
+#app .gd-row.cur:empty{min-height:44px;min-width:min(100%,320px);border:1.5px dashed rgba(23,23,20,.28);align-items:center;justify-content:center}
+#app .gd-row.cur:empty::before{content:"Seu chute aparece aqui";font:600 12px 'IBM Plex Mono',monospace;color:var(--mute);letter-spacing:.04em}
+/* quadros de números: cantos retos, sem casa vazia */
+#app .tiles{border-radius:0;border-width:2px}
+@media(max-width:560px){#app .tiles .tile:last-child:nth-child(odd){grid-column:1/-1}}
+/* filtros e tabelas não estouram a tela */
+#app label{max-width:100%}
+#app select{max-width:100%;border-radius:0}
+@media(max-width:600px){#app.gm-internal label:has(> select){display:block}#app.gm-internal label > select{width:100%!important;max-width:none!important;min-height:44px}}
+/* rodapé legível */
+footer{font-size:13px;line-height:1.6;color:var(--ink2)}
+/* aviso de pontos: no celular, embaixo e centralizado, sem cobrir conteúdo à direita */
+@media(max-width:600px){.gm-toast{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:none;text-align:center}}
+/* tabela sem cabeçalho (ex.: artilheiros do confronto) ocupa a caixa toda */
+#app table:not(:has(thead))>tbody{display:table;width:100%}
+#app.gm-desafio .filters label:has(.chute-w),#app.gm-desafio .filters label:has(> input){flex:1 1 220px;min-width:0;width:100%}
+#app .chute-w{width:100%}
+#app.gm-desafio .filters{align-items:flex-end}
+@media(max-width:600px){#app.gm-internal .filters{display:flex;flex-wrap:wrap;gap:10px 12px}#app.gm-internal .filters label:has(> select){flex:1 1 calc(50% - 12px);min-width:0}#app.gm-internal .filters label:has(> input){flex:1 1 100%}#app.gm-internal .filters label > input{width:100%;box-sizing:border-box;min-height:44px}}
+/* tabelas curtas (até 5 colunas) ocupam a largura toda; as largas continuam com rolagem */
+#app table.gm-cheia{display:table;width:100%}

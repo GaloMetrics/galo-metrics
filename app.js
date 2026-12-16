@@ -1603,6 +1603,8 @@ function anosJ(n){ const p=pjDe(n)||{}; const a=String(p.primeiro||'').slice(0,4
 // semAno: nunca mostra a época (para a Linha do tempo, onde a época é a resposta); devolve null se não der para diferenciar
 function nomeU(n, semAno){ const v=nomeV(n), l=(homonimos()[nrm(v)]||[]).filter(x=>x!==n); if(!l.length) return v;
   const ps=posCurta(n); if(ps&&!l.some(x=>posCurta(x)===ps)) return `${v} (${ps})`; return semAno?null:`${v} (${anosJ(n)})`; }
+// nos desafios em que a posição pode ser a resposta (Impostor, Conexões, Pirâmide), homônimos se distinguem só pela época
+function nomeA(n){ const v=nomeV(n), l=(homonimos()[nrm(v)]||[]).filter(x=>x!==n); return l.length?`${v} (${anosJ(n)})`:v; }
 // chute digitado -> lista de jogadores possíveis (sem acento; aceita apelido, nome do meio/sobrenome e começo do nome)
 function candidatosChute(txt, lista){ const t=nrm(txt).replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); if(t.length<2) return [];
   const L=lista||figuras().map(f=>f.nome), set=new Set(L);
@@ -1722,10 +1724,10 @@ function vPiramide(){
   const prox=P.ordem.find(n=>!st.pos.includes(n));
   const nOk=()=>st.pos.filter((n,i)=>n&&n===certo[i]).length, PIR_TENT=3;
   const travado=i=>!!(st.marc&&st.marc[i]&&st.pos[i]===certo[i]); // verde fica no lugar
-  setTimeout(()=>{
+  setTimeout(()=>{ st.caiu=null; // anima só uma vez
     document.querySelectorAll('[data-pir]').forEach(b=>b.onclick=()=>{ if(st.fim) return; const i=+b.dataset.pir; if(travado(i)) return;
-      if(st.sel!=null){ if(st.sel!==i){ const t=st.pos[i]; st.pos[i]=st.pos[st.sel]; st.pos[st.sel]=t; if(st.marc){ st.marc[i]=null; st.marc[st.sel]=null; } } st.sel=null; }
-      else if(!st.pos[i]&&prox){ st.pos[i]=prox; }
+      if(st.sel!=null){ if(st.sel!==i){ const t=st.pos[i]; st.pos[i]=st.pos[st.sel]; st.pos[st.sel]=t; st.caiu=[i,st.sel]; if(st.marc){ st.marc[i]=null; st.marc[st.sel]=null; } } st.sel=null; }
+      else if(!st.pos[i]&&prox){ st.pos[i]=prox; st.caiu=i; }
       else if(st.pos[i]){ st.sel=i; }
       gSave(); route.keep=true; route(); });
     const c=$('#pirconf'); if(c) c.onclick=()=>{ st.sel=null; st.conf=(st.conf||0)+1; st.marc=st.pos.map((n,i)=>n===certo[i]); const n=nOk();
@@ -1733,18 +1735,19 @@ function vPiramide(){
     const s=$('#pirshare'); if(s){ const _t=()=>textoRank('Pirâmide', `${st.n} de 10`, st.n); s.onclick=()=>compartilha(_t()); autoRank(_t()); const w=$('#pirtw'); if(w) w.href=twHref(_t()); }
   });
   const caixa=i=>{ const n=st.pos[i], m=st.fim?(n&&n===certo[i]):(st.marc?st.marc[i]:null);
-    return `<button type="button" class="pir-c${n?' cheio':''}${st.sel===i?' sel':''}${m===true?' ok':''}${n&&m===false?' erro':''}" data-pir="${i}" aria-label="Posição ${i+1}${n?': '+esc(nomeU(n)):''}"><i>${i+1}</i>${n?`<b>${esc(nomeU(n))}</b>`:''}${st.fim&&n?`<small>${N(val[n])}</small>`:''}</button>`; };
+    const anim=!st.fim&&(st.caiu===i||(Array.isArray(st.caiu)&&st.caiu.includes(i)))?(Array.isArray(st.caiu)?' troca':' caiu'):'';
+    return `<button type="button" class="pir-c${anim}${n?' cheio':''}${st.sel===i?' sel':''}${m===true?' ok':''}${n&&m===false?' erro':''}" data-pir="${i}" aria-label="Posição ${i+1}${n?': '+esc(nomeA(n)):''}"><i>${i+1}</i>${n?`<b>${esc(nomeA(n))}</b>`:''}${st.fim&&n?`<small>${N(val[n])}</small>`:''}</button>`; };
   const linhas=[[0],[1,2],[3,4,5],[6,7,8,9]].map(l=>`<div class="pir-l">${l.map(caixa).join('')}</div>`).join('');
   const cheio=st.pos.every(Boolean);
   return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Pirâmide</h1>
   <p class="count">Monte a pirâmide do maior (topo) para o menor (base). Para trocar dois, toque num e depois no outro. Com tudo montado, confira: verde fica travado, vermelho você troca. São 3 conferências, e os números só aparecem no fim. Com 6 ou mais no lugar certo, vale vitória.</p>
   <div class="pir-cab"><small>Categoria de hoje</small><b>${esc(P.nome)}</b>${P.nota?`<span>${esc(P.nota)}</span>`:''}</div>
-  ${st.fim?'':(prox?`<div class="pir-prox"><img src="${galoEsc((pjDe(prox)||{}).primeiro)}" alt=""><div><small>Próximo · toque numa casa vazia</small><b>${esc(nomeU(prox))}</b><em>${esc([posCurta(prox),anosJ(prox)].filter(Boolean).join(' · '))}</em></div></div>`
+  ${st.fim?'':(prox?`<div class="pir-prox"><img src="${galoEsc((pjDe(prox)||{}).primeiro)}" alt=""><div><small>Próximo · toque numa casa vazia</small><b>${esc(nomeA(prox))}</b><em>${esc([posCurta(prox),anosJ(prox)].filter(Boolean).join(' · '))}</em></div></div>`
      :`<p class="pir-prox info">${st.conf?`<b style="display:inline;font-size:18px">${nOk()} de 10</b> no lugar certo. Troque os vermelhos e confira de novo.`:'Pirâmide montada. Revise a ordem e toque em Conferir.'}</p>`)}
   <div class="pir-eixo"><span>▲ Maior</span><span>${esc(P.un)}</span></div>
   <div class="pir">${linhas}</div><div class="pir-eixo"><span>▼ Menor</span><span></span></div>
   ${st.fim?`<div class="desaf-fim"><p class="osw">${st.ok?'★ Boa pirâmide!':'Fim de jogo.'} ${st.n} de 10 no lugar certo${st.n===10?` em ${st.conf} ${st.conf===1?'conferência':'conferências'}`:''}.</p>
-    <ol class="pir-res">${P.L.map(x=>`<li><b>${esc(nomeU(x.n))}</b> ${N(x.v)} ${P.un}</li>`).join('')}</ol>
+    <ol class="pir-res">${P.L.map(x=>`<li><b>${esc(nomeA(x.n))}</b> ${N(x.v)} ${P.un}</li>`).join('')}</ol>
     <button type="button" class="more" id="pirshare">Copiar resultado</button><a class="ghost tw" id="pirtw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>${artBtn({t:'desafio',nome:'Pirâmide',res:`${st.n} de 10`,ok:st.ok})}</div>`
    :`<div class="pir-acoes">${cheio?'<button type="button" class="more" id="pirconf">Conferir</button>':''}<span class="pir-tent">${[0,1,2].map(k=>`<span class="${k<(st.conf||0)?'on':''}"></span>`).join('')} ${PIR_TENT-(st.conf||0)} de ${PIR_TENT} conferências</span></div>`}
   <p class="count">Números da base Galo Metrics, jogo a jogo${P.id==='gols'?' (gols pelo número aceito, quando existe)':''}.</p>`;
@@ -1970,8 +1973,8 @@ function vConexoes(){
   });
   return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Conexões alvinegras</h1>
   <p class="count">Separe os 16 jogadores em 4 grupos de 4 que têm algo em comum. Você pode errar 3 vezes.</p>
-  <div class="cx">${resolvidos.map((g,i)=>`<div class="cx-ok a-flip" style="background:${CORES[G4.indexOf(g)]};color:${G4.indexOf(g)===3?'#F5F2EA':'#111'}"><b>${esc(g.nome)}</b><span>${g.m.map(n=>esc(nomeU(n))).join(' · ')}</span></div>`).join('')}
-  ${st.fim?'':`<div class="cx-grid">${resta.map(n=>`<button type="button" class="cx-t ${st.sel.includes(n)?'on':''}" data-cx="${esc(n)}" aria-pressed="${st.sel.includes(n)}">${esc(nomeU(n))}</button>`).join('')}</div>`}</div>
+  <div class="cx">${resolvidos.map((g,i)=>`<div class="cx-ok a-flip" style="background:${CORES[G4.indexOf(g)]};color:${G4.indexOf(g)===3?'#F5F2EA':'#111'}"><b>${esc(g.nome)}</b><span>${g.m.map(n=>esc(nomeA(n))).join(' · ')}</span></div>`).join('')}
+  ${st.fim?'':`<div class="cx-grid">${resta.map(n=>`<button type="button" class="cx-t ${st.sel.includes(n)?'on':''}" data-cx="${esc(n)}" aria-pressed="${st.sel.includes(n)}">${esc(nomeA(n))}</button>`).join('')}</div>`}</div>
   ${st.fim?`<div class="desaf-fim"><p class="osw">${st.ok?`★ Fechou os 4 grupos com ${st.erros} ${st.erros===1?'erro':'erros'}!`:'Não foi hoje. Os grupos estão acima.'}</p><button type="button" class="more" id="cxshare">Copiar resultado</button><a class="ghost tw" id="cxtw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>${artBtn({t:'desafio',nome:'Conexões',res:st.ok?st.erros+' erros':'X',ok:st.ok})}</div>`
   :`<p class="count">Erros restantes: ${'● '.repeat(4-st.erros)}${'○ '.repeat(st.erros)}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="more" id="cxenv">Enviar grupo</button><button type="button" class="ghost" id="cxmix">Embaralhar</button><button type="button" class="ghost" id="cxlimpa">Limpar seleção</button></div>`}`;
 }
@@ -2014,12 +2017,12 @@ function vImpostor(){
   const rod=R[Math.min(st.r,R.length-1)], vidas=IMP_VIDAS-st.err.length, total=R.reduce((s,x)=>s+x.m.length,0), achTot=st.ach.length;
   setTimeout(()=>{ document.querySelectorAll('[data-imp]').forEach(b=>b.onclick=()=>{ if(st.fim) return; const n=b.dataset.imp; const key=st.r+'|'+n; if(st.ach.includes(key)||st.err.includes(key)) return;
       if(rod.m.includes(n)){ st.ach.push(key); if(rod.m.every(x=>st.ach.includes(st.r+'|'+x))){ toast('Rodada completa!'); st.r++; } }
-      else { st.err.push(key); toast(`${nomeU(n)} é impostor!`); }
+      else { st.err.push(key); toast(`${nomeA(n)} é impostor!`); }
       if(st.r>=R.length||st.err.length>=IMP_VIDAS){ st.fim=true; st.ok=st.r>=R.length; jdFim('impostor', st.ok, st.ach.length); } else gSave();
       route.keep=true; route(); });
     const s=$('#imshare'); if(s) { const g=R.map((x,i)=>x.m.map(n=>st.ach.includes(i+'|'+n)?'🟩':'⬛').join('')).join('\n')+(st.err.length?'\n'+'❌'.repeat(st.err.length):''); const _t=()=>textoRank('Impostor', `${st.ach.length}/${total}\n${g}`, st.ach.length); s.onclick=()=>compartilha(_t()); autoRank(_t()); } });
   const bt=n=>{ const key=st.r+'|'+n, ok=st.ach.includes(key), er=st.err.includes(key), rev=st.fim&&rod.m.includes(n)&&!ok;
-    return `<button type="button" class="imp-p${ok?' ok':''}${er?' er':''}${rev?' rev':''}" data-imp="${esc(n)}"${ok||er||st.fim?' disabled':''}><span class="imp-av" aria-hidden="true">${esc(nomeU(n).trim()[0]||'?').toUpperCase()}</span><b>${esc(nomeU(n))}</b>${st.fim?`<small>${esc(FIGN[n]?FIGN[n].periodo:'')}</small>`:''}</button>`; };
+    return `<button type="button" class="imp-p${ok?' ok':''}${er?' er':''}${rev?' rev':''}" data-imp="${esc(n)}"${ok||er||st.fim?' disabled':''}><span class="imp-av" aria-hidden="true">${esc(nomeA(n).trim()[0]||'?').toUpperCase()}</span><b>${esc(nomeA(n))}</b>${st.fim?`<small>${esc(FIGN[n]?FIGN[n].periodo:'')}</small>`:''}</button>`; };
   const meio=Math.ceil(rod.nomes.length/2);
   return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Impostor</h1>
   <p class="count">Em cada rodada aparece uma categoria e 10 jogadores. Toque em todos que se encaixam e fuja dos impostores: você tem ${IMP_VIDAS} vidas para as ${R.length} rodadas.</p>
@@ -2548,6 +2551,9 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
   abreArte(s); });
 document.addEventListener('click',e=>{ document.querySelectorAll('#nav details[open]').forEach(d=>{ if(!d.contains(e.target)) d.removeAttribute('open'); }); });
 
+// tabela que cabe na tela ocupa a largura toda; a que não cabe continua com rolagem
+(function(){ let tt=null; const go=()=>{ const a=document.getElementById('app'); if(!a) return setTimeout(go,300); new MutationObserver(()=>{ clearTimeout(tt); tt=setTimeout(ajustaTabelas,120); }).observe(a,{childList:true,subtree:true}); }; go(); })();
+function ajustaTabelas(){ try{ document.querySelectorAll('#app table:not(.gm-cheia)').forEach(t=>{ if(getComputedStyle(t).display!=='block') return; const w=t.parentElement.clientWidth; t.classList.add('gm-cheia'); if(t.getBoundingClientRect().width>w+1) t.classList.remove('gm-cheia'); }); }catch(e){} }
 function route(){ try{ return route0(); }catch(e){ console.error('route',e);
   const h=location.hash.slice(1), k=(h.match(/^desafio-(\w+)/)||[])[1];
   window.__gmRecomeca=()=>{ try{ const d=(G.jd||{})[hojeStr()]; if(d&&k) delete d[k]; gSave(); }catch(_){} location.reload(); };
@@ -2639,12 +2645,12 @@ function route0(){
   try{ if(typeof carregaAbertos==='function'&&/aniv/.test($('#app').innerHTML)) setTimeout(carregaAbertos,0); }catch(e){}
   try{ const bl=document.querySelector('.gm-baloes'); if(bl) bl.remove(); if(h.startsWith('jogador-')&&typeof anivPerfil==='function') anivPerfil(h.slice(8)); else if(h.startsWith('tecnico-')&&typeof anivPerfilOutro==='function') anivPerfilOutro('tec',h.slice(8)); else if(h.startsWith('presidente-')&&typeof anivPerfilOutro==='function') anivPerfilOutro('pres',h.slice(11)); if(h==='jogo-319'){ const a=document.getElementById('app'), t=a.querySelector('h1'); const d=document.createElement('a'); d.className='gm-nx-banner'; d.href='#9x2'; d.innerHTML='<b>9 x 2</b><span>Dossiê completo deste jogo: jornais da época, gol a gol e o caso Ninão →</span>'; if(t&&t.parentNode) t.parentNode.insertBefore(d,t.nextSibling); } }catch(e){}
   const paginaInicio = h==='inicio';
-  const secaoGM = ({jogos:'JOGOS E RESULTADOS',jogo:'FICHA DA PARTIDA',jogadores:'PERSONAGENS',jogador:'PERFIL DE JOGADOR',adversarios:'ADVERSÁRIOS',adversario:'HISTÓRICO DO CONFRONTO',temporadas:'LINHA DO TEMPO',temporada:'TEMPORADA',recordes:'OS GRANDES FEITOS',tecnicos:'COMANDO ALVINEGRO',competicoes:'COMPETIÇÕES',competicao:'CADERNO DE COMPETIÇÕES',mapa:'O GALO PELO MUNDO',cidades:'CIDADES E ESTÁDIOS',cidade:'ARQUIVO DE CIDADES',comparar:'DUELO DE PERSONAGENS',duplas:'PARCERIAS',busca:'PESQUISA NO ARQUIVO',perfil:'MEU CADERNO',album:'ÁLBUM ALVINEGRO',desafios:'DESAFIOS',ranking:'RANKING',diario:'DIÁRIO ALVINEGRO',pergunte:'PESQUISA NO ARQUIVO'})[h.split('?')[0].replace(/-.*$/,'')] || 'ARQUIVO HISTÓRICO';
+  const secaoGM = ({jogos:'JOGOS E RESULTADOS',jogo:'FICHA DA PARTIDA',jogadores:'PERSONAGENS',jogador:'PERFIL DE JOGADOR',adversarios:'ADVERSÁRIOS',adversario:'HISTÓRICO DO CONFRONTO',temporadas:'LINHA DO TEMPO',temporada:'TEMPORADA',recordes:'OS GRANDES FEITOS',tecnicos:'COMANDO ALVINEGRO',competicoes:'COMPETIÇÕES',competicao:'CADERNO DE COMPETIÇÕES',mapa:'O GALO PELO MUNDO',cidades:'CIDADES E ESTÁDIOS',cidade:'ARQUIVO DE CIDADES',comparar:'DUELO DE PERSONAGENS',duplas:'PARCERIAS',busca:'PESQUISA NO ARQUIVO',perfil:'MEU CADERNO',album:'ÁLBUM ALVINEGRO',desafios:'DESAFIOS',desafio:'DESAFIO DO DIA',ranking:'RANKING',diario:'DIÁRIO ALVINEGRO',pergunte:'PESQUISA NO ARQUIVO'})[h.split('?')[0].replace(/-.*$/,'')] || 'ARQUIVO HISTÓRICO';
   if(!paginaInicio){
-    $('#app').classList.add('gm-internal');
+    $('#app').classList.add('gm-internal'); $('#app').classList.toggle('gm-desafio', h.startsWith('desafio-'));
     $('#app').insertAdjacentHTML('afterbegin',`<div class="gm-page-ribbon"><span>ARQUIVO ALVINEGRO <i>•</i> DESDE 1908</span><b>${secaoGM}</b><span>GALO METRICS <i>•</i> EDIÇÃO DIGITAL</span></div>`);
   }else{
-    $('#app').classList.remove('gm-internal');
+    $('#app').classList.remove('gm-internal','gm-desafio');
   }
   ligaNota();
   const alvo = ['palpites','diario','ranking','album','perfil','dono','dono-falta','dono-secretas','dono-uso','dono-listas','comparar','temporadas','tecnicos','recordes','mapa','pergunte','sugestoes','colaboradores','apoie','embreve','torcedores'].includes(h)?h:sec;
