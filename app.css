@@ -2520,3 +2520,35 @@ html,body,h1,h2,h3,h4,strong,b,.gm-duplas-copy strong{font-variant-numeric:linin
 .lt-slot{display:flex;align-items:center;gap:8px;height:24px;margin:1px 0 1px 8px;border:0;background:none;color:var(--goldt);font-family:'Courier Prime',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:0;cursor:pointer;width:calc(100% - 8px)}.lt-slot::before{content:'+';display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1.5px solid var(--gold);border-radius:50%;font-size:14px;line-height:1;flex:none}.lt-slot::after{content:'';flex:1;border-top:1.5px dashed var(--gold);opacity:.6}.lt-slot:hover,.lt-slot:focus-visible{background:var(--gold);color:var(--ink);outline:none}.lt-slot:hover::before{background:var(--ink);color:var(--gold);border-color:var(--ink)}
 .lt-vidas{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}.lt-v{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);display:inline-block}.lt-v.on{background:var(--gold)}
 .gm-desaf-teaser img{object-fit:contain!important;object-position:center!important;background:#171714!important;padding:16px!important;box-sizing:border-box}
+
+/* ===== Inicial polida (unslop, 16/12/2026): a tarja de manchete é o único cabeçalho de seção; sombras e enfeites saem ===== */
+.gm-home h2::before{display:none}
+.gm-home .gm-section-head,.gm-home h2:not(.gm-section-head h2),.gm-home .gm-edition-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#171714;color:#f5edda;border:0;border-left:8px solid #e5b52f;padding:10px 16px;margin:0 0 12px;min-height:44px;box-sizing:border-box}
+.gm-home .gm-section-head h2,.gm-home h2:not(.gm-section-head h2),.gm-home .gm-edition-strip b{font:700 20px/1.1 Oswald,Archivo,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#f5edda;margin:0}
+.gm-home .gm-section-head h2{background:none;border:0;padding:0;min-height:0}
+.gm-home .gm-section-head>a{position:static;color:#e5b52f;font:600 12px Oswald,sans-serif;letter-spacing:.04em;white-space:nowrap}
+.gm-home .gm-section-head>span{display:none}
+.gm-home .gm-edition-strip{margin-bottom:16px}
+.gm-home .gm-columns section,.gm-home .gm-season,.gm-home .indice,.gm-home .gm-desaf-teaser,.gm-home .gm-aniv-c,.gm-home .gm-cover-links a,.gm-home .breve,.gm-home .dupla-card,.gm-home .capa-final{box-shadow:none}
+.gm-home .gm-label,.gm-home .gm-eyebrow,.gm-home .gm-cover-top{text-transform:none;letter-spacing:.02em}
+.gm-home .gm-label{font:600 13px Oswald,sans-serif;color:#8c2a20}
+.gm-home .gm-cover-top{font:500 12px 'IBM Plex Mono',monospace;color:#c9bea6}
+.gm-home .gm-cover-links a{font:600 13px Oswald,sans-serif;letter-spacing:.04em;padding:10px 16px;min-height:40px;display:inline-flex;align-items:center}
+.gm-home .gm-cover-links a:nth-child(2){background:transparent;color:#f5edda;outline:1px solid #77715f;outline-offset:-1px}
+.gm-home .gm-cover-note span,.gm-home .gm-record span,.gm-home .gm-results span{text-transform:none;letter-spacing:.02em}
+.gm-home .tiles{border-radius:0}
+.gm-home .gm-desaf-teaser small{letter-spacing:.04em}
+@media(max-width:700px){.gm-home .prox-vs{font-size:clamp(22px,7vw,30px);gap:8px}.gm-home .prox-vs .crb{width:44px;height:44px}.gm-home .prox-vs .crb2{width:36px;height:36px}
+ .gm-home .gm-section-head h2,.gm-home h2:not(.gm-section-head h2),.gm-home .gm-edition-strip b{font-size:18px}.gm-home .gm-cover-side{grid-template-columns:1fr 1fr}}
+.gm-home .gm-columns>section:before,.gm-home .gm-season:before{display:none!important;content:none!important}
+.gm-home .gm-columns>section,.gm-home .gm-season{border-top:1px solid #171714;padding-top:0;background:#f1ebdb}
+.gm-home .gm-columns>section .gm-section-head,.gm-home .gm-season .gm-section-head{margin:0 -12px 12px}
+.gm-home .gm-columns .gm-section-head h2{font:700 20px/1.1 Oswald,Archivo,sans-serif;letter-spacing:.02em;padding:0;margin:0}
+.gm-home .gm-columns .gm-section-head>a{color:#e5b52f}
+.gm-home .gm-section-head,.gm-home h2:not(.gm-section-head h2){background-color:#171714;background-image:radial-gradient(circle at 1px 1px,rgba(245,237,218,.22) .65px,transparent .9px);background-size:5px 5px}
+.gm-home .gm-cover-side{justify-content:flex-end;gap:20px;text-shadow:none}
+.gm-home .gm-eyebrow{font:600 14px Oswald,sans-serif}
+.gm-home section>.gm-section-head:first-child,.gm-home>h2,.gm-home section>h2:first-child{margin-top:32px}
+.gm-home .gm-columns>section>.gm-section-head,.gm-home .gm-season>.gm-section-head{margin-top:0}
+.gm-home .gm-desaf-teaser{box-shadow:none!important}
+@media(max-width:700px){.gm-home .gm-next .prox-vs{font-size:26px!important;gap:6px 8px;flex-wrap:wrap}.gm-home .gm-next .prox-vs .crb{width:40px;height:40px}.gm-home .gm-next .prox-vs .crb2{width:32px;height:32px}}

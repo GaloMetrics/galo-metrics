@@ -128,66 +128,64 @@ function vInicio(){
   const heroLink=hero?`#jogador-${slug(hero.nome)}`:'#jogadores';
   const vs=(CFG.vocesabia||[]), vsx=vs.length?vs[Math.floor(Math.random()*vs.length)]:'';
   const big=[...played].filter(j=>j.gp!=null).sort((a,b)=>(b.gp-b.gc)-(a.gp-a.gc)||b.gp-a.gp)[0];
-  return `${typeof capaFinal==='function'?capaFinal():''}${typeof capaDuplas==='function'?capaDuplas():''}
+  return `<div class="gm-home">${typeof capaFinal==='function'?capaFinal():''}${typeof capaDuplas==='function'?capaDuplas():''}
   ${CFG.manchete?`<div class="manchete">★ ${CFG.mancheteLink?`<a href="${esc(CFG.mancheteLink)}">${esc(CFG.manchete)}</a>`:esc(CFG.manchete)}</div>`:''}
   <div class="gm-cover">
-    <div class="gm-cover-top"><span>ARQUIVO ALVINEGRO · DESDE 1908</span><span>GALO METRICS · EDIÇÃO DIGITAL</span></div>
+    <div class="gm-cover-top"><span>Arquivo alvinegro desde 1908</span><span>Edição digital</span></div>
     <div class="gm-cover-grid">
       <div class="gm-cover-main">
         <div class="gm-eyebrow">O arquivo estatístico do Atlético</div>
         <div class="gm-cover-title">A HISTÓRIA<br><i>EM CAMPO.</i></div>
         <p class="gm-cover-deck">Jogos, jogadores, gols e temporadas. Uma memória construída lance a lance, número a número.</p>
-        <div class="gm-cover-links"><a href="#jogos">TODOS OS JOGOS</a><a href="#jogadores">JOGADORES</a><a href="#recordes">RECORDES</a></div>
+        <div class="gm-cover-links"><a href="#jogos">Todos os jogos</a><a href="#jogadores">Jogadores</a></div>
       </div>
       <div class="gm-cover-side">
-        <div class="gm-stamp">GALO<br><b>METRICS</b><small>1908—2026</small></div>
-        <div class="gm-cover-note"><b>${N(m.total)}</b><span>PARTIDAS<br>NO ARQUIVO</span></div>
-        <div class="gm-cover-note gm-note-yellow"><b>${N(m.fichas)}</b><span>FICHAS<br>COMPLETAS</span></div>
+        <div class="gm-cover-note"><b>${N(r.n)}</b><span>Jogos<br>disputados</span></div>
+        <div class="gm-cover-note gm-note-yellow"><b>${N(m.fichas)}</b><span>Fichas<br>completas</span></div>
       </div>
     </div>
-    <div class="gm-cover-bottom"><span>ESTATÍSTICAS · MEMÓRIA · IDENTIDADE</span><span>CLUBE ATLÉTICO MINEIRO ★</span></div>
   </div>
-  <div class="gm-edition-strip"><b>O ATLÉTICO EM NÚMEROS</b><span>UM ARQUIVO VIVO DA HISTÓRIA ALVINEGRA</span><span>01 — ABERTURA</span></div>
+  <div class="gm-edition-strip"><b>O ATLÉTICO EM NÚMEROS</b></div>
   <div class="gm-front-grid">
     <section class="gm-feature">
-      <div class="gm-label">PERSONAGEM · MAIOR ARTILHEIRO</div>
+      <div class="gm-label">Maior artilheiro</div>
       ${hero?`<a class="gm-player-cover" href="${heroLink}"><div class="gm-player-number">${String(heroGoals).padStart(3,'0')}</div><div class="gm-player-copy"><span>O NOME DA HISTÓRIA</span><strong>${esc(hero.nome)}</strong><em>${N(heroGoals)} GOLS REGISTRADOS ↗︎</em></div></a>`:''}
-      <div class="gm-feature-foot">PERFIS, TRAJETÓRIAS E ESTATÍSTICAS INDIVIDUAIS</div>
+      
     </section>
     <section class="gm-scoreboard">
-      <div class="gm-label">PANORAMA HISTÓRICO</div>
-      <div class="gm-record"><b>${N(r.n)}</b><span>JOGOS DISPUTADOS</span></div>
-      <div class="gm-results"><span><b>${N(r.V)}</b> VITÓRIAS</span><span><b>${N(r.E)}</b> EMPATES</span><span><b>${N(r.D)}</b> DERROTAS</span></div>
+      <div class="gm-label">Panorama histórico</div>
+      <div class="gm-record"><b>${N(r.n)}</b><span>jogos disputados</span></div>
+      <div class="gm-results"><span><b>${N(r.V)}</b> vitórias</span><span><b>${N(r.E)}</b> empates</span><span><b>${N(r.D)}</b> derrotas</span></div>
       ${resultBar(r)}
-      <p>DE ${fmtD(m.primeiro)} A ${fmtD(m.ultimo)}</p>
+      <p>De ${fmtD(m.primeiro)} a ${fmtD(m.ultimo)}</p>
     </section>
   </div>
-  ${next?`<section class="gm-next"><div class="gm-label">A PRÓXIMA PÁGINA · PRÓXIMO JOGO</div>${proxJogo(next,hoje)}</section>`:''}
+  ${next?`<section class="gm-next">${proxJogo(next,hoje)}</section>`:''}
   <div id="gm-agenda"></div>
   <div class="gm-columns">
-    <section><div class="gm-section-head"><span>02 / RANKING</span><h2>OS ARTILHEIROS</h2><a href="#jogadores">VER TODOS ↗︎</a></div>
+    <section><div class="gm-section-head"><h2>OS ARTILHEIROS</h2><a href="#jogadores">VER TODOS ↗︎</a></div>
       <table class="gm-ranking"><thead><tr><th>#</th><th>JOGADOR</th><th>GOLS</th></tr></thead><tbody>${top.map((p,i)=>{const g=accG(ACC.p[p.nome]?.gols,p.nome);return `<tr class="click" onclick="location.hash='jogador-${slug(p.nome)}'"><td>${String(i+1).padStart(2,'0')}</td><td>${esc(p.nome)}</td><td>${N(g?g.atual:p.gols)}</td></tr>`;}).join('')}</tbody></table>
     </section>
-    <section><div class="gm-section-head"><span>03 / PARTICIPAÇÃO</span><h2>QUEM MAIS JOGOU</h2><a href="#jogadores">VER TODOS ↗︎</a></div>
+    <section><div class="gm-section-head"><h2>QUEM MAIS JOGOU</h2><a href="#jogadores">VER TODOS ↗︎</a></div>
       <table class="gm-ranking"><thead><tr><th>#</th><th>JOGADOR</th><th>JOGOS</th></tr></thead><tbody>${most.slice(0,6).map((p,i)=>`<tr class="click" onclick="location.hash='jogador-${slug(p.nome)}'"><td>${String(i+1).padStart(2,'0')}</td><td>${esc(p.nome)}</td><td>${N(p.jogos)}</td></tr>`).join('')}</tbody></table>
     </section>
   </div>
-  <section class="gm-season"><div class="gm-section-head"><span>04 / LINHA DO TEMPO</span><h2>TEMPORADAS EM CAMPO</h2><a href="#temporadas">EXPLORAR ↗︎</a></div>
+  <section class="gm-season"><div class="gm-section-head"><h2>TEMPORADAS EM CAMPO</h2><a href="#temporadas">EXPLORAR ↗︎</a></div>
     <div class="gm-season-viz">${Object.entries(years).map(([y,v])=>{const total=Math.max(1,v.V+v.E+v.D);const h=Math.max(4,Math.round(118*total/maxY));const win=Math.round(h*v.V/total);const draw=Math.round(h*v.E/total);const loss=Math.max(0,h-win-draw);return `<a class="gm-season-year" href="#temporada-${y}" title="${y}: ${v.V} vitórias, ${v.E} empates e ${v.D} derrotas"><span class="gm-season-bar" style="height:${h}px"><i class="gm-win" style="height:${win}px"></i><i class="gm-draw" style="height:${draw}px"></i><i class="gm-loss" style="height:${loss}px"></i></span></a>`;}).join('')}</div><div class="gm-season-legend"><span><i class="win"></i> Vitórias</span><span><i class="draw"></i> Empates</span><span><i class="loss"></i> Derrotas</span></div>
     <div class="gm-year-foot">1909–2026</div>
   </section>
   ${blocoBreve()}
   ${(()=>{const t=new Date(), md=String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0'); const l=played.filter(j=>!j.data_aprox&&j.data.slice(5)===md); const an=(typeof blocoAniv==='function')?blocoAniv(md,6):'';
-    return (l.length||an)?`<section class="gm-hoje"><div class="gm-section-head"><span>05 / NESTE DIA</span><h2>${t.getDate()}/${t.getMonth()+1} NA HISTÓRIA</h2><a href="#pergunte?lista=dia">VER TODOS ↗︎</a></div>${md==='11-27'?'<a class="gm-nx-banner" href="#9x2"><b>9 x 2</b><span>Neste dia, em 1927, a maior goleada do clássico. Leia o dossiê →</span></a>':''}${l.length?matchTable([...l].reverse(),6):''}${an}</section>`:'';})()}
-  <section class="gm-ultimos"><div class="gm-section-head"><span>06 / RESULTADOS</span><h2>ÚLTIMOS JOGOS</h2><a href="#jogos">VER TODOS ↗︎</a></div>${matchTable([...played].reverse().slice(0,10),10)}</section>
+    return (l.length||an)?`<section class="gm-hoje"><div class="gm-section-head"><h2>${t.getDate()}/${t.getMonth()+1} NA HISTÓRIA</h2><a href="#pergunte?lista=dia">VER TODOS ↗︎</a></div>${md==='11-27'?'<a class="gm-nx-banner" href="#9x2"><b>9 x 2</b><span>Neste dia, em 1927, a maior goleada do clássico. Leia o dossiê →</span></a>':''}${l.length?matchTable([...l].reverse(),6):''}${an}</section>`:'';})()}
+  <section class="gm-ultimos"><div class="gm-section-head"><h2>ÚLTIMOS JOGOS</h2><a href="#jogos">VER TODOS ↗︎</a></div>${matchTable([...played].reverse().slice(0,10),10)}</section>
   ${(()=>{const H=ACC.h2h['cruzeiro mg']; const cz=rec(J.filter(j=>j.adversario_id==='cruzeiro mg')); const ac=H?(()=>{const pos=rec(J.filter(j=>j.adversario_id==='cruzeiro mg'&&j.data>H.ate)); return {n:H.jogos+pos.n,V:H.V+pos.V,E:H.E+pos.E,D:H.D+pos.D};})():cz;
-    return `<section class="gm-classico"><div class="gm-section-head"><span>07 / CLÁSSICO</span><h2>GALO ${cr('cruzeiro mg','cr2')} CRUZEIRO</h2><a href="#adversario-${slug('cruzeiro mg')}">RETROSPECTO ↗︎</a></div><p class="classico-num"><b>${N(ac.n)}</b> jogos contra o Cruzeiro · ${aprov(ac)} de aproveitamento</p>${resultBar(ac)}</section>`;})()}
+    return `<section class="gm-classico"><div class="gm-section-head"><h2>GALO ${cr('cruzeiro mg','cr2')} CRUZEIRO</h2><a href="#adversario-${slug('cruzeiro mg')}">RETROSPECTO ↗︎</a></div><p class="classico-num"><b>${N(ac.n)}</b> jogos contra o Cruzeiro · ${aprov(ac)} de aproveitamento</p>${resultBar(ac)}</section>`;})()}
   ${blocoPublico(false)}
   <div class="capa-grid"><div>${tambemNesta()}</div></div>
-  <div class="alb-cta"><a href="#album" class="more">★ Álbum dos imortais: ${N(G?Object.keys(G.owned).length:0)} de ${N(D.jogadores.length)} figurinhas coladas →</a> <a href="#desafios" class="more">★ Desafios do dia →</a></div>
+  <div class="alb-cta"><a href="#album" class="more">Álbum dos imortais: ${N(G?Object.keys(G.owned).length:0)} de ${N(D.jogadores.length)} figurinhas coladas →</a> <a href="#desafios" class="more">Desafios do dia →</a></div>
   ${vsx?`<aside class="gm-didyou"><b>VOCÊ SABIA?</b><span>${esc(vsx)}</span></aside>`:''}
   ${typeof indiceEdicao==='function'?indiceEdicao():''}
-  ${big?`<p class="gm-footnote">REGISTRO EM DESTAQUE · <a href="#jogo-${big.id}">${linha(big)}</a> · ${fmtD(big.data)} · ${esc(big.competicao||'')}</p>`:''}`;
+  ${big?`<p class="gm-footnote">Registro em destaque · <a href="#jogo-${big.id}">${linha(big)}</a> · ${fmtD(big.data)} · ${esc(big.competicao||'')}</p>`:''}</div>`;
 }
 
 /* ---------- Jogos ---------- */
@@ -2962,7 +2960,7 @@ function tambemNesta(){
   const ev=eventos(); const f={}; ev.filter(e=>e.falta).forEach(e=>{ f[e.nome]=(f[e.nome]||0)+1; }); const fa=Object.entries(f).sort((a,b)=>b[1]-a[1])[0];
   const cids=Object.keys(cidadesAll()).length;
   const it=(num,tit,txt,href)=>`<a class="tn-it" href="${href}"><span class="tn-n">${num}</span><span><b class="osw">${tit}</b><span>${txt}</span></span></a>`;
-  return `<div class="tambem"><span class="osw tn-h">★ Também nesta edição</span>
+  return `<div class="tambem"><span class="osw tn-h">Também nesta edição</span>
   ${it(N(golsBest(top)), `Os gols de ${esc(nomeV(top.nome))}`, `O maior artilheiro da história, de ${(top.primeiro||'').slice(0,4)} a ${(top.ultimo||'').slice(0,4)}.`, '#jogador-'+slug(top.nome))}
   ${pub?it(N(pub.publico),'O maior público',`${esc(pub.adversario)}, ${esc(pub.estadio||'')}, ${fmtD(pub.data)}.`,'#jogo-'+pub.id):''}
   ${fa?it(fa[1],'O rei da bola parada',`${esc(nomeV(fa[0]))} lidera os gols de falta da base.`,'#recordes'):''}
@@ -2970,7 +2968,7 @@ function tambemNesta(){
 }
 function indiceEdicao(){
   const S=[['Jogos','#jogos',N(J.length)+' partidas'],['Jogadores','#jogadores','os perfis'],['Adversários','#adversarios','o duelo'],['Competições','#competicoes','os campeões'],['Temporadas','#temporadas','ano a ano'],['Técnicos','#tecnicos','os comandantes'],['Recordes','#recordes','o almanaque'],['Mapa do Galo','#mapa','cidades e países'],['Busca','#pergunte','nomes e listas prontas'],['Álbum','#album','colecione'],['Desafios','#desafios','jogue todo dia'],['Meu diário','#diario','jogos que eu fui']];
-  return `<h2>★ Nesta edição</h2><nav class="indice" aria-label="Seções">${S.map(([t,h,s],i)=>`<a href="${h}"><span class="idx-n">${String(i+1).padStart(2,'0')}</span><span class="osw">${t}</span><em>${s}</em></a>`).join('')}</nav>`;
+  return `<h2>Nesta edição</h2><nav class="indice" aria-label="Seções">${S.map(([t,h,s],i)=>`<a href="${h}"><span class="idx-n">${String(i+1).padStart(2,'0')}</span><span class="osw">${t}</span><em>${s}</em></a>`).join('')}</nav>`;
 }
 
 /* ---------- busca no topo ---------- */
@@ -4480,7 +4478,7 @@ function capa9x2(){ const md=hojeStr().slice(5); if(md<'11-25'||md>'12-04') retu
 function capaDesafios(){ if(typeof DESAF==='undefined') return ''; let d={}; try{ d=jdHoje(); }catch(e){}
   const venc=DESAF.filter(([k])=>d[k]&&d[k].ok).length, jog=DESAF.filter(([k])=>d[k]&&d[k].fim).length;
   const st=jog?`Hoje: ${venc} de ${DESAF.length} vencidos${jog<DESAF.length?' · faltam '+(DESAF.length-jog):''}`:'Os de hoje já estão no ar';
-  return `<a class="gm-duplas-teaser gm-desaf-teaser" href="#desafios" aria-label="Jogar os desafios do dia"><img class="gm-mrv-img" src="${galoEsc(hojeStr())}" alt=""><span class="gm-duplas-copy"><small>★ TODO DIA TEM JOGO <i>NOVO</i></small><strong>Desafios do dia</strong><span>${DESAF.map(x=>esc(x[1])).join(' · ')}. Oito joguinhos novos por dia, iguais para todo mundo, com ranking da semana. ${st}.</span><b>JOGAR AGORA ↗︎</b></span></a>`; }
+  return `<a class="gm-duplas-teaser gm-desaf-teaser" href="#desafios" aria-label="Jogar os desafios do dia"><img class="gm-mrv-img" src="${galoEsc(hojeStr())}" alt=""><span class="gm-duplas-copy"><small>Todo dia tem jogo</small><strong>Desafios do dia</strong><span>Oito jogos novos por dia, iguais para todo mundo, com ranking da semana. ${st}.</span><b>Jogar agora ↗︎</b></span></a>`; }
 function capaDuplas(){ return capaDesafios(); } // destaque da capa: só os Desafios do dia (capaDuplas0 guarda as faixas antigas: 400 jogos de Everson, 9 a 2, Arena MRV)
 function capaDuplas0(){ /* faixa do Campeões do Gelo saiu da capa a pedido do dono (o dossiê continua em #campeoes-do-gelo) */ const ev=typeof capaEv400==='function'?capaEv400():''; if(ev) return ev; const nx=capa9x2(); if(nx) return nx; if(typeof mrv100Ativo==='function'&&mrv100Ativo()){ const L=J.filter(j=>j.estadio==='Arena MRV').sort((a,b)=>a.data<b.data?-1:1), j100=L[99];
     const sub=j100&&j100.resultado?`Jogo 100: Galo ${j100.gp} x ${j100.gc} ${esc(j100.adversario)}. O dossiê completo da casa do Galo.`:`Jogo 100: Galo x ${j100?esc(j100.adversario):''}. O dossiê completo da casa do Galo.`;
