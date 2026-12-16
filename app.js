@@ -1247,6 +1247,7 @@ async function gmInit(){
   NUVEM = lsGet('gm-nuvem')!=='0' && !!GDB && !!GUID;
   await Promise.all([ESC_P.catch(()=>{}), carregaEdicoes().catch(()=>{})]);
   marcaDesaf();
+  try{ const pre=()=>{ try{ conexoesDia(); impostorRodadas(); }catch(e){} }; (window.requestIdleCallback||(f=>setTimeout(f,1500)))(pre,{timeout:6000}); }catch(e){}
   if(NUVEM){ const antes=JSON.stringify((G.jd||{})[hojeStr()]||{}); try{ await nuvemCarrega(); }catch(e){} gExtra(); gSave(); if(/^#desafio/.test(location.hash)&&JSON.stringify((G.jd||{})[hojeStr()]||{})!==antes){ atualizaChip(); route.keep=true; route(); } }
   try{ aplicaFinal(); }catch(e){}
   // Fase 2: ranking, votos, avaliações, colaboradores e presentes, em paralelo
@@ -1817,7 +1818,11 @@ function embaralha(a,r){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const k=Mat
 /* ---------- Conexões ---------- */
 // temas escolhidos à mão para dias especiais (lançamento: nível médio)
 const CONEX_FIXO={'2026-11-17':['c-lib','jt-Hulk','g100','pos-Goleiro']};
-function conexoesDia(){
+// resultado do dia guardado no aparelho: montar as categorias leva ~1 s no computador e vários segundos no celular
+function diaMemo(nome, fn){ const k='gm-dm-'+nome, d=diaDesafio()+'|'+DESAF_VER+'|'+(window.GM_BUILD||''); try{ const c=JSON.parse(lsGet(k)||'null'); if(c&&c.d===d) return c.v; }catch(e){}
+  const v=fn(); try{ lsSet(k,JSON.stringify({d,v})); }catch(e){} return v; }
+function conexoesDia(){ return diaMemo('conexoes', conexoesDia0); }
+function conexoesDia0(){
   const r=rngDia('conexoes'), C=categorias().filter(c=>c.so!=='imp');
   const fixo=(CONEX_FIXO[diaDesafio()]||[]).map(id=>C.find(c=>c.id===id)).filter(Boolean);
   for(let tent=0;tent<200;tent++){
@@ -1873,7 +1878,8 @@ function impostorDia(){
 }
 /* Impostor (formato Futbol11): uma categoria e 10 jogadores; marque quem se encaixa e fuja dos impostores */
 const IMP_ROD=3, IMP_VIDAS=3;
-function impostorRodadas(){
+function impostorRodadas(){ return diaMemo('impostor', impostorRodadas0); }
+function impostorRodadas0(){
   const r=rngDia('impostor2'), C=categorias().filter(c=>!c.id.startsWith('pos-')&&c.m.size>=5), L=figuras().filter(fFamoso).map(f=>f.nome);
   const out=[], usadas=new Set();
   for(let k=0;k<40&&out.length<IMP_ROD;k++){ const c=C[Math.floor(r()*C.length)]; if(!c||usadas.has(c.id)) continue; usadas.add(c.id);
