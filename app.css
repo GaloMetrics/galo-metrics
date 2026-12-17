@@ -2701,3 +2701,4 @@ footer{font-size:13px;line-height:1.6;color:var(--ink2)}
 @media (prefers-reduced-motion:reduce){.hl.entra .hl-card{animation:none}}
 .hl{column-gap:12px}.hl-vs{margin:0 -41px}.hl-card.dir{border-top-color:#e5b52f}
 @media(max-width:640px){.hl{row-gap:10px}.hl-vs{margin:-29px 0}}
+.hl-cab{max-width:860px}

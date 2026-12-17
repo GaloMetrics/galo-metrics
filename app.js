@@ -1663,11 +1663,21 @@ function vPlacar(){
 }
 
 /* Mais ou menos */
-function mmLista(){ const r=rngDia('maismenos'); const l=figuras().filter(f=>{ const p=D.jogadores.find(x=>x.nome===f.nome); return p&&golsBest(p)>=5&&fConhecido(f); }).map(f=>({f, g:golsBest(D.jogadores.find(x=>x.nome===f.nome))}));
-  for(let i=l.length-1;i>0;i--){ const k=Math.floor(r()*(i+1)); [l[i],l[k]]=[l[k],l[i]]; } return l; }
+/* Mais ou menos: a estatística muda por dia (mesmas categorias da Pirâmide), nunca igual à da Pirâmide do dia */
+const MM_CATS=['gols','jogos','bra','min','vit','mineirao','fora','lib','cdb','sula','cru'];
+function mmCat(){ const st=jdHoje().maismenos; if(st&&st.cat) return st.cat; if(st&&(st.i||st.fim)) return 'gols';
+  const r=rngDia('maismenos-cat'), C=pirCats().filter(c=>MM_CATS.includes(c.id)); let pid=''; try{ pid=(piramideDia()||{}).id||''; }catch(e){}
+  for(const c of embaralha(C,r)){ if(c.id===pid) continue; const V=c.v(); if(figuras().filter(f=>fConhecido(f)&&(V[f.nome]||0)>=c.min).length>=30) return c.id; }
+  return 'gols'; }
+function mmLista(cid){ cid=cid||'gols'; if(mmLista.memo&&mmLista.memo.k===diaDesafio()+cid) return mmLista.memo.v;
+  const c=pirCats().find(x=>x.id===cid)||pirCats()[0], V=c.v(), r=rngDia('maismenos');
+  const l=figuras().filter(f=>fConhecido(f)&&(V[f.nome]||0)>=c.min).map(f=>({f, g:V[f.nome]}));
+  for(let i=l.length-1;i>0;i--){ const k=Math.floor(r()*(i+1)); [l[i],l[k]]=[l[k],l[i]]; }
+  const out={L:l, c}; mmLista.memo={k:diaDesafio()+cid, v:out}; return out; }
+function mmRot(c,n){ const pl=c.nome.charAt(0).toLowerCase()+c.nome.slice(1); if(n!==1) return pl; return pl.replace(/^gols\b/,'gol').replace(/^jogos\b/,'jogo').replace(/^vitórias\b/,'vitória'); }
 function vMaisMenos(){
   /* Formato "maior ou menor": a carta da esquerda mostra os gols, a da direita esconde; o acerto passa a direita para a esquerda. */
-  const L=mmLista(), st=(jdHoje().maismenos ||= {i:0, fim:false, ok:false, seq:0});
+  const cid=mmCat(), st=(jdHoje().maismenos ||= {i:0, fim:false, ok:false, seq:0, cat:cid}); const {L,c:CAT}=mmLista(st.cat||'gols');
   let rec=0; try{ rec=+localStorage.getItem('gm-mm-rec')||0; }catch(e){}
   const a=L[st.i], b=L[st.i+1], entra=vMaisMenos.entra; vMaisMenos.entra=false;
   const foto=x=>fotoJog(x.f.nome)?`<img class="hl-foto" src="${PIX}" data-up="${fotoJog(x.f.nome)}" alt="">`:`<img class="hl-cr" src="${galoEsc(x.f.a1)}" alt="" loading="lazy">`;
@@ -1675,16 +1685,16 @@ function vMaisMenos(){
   const carta=(x,rev,lado)=>`<div class="hl-card ${lado}${rev?'':' oculto'}">
     <div class="hl-ph">${foto(x)}</div>
     <span class="hl-nome">${esc(nomeV(x.f.nome))}</span><span class="hl-per">${per(x)}</span>
-    ${rev?`<span class="hl-fez">fez</span><b class="hl-num">${x.g}</b><span class="hl-un">${x.g===1?'gol':'gols'} pelo Galo</span>`
-      :`<span class="hl-fez">fez</span><div class="hl-bts"><button type="button" class="hl-b" data-hl="mais">Mais ▲</button><button type="button" class="hl-b" data-hl="menos">Menos ▼</button></div><b class="hl-num" hidden>0</b><span class="hl-un">gols que ${esc(nomeV(a.f.nome))}</span>`}
+    ${rev?`<span class="hl-fez">${CAT.un==='gols'?'fez':'tem'}</span><b class="hl-num">${x.g}</b><span class="hl-un">${esc(mmRot(CAT,x.g))}</span>`
+      :`<span class="hl-fez">${CAT.un==='gols'?'fez':'tem'}</span><div class="hl-bts"><button type="button" class="hl-b" data-hl="mais">Mais ▲</button><button type="button" class="hl-b" data-hl="menos">Menos ▼</button></div><b class="hl-num" hidden>0</b><span class="hl-un">${esc(CAT.un)} que ${esc(nomeV(a.f.nome))}</span>`}
   </div>`;
   setTimeout(()=>{ resolveUps(document.querySelector('.hl'));
     document.querySelectorAll('[data-hl]').forEach(bt=>bt.onclick=()=>{
       const mais=bt.dataset.hl==='mais', ok=mais? b.g>=a.g : b.g<=a.g;
       const card=document.querySelector('.hl-card.dir'), num=card.querySelector('.hl-num'), vs=document.querySelector('.hl-vs');
-      card.querySelector('.hl-bts').remove(); card.querySelector('.hl-un').textContent=(b.g===1?'gol':'gols')+' pelo Galo'; num.hidden=false; card.classList.remove('oculto');
+      card.querySelector('.hl-bts').remove(); card.querySelector('.hl-un').textContent=mmRot(CAT,b.g); num.hidden=false; card.classList.remove('oculto');
       const fim=()=>{ vs.classList.add(ok?'ok':'erro'); vs.textContent=ok?'✓':'✗';
-        setTimeout(()=>{ st.ult=`${nomeU(a.f.nome)} ${a.g} × ${b.g} ${nomeU(b.f.nome)}`;
+        setTimeout(()=>{ st.ult=`${nomeV(a.f.nome)} ${a.g} × ${b.g} ${nomeV(b.f.nome)} (${CAT.un})`;
           if(ok){ st.seq++; st.i++; if(st.seq>rec){ try{ localStorage.setItem('gm-mm-rec',st.seq); }catch(e){} }
             if(st.i>=L.length-1){ st.fim=true; st.ok=true; jdFim('maismenos', true, Math.min(25,st.seq*2)); } else { gSave(); vMaisMenos.entra=true; } }
           else { st.fim=true; st.ok=st.seq>=5; jdFim('maismenos', st.ok, Math.min(25,st.seq*2)); }
@@ -1694,7 +1704,8 @@ function vMaisMenos(){
     });
     const s=$('#mmshare'); if(s){ const _t=()=>textoRank('Mais ou menos', 'sequência de '+st.seq, st.seq); s.onclick=()=>compartilha(_t()); autoRank(_t()); const w=document.getElementById(s.id.replace('share','tw')); if(w) w.href=twHref(_t()); } });
   const placar=`<div class="hl-placar"><span>Sequência <b>${st.seq}</b></span><span>Seu recorde <b>${Math.max(rec,st.seq)}</b></span></div>`;
-  return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Mais ou menos</h1><p class="count">O primeiro jogador aparece com os gols pelo Galo. O segundo fez mais ou menos? Acertou, ele passa para a esquerda e chega outro. O primeiro erro encerra o jogo do dia; com 5 acertos seguidos ou mais, conta como vitória. Gols pelo número aceito, quando existe.</p>
+  return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Mais ou menos</h1><p class="count">O primeiro jogador aparece com o número; o segundo tem mais ou menos? Acertou, ele passa para a esquerda e chega outro. O primeiro erro encerra o jogo do dia; com 5 acertos seguidos ou mais, conta como vitória. A estatística muda todo dia.</p>
+  <div class="pir-cab hl-cab"><small>Estatística de hoje</small><b>${esc(CAT.nome)}</b></div>
   ${placar}
   ${st.fim?`<div class="desaf-fim"><p class="osw">${st.ok?'★ Boa sequência!':'Fim de jogo.'} Você fez ${st.seq} ${st.seq===1?'acerto':'acertos'}.</p>${st.ult?`<p class="count">Último lance: ${esc(st.ult)}</p>`:''}<button type="button" class="more" id="mmshare">Copiar resultado</button><a class="ghost tw" id="mmtw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>${artBtn({t:'desafio',nome:'Mais ou menos',res:st.seq+' acertos',ok:st.ok})}</div>`
    :`<div class="hl${entra?' entra':''}">${carta(a,true,'esq')}<div class="hl-vs" aria-hidden="true">VS</div>${carta(b,false,'dir')}</div>`}`;
