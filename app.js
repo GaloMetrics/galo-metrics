@@ -1666,17 +1666,38 @@ function vPlacar(){
 function mmLista(){ const r=rngDia('maismenos'); const l=figuras().filter(f=>{ const p=D.jogadores.find(x=>x.nome===f.nome); return p&&golsBest(p)>=5&&fConhecido(f); }).map(f=>({f, g:golsBest(D.jogadores.find(x=>x.nome===f.nome))}));
   for(let i=l.length-1;i>0;i--){ const k=Math.floor(r()*(i+1)); [l[i],l[k]]=[l[k],l[i]]; } return l; }
 function vMaisMenos(){
+  /* Formato "maior ou menor": a carta da esquerda mostra os gols, a da direita esconde; o acerto passa a direita para a esquerda. */
   const L=mmLista(), st=(jdHoje().maismenos ||= {i:0, fim:false, ok:false, seq:0});
-  const a=L[st.i], b=L[st.i+1];
-  setTimeout(()=>{ document.querySelectorAll('[data-mm]').forEach(bt=>bt.onclick=()=>{ const esc_=bt.dataset.mm==='a'?a:b, outro=bt.dataset.mm==='a'?b:a; const ok=esc_.g>=outro.g;
-    if(ok){ st.seq++; st.i++; st.ult=`${nomeU(a.f.nome)} ${a.g} × ${b.g} ${nomeU(b.f.nome)}`; if(st.i>=L.length-1){ st.fim=true; st.ok=true; jdFim('maismenos', true, Math.min(25,st.seq*2)); } else gSave(); }
-    else { st.fim=true; st.ok=st.seq>=5; st.ult=`${nomeU(a.f.nome)} ${a.g} × ${b.g} ${nomeU(b.f.nome)}`; jdFim('maismenos', st.ok, Math.min(25,st.seq*2)); }
-    route.keep=true; route(); }); const s=$('#mmshare'); if(s) { const _t=()=>textoRank('Mais ou menos', 'sequência de '+st.seq, st.seq); s.onclick=()=>compartilha(_t()); autoRank(_t()); const w=document.getElementById(s.id.replace('share','tw')); if(w) w.href=twHref(_t()); }; });
-  const lado=(x,k)=>`<button type="button" class="mm-op" data-mm="${k}">${figHTML({...x.f, r:'comum', stat:'? gols'}).replace(/^<a /,'<span ').replace(/<\/a>$/,'</span>').replace(/ href="[^"]*"/,'')}<span class="osw">${k==='a'?'Este fez mais':'Este fez mais'}</span></button>`;
-  return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Mais ou menos</h1><p class="count">Quem fez mais gols pelo Galo? Cada acerto aumenta a sequência; o primeiro erro encerra o jogo do dia. Com 5 acertos ou mais, conta como vitória. Gols pelo número aceito, quando existe.</p>
-  <p class="classico-num"><b>${st.seq}</b> acertos seguidos${st.ult?` · último: ${esc(st.ult)}`:''}</p>
-  ${st.fim?`<div class="desaf-fim"><p class="osw">${st.ok?'★ Boa sequência!':'Fim de jogo.'} Você fez ${st.seq} ${st.seq===1?'acerto':'acertos'}.</p><button type="button" class="more" id="mmshare">Copiar resultado</button><a class="ghost tw" id="mmtw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>${artBtn({t:'desafio',nome:'Mais ou menos',res:st.seq+' acertos',ok:st.ok})}</div>`
-   :`<div class="mm">${lado(a,'a')}<span class="mm-x">×</span>${lado(b,'b')}</div>`}`;
+  let rec=0; try{ rec=+localStorage.getItem('gm-mm-rec')||0; }catch(e){}
+  const a=L[st.i], b=L[st.i+1], entra=vMaisMenos.entra; vMaisMenos.entra=false;
+  const foto=x=>fotoJog(x.f.nome)?`<img class="hl-foto" src="${PIX}" data-up="${fotoJog(x.f.nome)}" alt="">`:`<img class="hl-cr" src="${galoEsc(x.f.a1)}" alt="" loading="lazy">`;
+  const per=x=>esc(x.f.periodo||'')+(posTxt(x.f.nome)?' · '+esc(posTxt(x.f.nome)):'');
+  const carta=(x,rev,lado)=>`<div class="hl-card ${lado}${rev?'':' oculto'}">
+    <div class="hl-ph">${foto(x)}</div>
+    <span class="hl-nome">${esc(nomeV(x.f.nome))}</span><span class="hl-per">${per(x)}</span>
+    ${rev?`<span class="hl-fez">fez</span><b class="hl-num">${x.g}</b><span class="hl-un">${x.g===1?'gol':'gols'} pelo Galo</span>`
+      :`<span class="hl-fez">fez</span><div class="hl-bts"><button type="button" class="hl-b" data-hl="mais">Mais ▲</button><button type="button" class="hl-b" data-hl="menos">Menos ▼</button></div><b class="hl-num" hidden>0</b><span class="hl-un">gols que ${esc(nomeV(a.f.nome))}</span>`}
+  </div>`;
+  setTimeout(()=>{ resolveUps(document.querySelector('.hl'));
+    document.querySelectorAll('[data-hl]').forEach(bt=>bt.onclick=()=>{
+      const mais=bt.dataset.hl==='mais', ok=mais? b.g>=a.g : b.g<=a.g;
+      const card=document.querySelector('.hl-card.dir'), num=card.querySelector('.hl-num'), vs=document.querySelector('.hl-vs');
+      card.querySelector('.hl-bts').remove(); card.querySelector('.hl-un').textContent=(b.g===1?'gol':'gols')+' pelo Galo'; num.hidden=false; card.classList.remove('oculto');
+      const fim=()=>{ vs.classList.add(ok?'ok':'erro'); vs.textContent=ok?'✓':'✗';
+        setTimeout(()=>{ st.ult=`${nomeU(a.f.nome)} ${a.g} × ${b.g} ${nomeU(b.f.nome)}`;
+          if(ok){ st.seq++; st.i++; if(st.seq>rec){ try{ localStorage.setItem('gm-mm-rec',st.seq); }catch(e){} }
+            if(st.i>=L.length-1){ st.fim=true; st.ok=true; jdFim('maismenos', true, Math.min(25,st.seq*2)); } else { gSave(); vMaisMenos.entra=true; } }
+          else { st.fim=true; st.ok=st.seq>=5; jdFim('maismenos', st.ok, Math.min(25,st.seq*2)); }
+          route.keep=true; route(); }, ok?650:1100); };
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){ num.textContent=b.g; fim(); return; }
+      const t0=performance.now(), D_=850; (function passo(t){ const k=Math.min(1,(t-t0)/D_), e=1-Math.pow(1-k,3); num.textContent=Math.round(b.g*e); if(k<1) requestAnimationFrame(passo); else fim(); })(t0);
+    });
+    const s=$('#mmshare'); if(s){ const _t=()=>textoRank('Mais ou menos', 'sequência de '+st.seq, st.seq); s.onclick=()=>compartilha(_t()); autoRank(_t()); const w=document.getElementById(s.id.replace('share','tw')); if(w) w.href=twHref(_t()); } });
+  const placar=`<div class="hl-placar"><span>Sequência <b>${st.seq}</b></span><span>Seu recorde <b>${Math.max(rec,st.seq)}</b></span></div>`;
+  return `<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Mais ou menos</h1><p class="count">O primeiro jogador aparece com os gols pelo Galo. O segundo fez mais ou menos? Acertou, ele passa para a esquerda e chega outro. O primeiro erro encerra o jogo do dia; com 5 acertos seguidos ou mais, conta como vitória. Gols pelo número aceito, quando existe.</p>
+  ${placar}
+  ${st.fim?`<div class="desaf-fim"><p class="osw">${st.ok?'★ Boa sequência!':'Fim de jogo.'} Você fez ${st.seq} ${st.seq===1?'acerto':'acertos'}.</p>${st.ult?`<p class="count">Último lance: ${esc(st.ult)}</p>`:''}<button type="button" class="more" id="mmshare">Copiar resultado</button><a class="ghost tw" id="mmtw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>${artBtn({t:'desafio',nome:'Mais ou menos',res:st.seq+' acertos',ok:st.ok})}</div>`
+   :`<div class="hl${entra?' entra':''}">${carta(a,true,'esq')}<div class="hl-vs" aria-hidden="true">VS</div>${carta(b,false,'dir')}</div>`}`;
 }
 
 

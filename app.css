@@ -2662,3 +2662,42 @@ footer{font-size:13px;line-height:1.6;color:var(--ink2)}
 @media(max-width:600px){#app.gm-internal .filters{display:flex;flex-wrap:wrap;gap:10px 12px}#app.gm-internal .filters label:has(> select){flex:1 1 calc(50% - 12px);min-width:0}#app.gm-internal .filters label:has(> input){flex:1 1 100%}#app.gm-internal .filters label > input{width:100%;box-sizing:border-box;min-height:44px}}
 /* tabelas curtas (até 5 colunas) ocupam a largura toda; as largas continuam com rolagem */
 #app table.gm-cheia{display:table;width:100%}
+
+/* ==== Mais ou menos no formato maior ou menor ==== */
+.hl-placar{display:flex;gap:18px;justify-content:center;margin:6px 0 14px;font:600 13px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.hl-placar b{font:400 26px 'Galo Metrics Display','Abril Fatface',serif;color:var(--ink);margin-left:6px;vertical-align:-3px}
+.hl{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;margin:10px 0 24px;max-width:860px}
+.hl-card{position:relative;background:#171714;color:#f5edda;border-top:6px solid #e5b52f;padding:22px 18px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;min-height:340px;background-image:radial-gradient(circle at 1px 1px,rgba(245,237,218,.10) .65px,transparent .9px);background-size:5px 5px}
+.hl-card.dir{border-top-color:#f5edda}
+.hl-ph{width:92px;height:92px;border-radius:50%;background:#26261f;display:grid;place-items:center;overflow:hidden;margin-bottom:8px;border:2px solid rgba(229,181,47,.6)}
+.hl-foto{width:100%;height:100%;object-fit:cover;object-position:top}
+.hl-cr{width:62px;height:62px;object-fit:contain}
+.hl-nome{font:600 26px/1.05 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
+.hl-per{font:500 12px 'IBM Plex Mono',monospace;color:rgba(245,237,218,.62);margin-bottom:8px}
+.hl-fez{font:400 15px 'Libre Caslon Text',Georgia,serif;font-style:italic;color:rgba(245,237,218,.75)}
+.hl-num{font:400 64px/1 'Galo Metrics Display','Abril Fatface',serif;color:#e5b52f;font-variant-numeric:tabular-nums;margin:2px 0}
+.hl-un{font:600 12px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,237,218,.8)}
+.hl-bts{display:flex;flex-direction:column;gap:10px;width:min(100%,220px);margin:8px 0 6px}
+.hl-b{min-height:48px;background:transparent;border:2px solid #e5b52f;color:#e5b52f;font:600 17px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:0;transition:background-color .12s,color .12s}
+.hl-b:hover,.hl-b:focus-visible{background:#e5b52f;color:#171714;outline:none}
+.hl-b:active{transform:scale(.98)}
+.hl-vs{align-self:center;z-index:2;width:58px;height:58px;margin:0 -29px;border-radius:50%;background:#f5edda;color:#171714;border:3px solid #171714;display:grid;place-items:center;font:600 17px Oswald,sans-serif;letter-spacing:.06em;transition:background-color .2s,color .2s,transform .2s}
+.hl-vs.ok{background:#245c36;color:#fff;transform:scale(1.12)}
+.hl-vs.erro{background:#8c2a20;color:#fff;transform:scale(1.12)}
+.hl.entra .hl-card.dir{animation:hlEntra .38s cubic-bezier(.2,.8,.2,1)}
+.hl.entra .hl-card.esq{animation:hlDesliza .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes hlEntra{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes hlDesliza{from{transform:translateX(30%)}to{transform:none}}
+@media(max-width:640px){
+  .hl{grid-template-columns:1fr}
+  .hl-card{min-height:0;padding:16px 14px;flex-direction:column}
+  .hl-ph{width:64px;height:64px;margin-bottom:4px}.hl-cr{width:44px;height:44px}
+  .hl-nome{font-size:22px}.hl-num{font-size:48px}
+  .hl-vs{justify-self:center;margin:-22px 0;width:48px;height:48px;font-size:15px}
+  .hl-bts{flex-direction:row;width:100%}.hl-b{flex:1}
+  @keyframes hlEntra{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+  @keyframes hlDesliza{from{transform:translateY(40%)}to{transform:none}}
+}
+@media (prefers-reduced-motion:reduce){.hl.entra .hl-card{animation:none}}
+.hl{column-gap:12px}.hl-vs{margin:0 -41px}.hl-card.dir{border-top-color:#e5b52f}
+@media(max-width:640px){.hl{row-gap:10px}.hl-vs{margin:-29px 0}}
