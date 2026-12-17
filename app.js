@@ -5083,8 +5083,8 @@ function catsNovas(add, conh, freq, C){
   add('carr-eur','Jogaram em clube europeu',Object.keys(BJ).filter(n=>carrDe(n).some(c=>EUR.test(c))),CO.filter(n=>carrDe(n).some(c=>ASIA.test(c))&&!carrDe(n).some(c=>EUR.test(c))),{fam:'carr',bio:true});
   add('carr-asia','Jogaram no futebol asiático ou árabe',Object.keys(BJ).filter(n=>carrDe(n).some(c=>ASIA.test(c))),CO.filter(n=>carrDe(n).some(c=>EUR.test(c))&&!carrDe(n).some(c=>ASIA.test(c))),{fam:'carr',bio:true});
   add('carr-base','Revelados na base do Galo',Object.keys(BJ).filter(n=>(BJ[n].base||[]).some(c=>/^atl[eé]tico$/i.test(c))),CO.filter(n=>BJ[n]&&(BJ[n].base||[]).length&&!(BJ[n].base||[]).some(c=>/^atl[eé]tico$/i.test(c))),{fam:'carr',bio:true});
-  // posição exata
-  const PF=[['latd','Laterais-direitos',['late','zag']],['late','Laterais-esquerdos',['latd','zag']],['zag','Zagueiros',['latd','late','vol']],['vol','Volantes',['mei','zag']],['mei','Meias',['vol','pon']],['pon','Pontas',['mei','cen','ata']],['cen','Centroavantes',['ata','pon']]];
+  // posição exata (quem está só como "Atacante" nunca é impostor de Pontas ou Centroavantes: pode ser os dois)
+  const PF=[['latd','Laterais-direitos',['late','zag']],['late','Laterais-esquerdos',['latd','zag']],['zag','Zagueiros',['latd','late','vol']],['vol','Volantes',['mei','zag']],['mei','Meias',['vol','pon']],['pon','Pontas',['mei','cen']],['cen','Centroavantes',['pon','mei']]];
   const pf={}; Object.keys(BJ).forEach(n=>{ const k=posFina(n); if(k) (pf[k] ||= []).push(n); });
   PF.forEach(([k,t,viz])=>add('posf-'+k,t,pf[k]||[],viz.flatMap(v=>pf[v]||[]),{fam:'pos',bio:true}));
   // presidentes: quem jogou na gestão
