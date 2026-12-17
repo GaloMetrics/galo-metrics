@@ -5086,7 +5086,9 @@ function catsNovas(add, conh, freq, C){
   // posição exata (quem está só como "Atacante" nunca é impostor de Pontas ou Centroavantes: pode ser os dois)
   const PF=[['latd','Laterais-direitos',['late','zag']],['late','Laterais-esquerdos',['latd','zag']],['zag','Zagueiros',['latd','late','vol']],['vol','Volantes',['mei','zag']],['mei','Meias',['vol','pon']],['pon','Pontas',['mei','cen']],['cen','Centroavantes',['pon','mei']]];
   const pf={}; Object.keys(BJ).forEach(n=>{ const k=posFina(n); if(k) (pf[k] ||= []).push(n); });
-  PF.forEach(([k,t,viz])=>add('posf-'+k,t,pf[k]||[],viz.flatMap(v=>pf[v]||[]),{fam:'pos',bio:true}));
+  // meia-atacante pode ter jogado aberto: não serve de impostor para Pontas
+  const impOk=(k,n)=>!(k==='pon'&&/atacante/i.test(posDet(n)||''));
+  PF.forEach(([k,t,viz])=>add('posf-'+k,t,pf[k]||[],viz.flatMap(v=>pf[v]||[]).filter(n=>impOk(k,n)),{fam:'pos',bio:true}));
   // presidentes: quem jogou na gestão
   try{ presLista().filter(p=>p.anos.length&&Math.max(...p.anos)>=1980&&p.r.n>=150).forEach(p=>{ const s=new Set(p.anos), a=Math.min(...p.anos), b=Math.max(...p.anos);
     add('pres-'+slug(p.nome),`Jogaram na gestão de ${p.nome.split(' ')[0]==='Sérgio'?p.nome.split(' ').slice(0,2).join(' '):p.nome.split(' ').slice(0,1).concat(p.nome.split(' ').slice(-1)).join(' ')} (${a}–${b})`, freq(j=>s.has(j.temporada),10), freq(j=>!s.has(j.temporada)&&j.temporada>=a-3&&j.temporada<=b+3,10), {fam:'pres'}); }); }catch(e){ console.warn('presidentes nas brincadeiras',e); }
