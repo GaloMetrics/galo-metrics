@@ -2650,7 +2650,7 @@ function route0(){
   else if(h.startsWith('adversario-')) {html=vAdversario(h.slice(11)); sec='adversarios';}
   else if(h==='temporadas') html=vTemporadas(params);
   else if(h==='duplas') html=vDuplas(params);
-  else if(h==='camisas') {html=vCamisas(params); sec='camisas';}
+  /* camisas: fora do ar até a autorização do Football Kit Archive (17/12/2026) */
   else if(h.startsWith('temporada-')) {html=vTemporada(h.slice(10)); sec='temporadas';}
   else if(h==='tecnicos') html=vTecnicos();
   else if(h==='arena-mrv-100') {html=vArena100(); sec='mrv100';}
@@ -2716,7 +2716,7 @@ function route0(){
   try{ if(typeof carregaAbertos==='function'&&/aniv/.test($('#app').innerHTML)) setTimeout(carregaAbertos,0); }catch(e){}
   try{ const bl=document.querySelector('.gm-baloes'); if(bl) bl.remove(); if(h.startsWith('jogador-')&&typeof anivPerfil==='function') anivPerfil(h.slice(8)); else if(h.startsWith('tecnico-')&&typeof anivPerfilOutro==='function') anivPerfilOutro('tec',h.slice(8)); else if(h.startsWith('presidente-')&&typeof anivPerfilOutro==='function') anivPerfilOutro('pres',h.slice(11)); if(h==='jogo-319'){ const a=document.getElementById('app'), t=a.querySelector('h1'); const d=document.createElement('a'); d.className='gm-nx-banner'; d.href='#9x2'; d.innerHTML='<b>9 x 2</b><span>Dossiê completo deste jogo: jornais da época, gol a gol e o caso Ninão →</span>'; if(t&&t.parentNode) t.parentNode.insertBefore(d,t.nextSibling); } }catch(e){}
   const paginaInicio = h==='inicio';
-  const secaoGM = ({jogos:'JOGOS E RESULTADOS',jogo:'FICHA DA PARTIDA',jogadores:'PERSONAGENS',jogador:'PERFIL DE JOGADOR',adversarios:'ADVERSÁRIOS',adversario:'HISTÓRICO DO CONFRONTO',temporadas:'LINHA DO TEMPO',temporada:'TEMPORADA',recordes:'OS GRANDES FEITOS',tecnicos:'COMANDO ALVINEGRO',competicoes:'COMPETIÇÕES',competicao:'CADERNO DE COMPETIÇÕES',mapa:'O GALO PELO MUNDO',cidades:'CIDADES E ESTÁDIOS',cidade:'ARQUIVO DE CIDADES',comparar:'DUELO DE PERSONAGENS',duplas:'PARCERIAS',camisas:'UNIFORMES',busca:'PESQUISA NO ARQUIVO',perfil:'MEU CADERNO',album:'ÁLBUM ALVINEGRO',desafios:'DESAFIOS',desafio:'DESAFIO DO DIA',ranking:'RANKING',diario:'DIÁRIO ALVINEGRO',pergunte:'PESQUISA NO ARQUIVO'})[h.split('?')[0].replace(/-.*$/,'')] || 'ARQUIVO HISTÓRICO';
+  const secaoGM = ({jogos:'JOGOS E RESULTADOS',jogo:'FICHA DA PARTIDA',jogadores:'PERSONAGENS',jogador:'PERFIL DE JOGADOR',adversarios:'ADVERSÁRIOS',adversario:'HISTÓRICO DO CONFRONTO',temporadas:'LINHA DO TEMPO',temporada:'TEMPORADA',recordes:'OS GRANDES FEITOS',tecnicos:'COMANDO ALVINEGRO',competicoes:'COMPETIÇÕES',competicao:'CADERNO DE COMPETIÇÕES',mapa:'O GALO PELO MUNDO',cidades:'CIDADES E ESTÁDIOS',cidade:'ARQUIVO DE CIDADES',comparar:'DUELO DE PERSONAGENS',duplas:'PARCERIAS',busca:'PESQUISA NO ARQUIVO',perfil:'MEU CADERNO',album:'ÁLBUM ALVINEGRO',desafios:'DESAFIOS',desafio:'DESAFIO DO DIA',ranking:'RANKING',diario:'DIÁRIO ALVINEGRO',pergunte:'PESQUISA NO ARQUIVO'})[h.split('?')[0].replace(/-.*$/,'')] || 'ARQUIVO HISTÓRICO';
   if(!paginaInicio){
     $('#app').classList.add('gm-internal'); $('#app').classList.toggle('gm-desafio', h.startsWith('desafio-'));
     $('#app').insertAdjacentHTML('afterbegin',`<div class="gm-page-ribbon"><span>ARQUIVO ALVINEGRO <i>•</i> DESDE 1908</span><b>${secaoGM}</b><span>GALO METRICS <i>•</i> EDIÇÃO DIGITAL</span></div>`);
@@ -2739,7 +2739,7 @@ const inline=document.getElementById('db');
   // carregamento em partes: as escalações chegam depois, sem travar a abertura
   ESC_P=new Promise(r=>setTimeout(r,0)).then(()=>fetch('data/esc.json'+(window.GM_BUILD?'?v='+window.GM_BUILD:''))).then(r=>r.ok?r.json():{}).catch(()=>({})).then(m=>{ Object.entries(m||{}).forEach(([id,[eg,ea,gg]])=>{ const j=byId[id]; if(!j) return; if(eg&&!j.escalacao_galo) j.escalacao_galo=eg; if(ea&&!j.escalacao_adv) j.escalacao_adv=ea; if(gg&&gg.length&&!(j.gols&&j.gols.length)) j.gols=gg; }); ESC_OK=true; try{ ADV=null; FIG=null; COMP_INIT=false; }catch(e){} try{ if(/^#?(inicio)?$/.test(location.hash||'')){ route.keep=true; route(); } }catch(e){} });
   const FONTES=[['O Canto do Galo','https://galopedia.blogspot.com'],['RSSSF Brasil','https://www.rsssfbrasil.com'],['Futebol80','https://www.futebol80.com.br'],['Enciclopédia Galo Digital','https://www.galodigital.com.br/enciclopedia/'],['ogol','https://www.ogol.com.br'],['Transfermarkt','https://www.transfermarkt.com.br'],['pesquisas pessoais',null]];
-  $('#foot').innerHTML=`Galo Metrics · versão beta · ${N(J.length)} jogos · Atualizado em ${fmtD(d.meta.gerado_em)}<br>Fontes: ${FONTES.map(([n,u])=>u?`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)).join(' · ')}<br><a href="#sugestoes">Sugestões, correções, escudos e fotos</a> · <a href="#colaboradores">Colaboradores</a> · <a href="#apoie">♥ Apoie o Galo Metrics</a>`;
+  $('#foot').innerHTML=`Galo Metrics · versão beta · ${N(J.length)} jogos · Atualizado em ${fmtD(d.meta.gerado_em)}<br>Fontes: ${FONTES.map(([n,u])=>u?`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`:esc(n)).join(' · ')}<br><a href="#sugestoes">Sugestões, correções, escudos e fotos</a> · <a href="#colaboradores">Colaboradores</a> · <a href="#apoie">♥ Apoie o Galo Metrics</a><br>Contato: <a href="mailto:contato@galometrics.com.br">contato@galometrics.com.br</a> · <a href="https://www.instagram.com/galometrics/" target="_blank" rel="noopener">@galometrics</a>`;
   gLoad(); window.addEventListener('hashchange',route); window.addEventListener('popstate',()=>{ if(!location.hash) route(); });
   route();
   // rede de segurança: se algo travar no login/nuvem, os desafios abrem mesmo assim
@@ -3232,7 +3232,7 @@ function vSugestoes(params){
   setTimeout(ligaSugestoes);
   if (DONO) setTimeout(()=>{ SUG_TODAS ? desenhaSugDono() : carregaSugestoes(); });
   return `<div class="kicker">Galo Metrics · colabore</div><h1>Sugestões e correções</h1>
-  <p class="lede">Achou um placar errado, falta um gol, tem o escudo de um adversário antigo ou uma foto de jogador? Mande aqui. Tudo chega só para o dono do site, que confere antes de entrar na base. Contribuição aceita vale pontos e selo no <a href="#colaboradores">ranking de colaboradores</a>.</p>
+  <p class="lede">Achou um placar errado, falta um gol, tem o escudo de um adversário antigo ou uma foto de jogador? Mande aqui. Tudo chega só para o dono do site, que confere antes de entrar na base. Contribuição aceita vale pontos e selo no <a href="#colaboradores">ranking de colaboradores</a>. Para imagens, documentos ou parcerias, escreva para <a href="mailto:contato@galometrics.com.br">contato@galometrics.com.br</a>.</p>
   <form id="sugform" class="dono sugform">
    <div class="tipos-sug" role="radiogroup" aria-label="Tipo de envio">${TIPOS_SUG.map(([k,l])=>`<label class="chip"><input type="radio" name="tipo" value="${k}"${k===tipo0?' checked':''}> ${l}</label>`).join('')}</div>
    <div class="dgrid"><label>Sobre o quê<input name="sobre" value="${esc(rot(sobre))}" placeholder="Ex.: Atlético 2x1 Cruzeiro, 1977; jogador Dario; escudo do Sete de Setembro"></label>
