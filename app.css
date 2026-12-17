@@ -2704,3 +2704,4 @@ footer{font-size:13px;line-height:1.6;color:var(--ink2)}
 .hl-cab{max-width:860px}
 /* Mais ou menos ocupa a largura toda da coluna (sem faixa vazia à direita no computador) */
 #app .hl,#app .hl-cab{max-width:none}
+.busca-foto{font-size:13px;white-space:nowrap}.busca-foto a{color:var(--ink)}
