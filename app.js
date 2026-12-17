@@ -3791,7 +3791,10 @@ async function commonsBusca(q){ const u='https://commons.wikimedia.org/w/api.php
     .filter(x=>x.th&&x.lic&&!/\.(svg|pdf|tif)$/i.test(x.t)); }
 // acha o jogador pelo nome colado: exato, depois sem o parêntese, depois por sobrenome ("A. Preciado", "Cassierra");
 // se houver mais de um, não chuta: pede o nome completo como está na base
-function achaJogFoto(nome){ const k=nrm(nome.replace(/\b[A-ZÁÉÍÓÚ]\.\s*/g,'')); const J_=D.jogadores;
+function achaJogFoto(nome){ const ma=String(nome).match(/^(.*?)\s+(1[89]\d\d|20\d\d)$/);
+  if(ma){ const ano=ma[1].trim(), y=ma[2]; const c=D.jogadores.filter(x=>(nrm(nomeV(x.nome))===nrm(ano)||nrm(x.nome)===nrm(ano)||nrm(x.nome).startsWith(nrm(ano)+' ('))&&String(x.primeiro||'').slice(0,4)<=y&&String(x.ultimo||'').slice(0,4)>=y);
+    if(c.length===1) return {p:c[0]}; if(c.length>1) return {erro:'mais de um '+ano+' em '+y+': '+c.map(x=>x.nome).join(', ')}; nome=ano; }
+  const k=nrm(nome.replace(/\b[A-ZÁÉÍÓÚ]\.\s*/g,'')); const J_=D.jogadores;
   const ex=J_.filter(x=>nrm(x.nome)===nrm(nome)); if(ex.length===1 && !J_.some(x=>x!==ex[0]&&nrm(nomeV(x.nome))===nrm(nome))) return {p:ex[0]};
   let c=J_.filter(x=>nrm(nomeV(x.nome))===k||nrm(x.nome)===k);
   if(!c.length){ const w=k.split(' ').filter(t=>t.length>2); c=J_.filter(x=>{ const n=nrm(x.nome).split(/\s+/); return w.length&&w.every(t=>n.includes(t)); }); }
@@ -3833,7 +3836,7 @@ function vFotosLote(){
   <div class="fl-lista">${lote.map(f=>`<div class="fl" data-fl="${esc(f.nome)}"><div class="fl-cab"><a href="#jogador-${slug(f.nome)}"><b>${esc(f.nomeV)}</b></a><span class="mono">${esc(f.periodo)} · ${esc(ROT[f.r])}</span><span class="fl-st"></span><span class="fl-conf">Conferir: <a href="https://www.ogol.com.br/pesquisa?search_txt=${encodeURIComponent(f.nomeV)}" target="_blank" rel="noopener">oGol</a>${+String(f.periodo).slice(-4)>=2025?' · <a href="https://atletico.com.br/futebol/masculino/elenco/" target="_blank" rel="noopener">elenco</a>':''}${f.r==='lendaria'?' · <a href="https://atletico.com.br/institucional/identidade/idolos/" target="_blank" rel="noopener">ídolos</a>':''}</span><button type="button" class="ghost" data-pula="${esc(f.nome)}">Pular</button></div><div class="fl-ops"><p class="count">Buscando no Commons…</p></div></div>`).join('')}</div>
   <p><button type="button" class="more" id="flmais">Próximo grupo</button>${pul.size?' <button type="button" class="ghost" id="flzera">Voltar os pulados para a fila</button>':''}</p>
   <h2>Vários links de uma vez</h2>
-  <p class="count">Um por linha: <code>Nome do jogador | link da imagem</code>. Quando dois jogadores têm o mesmo nome, use o nome como está na base, por exemplo <code>Índio (2025–26)</code> ou <code>Fred (2026)</code>. Serve link de página do Commons (o crédito vem junto) ou link direto de imagem ("Copiar endereço da imagem"). Alguns sites bloqueiam a cópia direta; esses aparecem marcados com ✗.</p>
+  <p class="count">Um por linha: <code>Nome do jogador | link da imagem</code>. Quando dois jogadores têm o mesmo nome, use o nome como está na base (<code>Fred (2026)</code>) ou o nome com um ano em que ele jogou (<code>Marcelo 1975</code>). Serve link de página do Commons (o crédito vem junto) ou link direto de imagem ("Copiar endereço da imagem"). Alguns sites bloqueiam a cópia direta; esses aparecem marcados com ✗.</p>
   <textarea id="fltxt" rows="6" placeholder="Reinaldo | https://commons.wikimedia.org/wiki/File:...&#10;Hulk | https://..."></textarea>
   <p><button type="button" class="more" id="fllinks">Colocar as fotos</button></p><ul id="fllog" class="fl-log"></ul>`;
 }
