@@ -353,7 +353,7 @@ function vJogador(s){
   if (p.soAceito) return `<a class="back" href="#jogadores">← Jogadores</a><div class="kicker">Jogador · ${esc(p.periodo_aceito)}</div><h1>${esc(p.nome)}</h1>${typeof subNome==='function'?subNome(p):''}
     <div class="tiles"><div class="tile"><b>${N(ajAtual)}</b><small class="basesm">ainda sem escalações na base</small><span>Jogos</span></div></div>${notaAcc.replace(/Em cinza,[^<]*/,'')}
     <p class="count">A base tem escalações a partir de ${fmtD(D.meta.escalacoes_desde)}; os jogos deste período serão conferidos quando as fichas antigas entrarem.</p>`;
-  return `<a class="back" href="#jogadores">← Jogadores</a><div class="kicker">${(()=>{ const x=posicaoDe(p.nome), d=posDet(p.nome); return d?esc(d)+' · ':x?esc(x.pos)+(x.est?' (estimada)':'')+' · ':'Jogador · '; })()}${fmtD(p.primeiro)} a ${fmtD(p.ultimo)}</div>${fotoJog(p.nome)?`<img class="jog-foto" src="${PIX}" data-up="${fotoJog(p.nome)}" alt="Foto de ${esc(p.nome)}">`:''}<div class="jog-tit"><h1>${esc(p.nome)}</h1>${typeof subNome==='function'?subNome(p):''}${typeof notaTopoJog==='function'?notaTopoJog(p):''}</div>
+  return `<a class="back" href="#jogadores">← Jogadores</a><div class="kicker">${(()=>{ const x=posicaoDe(p.nome), d=posDet(p.nome); return d?esc(d)+' · ':x?esc(x.pos)+(x.est?' (estimada)':'')+' · ':'Jogador · '; })()}${fmtD(p.primeiro)} a ${fmtD(p.ultimo)}</div>${fotoJog(p.nome)?`<figure class="jog-fig"><img class="jog-foto" src="${PIX}" data-up="${fotoJog(p.nome)}" alt="Foto de ${esc(p.nome)}">${(JOGX[slug(p.nome)]||{}).fotoCredito?`<figcaption>Foto: ${esc(JOGX[slug(p.nome)].fotoCredito)}</figcaption>`:''}</figure>`:''}<div class="jog-tit"><h1>${esc(p.nome)}</h1>${typeof subNome==='function'?subNome(p):''}${typeof notaTopoJog==='function'?notaTopoJog(p):''}</div>
   <div class="tiles">${GK&&!(ag?ag.atual:p.gols)?'':`<div class="tile"><b>${ag?ag.atual:p.gols}</b>${ag&&ag.base!==ag.atual?`<small class="basesm">base ${ag.base}</small>`:''}<span>Gols</span></div>`}${aj&&!p.jogos?`<div class="tile"><b>${N(ajAtual)}</b><small class="basesm">sem escalações na base</small><span>Jogos</span></div>`:''}${p.jogos?`<div class="tile"><b>${aj?N(ajAtual):p.jogos}</b>${aj&&p.jogos!==ajAtual?`<small class="basesm">base ${p.jogos}*</small>`:''}<span>Jogos${aj?'':'*'}</span></div>${GK?`<div class="tile"><b>${N(GK.cs.length)}</b><small class="basesm">${Math.round(100*GK.cs.length/GK.gj.length)}% dos ${GK.gj.length} jogos no gol</small><span>Sem sofrer gols*</span></div><div class="tile"><b>${(GK.sofr/Math.max(1,GK.tit)).toFixed(2).replace('.',',')}</b><span>Gols sofridos por jogo*</span></div>${(()=>{ const pr=penResumo(p.nome); return pr.l.length?`<div class="tile"><b>${pr.l.length}</b><small class="basesm">${pr.jogo} no jogo · ${pr.disputa} em disputas</small><span>Pênaltis defendidos*</span></div>`:''; })()}`:`<div class="tile"><b>${p.gols_penalti}</b><span>De pênalti*</span></div>${(()=>{ const f=golsDeTipo(p.nome,e=>e.falta); return f?`<div class="tile"><b>${f}</b><span>De falta</span></div>`:''; })()}${(()=>{ const d=golsDeTipo(p.nome,e=>e.decisivo); return d?`<div class="tile"><b>${d}</b><span>Gols da vitória</span></div>`:''; })()}`}<div class="tile"><b>${aprov(r)}</b><span>Aproveit. do time*</span></div>`:''}</div>
   ${blocoDonoJogador(p)}
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">${tw(`${nomeV(p.nome)} pelo Galo: ${N(ag?ag.atual:p.gols)} gols${p.jogos?`, ${N(aj?ajAtual:p.jogos)} jogos`:''}, de ${(p.primeiro||'').slice(0,4)} a ${(p.ultimo||'').slice(0,4)}.`)}</div>
@@ -1429,15 +1429,32 @@ function blocoDonoImg(tipo, chave, nome){
   if(!DONO) return '';
   const atual=tipo==='jogador'?(JOGX[chave]||{}).foto:(ESCX||{})[chave];
   setTimeout(()=>{ const inp=$('#dimg'), msg=$('#dimgmsg'), rm=$('#dimgrm'); if(!inp) return;
-    const grava=async url=>{ if(tipo==='jogador'){ const r=GDB.doc('jogadoresx/'+chave); const s=await r.get(); const o={...(s.exists?s.data():{}), em:Date.now()}; if(url){ o.foto=url; o.fotoDe='Galo Metrics'; } else delete o.foto; await r.set(o); JOGX[chave]=o; }
+    const grava=async(url,cred)=>{ if(tipo==='jogador'){ const r=GDB.doc('jogadoresx/'+chave); const s=await r.get(); const o={...(s.exists?s.data():{}), em:Date.now()}; if(url){ o.foto=url; o.fotoDe='Galo Metrics'; if(cred) o.fotoCredito=cred.slice(0,200); else delete o.fotoCredito; } else { delete o.foto; delete o.fotoCredito; } await r.set(o); JOGX[chave]=o; }
       else { const r=GDB.doc('site/escudosx'); const s=await r.get(); const m=(s.exists?s.data().map:{})||{}; if(url) m[chave]=url; else delete m[chave]; await r.set({map:m, em:Date.now()}); ESCX=m; } };
-    inp.onchange=async()=>{ const f=inp.files[0]; if(!f) return; msg.textContent='Enviando…';
-      try{ const A=await window.claude.use('assets'); if(!A) throw new Error('sem upload'); const up=await A.upload(f); await grava(up.url); msg.textContent='Pronto, a imagem já está no site.'; toast(tipo==='jogador'?'Foto colocada.':'Escudo colocado.'); route.keep=true; setTimeout(route,600); }
+    const sobe=async(f,cred)=>{ msg.textContent='Enviando…';
+      try{ const A=await window.claude.use('assets'); if(!A) throw new Error('sem upload'); const up=await A.upload(f); await grava(up.url,cred); msg.textContent='Pronto, a imagem já está no site.'; toast(tipo==='jogador'?'Foto colocada.':'Escudo colocado.'); route.keep=true; setTimeout(route,600); }
       catch(e){ console.error(e); msg.textContent='Não consegui enviar: '+(e.message||'tente outra imagem.'); } };
+    inp.onchange=()=>{ const f=inp.files[0]; if(f) sobe(f); };
+    // colar o endereço: página de arquivo do Commons (pega a imagem e o crédito pela API) ou link direto de imagem
+    const ub=$('#dimgurlbt'), ui=$('#dimgurl');
+    if(ub) ub.onclick=async()=>{ let u=(ui.value||'').trim(); if(!u) return; let cred='';
+      try{ msg.textContent='Buscando a imagem…';
+        const cm=u.match(/commons\.wikimedia\.org\/wiki\/(File:[^?#]+)/i)||u.match(/wikipedia\.org\/wiki\/(?:Ficheiro|Arquivo|File):([^?#]+)/i);
+        if(cm){ const t=decodeURIComponent(cm[1]).replace(/^(?!File:)/,'File:');
+          const j=await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=600&titles='+encodeURIComponent(t)).then(r=>r.json());
+          const ii=(Object.values(j.query.pages)[0].imageinfo||[])[0]; if(!ii) throw new Error('arquivo não encontrado no Commons');
+          u=ii.thumburl||ii.url; const m=ii.extmetadata||{}, tx=h=>String((h&&h.value)||'').replace(/<[^>]+>/g,'').trim();
+          cred=[tx(m.Artist), tx(m.LicenseShortName)].filter(Boolean).join(' · ')+' · Wikimedia Commons'; }
+        else if(/\/(jogador|equipe)\//.test(u)&&!/\.(png|jpe?g|webp|gif)(\?|$)/i.test(u)) throw new Error('esse é o link da página; clique com o botão direito na foto e use "Copiar endereço da imagem"');
+        const r=await fetch(u); if(!r.ok) throw new Error('o site respondeu '+r.status); const b=await r.blob(); if(!/^image\//.test(b.type)) throw new Error('o link não é de uma imagem');
+        await sobe(new File([b],'foto.'+(b.type.split('/')[1]||'jpg'),{type:b.type}),cred);
+      }catch(e){ console.error(e); msg.textContent='Não deu: '+(e.message==='Failed to fetch'?'esse site não deixa copiar a imagem direto; salve a imagem e use "Escolher imagem"':e.message); } };
     if(rm) rm.onclick=async()=>{ try{ await grava(null); toast('Imagem tirada.'); route.keep=true; route(); }catch(e){ msg.textContent='Não foi possível agora.'; } }; });
   return `<details class="dono-ed"><summary>✎ ${tipo==='jogador'?'Foto do jogador':'Escudo do clube'} (só você vê este botão)</summary><div class="dono">
     <p class="count">${atual?'Já tem imagem. Escolha outra para trocar.':`${esc(nome)} ainda não tem ${tipo==='jogador'?'foto':'escudo'} enviado.`} A imagem é reduzida no navegador antes de subir${tipo==='jogador'?'; dá preferência a foto em pé, com o rosto no alto':'; PNG com fundo transparente fica melhor'}.</p>
     <label class="ghost" style="cursor:pointer;display:inline-block">Escolher imagem<input type="file" id="dimg" accept="image/*" hidden></label>${atual?' <button type="button" class="ghost" id="dimgrm">Tirar a imagem</button>':''}
+    <div class="dimg-url"><input id="dimgurl" type="url" placeholder="ou cole o endereço da imagem (Commons, ogol…)" autocomplete="off"><button type="button" class="more" id="dimgurlbt">Usar este link</button></div>
+    <p class="count" style="font-size:13px">No Commons, cole o link da página do arquivo: o crédito do autor e a licença vêm juntos. Em outros sites, clique com o botão direito na foto e use "Copiar endereço da imagem".</p>
     <p id="dimgmsg" class="count" role="status"></p></div></details>`;
 }
 
