@@ -9,17 +9,17 @@
    "publicado_em": "2026-12-13 15:19",
    "formato": "reel corrida",
    "metricas": {
-    "atualizado": "2026-12-16",
-    "alcance": 9632,
-    "visualizacoes": 15286,
-    "compartilhamentos": 128,
+    "atualizado": "2026-12-17",
+    "alcance": 9911,
+    "visualizacoes": 15844,
+    "compartilhamentos": 129,
     "salvamentos": 33,
-    "comentarios": 20,
-    "curtidas": 534,
+    "comentarios": 21,
+    "curtidas": 549,
     "seguidores": null,
-    "engajamento_pct": 7.56,
-    "tempo_medio_s": 26.65,
-    "obs": "Buffer não informa seguidores para este Reel"
+    "engajamento_pct": 7.52,
+    "tempo_medio_s": 26.67,
+    "obs": "Buffer atualizou as métricas em 16/12 18:09"
    }
   },
   {
@@ -95,16 +95,16 @@
    "obs": "antecipado de 19:30 para 14:00 a pedido do dono",
    "publicado_em": "2026-12-15 14:08",
    "metricas": {
-    "atualizado": "2026-12-16",
-    "alcance": 92,
-    "visualizacoes": 205,
-    "compartilhamentos": 1,
-    "salvamentos": 0,
+    "atualizado": "2026-12-17",
+    "alcance": 305,
+    "visualizacoes": 619,
+    "compartilhamentos": 26,
+    "salvamentos": 2,
     "comentarios": 0,
-    "curtidas": 17,
+    "curtidas": 55,
     "seguidores": 0,
-    "engajamento_pct": 19.57,
-    "obs": "métricas lidas 1h depois da publicação (Buffer atualizou em 15/12 18:08)"
+    "engajamento_pct": 27.54,
+    "obs": "Buffer atualizou as métricas em 16/12 18:09"
    }
   },
   {
@@ -134,7 +134,20 @@
    "arquivo": "assets/reels/quiz-ep01-2026-12-15.mp4",
    "buffer_asset": "6b2169064a64cb109b888bfa",
    "obs": "primeiro Reel diário dos Desafios (10h)",
-   "buffer_post": "6b21690e1629a3ea57d31136"
+   "buffer_post": "6b21690e1629a3ea57d31136",
+   "metricas": {
+    "atualizado": "2026-12-17",
+    "alcance": 982,
+    "visualizacoes": 1358,
+    "compartilhamentos": 0,
+    "salvamentos": 2,
+    "comentarios": 0,
+    "curtidas": 44,
+    "seguidores": null,
+    "engajamento_pct": 4.79,
+    "tempo_medio_s": 11.82,
+    "obs": "Buffer atualizou as métricas em 16/12 18:09"
+   }
   },
   {
    "data": "2026-12-17 10:00",
@@ -145,7 +158,19 @@
    "spec": "automacao/videos/desafios/galodle-2026-12-17.json",
    "buffer_asset": "6b228135a106f329c14e19a6",
    "buffer_post": "6b22813bda34eb853dbb130c",
-   "obs": "conteúdo novo em vez do exemplo ex-galodle (Marques), porque Marques apareceu no Mais ou menos de 16/12"
+   "obs": "conteúdo novo em vez do exemplo ex-galodle (Marques), porque Marques apareceu no Mais ou menos de 16/12",
+   "obs2": "publica hoje 17/12 10:00"
+  },
+  {
+   "data": "2026-12-18 10:00",
+   "formato": "reel desafio: Quem é?",
+   "tema": "Quem é? 01: Reinaldo, chutes Dario, Paulo Isidoro, João Leite",
+   "status": "agendado",
+   "arquivo": "assets/reels/quem-01-2026-12-18.mp4",
+   "spec": "automacao/videos/desafios/quem-2026-12-18.json",
+   "buffer_asset": "6b23d2ec88876e5df5adbb9a",
+   "buffer_post": "6b23d2f2894c5f9a36ad78be",
+   "obs": "conteúdo novo em vez do ex-quem (Guilherme e Tardelli apareceram no Mais ou menos de 16/12); 17,7 s"
   }
  ],
  "metricas": [
@@ -154,26 +179,26 @@
    "buffer_post": "6b1ede98f839790dea28f89e",
    "formato": "carrossel história (manual)",
    "tema": "Vavá, último Campeão do Gelo",
-   "alcance": 5857,
-   "visualizacoes": 9648,
+   "alcance": 5894,
+   "visualizacoes": 9693,
    "compartilhamentos": 21,
    "salvamentos": 25,
    "seguidores": 13,
-   "engajamento_pct": 10.9,
-   "atualizado": "2026-12-16"
+   "engajamento_pct": 10.89,
+   "atualizado": "2026-12-17"
   },
   {
    "data": "2026-12-03",
    "buffer_post": "6b1ede98f839790dea28f8b8",
    "formato": "carrossel (manual)",
    "tema": "Boa noite.",
-   "alcance": 9335,
-   "visualizacoes": 24987,
+   "alcance": 9380,
+   "visualizacoes": 25052,
    "compartilhamentos": 13,
    "salvamentos": 9,
    "seguidores": 2,
-   "engajamento_pct": 4.26,
-   "atualizado": "2026-12-16"
+   "engajamento_pct": 4.24,
+   "atualizado": "2026-12-17"
   },
   {
    "data": "2026-11-30",
@@ -217,16 +242,16 @@
    "buffer_post": "6b205bfa8e94aac05a3c2af9",
    "formato": "reel narrado (shareNow 18:16)",
    "tema": "Time dos artilheiros",
-   "alcance": 9415,
-   "visualizacoes": 14094,
-   "compartilhamentos": 75,
-   "salvamentos": 31,
-   "comentarios": 18,
-   "curtidas": 747,
+   "alcance": 11257,
+   "visualizacoes": 17279,
+   "compartilhamentos": 92,
+   "salvamentos": 39,
+   "comentarios": 20,
+   "curtidas": 859,
    "seguidores": null,
-   "engajamento_pct": 9.38,
-   "tempo_medio_s": 26.88,
-   "atualizado": "2026-12-16"
+   "engajamento_pct": 9.1,
+   "tempo_medio_s": 25.91,
+   "atualizado": "2026-12-17"
   }
  ],
  "execucoes": [
@@ -240,6 +265,12 @@
    "decisao": "sem post normal; Reel Galodle 01 agendado para 17/12 10:00",
    "motivo": "último post normal em 15/12 (funil Hulk), calendário coberto até 31/12; Buffer com 10 de 10 agendados até o quiz de hoje sair às 10h; sem jogo até 06/01 (Minas do Sul, Arena MRV); notícias sem nada especial",
    "metricas": "Reels de dados seguem na frente: corrida do Brasileirão 9,6 mil de alcance e 128 compartilhamentos, time dos artilheiros 9,4 mil e 75; funil do Hulk ainda com 92 de alcance (lido 1h após publicar)"
+  },
+  {
+   "data": "2026-12-17 09:13",
+   "decisao": "sem post normal novo; Reel Quem é? 01 (Reinaldo) agendado para 18/12 10:00",
+   "motivo": "post normal de hoje já agendado (ranking artilheiros da Libertadores, 19:30) e calendário coberto até 31/12; Buffer com 10 de 10 agendados até o Galodle sair às 10h; sem jogo até 06/01 (Minas do Sul, Arena MRV); notícias: renovações de Cuello e Delfim, Galo 5º no ranking da Conmebol, sondagens por Vitão, Casa do Galo Doido Noel na Arena (19 a 22/12): nada especial para post extra",
+   "metricas": "time dos artilheiros 11,3 mil de alcance e 92 compartilhamentos; corrida do Brasileirão 9,9 mil e 129; funil do Hulk 305 de alcance mas 26 compartilhamentos (8,5 por mil, a melhor taxa); Mais ou menos 01 com 982 de alcance e 0 comentários"
   }
  ],
  "desafios_reels": {
@@ -253,7 +284,7 @@
    "Escalação",
    "Linha do tempo"
   ],
-  "ultimo": "Galodle",
+  "ultimo": "Quem é?",
   "quiz_ep_usados": [
    "ep01"
   ],
@@ -279,6 +310,16 @@
      "Tomás Cuello",
      "Eduardo Vargas",
      "Victor"
+    ]
+   },
+   {
+    "data": "2026-12-18",
+    "jogo": "Quem é?",
+    "nomes": [
+     "Reinaldo",
+     "Dario",
+     "Paulo Isidoro",
+     "João Leite"
     ]
    }
   ]
