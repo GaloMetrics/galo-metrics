@@ -2721,3 +2721,16 @@ footer{font-size:13px;line-height:1.6;color:var(--ink2)}
 .fl-cr input[type=text]{min-height:36px;border:1.5px solid var(--ink);padding:0 8px;font:13px 'IBM Plex Mono',monospace;background:var(--paper)}
 @media(max-width:600px){.fl-cr{grid-template-columns:auto 1fr}.fl-cr input[type=text]{grid-column:1/-1}}
 .fl-galo.wd{background:#245c36;color:#fff}
+/* convite de login ao fim do desafio */
+.gm-pop{position:fixed;inset:0;z-index:9000;background:rgba(23,23,20,.55);display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .2s}
+.gm-pop.on{opacity:1}
+.gm-pop-box{width:min(440px,100%);background:var(--paper,#f5f2ea);border:2px solid #171714;box-shadow:6px 6px 0 #e5b52f;transform:translateY(12px);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.gm-pop.on .gm-pop-box{transform:none}
+.gm-pop-cab{background:#171714;color:#f5edda;border-left:8px solid #e5b52f;padding:14px 18px 16px;background-image:radial-gradient(circle at 1px 1px,rgba(245,237,218,.16) .65px,transparent .9px);background-size:5px 5px}
+.gm-pop-cab small{display:block;font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#e5b52f}
+.gm-pop-cab b{display:block;font:600 28px/1.05 Oswald,sans-serif;text-transform:uppercase;margin-top:4px}
+.gm-pop-box p{font:400 16px/1.5 'Libre Caslon Text',Georgia,serif;color:var(--ink,#171714);margin:16px 18px 6px}
+.gm-pop-bts{display:flex;gap:10px;flex-wrap:wrap;padding:8px 18px 18px}
+.gm-pop-bts .more,.gm-pop-bts .ghost{margin:0!important;flex:1 1 160px}
+@media (prefers-reduced-motion:reduce){.gm-pop,.gm-pop-box{transition:none}}
+.gm-pop-bts .more,.gm-pop-bts .ghost{white-space:nowrap;padding:0 14px!important}

@@ -1565,7 +1565,26 @@ function jdHoje(){ gExtra(); return (G.jd[diaDesafio()] ||= {}); }
 function jdFim(jogo, ok, pts){ const d=jdHoje(); d[jogo]=Object.assign(d[jogo]||{}, {ok, fim:true});
   const h=hojeStr(); if(!DIA_JOGO&&G.jdSeq.ult!==h){ G.jdSeq.atual = G.jdSeq.ult&&diasEntre(G.jdSeq.ult,h)===1 ? G.jdSeq.atual+1 : 1; G.jdSeq.ult=h; G.jdSeq.max=Math.max(G.jdSeq.max,G.jdSeq.atual); }
   if(pts>0){ G.pts+=pts; G.total+=pts; G.hist.unshift({d:Date.now(), n:pts, m:'desafio: '+jogo}); }
-  gSave(); atualizaChip(); checaConquistas(); if(pts>0) toast(`+${pts} pontos no desafio`); }
+  gSave(); atualizaChip(); checaConquistas(); if(pts>0) toast(`+${pts} pontos no desafio`);
+  if(!DIA_JOGO) setTimeout(()=>popLogin(jogo),1600); }
+/* Fim do desafio do dia sem login: convite para entrar (no máximo uma vez por dia; some de vez depois de 3 "Agora não") */
+function popLogin(jogo){ try{
+  if(GUID||typeof window.GM_LOGIN!=='function'||document.querySelector('.gm-pop')) return;
+  const k='gm-poplogin', st=JSON.parse(lsGet(k)||'{}'); if(st.dia===hojeStr()||(st.nao||0)>=3) return;
+  st.dia=hojeStr(); lsSet(k,JSON.stringify(st));
+  const nomeJ=((DESAF.find(d=>d[0]===jogo)||[])[1])||'desafio';
+  const el=document.createElement('div'); el.className='gm-pop'; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-labelledby','gmpopt');
+  el.innerHTML=`<div class="gm-pop-box"><div class="gm-pop-cab"><small>${esc(nomeJ)} concluído</small><b id="gmpopt">Salve seu histórico</b></div>
+    <p>Faça login para salvar seu histórico e aparecer no <b>ranking geral</b>. Seus pontos e sequências ficam guardados na sua conta, em qualquer aparelho.</p>
+    <div class="gm-pop-bts"><button type="button" class="more" id="gmpopok">Entrar com Google</button><button type="button" class="ghost" id="gmpopno">Agora não</button></div></div>`;
+  document.body.appendChild(el); requestAnimationFrame(()=>el.classList.add('on'));
+  const fecha=()=>{ el.classList.remove('on'); setTimeout(()=>el.remove(),200); document.removeEventListener('keydown',esc_); };
+  const esc_=e=>{ if(e.key==='Escape'){ nao(); } };
+  const nao=()=>{ const s2=JSON.parse(lsGet(k)||'{}'); s2.nao=(s2.nao||0)+1; lsSet(k,JSON.stringify(s2)); fecha(); };
+  el.querySelector('#gmpopok').onclick=()=>{ fecha(); try{ trk('poplogin'); }catch(e){} window.GM_LOGIN(); };
+  el.querySelector('#gmpopno').onclick=nao; el.onclick=e=>{ if(e.target===el) nao(); };
+  document.addEventListener('keydown',esc_); el.querySelector('#gmpopok').focus();
+}catch(e){ console.warn('popLogin',e); } }
 const DESAF=[['conexoes','Conexões alvinegras','Separe 16 jogadores em 4 grupos com algo em comum.'],['impostor','Impostor','Uma categoria e 10 jogadores: marque quem se encaixa e fuja dos impostores.'],['carreira','Adivinhe pela carreira','Descubra o jogador pelos números da passagem dele pelo Galo.'],['galodle','Galodle','Adivinhe o jogador em 6 chutes. O nome pode ter qualquer tamanho.'],['quem','Quem é?','Descubra o jogador do dia pelas pistas: época, gols, jogos e raridade.'],['piramide','Pirâmide','Dez jogadores, uma categoria: monte a pirâmide do maior para o menor.'],['linha','Linha do tempo','De 1908 a 2027: onde entra cada carta? Vale até errar 3.'],['maismenos','Mais ou menos','Quem fez mais gols pelo Galo? Faça a maior sequência.'],['escalacao','Complete a escalação','Um jogo marcante deste século com o time titular inteiro escondido.']];
 function vDesafios(){ const d=jdHoje();
   const dias=[]; for(let d=new Date(LANC_DESAF+'T12:00:00'); ; d.setDate(d.getDate()+1)){ const k=d.toISOString().slice(0,10); if(k>=hojeStr()) break; dias.push(k); }
