@@ -1144,6 +1144,7 @@ function vDono(){
   ${typeof blocoApifDono==='function'?blocoApifDono():''}
   ${typeof blocoClimaDono==='function'?blocoClimaDono():''}
   ${typeof blocoAbertosDono==='function'?blocoAbertosDono():''}
+  <a class="capa-breve" href="#dono-fotos" style="text-decoration:none;color:inherit;margin-bottom:22px"><span class="kk">★ Fotos em lote</span><span>O site busca no Wikimedia Commons as fotos dos jogadores sem foto; você só clica na certa. Também aceita vários links de uma vez →</span></a>
   <a class="capa-breve" href="#dono-falta" style="text-decoration:none;color:inherit;margin-bottom:22px"><span class="kk">★ O que falta</span><span>Escudos de adversários, fotos de jogadores, fichas de jogos e outros dados que ainda faltam na base, em ordem de prioridade →</span></a>
   <a class="capa-breve" href="#dono-listas" style="text-decoration:none;color:inherit;margin-bottom:22px"><span class="kk">★ Listas com datas</span><span>Cole datas (lançamentos de GTA, discos, eleições…) e veja os jogos do Galo ligados a cada uma. Entra na busca.</span></a>
   <a class="capa-breve" href="#dono-uso" style="text-decoration:none;color:inherit;margin-bottom:22px"><span class="kk">★ Uso do site</span><span>Quantas pessoas entraram (com e sem login), páginas mais abertas, pacotinhos, desafios, amigos e de onde vieram →</span></a>
@@ -2669,6 +2670,7 @@ function route0(){
   else if(h==='final'||h==='campeao') html=vFinal(params);
   else if(h==='final-quiz') html=vFinalQuiz();
   else if(h==='dono-falta') html=vFalta();
+  else if(h==='dono-fotos') html=vFotosLote();
   else if(h==='dono-secretas') html=vDonoSecretas();
   else if(h==='dono-uso') html=vDonoStats(params);
   else if(h==='dono-listas') html=vDonoListas(params);
@@ -2702,7 +2704,7 @@ function route0(){
     $('#app').classList.remove('gm-internal','gm-desafio');
   }
   ligaNota();
-  const alvo = ['palpites','diario','ranking','album','perfil','dono','dono-falta','dono-secretas','dono-uso','dono-listas','comparar','temporadas','tecnicos','recordes','mapa','pergunte','sugestoes','colaboradores','apoie','embreve','torcedores'].includes(h)?h:sec;
+  const alvo = ['palpites','diario','ranking','album','perfil','dono','dono-falta','dono-fotos','dono-secretas','dono-uso','dono-listas','comparar','temporadas','tecnicos','recordes','mapa','pergunte','sugestoes','colaboradores','apoie','embreve','torcedores'].includes(h)?h:sec;
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href').slice(1)===alvo));
   { const m=document.querySelector('#nav .nav-mrv100'); if(m && typeof mrv100Ativo==='function' && !mrv100Ativo()) m.style.display='none'; }
   document.querySelectorAll('#nav details').forEach(d=>{ d.removeAttribute('open'); d.classList.toggle('on', !!d.querySelector('a.on')); });
@@ -3772,6 +3774,53 @@ function vFalta(){
   ${ser('Jogos sem público (desde 1970)','pub',sp.length,'Jogos desde 1970 sem o público registrado.',['Data','Jogo','Competição'],sp.map(jl))}
   ${ser('Jogos sem técnico (desde 1950)','tec',st.length,'Jogos desde 1950 sem o técnico do Galo.',['Data','Jogo','Competição'],st.map(jl))}
   ${ser('Jogos com data aproximada','data',sd.length,'Jogos em que a fonte só dá o mês ou o ano.',['Data','Jogo','Competição'],sd.map(jl))}`;
+}
+
+/* ---------- Fotos em lote (só o dono): busca no Commons e o dono escolhe; ou cola vários links ---------- */
+async function salvaFotoJog(nome, blob, cred){ const A=await window.claude.use('assets'); if(!A) throw new Error('sem upload');
+  const up=await A.upload(new File([blob],'foto.'+((blob.type||'image/jpeg').split('/')[1]||'jpg'),{type:blob.type||'image/jpeg'}));
+  const k=slug(nome), r=GDB.doc('jogadoresx/'+k), sn=await r.get(); const o={...(sn.exists?sn.data():{}), foto:up.url, fotoDe:'Galo Metrics', em:Date.now()}; if(cred) o.fotoCredito=String(cred).slice(0,200); else delete o.fotoCredito;
+  await r.set(o); JOGX[k]=o; }
+async function commonsBusca(q){ const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url|extmetadata|mime&iiurlwidth=320&gsrsearch='+encodeURIComponent(q+' filetype:bitmap');
+  const j=await fetch(u).then(r=>r.json()); const tx=h=>String((h&&h.value)||'').replace(/<[^>]+>/g,'').trim();
+  return Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index).map(p=>{ const ii=(p.imageinfo||[])[0]||{}, m=ii.extmetadata||{}; return {t:p.title, th:ii.thumburl, cred:[tx(m.Artist),tx(m.LicenseShortName)].filter(Boolean).join(' · ')+' · Wikimedia Commons'}; }).filter(x=>x.th&&!/\.(svg|pdf|tif)$/i.test(x.t)); }
+function vFotosLote(){
+  if(!DONO) return `<h1>Fotos em lote</h1><p class="lede">Só o dono vê esta página.</p>`;
+  figuras(); const pesoR={lendaria:0,brilhante:1,comum:2};
+  const fila=Object.values(FIGN).filter(f=>!(JOGX[slug(f.nome)]||{}).foto).sort((a,b)=>pesoR[a.r]-pesoR[b.r]||((pjDe(b.nome)||{}).jogos||0)-((pjDe(a.nome)||{}).jogos||0));
+  const pul=new Set(JSON.parse(localStorage.getItem('gm-fotos-pulados')||'[]')); const L=fila.filter(f=>!pul.has(f.nome));
+  const N_=8, lote=L.slice(0,N_);
+  setTimeout(async()=>{
+    for(const f of lote){ const box=document.querySelector(`[data-fl="${CSS.escape(f.nome)}"] .fl-ops`); if(!box) continue;
+      const B=(D.bios&&D.bios.jogadores||{})[f.nome]||{};
+      try{ let r=await commonsBusca(`"${f.nomeV}" Atlético Mineiro`); if(r.length<2&&B.nome_completo) r=r.concat(await commonsBusca(`"${B.nome_completo}"`)); if(r.length<2) r=r.concat(await commonsBusca(`${f.nomeV} futebolista`));
+        const vis=new Set(); r=r.filter(x=>!vis.has(x.t)&&vis.add(x.t)).slice(0,6);
+        box.innerHTML=r.length?r.map((x,i)=>`<button type="button" class="fl-op" data-i="${i}" title="${esc(x.t.replace(/^File:/,''))}"><img src="${x.th}" alt="" loading="lazy"><small>${esc(x.cred)}</small></button>`).join(''):'<p class="count">Nada no Commons. Use "Pular" ou cole um link abaixo.</p>';
+        box.querySelectorAll('.fl-op').forEach(bt=>bt.onclick=async()=>{ const x=r[+bt.dataset.i]; bt.classList.add('carregando');
+          try{ const b=await fetch(x.th).then(q=>q.blob()); await salvaFotoJog(f.nome,b,x.cred); const card=bt.closest('.fl'); card.classList.add('feito'); card.querySelector('.fl-st').textContent='✓ Foto colocada'; box.innerHTML=''; }
+          catch(e){ bt.classList.remove('carregando'); toast('Não consegui: '+(e.message||e)); } });
+      }catch(e){ box.innerHTML='<p class="count">Não consegui buscar agora.</p>'; } }
+    document.querySelectorAll('[data-pula]').forEach(b=>b.onclick=()=>{ pul.add(b.dataset.pula); localStorage.setItem('gm-fotos-pulados',JSON.stringify([...pul])); const c=b.closest('.fl'); c.classList.add('feito'); c.querySelector('.fl-st').textContent='Pulado'; c.querySelector('.fl-ops').innerHTML=''; });
+    const mais=$('#flmais'); if(mais) mais.onclick=()=>{ route.keep=false; route(); scrollTo(0,0); };
+    const zera=$('#flzera'); if(zera) zera.onclick=()=>{ localStorage.removeItem('gm-fotos-pulados'); route(); };
+    const vai=$('#fllinks'); if(vai) vai.onclick=async()=>{ const out=$('#fllog'), linhas=$('#fltxt').value.split('\n').map(l=>l.trim()).filter(Boolean); out.innerHTML='';
+      for(const l of linhas){ const m=l.split(/\s*[|;]\s*|\s+(?=https?:)/); const nome=(m[0]||'').trim(), url=(m[m.length-1]||'').trim(); const li=document.createElement('li'); out.appendChild(li);
+        const p=D.jogadores.find(x=>nrm(x.nome)===nrm(nome))||D.jogadores.find(x=>nrm(nomeV(x.nome))===nrm(nome)); if(!p||!/^https?:/.test(url)){ li.textContent='✗ '+l+' (não achei o jogador ou o link)'; continue; }
+        try{ li.textContent='… '+p.nome; let cred='', u=url; const cm=u.match(/commons\.wikimedia\.org\/wiki\/(File:[^?#]+)/i);
+          if(cm){ const j=await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=600&titles='+encodeURIComponent(decodeURIComponent(cm[1]))).then(r=>r.json()); const ii=(Object.values(j.query.pages)[0].imageinfo||[])[0]; const mt=ii.extmetadata||{}, tx=h=>String((h&&h.value)||'').replace(/<[^>]+>/g,'').trim(); u=ii.thumburl||ii.url; cred=[tx(mt.Artist),tx(mt.LicenseShortName)].filter(Boolean).join(' · ')+' · Wikimedia Commons'; }
+          const b=await fetch(u).then(r=>{ if(!r.ok) throw new Error('site respondeu '+r.status); return r.blob(); }); if(!/^image\//.test(b.type)) throw new Error('não é imagem');
+          await salvaFotoJog(p.nome,b,cred); li.textContent='✓ '+p.nome; }
+        catch(e){ li.textContent='✗ '+p.nome+': '+(e.message==='Failed to fetch'?'o site bloqueia cópia direta (salve e suba na página do jogador)':e.message); } }
+      toast('Lote terminado.'); };
+  });
+  return `<a class="back" href="#dono">← Página do dono</a><div class="kicker">Só você vê esta página</div><h1>Fotos em lote</h1>
+  <p class="lede">Faltam ${N(L.length)} fotos${pul.size?` (e ${N(pul.size)} puladas)`:''}. Para cada jogador, o site busca no Wikimedia Commons, que tem fotos de uso livre com crédito. Clique na foto certa para colocar (o crédito do autor vai junto) ou em "Pular". Vem em grupos de ${N_}, dos mais importantes para os menos.</p>
+  <div class="fl-lista">${lote.map(f=>`<div class="fl" data-fl="${esc(f.nome)}"><div class="fl-cab"><a href="#jogador-${slug(f.nome)}"><b>${esc(f.nomeV)}</b></a><span class="mono">${esc(f.periodo)} · ${esc(ROT[f.r])}</span><span class="fl-st"></span><button type="button" class="ghost" data-pula="${esc(f.nome)}">Pular</button></div><div class="fl-ops"><p class="count">Buscando no Commons…</p></div></div>`).join('')}</div>
+  <p><button type="button" class="more" id="flmais">Próximo grupo</button>${pul.size?' <button type="button" class="ghost" id="flzera">Voltar os pulados para a fila</button>':''}</p>
+  <h2>Vários links de uma vez</h2>
+  <p class="count">Um por linha: <code>Nome do jogador | link da imagem</code>. Serve link de página do Commons (o crédito vem junto) ou link direto de imagem ("Copiar endereço da imagem"). Alguns sites bloqueiam a cópia direta; esses aparecem marcados com ✗.</p>
+  <textarea id="fltxt" rows="6" placeholder="Reinaldo | https://commons.wikimedia.org/wiki/File:...&#10;Hulk | https://..."></textarea>
+  <p><button type="button" class="more" id="fllinks">Colocar as fotos</button></p><ul id="fllog" class="fl-log"></ul>`;
 }
 
 /* imagens guardadas no banco (fb:id) aparecem sozinhas onde forem desenhadas */

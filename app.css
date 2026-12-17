@@ -2707,3 +2707,11 @@ footer{font-size:13px;line-height:1.6;color:var(--ink2)}
 .busca-foto{font-size:13px;white-space:nowrap}.busca-foto a{color:var(--ink)}
 .dimg-url{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.dimg-url input{flex:1 1 260px;min-height:44px;border:2px solid var(--ink);padding:0 10px;font:15px "Libre Caslon Text",Georgia,serif;background:var(--paper)}.dimg-url .more{margin:0}
 .jog-fig{float:right;margin:0 0 10px 16px;width:150px}.jog-fig .jog-foto{float:none;margin:0;display:block}.jog-fig figcaption{font:500 10px/1.3 "IBM Plex Mono",monospace;color:var(--mute);margin-top:4px}
+.fl-lista{display:grid;gap:14px;margin:18px 0}
+.fl{border:2px solid var(--ink);background:var(--paper);padding:12px 14px}.fl.feito{opacity:.55}
+.fl-cab{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.fl-cab b{font:600 18px Oswald,sans-serif;text-transform:uppercase}.fl-cab .mono{font-size:12px;color:var(--mute)}.fl-st{font:600 13px Oswald,sans-serif;color:#245c36}.fl-cab .ghost{margin:0 0 0 auto!important;min-height:36px!important}
+.fl-ops{display:flex;gap:10px;overflow-x:auto;padding:10px 0 2px}
+.fl-op{flex:0 0 140px;border:2px solid transparent;background:none;padding:0;cursor:pointer;text-align:left}.fl-op img{width:140px;height:170px;object-fit:cover;object-position:top;display:block;background:#ddd}.fl-op small{display:block;font:10px/1.25 'IBM Plex Mono',monospace;color:var(--mute);margin-top:4px;max-height:3.8em;overflow:hidden}
+.fl-op:hover,.fl-op:focus-visible{border-color:#e5b52f}.fl-op.carregando{opacity:.5;pointer-events:none}
+#fltxt{width:100%;box-sizing:border-box;border:2px solid var(--ink);padding:10px;font:14px 'IBM Plex Mono',monospace;background:var(--paper)}
+.fl-log{font:13px 'IBM Plex Mono',monospace;padding-left:18px}
