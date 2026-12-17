@@ -2734,3 +2734,24 @@ footer{font-size:13px;line-height:1.6;color:var(--ink2)}
 .gm-pop-bts .more,.gm-pop-bts .ghost{margin:0!important;flex:1 1 160px}
 @media (prefers-reduced-motion:reduce){.gm-pop,.gm-pop-box{transition:none}}
 .gm-pop-bts .more,.gm-pop-bts .ghost{white-space:nowrap;padding:0 14px!important}
+
+/* Camisas do Galo: linha do tempo */
+.cam-filt{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.cam-filt .chip.on{background:#171714;color:#f5edda;border-color:#171714}
+.cam-pers{display:grid;gap:10px;margin:0 0 8px;border-top:1px solid #171714;border-bottom:1px solid #171714;padding:12px 0}
+.cam-per{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:14px}
+.cam-per b{font:700 13px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;min-width:150px}
+.cam-per i{font:500 12px 'IBM Plex Mono',monospace;color:var(--mute);font-style:normal}
+.cam-cab{margin-top:28px}
+.cam-ano{display:grid;grid-template-columns:92px 1fr;gap:16px;border-bottom:1px solid var(--line);padding:16px 0}
+.cam-y a{display:block;font:700 34px/1 Oswald,sans-serif;color:var(--ink);text-decoration:none;position:sticky;top:12px}
+.cam-y small{display:block;font:500 11px 'IBM Plex Mono',monospace;color:var(--mute);margin-top:4px}
+.cam-ks{display:flex;flex-wrap:wrap;gap:12px}.cam-ks>.cam-k{flex:1 1 140px}
+.cam-k{display:flex;flex-direction:column;gap:2px;padding:10px;border:1px solid var(--line);background:#fbf8f0;color:var(--ink);text-decoration:none;box-sizing:border-box;transition:border-color .15s,transform .15s}
+.cam-k:hover,.cam-k:focus-visible{border-color:#171714;transform:translateY(-2px);box-shadow:3px 3px 0 #e5b52f}
+.cam-k svg{width:100%;max-width:120px;height:auto;aspect-ratio:1;flex:none;margin:0 auto 6px;display:block}
+.cam-k b{font:700 15px/1.1 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.cam-k span{font-size:12.5px;color:var(--ink2)}
+.cam-k small{font:500 11px 'IBM Plex Mono',monospace;color:var(--mute)}
+.cam-k.pend{background:transparent;border-style:dashed}
+@media(max-width:700px){.cam-ano{grid-template-columns:1fr;gap:8px}.cam-y a{position:static;font-size:28px}.cam-y small{display:inline;margin-left:8px}.cam-ks{gap:8px}.cam-ks>.cam-k{flex:1 1 96px}.cam-k{padding:8px 6px}.cam-k b{font-size:13px}.cam-k span{font-size:11px}.cam-per b{min-width:0;width:100%}}

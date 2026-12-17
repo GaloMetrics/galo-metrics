@@ -2650,6 +2650,7 @@ function route0(){
   else if(h.startsWith('adversario-')) {html=vAdversario(h.slice(11)); sec='adversarios';}
   else if(h==='temporadas') html=vTemporadas(params);
   else if(h==='duplas') html=vDuplas(params);
+  else if(h==='camisas') {html=vCamisas(params); sec='camisas';}
   else if(h.startsWith('temporada-')) {html=vTemporada(h.slice(10)); sec='temporadas';}
   else if(h==='tecnicos') html=vTecnicos();
   else if(h==='arena-mrv-100') {html=vArena100(); sec='mrv100';}
@@ -2715,7 +2716,7 @@ function route0(){
   try{ if(typeof carregaAbertos==='function'&&/aniv/.test($('#app').innerHTML)) setTimeout(carregaAbertos,0); }catch(e){}
   try{ const bl=document.querySelector('.gm-baloes'); if(bl) bl.remove(); if(h.startsWith('jogador-')&&typeof anivPerfil==='function') anivPerfil(h.slice(8)); else if(h.startsWith('tecnico-')&&typeof anivPerfilOutro==='function') anivPerfilOutro('tec',h.slice(8)); else if(h.startsWith('presidente-')&&typeof anivPerfilOutro==='function') anivPerfilOutro('pres',h.slice(11)); if(h==='jogo-319'){ const a=document.getElementById('app'), t=a.querySelector('h1'); const d=document.createElement('a'); d.className='gm-nx-banner'; d.href='#9x2'; d.innerHTML='<b>9 x 2</b><span>Dossiê completo deste jogo: jornais da época, gol a gol e o caso Ninão →</span>'; if(t&&t.parentNode) t.parentNode.insertBefore(d,t.nextSibling); } }catch(e){}
   const paginaInicio = h==='inicio';
-  const secaoGM = ({jogos:'JOGOS E RESULTADOS',jogo:'FICHA DA PARTIDA',jogadores:'PERSONAGENS',jogador:'PERFIL DE JOGADOR',adversarios:'ADVERSÁRIOS',adversario:'HISTÓRICO DO CONFRONTO',temporadas:'LINHA DO TEMPO',temporada:'TEMPORADA',recordes:'OS GRANDES FEITOS',tecnicos:'COMANDO ALVINEGRO',competicoes:'COMPETIÇÕES',competicao:'CADERNO DE COMPETIÇÕES',mapa:'O GALO PELO MUNDO',cidades:'CIDADES E ESTÁDIOS',cidade:'ARQUIVO DE CIDADES',comparar:'DUELO DE PERSONAGENS',duplas:'PARCERIAS',busca:'PESQUISA NO ARQUIVO',perfil:'MEU CADERNO',album:'ÁLBUM ALVINEGRO',desafios:'DESAFIOS',desafio:'DESAFIO DO DIA',ranking:'RANKING',diario:'DIÁRIO ALVINEGRO',pergunte:'PESQUISA NO ARQUIVO'})[h.split('?')[0].replace(/-.*$/,'')] || 'ARQUIVO HISTÓRICO';
+  const secaoGM = ({jogos:'JOGOS E RESULTADOS',jogo:'FICHA DA PARTIDA',jogadores:'PERSONAGENS',jogador:'PERFIL DE JOGADOR',adversarios:'ADVERSÁRIOS',adversario:'HISTÓRICO DO CONFRONTO',temporadas:'LINHA DO TEMPO',temporada:'TEMPORADA',recordes:'OS GRANDES FEITOS',tecnicos:'COMANDO ALVINEGRO',competicoes:'COMPETIÇÕES',competicao:'CADERNO DE COMPETIÇÕES',mapa:'O GALO PELO MUNDO',cidades:'CIDADES E ESTÁDIOS',cidade:'ARQUIVO DE CIDADES',comparar:'DUELO DE PERSONAGENS',duplas:'PARCERIAS',camisas:'UNIFORMES',busca:'PESQUISA NO ARQUIVO',perfil:'MEU CADERNO',album:'ÁLBUM ALVINEGRO',desafios:'DESAFIOS',desafio:'DESAFIO DO DIA',ranking:'RANKING',diario:'DIÁRIO ALVINEGRO',pergunte:'PESQUISA NO ARQUIVO'})[h.split('?')[0].replace(/-.*$/,'')] || 'ARQUIVO HISTÓRICO';
   if(!paginaInicio){
     $('#app').classList.add('gm-internal'); $('#app').classList.toggle('gm-desafio', h.startsWith('desafio-'));
     $('#app').insertAdjacentHTML('afterbegin',`<div class="gm-page-ribbon"><span>ARQUIVO ALVINEGRO <i>•</i> DESDE 1908</span><b>${secaoGM}</b><span>GALO METRICS <i>•</i> EDIÇÃO DIGITAL</span></div>`);
@@ -5122,6 +5123,52 @@ function presAnos(per){ const a=new Set(); String(per||'').replace(/\(.*?\)|\[.*
 function presTits(s){ return COMPS.filter(c=>c.nivel!=='Torneios e taças').flatMap(c=>c.t.filter(y=>s.has(y)).map(y=>({c,y}))).sort((a,b)=>a.y-b.y); }
 function presLista(){ return Object.entries(D.bios&&D.bios.presidentes||{}).map(([k,B])=>{ const anos=presAnos(PRES_FIX[k]||B.periodo), s=new Set(anos), L=J.filter(j=>j.resultado&&s.has(j.temporada)), r=rec(L);
   const T=presTits(s); return {...B, nome:k, anos, L, r, T, tit:T.length, _href:'presidente-'+slug(k)}; }).sort((a,b)=>(a.ordem||99)-(b.ordem||99)); }
+/* ---------- Camisas do Galo: linha do tempo (dados: Football Kit Archive; desenho próprio, sem logos) ---------- */
+let CAMISAS=null, _CAMP=null;
+function camisasCarrega(){ if(!_CAMP) _CAMP=fetch('data/camisas.json'+(window.GM_BUILD?'?v='+window.GM_BUILD:'')).then(r=>r.json()).then(o=>{ CAMISAS=o; if(location.hash.startsWith('#camisas')){ route.keep=true; route(); } }).catch(()=>{ _CAMP=null; }); return _CAMP; }
+const CAM_COR={Preto:'#141412',Branco:'#f4f1ea',Cinza:'#8d8b84',Ouro:'#c9a23a',Amarelo:'#e8c62e',Laranja:'#e2722b',Verde:'#2f8a4a',Vermelho:'#b8322a',Roxo:'#6a3d8f',Rosa:'#e58fb1',Azul:'#2c5aa0',Prata:'#b9bcbf'};
+const CAM_ORD=['camisa-titular','camisa-reserva','terceira-camisa','quarta-camisa'];
+function camGrupo(t){ return /goleiro/.test(t)?'gol':t==='camisa-titular'?'tit':t==='camisa-reserva'?'res':/terceira|quarta/.test(t)?'alt':'esp'; }
+function camRot(k){ const t=k.tipo; return ({'camisa-titular':'Titular','camisa-reserva':'Reserva','terceira-camisa':'Terceira','quarta-camisa':'Quarta','camisa-de-goleiro':'Goleiro','camisa-de-goleiro-principal':'Goleiro','camisa-reserva-de-goleiro':'Goleiro reserva','terceira-camisa-de-goleiro':'Goleiro, 3ª','camisa-copa-libertadores-final':'Final da Libertadores','camisa-copa-do-brasil-final':'Final da Copa do Brasil','camisa-campeonato-mineiro-final':'Final do Mineiro','camisa-copa-sudamericana-final':'Final da Sul-Americana','camisa-mundial-de-clubes-visitante':'Mundial de Clubes','camisa-copa-centenario-de-belo-horizonte-visitante':'Copa Centenário de BH','uniforme-do-centenario':'Centenário','camisa-manto-da-massa':'Manto da Massa','camisa-rosa-october':'Outubro Rosa'})[t] || (k.n||t).replace(/^Camisa\s+/,''); }
+let _camN=0;
+function camSVG(k){
+  const id='cm'+(++_camN), C=(k.c&&k.c.length?k.c:['Branco','Preto']).map(c=>CAM_COR[c]||'#999');
+  const a=C[0], b=C[1]||(a==='#f4f1ea'?'#141412':'#f4f1ea'), t=C[2]||b, d=k.d||'';
+  const corpo='M30 10 L42 6 Q50 12 58 6 L70 10 L92 26 L82 42 L72 36 L72 94 L28 94 L28 36 L18 42 L8 26 Z';
+  const mangas='M30 10 L8 26 L18 42 L28 36 Z M70 10 L92 26 L82 42 L72 36 Z';
+  let fill='';
+  if(k.pend) fill=`<path d="${corpo}" fill="none" stroke="#171714" stroke-width="1.6" stroke-dasharray="3 3"/>`;
+  else {
+    let p=`<rect x="0" y="0" width="100" height="100" fill="${a}"/>`;
+    if(d==='Listras'){ for(let x=28+5.5,i=0;x<72;x+=11,i++) p+=`<rect x="${x}" y="0" width="5.5" height="100" fill="${b}"/>`; }
+    else if(d==='Meio a meio') p+=`<rect x="50" y="0" width="50" height="100" fill="${b}"/>`;
+    else if(/Faixa/.test(d)) p+=`<rect x="0" y="${d==='Faixa torácica'?30:44}" width="100" height="${d==='Faixa única'?7:11}" fill="${b}"/>`;
+    else if(d==='Gráfico') p+=`<g opacity=".55">${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${i*14-20} 100 L${i*14+30} 0" stroke="${b}" stroke-width="3"/>`).join('')}</g>`;
+    if(d==='Mangas contrastantes') p+=`<path d="${mangas}" fill="${b}"/>`;
+    fill=`<clipPath id="${id}"><path d="${corpo}"/></clipPath><g clip-path="url(#${id})">${p}<path d="M8 26 L18 42 L28 36 M92 26 L82 42 L72 36" stroke="${t}" stroke-width="3" fill="none"/><path d="M42 6 Q50 14 58 6" stroke="${t}" stroke-width="3.2" fill="none"/></g><path d="${corpo}" fill="none" stroke="#171714" stroke-width="1.4"/>`;
+  }
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="${esc(camRot(k))}${k.c?': '+esc(k.c.join(', ')):''}">${fill}</svg>`;
+}
+function camPeriodos(L,campo){ const T=L.filter(k=>k.tipo==='camisa-titular'&&!k.pend&&k[campo]).sort((x,y)=>x.ano-y.ano); const R=[]; T.forEach(k=>{ const v=k[campo], u=R[R.length-1]; if(u&&u.v===v) u.f=k.ano; else R.push({v,i:k.ano,f:k.ano}); }); return R; }
+function vCamisas(params){
+  if(!CAMISAS){ camisasCarrega(); return '<p class="count" style="margin:80px 0;text-align:center">Carregando as camisas…</p>'; }
+  const f=new URLSearchParams(params||'').get('f')||'todas';
+  const KK=CAMISAS.kits.filter(k=>!k.pend), K=KK.filter(k=>f==='todas'||camGrupo(k.tipo)===f);
+  const anos={}; K.forEach(k=>{ (anos[k.ano] ||= []).push(k); });
+  const ord=k=>{ const i=CAM_ORD.indexOf(k.tipo); return i>=0?i:camGrupo(k.tipo)==='gol'?9:5; };
+  const dec={}; Object.keys(anos).map(Number).sort((x,y)=>y-x).forEach(y=>{ (dec[Math.floor(y/10)*10] ||= []).push(y); });
+  const per=(c,rot)=>{ const R=camPeriodos(CAMISAS.kits,c); return R.length?`<div class="cam-per"><b>${rot}</b>${R.slice().reverse().map(r=>`<span>${esc(r.v)} <i>${r.i===r.f?r.i:r.i+'–'+r.f}</i></span>`).join('')}</div>`:''; };
+  const fl=[['todas','Todas'],['tit','Titulares'],['res','Reservas'],['alt','Terceiras e quartas'],['esp','Especiais'],['gol','Goleiro']];
+  const card=k=>{ const lin=[k.m,k.p].filter(Boolean).map(esc).join(' · '); return `<a class="cam-k${k.pend?' pend':''}" href="https://www.footballkitarchive.com/pt/${esc(k.u)}/" target="_blank" rel="noopener">${camSVG(k)}<b>${esc(camRot(k))}</b><span>${k.pend?'Ficha no arquivo':lin||'Sem patrocínio'}</span>${k.c?`<small>${esc(k.c.join(' / '))}</small>`:''}</a>`; };
+  const n=KK.length, a0=Math.min(...KK.map(k=>k.ano));
+  return `<div class="kicker">Uniformes</div><h1>As camisas do Galo</h1>
+  <p class="count" style="margin-top:14px">${n} camisas de ${a0} a hoje: titulares, reservas, terceiras, edições especiais, finais e goleiros. Os desenhos são esquemáticos, feitos a partir do modelo e das cores de cada uma; toque numa camisa para ver as fotos no Football Kit Archive. Camisas de treino e de aquecimento ficam de fora.</p>
+  <div class="cam-filt" role="tablist">${fl.map(([v,r])=>`<a href="#camisas${v==='todas'?'':'?f='+v}" class="chip${v===f?' on':''}">${r}</a>`).join('')}</div>
+  ${f==='todas'?`<div class="cam-pers">${per('m','Fornecedores')}${per('p','Patrocínio master')}</div>`:''}
+  <div class="cam-tl">${Object.entries(dec).sort((x,y)=>y[0]-x[0]).map(([d,ys])=>`<section class="cam-dec"><div class="pir-cab cam-cab"><small>Década</small><b>Anos ${d}</b><span>${ys.reduce((s,y)=>s+anos[y].length,0)} camisas</span></div>${ys.map(y=>{ const L=anos[y].sort((x,z)=>ord(x)-ord(z)||x.u.localeCompare(z.u)); const ate=L.find(k=>k.ate); return `<div class="cam-ano"><div class="cam-y"><a href="#temporada-${y}">${y}${ate?`<small>até ${ate.ate}</small>`:''}</a></div><div class="cam-ks">${L.map(card).join('')}</div></div>`; }).join('')}</section>`).join('')}</div>
+  <p class="count" style="margin-top:24px">Dados: <a href="${esc(CAMISAS.url)}" target="_blank" rel="noopener">Football Kit Archive</a>. Falta alguma camisa ou tem dado errado? <a href="#sugestoes">Mande uma correção</a>.</p>`;
+}
+
 function vPresidentes(){
   const L=presLista();
   setTimeout(()=>sortable('prtab',[{k:'ordem',t:'Nº',n:1},{k:'nome',t:'Presidente',f:o=>esc(o.nome)+bolo(o.nome,'pres')},{k:'mand',t:'Mandatos'},{k:'jogos',t:'Jogos',n:1},{k:'V',t:'V',n:1},{k:'E',t:'E',n:1},{k:'D',t:'D',n:1},{k:'ap',t:'Aprov.',n:1,f:o=>o.jogos?o.ap+'%':'–'},{k:'tit',t:'Títulos',n:1}],
