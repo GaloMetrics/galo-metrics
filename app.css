@@ -2702,3 +2702,5 @@ footer{font-size:13px;line-height:1.6;color:var(--ink2)}
 .hl{column-gap:12px}.hl-vs{margin:0 -41px}.hl-card.dir{border-top-color:#e5b52f}
 @media(max-width:640px){.hl{row-gap:10px}.hl-vs{margin:-29px 0}}
 .hl-cab{max-width:860px}
+/* Mais ou menos ocupa a largura toda da coluna (sem faixa vazia à direita no computador) */
+#app .hl,#app .hl-cab{max-width:none}
