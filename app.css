@@ -2717,3 +2717,6 @@ footer{font-size:13px;line-height:1.6;color:var(--ink2)}
 .fl-log{font:13px 'IBM Plex Mono',monospace;padding-left:18px}
 .fl-op{position:relative}.fl-galo{position:absolute;top:6px;left:6px;background:#171714;color:#e5b52f;font:600 10px Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 6px}
 .fl-conf{font-size:13px;color:var(--mute)}.fl-conf a{color:var(--ink)}
+.fl-cred{display:grid;gap:6px;margin:10px 0}.fl-cr{display:grid;grid-template-columns:auto minmax(120px,200px) 1fr auto;gap:10px;align-items:center;font-size:15px}
+.fl-cr input[type=text]{min-height:36px;border:1.5px solid var(--ink);padding:0 8px;font:13px 'IBM Plex Mono',monospace;background:var(--paper)}
+@media(max-width:600px){.fl-cr{grid-template-columns:auto 1fr}.fl-cr input[type=text]{grid-column:1/-1}}
