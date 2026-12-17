@@ -3789,6 +3789,15 @@ async function commonsBusca(q){ const u='https://commons.wikimedia.org/w/api.php
       return {t:p.title, th:ii.thumburl, lic, galo, cred:[tx(m.Artist),lic].filter(Boolean).join(' · ')+' · Wikimedia Commons'}; })
     // critério 2: só imagem com licença identificada
     .filter(x=>x.th&&x.lic&&!/\.(svg|pdf|tif)$/i.test(x.t)); }
+// acha o jogador pelo nome colado: exato, depois sem o parêntese, depois por sobrenome ("A. Preciado", "Cassierra");
+// se houver mais de um, não chuta: pede o nome completo como está na base
+function achaJogFoto(nome){ const k=nrm(nome.replace(/\b[A-ZÁÉÍÓÚ]\.\s*/g,'')); const J_=D.jogadores;
+  const ex=J_.filter(x=>nrm(x.nome)===nrm(nome)); if(ex.length===1 && !J_.some(x=>x!==ex[0]&&nrm(nomeV(x.nome))===nrm(nome))) return {p:ex[0]};
+  let c=J_.filter(x=>nrm(nomeV(x.nome))===k||nrm(x.nome)===k);
+  if(!c.length){ const w=k.split(' ').filter(t=>t.length>2); c=J_.filter(x=>{ const n=nrm(x.nome).split(/\s+/); return w.length&&w.every(t=>n.includes(t)); }); }
+  if(c.length===1) return {p:c[0]};
+  if(!c.length) return {erro:'não achei o jogador na base'};
+  return {erro:'nome repetido na base; escreva um destes: '+c.map(x=>x.nome).join(', ')}; }
 function vFotosLote(){
   if(!DONO) return `<h1>Fotos em lote</h1><p class="lede">Só o dono vê esta página.</p>`;
   figuras(); const pesoR={lendaria:0,brilhante:1,comum:2};
@@ -3810,7 +3819,8 @@ function vFotosLote(){
     const zera=$('#flzera'); if(zera) zera.onclick=()=>{ localStorage.removeItem('gm-fotos-pulados'); route(); };
     const vai=$('#fllinks'); if(vai) vai.onclick=async()=>{ const out=$('#fllog'), linhas=$('#fltxt').value.split('\n').map(l=>l.trim()).filter(Boolean); out.innerHTML='';
       for(const l of linhas){ const m=l.split(/\s*[|;]\s*|\s+(?=https?:)/); const nome=(m[0]||'').trim(), url=(m[m.length-1]||'').trim(); const li=document.createElement('li'); out.appendChild(li);
-        const p=D.jogadores.find(x=>nrm(x.nome)===nrm(nome))||D.jogadores.find(x=>nrm(nomeV(x.nome))===nrm(nome)); if(!p||!/^https?:/.test(url)){ li.textContent='✗ '+l+' (não achei o jogador ou o link)'; continue; }
+        if(!/^https?:/.test(url)){ li.textContent='✗ '+l+' (não achei o link)'; continue; }
+        const ac=achaJogFoto(nome); if(ac.erro){ li.textContent='✗ '+nome+': '+ac.erro; continue; } const p=ac.p;
         try{ li.textContent='… '+p.nome; let cred='', u=url; const cm=u.match(/commons\.wikimedia\.org\/wiki\/(File:[^?#]+)/i);
           if(cm){ const j=await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=600&titles='+encodeURIComponent(decodeURIComponent(cm[1]))).then(r=>r.json()); const ii=(Object.values(j.query.pages)[0].imageinfo||[])[0]; const mt=ii.extmetadata||{}, tx=h=>String((h&&h.value)||'').replace(/<[^>]+>/g,'').trim(); u=ii.thumburl||ii.url; cred=[tx(mt.Artist),tx(mt.LicenseShortName)].filter(Boolean).join(' · ')+' · Wikimedia Commons'; }
           const b=await fetch(u).then(r=>{ if(!r.ok) throw new Error('site respondeu '+r.status); return r.blob(); }); if(!/^image\//.test(b.type)) throw new Error('não é imagem');
@@ -3823,7 +3833,7 @@ function vFotosLote(){
   <div class="fl-lista">${lote.map(f=>`<div class="fl" data-fl="${esc(f.nome)}"><div class="fl-cab"><a href="#jogador-${slug(f.nome)}"><b>${esc(f.nomeV)}</b></a><span class="mono">${esc(f.periodo)} · ${esc(ROT[f.r])}</span><span class="fl-st"></span><span class="fl-conf">Conferir: <a href="https://www.ogol.com.br/pesquisa?search_txt=${encodeURIComponent(f.nomeV)}" target="_blank" rel="noopener">oGol</a>${+String(f.periodo).slice(-4)>=2025?' · <a href="https://atletico.com.br/futebol/masculino/elenco/" target="_blank" rel="noopener">elenco</a>':''}${f.r==='lendaria'?' · <a href="https://atletico.com.br/institucional/identidade/idolos/" target="_blank" rel="noopener">ídolos</a>':''}</span><button type="button" class="ghost" data-pula="${esc(f.nome)}">Pular</button></div><div class="fl-ops"><p class="count">Buscando no Commons…</p></div></div>`).join('')}</div>
   <p><button type="button" class="more" id="flmais">Próximo grupo</button>${pul.size?' <button type="button" class="ghost" id="flzera">Voltar os pulados para a fila</button>':''}</p>
   <h2>Vários links de uma vez</h2>
-  <p class="count">Um por linha: <code>Nome do jogador | link da imagem</code>. Serve link de página do Commons (o crédito vem junto) ou link direto de imagem ("Copiar endereço da imagem"). Alguns sites bloqueiam a cópia direta; esses aparecem marcados com ✗.</p>
+  <p class="count">Um por linha: <code>Nome do jogador | link da imagem</code>. Quando dois jogadores têm o mesmo nome, use o nome como está na base, por exemplo <code>Índio (2025–26)</code> ou <code>Fred (2026)</code>. Serve link de página do Commons (o crédito vem junto) ou link direto de imagem ("Copiar endereço da imagem"). Alguns sites bloqueiam a cópia direta; esses aparecem marcados com ✗.</p>
   <textarea id="fltxt" rows="6" placeholder="Reinaldo | https://commons.wikimedia.org/wiki/File:...&#10;Hulk | https://..."></textarea>
   <p><button type="button" class="more" id="fllinks">Colocar as fotos</button></p><ul id="fllog" class="fl-log"></ul>`;
 }
