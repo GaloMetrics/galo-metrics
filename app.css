@@ -2720,3 +2720,4 @@ footer{font-size:13px;line-height:1.6;color:var(--ink2)}
 .fl-cred{display:grid;gap:6px;margin:10px 0}.fl-cr{display:grid;grid-template-columns:auto minmax(120px,200px) 1fr auto;gap:10px;align-items:center;font-size:15px}
 .fl-cr input[type=text]{min-height:36px;border:1.5px solid var(--ink);padding:0 8px;font:13px 'IBM Plex Mono',monospace;background:var(--paper)}
 @media(max-width:600px){.fl-cr{grid-template-columns:auto 1fr}.fl-cr input[type=text]{grid-column:1/-1}}
+.fl-galo.wd{background:#245c36;color:#fff}

@@ -3790,7 +3790,7 @@ async function commonsBusca(q){ const u='https://commons.wikimedia.org/w/api.php
   const j=await fetch(u).then(r=>r.json()); const tx=h=>String((h&&h.value)||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   return Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index).map(p=>{ const ii=(p.imageinfo||[])[0]||{}, m=ii.extmetadata||{}, lic=tx(m.LicenseShortName);
       // critério 1: foto ligada ao Atlético (título, descrição ou categorias citam o clube)
-      const galo=/atl[eé]tico[ _-]?mineiro|clube atl[eé]tico|\bCAM\b|\bgalo\b/i.test(p.title+' '+tx(m.ImageDescription)+' '+tx(m.Categories));
+      const galo=/atl[eé]tico[ _-]?mineiro|clube atl[eé]tico mineiro/i.test(p.title+' '+tx(m.ImageDescription)+' '+tx(m.Categories));
       return {t:p.title, th:ii.thumburl, lic, galo, cred:[tx(m.Artist),lic].filter(Boolean).join(' · ')+' · Wikimedia Commons'}; })
     // critério 2: só imagem com licença identificada
     .filter(x=>x.th&&x.lic&&!/\.(svg|pdf|tif)$/i.test(x.t)); }
@@ -3806,18 +3806,39 @@ function achaJogFoto(nome){ const ma=String(nome).match(/^(.*?)\s+(1[89]\d\d|20\
   if(c.length===1) return {p:c[0]};
   if(!c.length) return {erro:'não achei o jogador na base'};
   return {erro:'nome repetido na base; escreva um destes: '+c.map(x=>x.nome).join(', ')}; }
+/* Wikidata: jogadores que passaram pelo Atlético (Q270995) e têm foto principal; casamento por nome/apelido e, quando dá, data de nascimento */
+async function wdFotosGalo(){ try{ const c=JSON.parse(sessionStorage.getItem('gm-wdfotos')||'null'); if(c&&c.t>Date.now()-6*3600e3) return c.v; }catch(e){}
+  const sp=`SELECT ?p ?pl ?pe ?img (GROUP_CONCAT(DISTINCT ?al;separator="|") AS ?als) ?nasc WHERE { ?p p:P54/ps:P54 wd:Q270995. ?p wdt:P18 ?img. OPTIONAL{?p rdfs:label ?pl FILTER(lang(?pl)="pt")} OPTIONAL{?p rdfs:label ?pe FILTER(lang(?pe)="en")} OPTIONAL{?p skos:altLabel ?al FILTER(lang(?al) IN ("pt","en"))} OPTIONAL{?p wdt:P569 ?nasc} } GROUP BY ?p ?pl ?pe ?img ?nasc`;
+  const r=await fetch('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(sp)).then(x=>x.json());
+  const v=r.results.bindings.map(b=>({q:b.p.value.split('/').pop(), nomes:[b.pl&&b.pl.value,b.pe&&b.pe.value,...String(b.als&&b.als.value||'').split('|')].filter(Boolean), img:decodeURIComponent(b.img.value.split('/').pop()), nasc:b.nasc?b.nasc.value.slice(0,10):''}));
+  try{ sessionStorage.setItem('gm-wdfotos',JSON.stringify({t:Date.now(),v})); }catch(e){} return v; }
+function wdDoJogador(f,W){ const B=(D.bios&&D.bios.jogadores||{})[f.nome]||{}, ks=new Set([nrm(f.nomeV),nrm(B.nome_completo||''),nrm(B.conhecido||'')].filter(Boolean));
+  let c=W.filter(w=>w.nomes.some(n=>ks.has(nrm(n))));
+  const iso=(String(B.nascimento||'').match(/^\d{4}-\d{2}-\d{2}/)||[''])[0], soAno=/-01-01$/.test(iso);
+  if(iso){ const ok=c.filter(w=>w.nasc&&(soAno?w.nasc.slice(0,4)===iso.slice(0,4):w.nasc===iso)); if(ok.length) return ok.map(w=>({...w,conf:'nasc'})); c=c.filter(w=>!w.nasc); }
+  // só pelo nome: exige que a idade bata com a época (16 a 40 anos quando estreou no Galo)
+  const ini=+String(f.periodo||'').slice(0,4); c=c.filter(w=>w.nasc&&ini&&ini-(+w.nasc.slice(0,4))>=16&&ini-(+w.nasc.slice(0,4))<=40);
+  return c.length===1?[{...c[0],conf:'nome'}]:[]; }
+async function commonsInfo(arq){ const j=await fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=320&titles='+encodeURIComponent('File:'+arq)).then(r=>r.json());
+  const ii=(Object.values(j.query.pages)[0].imageinfo||[])[0]||{}, m=ii.extmetadata||{}, tx=h=>String((h&&h.value)||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(), lic=tx(m.LicenseShortName);
+  return {t:'File:'+arq, th:ii.thumburl, lic, galo:true, wd:true, cred:[tx(m.Artist),lic].filter(Boolean).join(' · ')+' · Wikimedia Commons'}; }
 function vFotosLote(){
   if(!DONO) return `<h1>Fotos em lote</h1><p class="lede">Só o dono vê esta página.</p>`;
   figuras(); const pesoR={lendaria:0,brilhante:1,comum:2};
   const fila=Object.values(FIGN).filter(f=>!(JOGX[slug(f.nome)]||{}).foto).sort((a,b)=>pesoR[a.r]-pesoR[b.r]||((pjDe(b.nome)||{}).jogos||0)-((pjDe(a.nome)||{}).jogos||0));
-  const pul=new Set(JSON.parse(localStorage.getItem('gm-fotos-pulados')||'[]')); const L=fila.filter(f=>!pul.has(f.nome));
+  const pul=new Set(JSON.parse(localStorage.getItem('gm-fotos-pulados')||'[]')); let L=fila.filter(f=>!pul.has(f.nome));
+  const WC=(()=>{ try{ return (JSON.parse(sessionStorage.getItem('gm-wdfotos')||'null')||{}).v; }catch(e){ return null; } })();
+  if(WC){ const com=L.filter(f=>wdDoJogador(f,WC).length), sem=L.filter(f=>!wdDoJogador(f,WC).length); L=com.concat(sem); vFotosLote.nWd=com.length; }
+  else wdFotosGalo().then(()=>{ if(location.hash==='#dono-fotos'){ route.keep=true; route(); } }).catch(()=>{});
   const N_=8, lote=L.slice(0,N_);
   setTimeout(async()=>{
     for(const f of lote){ const box=document.querySelector(`[data-fl="${CSS.escape(f.nome)}"] .fl-ops`); if(!box) continue;
       const B=(D.bios&&D.bios.jogadores||{})[f.nome]||{};
-      try{ let r=await commonsBusca(`"${f.nomeV}" Atlético Mineiro`); if(r.length<2&&B.nome_completo) r=r.concat(await commonsBusca(`"${B.nome_completo}"`)); if(r.length<2) r=r.concat(await commonsBusca(`${f.nomeV} futebolista`));
-        const vis=new Set(); r=r.filter(x=>!vis.has(x.t)&&vis.add(x.t)).sort((a,b)=>b.galo-a.galo).slice(0,6);
-        box.innerHTML=r.length?r.map((x,i)=>`<button type="button" class="fl-op" data-i="${i}" title="${esc(x.t.replace(/^File:/,''))}"><img src="${x.th}" alt="" loading="lazy">${x.galo?'<span class="fl-galo">Atlético na foto</span>':''}<small>${esc(x.cred)}</small></button>`).join(''):'<p class="count">Nada no Commons. Use "Pular" ou cole um link abaixo.</p>';
+      try{ const W=await wdFotosGalo().catch(()=>[]); let r=[];
+        for(const w of wdDoJogador(f,W)){ try{ const x=await commonsInfo(w.img); if(x.th) r.push({...x, conf:w.conf}); }catch(e){} }
+        r=r.concat(await commonsBusca(`"${B.nome_completo||f.nomeV}" "Atlético Mineiro"`).catch(()=>[]));
+        const vis=new Set(); r=r.filter(x=>!vis.has(x.t)&&vis.add(x.t)).sort((a,b)=>(b.wd?2:0)+b.galo-((a.wd?2:0)+a.galo)).slice(0,6);
+        box.innerHTML=r.length?r.map((x,i)=>`<button type="button" class="fl-op" data-i="${i}" title="${esc(x.t.replace(/^File:/,''))}"><img src="${x.th}" alt="" loading="lazy">${x.wd?`<span class="fl-galo wd">${x.conf==='nasc'?'Wikidata: mesma pessoa':'Wikidata: jogou no Galo'}</span>`:x.galo?'<span class="fl-galo">Cita o Atlético</span>':''}<small>${esc(x.cred)}</small></button>`).join(''):'<p class="count">Nada no Commons. Use "Pular" ou cole um link abaixo.</p>';
         box.querySelectorAll('.fl-op').forEach(bt=>bt.onclick=async()=>{ const x=r[+bt.dataset.i]; bt.classList.add('carregando');
           try{ const b=await fetch(x.th).then(q=>q.blob()); await salvaFotoJog(f.nome,b,x.cred); const card=bt.closest('.fl'); card.classList.add('feito'); card.querySelector('.fl-st').textContent='✓ Foto colocada'; box.innerHTML=''; }
           catch(e){ bt.classList.remove('carregando'); toast('Não consegui: '+(e.message||e)); } });
@@ -3837,7 +3858,7 @@ function vFotosLote(){
       toast('Lote terminado.'); };
   });
   return `<a class="back" href="#dono">← Página do dono</a><div class="kicker">Só você vê esta página</div><h1>Fotos em lote</h1>
-  <p class="lede">Faltam ${N(L.length)} fotos${pul.size?` (e ${N(pul.size)} puladas)`:''}. Para cada jogador, o site busca no Wikimedia Commons, que tem fotos de uso livre com crédito. Critérios: primeiro fotos com a camisa do Atlético (as marcadas "Atlético na foto" aparecem antes), só imagens com licença identificada, e a identidade conferida no elenco oficial, na página de ídolos ou no oGol (o oGol serve para identificar, não para copiar foto). Clique na foto certa para colocar (o crédito do autor vai junto) ou em "Pular". Vem em grupos de ${N_}, dos mais importantes para os menos.</p>
+  <p class="lede">Faltam ${N(L.length)} fotos${pul.size?` (e ${N(pul.size)} puladas)`:''}${vFotosLote.nWd?`; ${N(vFotosLote.nWd)} têm foto confirmada no Wikidata e aparecem primeiro`:''}. Para cada jogador, o site busca no Wikimedia Commons, que tem fotos de uso livre com crédito. Critérios: primeiro fotos com a camisa do Atlético (as marcadas "Atlético na foto" aparecem antes), só imagens com licença identificada, e a identidade conferida no elenco oficial, na página de ídolos ou no oGol (o oGol serve para identificar, não para copiar foto). Clique na foto certa para colocar (o crédito do autor vai junto) ou em "Pular". Vem em grupos de ${N_}, dos mais importantes para os menos.</p>
   <div class="fl-lista">${lote.map(f=>`<div class="fl" data-fl="${esc(f.nome)}"><div class="fl-cab"><a href="#jogador-${slug(f.nome)}"><b>${esc(f.nomeV)}</b></a><span class="mono">${esc(f.periodo)} · ${esc(ROT[f.r])}</span><span class="fl-st"></span><span class="fl-conf">Conferir: <a href="https://www.ogol.com.br/pesquisa?search_txt=${encodeURIComponent(f.nomeV)}" target="_blank" rel="noopener">oGol</a>${+String(f.periodo).slice(-4)>=2025?' · <a href="https://atletico.com.br/futebol/masculino/elenco/" target="_blank" rel="noopener">elenco</a>':''}${f.r==='lendaria'?' · <a href="https://atletico.com.br/institucional/identidade/idolos/" target="_blank" rel="noopener">ídolos</a>':''}</span><button type="button" class="ghost" data-pula="${esc(f.nome)}">Pular</button></div><div class="fl-ops"><p class="count">Buscando no Commons…</p></div></div>`).join('')}</div>
   <p><button type="button" class="more" id="flmais">Próximo grupo</button>${pul.size?' <button type="button" class="ghost" id="flzera">Voltar os pulados para a fila</button>':''}</p>
   ${(()=>{ const sem=Object.entries(JOGX).filter(([k,v])=>v&&v.foto&&!v.fotoCredito).map(([k,v])=>({k, v, nome:((D.jogadores.find(p=>slug(p.nome)===k)||{}).nome)||k})).sort((a,b)=>(b.v.em||0)-(a.v.em||0));
