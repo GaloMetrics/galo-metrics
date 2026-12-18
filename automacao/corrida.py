@@ -16,6 +16,7 @@ def ok(j):
     if f.get('grupos') and j['grupo'] not in f['grupos']: return False
     if f.get('estadio') and f['estadio']!=(j.get('estadio') or ''): return False
     if f.get('desde') and j['temporada']<f['desde']: return False
+    if f.get('ate') and j['temporada']>f['ate']: return False
     if f.get('sem_classico') and j['adversario_id']=='cruzeiro mg': return False
     return True
 J=[j for j in J if ok(j)]
@@ -119,6 +120,13 @@ def frame(t):
     pc(st['cur'],st['fade'])
     ys=str(lab[0]); yw=larg(dr,ys,fY); dr.text((W-60-yw,FOOTY+8),ys,font=fY,fill=OURO)
     esp(dr,(W-60-yw-larg(dr,ROT,fYl,3)-24,FOOTY+40),ROT,fYl,CINZA,3)
+    if T.get('placares'):  # placar de cada jogo no rodapé e frase final (campo "final")
+        g=J[min(int(t),NK-1)]
+        if t>=NK and T.get('final'): esp(dr,(60,FOOTY+122),T['final'].upper(),arch(54),OURO)
+        else:
+            nm=T.get('nomes',{}).get(g['adversario_id'],g['adversario'])
+            esp(dr,(60,FOOTY+96),'/'.join(g['data'].split('-')[:0:-1]),fS,CINZA,2)
+            esp(dr,(60,FOOTY+128),f"GALO {g['gp']} X {g['gc']} {nm.upper()}",arch(48),PAPEL)
     jt=f'{UNI} {lab[1]:,}'.replace(',','.'); esp(dr,(W-60-yw-larg(dr,jt,fYl,3)-24,FOOTY+80),jt,fYl,PAPEL,3)
     return im
 if __name__=='__main__':

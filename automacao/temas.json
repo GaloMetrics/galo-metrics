@@ -189,5 +189,34 @@
   ],
   "rodape": "Vitórias em todos os jogos da base · Galo Metrics",
   "link": "galometrics.com.br/#tecnicos"
+ },
+ {
+  "id": "gols-titulo-1971",
+  "metrica": "gols",
+  "modo": "jogo",
+  "filtro": {
+   "grupos": [
+    "Campeonato Brasileiro"
+   ],
+   "desde": 1971,
+   "ate": 1971
+  },
+  "kicker": "Há 55 anos · 19/12/1971",
+  "titulo": [
+   "Os gols do",
+   "Galo campeão",
+   "de 1971"
+  ],
+  "rodape": "Brasileiro de 1971, jogo a jogo · base Galo Metrics",
+  "dur": 27,
+  "placares": true,
+  "final": "Galo campeão brasileiro",
+  "nomes": {
+   "america mg": "América Mineiro",
+   "america rj": "America-RJ",
+   "portuguesa de desportos sp": "Portuguesa",
+   "vasco da gama rj": "Vasco"
+  },
+  "link": "galometrics.com.br/temporada/1971/"
  }
 ]
