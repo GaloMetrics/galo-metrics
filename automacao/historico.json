@@ -204,11 +204,13 @@
    "formato": "reel desafio: Pela carreira",
    "tema": "Pela carreira 01: Éder Aleixo (posição, gols por temporada, clubes, estreia)",
    "status": "agendado",
-   "arquivo": "assets/reels/carreira-01-2026-12-19.mp4",
+   "arquivo": "assets/reels/carreira-01-sem-resposta-2026-12-19.mp4",
    "spec": "automacao/videos/desafios/carreira-2026-12-19.json",
-   "buffer_asset": "6b2524a5ee6b3406bb73be32",
+   "buffer_asset": "6b2556da85aea7c220d4b17a",
    "buffer_post": "6b2524b5897aab219c596c56",
-   "obs": "exemplo ex-carreira já revisado pelo dono, cortado de 6 para 4 dicas para caber em 20 s"
+   "obs": "trocado em 18/12 pela versão sem resposta (17,2 s) a pedido do dono. A legenda do desafio de 20/12 (Conexões) deve trazer: \"Resposta do Pela carreira de ontem: Éder Aleixo\"",
+   "sem_resposta": true,
+   "resposta": "Éder Aleixo"
   },
   {
    "data": "2026-12-19 12:30",
