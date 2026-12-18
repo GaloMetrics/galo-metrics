@@ -1,0 +1,13 @@
+{"audio":"narracao.mp3","duracao":44.0,
+ "cenas":[
+  {"n":1,"de":0.0,"ate":4.2,"arquivo":"cena01.mp4"},
+  {"n":2,"de":4.2,"ate":8.3,"arquivo":"cena02.mp4"},
+  {"n":3,"de":8.3,"ate":12.6,"arquivo":"cena03.mp4"},
+  {"n":4,"de":12.6,"ate":17.5,"arquivo":"cena04.mp4","texto":"19 DE DEZEMBRO DE 1968"},
+  {"n":5,"de":17.5,"ate":22.9,"arquivo":"cena05.mp4","placar":["0x1@18.7","0x2@21.5"]},
+  {"n":6,"de":22.9,"ate":26.4,"arquivo":"cena06.mp4"},
+  {"n":7,"de":26.4,"ate":31.0,"arquivo":"cena07.mp4","placar":["1x2@26.5","2x2@29.0"]},
+  {"n":8,"de":31.0,"ate":35.6,"arquivo":"cena08.mp4","placar":["3x2@32.7"]},
+  {"n":9,"de":35.6,"ate":39.2,"arquivo":"cena09.mp4"},
+  {"n":10,"de":39.2,"ate":44.0,"cartao_final":true}
+ ]}
