@@ -9,25 +9,30 @@
    "publicado_em": "2026-12-13 15:19",
    "formato": "reel corrida",
    "metricas": {
-    "atualizado": "2026-12-17",
-    "alcance": 9911,
-    "visualizacoes": 15844,
-    "compartilhamentos": 129,
-    "salvamentos": 33,
+    "atualizado": "2026-12-18",
+    "alcance": 10131,
+    "visualizacoes": 16191,
+    "compartilhamentos": 130,
+    "salvamentos": 32,
     "comentarios": 21,
-    "curtidas": 549,
+    "curtidas": 560,
     "seguidores": null,
-    "engajamento_pct": 7.52,
-    "tempo_medio_s": 26.67,
-    "obs": "Buffer atualizou as métricas em 16/12 18:09"
+    "engajamento_pct": 7.46,
+    "tempo_medio_s": 26.64,
+    "obs": "Buffer atualizou as métricas em 17/12 15:13 (Brasília)"
    }
   },
   {
    "data": "2026-12-17 19:30",
    "formato": "arte ranking",
    "tema": "artilheiros-libertadores",
-   "status": "agendado",
-   "buffer_post": "6b1ee505409ff95798886c88"
+   "status": "publicado",
+   "buffer_post": "6b1ee505409ff95798886c88",
+   "publicado_em": "2026-12-17 19:32",
+   "metricas": {
+    "atualizado": "2026-12-18",
+    "status": "Buffer ainda sem métricas"
+   }
   },
   {
    "data": "2026-12-21 19:30",
@@ -95,16 +100,16 @@
    "obs": "antecipado de 19:30 para 14:00 a pedido do dono",
    "publicado_em": "2026-12-15 14:08",
    "metricas": {
-    "atualizado": "2026-12-17",
-    "alcance": 305,
-    "visualizacoes": 619,
-    "compartilhamentos": 26,
-    "salvamentos": 2,
+    "atualizado": "2026-12-18",
+    "alcance": 478,
+    "visualizacoes": 942,
+    "compartilhamentos": 47,
+    "salvamentos": 3,
     "comentarios": 0,
-    "curtidas": 55,
-    "seguidores": 0,
-    "engajamento_pct": 27.54,
-    "obs": "Buffer atualizou as métricas em 16/12 18:09"
+    "curtidas": 88,
+    "seguidores": 1,
+    "engajamento_pct": 29.5,
+    "obs": "Buffer atualizou as métricas em 17/12 15:13 (Brasília)"
    }
   },
   {
@@ -130,36 +135,51 @@
    "data": "2026-12-16 10:00",
    "formato": "reel desafio: Mais ou menos",
    "tema": "Quiz 01: Marques x Tardelli, Ronaldinho x Réver, final Hulk 140 x Guilherme 139",
-   "status": "agendado",
+   "status": "publicado",
    "arquivo": "assets/reels/quiz-ep01-2026-12-15.mp4",
    "buffer_asset": "6b2169064a64cb109b888bfa",
    "obs": "primeiro Reel diário dos Desafios (10h)",
    "buffer_post": "6b21690e1629a3ea57d31136",
    "metricas": {
-    "atualizado": "2026-12-17",
-    "alcance": 982,
-    "visualizacoes": 1358,
-    "compartilhamentos": 0,
+    "atualizado": "2026-12-18",
+    "alcance": 1601,
+    "visualizacoes": 2116,
+    "compartilhamentos": 3,
     "salvamentos": 2,
     "comentarios": 0,
-    "curtidas": 44,
+    "curtidas": 62,
     "seguidores": null,
-    "engajamento_pct": 4.79,
-    "tempo_medio_s": 11.82,
-    "obs": "Buffer atualizou as métricas em 16/12 18:09"
-   }
+    "engajamento_pct": 4.31,
+    "tempo_medio_s": 12.16,
+    "obs": "Buffer atualizou as métricas em 17/12 15:13 (Brasília)"
+   },
+   "publicado_em": "2026-12-16 10:06"
   },
   {
    "data": "2026-12-17 10:00",
    "formato": "reel desafio: Galodle",
    "tema": "Galodle 01: resposta PRATTO (Lucas Pratto), chutes Cuello, Vargas, Victor",
-   "status": "agendado",
+   "status": "publicado",
    "arquivo": "assets/reels/galodle-01-2026-12-17.mp4",
    "spec": "automacao/videos/desafios/galodle-2026-12-17.json",
    "buffer_asset": "6b228135a106f329c14e19a6",
    "buffer_post": "6b22813bda34eb853dbb130c",
    "obs": "conteúdo novo em vez do exemplo ex-galodle (Marques), porque Marques apareceu no Mais ou menos de 16/12",
-   "obs2": "publica hoje 17/12 10:00"
+   "obs2": "publica hoje 17/12 10:00",
+   "metricas": {
+    "atualizado": "2026-12-18",
+    "alcance": 346,
+    "visualizacoes": 507,
+    "compartilhamentos": 1,
+    "salvamentos": 1,
+    "comentarios": 0,
+    "curtidas": 10,
+    "seguidores": null,
+    "engajamento_pct": 3.47,
+    "tempo_medio_s": 6.88,
+    "obs": "Buffer atualizou as métricas em 17/12 15:13 (Brasília)"
+   },
+   "publicado_em": "2026-12-17 10:06"
   },
   {
    "data": "2026-12-18 10:00",
@@ -171,6 +191,26 @@
    "buffer_asset": "6b23d2ec88876e5df5adbb9a",
    "buffer_post": "6b23d2f2894c5f9a36ad78be",
    "obs": "conteúdo novo em vez do ex-quem (Guilherme e Tardelli apareceram no Mais ou menos de 16/12); 17,7 s"
+  },
+  {
+   "data": "2026-12-19 10:00",
+   "formato": "reel desafio: Pela carreira",
+   "tema": "Pela carreira 01: Éder Aleixo (posição, gols por temporada, clubes, estreia)",
+   "status": "agendado",
+   "arquivo": "assets/reels/carreira-01-2026-12-19.mp4",
+   "spec": "automacao/videos/desafios/carreira-2026-12-19.json",
+   "buffer_asset": "6b2524a5ee6b3406bb73be32",
+   "buffer_post": "6b2524b5897aab219c596c56",
+   "obs": "exemplo ex-carreira já revisado pelo dono, cortado de 6 para 4 dicas para caber em 20 s"
+  },
+  {
+   "data": "2026-12-19 12:30",
+   "formato": "reel corrida (post extra, data redonda)",
+   "tema": "gols-titulo-1971: 55 anos do título brasileiro de 1971",
+   "status": "agendado",
+   "arquivo": "assets/reels/gols-titulo-1971-2026-12-19.mp4",
+   "buffer_asset": "6b2524a64d4707b26cd0997e",
+   "buffer_post": "6b2524b560466eaf3e6fc59a"
   }
  ],
  "metricas": [
@@ -179,13 +219,15 @@
    "buffer_post": "6b1ede98f839790dea28f89e",
    "formato": "carrossel história (manual)",
    "tema": "Vavá, último Campeão do Gelo",
-   "alcance": 5894,
-   "visualizacoes": 9693,
+   "alcance": 5903,
+   "visualizacoes": 9733,
    "compartilhamentos": 21,
    "salvamentos": 25,
    "seguidores": 13,
    "engajamento_pct": 10.89,
-   "atualizado": "2026-12-17"
+   "atualizado": "2026-12-18",
+   "comentarios": 3,
+   "curtidas": 568
   },
   {
    "data": "2026-12-03",
@@ -242,16 +284,16 @@
    "buffer_post": "6b205bfa8e94aac05a3c2af9",
    "formato": "reel narrado (shareNow 18:16)",
    "tema": "Time dos artilheiros",
-   "alcance": 11257,
-   "visualizacoes": 17279,
-   "compartilhamentos": 92,
-   "salvamentos": 39,
+   "alcance": 11806,
+   "visualizacoes": 18040,
+   "compartilhamentos": 93,
+   "salvamentos": 38,
    "comentarios": 20,
-   "curtidas": 859,
+   "curtidas": 878,
    "seguidores": null,
-   "engajamento_pct": 9.1,
-   "tempo_medio_s": 25.91,
-   "atualizado": "2026-12-17"
+   "engajamento_pct": 8.83,
+   "tempo_medio_s": 25.7,
+   "atualizado": "2026-12-18"
   }
  ],
  "execucoes": [
@@ -271,6 +313,12 @@
    "decisao": "sem post normal novo; Reel Quem é? 01 (Reinaldo) agendado para 18/12 10:00",
    "motivo": "post normal de hoje já agendado (ranking artilheiros da Libertadores, 19:30) e calendário coberto até 31/12; Buffer com 10 de 10 agendados até o Galodle sair às 10h; sem jogo até 06/01 (Minas do Sul, Arena MRV); notícias: renovações de Cuello e Delfim, Galo 5º no ranking da Conmebol, sondagens por Vitão, Casa do Galo Doido Noel na Arena (19 a 22/12): nada especial para post extra",
    "metricas": "time dos artilheiros 11,3 mil de alcance e 92 compartilhamentos; corrida do Brasileirão 9,9 mil e 129; funil do Hulk 305 de alcance mas 26 compartilhamentos (8,5 por mil, a melhor taxa); Mais ou menos 01 com 982 de alcance e 0 comentários"
+  },
+  {
+   "data": "2026-12-18 09:13",
+   "decisao": "post extra para 19/12 12:30 (Reel dos gols do título de 1971, 55 anos); Reel Pela carreira 01 (Éder Aleixo) para 19/12 10:00",
+   "motivo": "último post normal em 17/12, sem post normal hoje; 19/12 é data redonda (55 anos de Botafogo 0 x 1 Galo); Buffer com 10 de 10 agendados até o Quem é? sair às 10h; sem jogo até 06/01 (Minas do Sul, Arena MRV); notícias: negociação com Rodrigo Caetano (nova conversa em 18/12), interesse em Tagliafico segundo o Olé, protesto da torcida contra a diretoria: nada confirmado para post",
+   "metricas": "time dos artilheiros 11,8 mil de alcance; corrida do Brasileirão 10,1 mil e 130 compartilhamentos; funil do Hulk 478 de alcance e 47 compartilhamentos; Mais ou menos 01 passou de 1,6 mil; Galodle 01 com 346 nas primeiras horas; nenhum comentário nos desafios"
   }
  ],
  "desafios_reels": {
@@ -284,11 +332,13 @@
    "Escalação",
    "Linha do tempo"
   ],
-  "ultimo": "Quem é?",
+  "ultimo": "Pela carreira",
   "quiz_ep_usados": [
    "ep01"
   ],
-  "exemplos_usados": [],
+  "exemplos_usados": [
+   "ex-carreira"
+  ],
   "jogadores_usados": [
    {
     "data": "2026-12-16",
@@ -320,6 +370,13 @@
      "Dario",
      "Paulo Isidoro",
      "João Leite"
+    ]
+   },
+   {
+    "data": "2026-12-19",
+    "jogo": "Pela carreira",
+    "nomes": [
+     "Éder Aleixo"
     ]
    }
   ]
