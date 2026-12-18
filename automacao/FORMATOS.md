@@ -58,6 +58,7 @@ Conclusões (valem até a próxima revisão):
 - Sempre olhe a arte pronta (abra o PNG ou 2 a 3 quadros do vídeo) antes de agendar.
 
 ## Aprender com as métricas
+- Collab (informado pelo dono em 18/12/2026): até o time dos artilheiros (14/12/2026) ele mandava convite de collab em todos os posts; de 15/12 em diante, sem collab. O campo "collab" em historico.json marca isso (true = convite enviado; não sabemos se foi aceito em todos). Nunca comparar o alcance de um post com collab com o de um sem: compare só dentro do mesmo grupo. A tabela "Desempenho recente" mistura os dois grupos, então a distância entre os Reels de desafio e os outros posts está exagerada. Posts novos: registrar collab false, a não ser que o dono diga o contrário.
 - Em cada execução, leia no Buffer (list_posts com includeMetrics) os posts dos últimos 14 dias e anote em historico.json o alcance, compartilhamentos, salvos, comentários e seguidores de cada um.
 - Compare formatos por compartilhamentos e salvos a cada 1.000 de alcance (some os números do grupo e divida pela soma do alcance), além do alcance bruto. Só compare posts com pelo menos 3 dias.
 - Toda segunda-feira, atualize a tabela "Desempenho recente" acima com os posts da semana e ajuste o cardápio se um formato ficar 2 semanas seguidas abaixo da metade da média.

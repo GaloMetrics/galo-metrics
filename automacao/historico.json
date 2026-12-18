@@ -20,7 +20,8 @@
     "engajamento_pct": 7.46,
     "tempo_medio_s": 26.64,
     "obs": "Buffer atualizou as métricas em 17/12 15:13 (Brasília)"
-   }
+   },
+   "collab": true
   },
   {
    "data": "2026-12-17 19:30",
@@ -32,7 +33,8 @@
    "metricas": {
     "atualizado": "2026-12-18",
     "status": "Buffer ainda sem métricas"
-   }
+   },
+   "collab": false
   },
   {
    "data": "2026-12-21 19:30",
@@ -88,7 +90,8 @@
    "metricas": {
     "atualizado": "2026-12-16",
     "status": "Buffer sem métricas para este envio (as métricas do Reel ficaram no envio 6b205bfa)"
-   }
+   },
+   "collab": true
   },
   {
    "data": "2026-12-15 14:00",
@@ -110,7 +113,8 @@
     "seguidores": 1,
     "engajamento_pct": 29.5,
     "obs": "Buffer atualizou as métricas em 17/12 15:13 (Brasília)"
-   }
+   },
+   "collab": false
   },
   {
    "data": "2026-12-26 12:30",
@@ -129,7 +133,8 @@
    "metricas": {
     "atualizado": "2026-12-16",
     "status": "Buffer sem métricas"
-   }
+   },
+   "collab": true
   },
   {
    "data": "2026-12-16 10:00",
@@ -153,7 +158,8 @@
     "tempo_medio_s": 12.16,
     "obs": "Buffer atualizou as métricas em 17/12 15:13 (Brasília)"
    },
-   "publicado_em": "2026-12-16 10:06"
+   "publicado_em": "2026-12-16 10:06",
+   "collab": false
   },
   {
    "data": "2026-12-17 10:00",
@@ -179,7 +185,8 @@
     "tempo_medio_s": 6.88,
     "obs": "Buffer atualizou as métricas em 17/12 15:13 (Brasília)"
    },
-   "publicado_em": "2026-12-17 10:06"
+   "publicado_em": "2026-12-17 10:06",
+   "collab": false
   },
   {
    "data": "2026-12-18 10:00",
@@ -227,7 +234,8 @@
    "engajamento_pct": 10.89,
    "atualizado": "2026-12-18",
    "comentarios": 3,
-   "curtidas": 568
+   "curtidas": 568,
+   "collab": true
   },
   {
    "data": "2026-12-03",
@@ -240,7 +248,8 @@
    "salvamentos": 9,
    "seguidores": 2,
    "engajamento_pct": 4.24,
-   "atualizado": "2026-12-17"
+   "atualizado": "2026-12-17",
+   "collab": true
   },
   {
    "data": "2026-11-30",
@@ -253,7 +262,8 @@
    "salvamentos": 1,
    "seguidores": 0,
    "engajamento_pct": 6.3,
-   "atualizado": "2026-12-14"
+   "atualizado": "2026-12-14",
+   "collab": true
   },
   {
    "data": "2026-12-14",
@@ -293,7 +303,8 @@
    "seguidores": null,
    "engajamento_pct": 8.83,
    "tempo_medio_s": 25.7,
-   "atualizado": "2026-12-18"
+   "atualizado": "2026-12-18",
+   "collab": true
   }
  ],
  "execucoes": [
