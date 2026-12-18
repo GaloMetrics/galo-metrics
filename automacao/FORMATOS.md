@@ -16,7 +16,7 @@ Base: análise dos 50 últimos posts da página (métricas do Buffer, dez/2026) 
 | Reels de desafio (14 e 16/12) | quiz do desafio | 130 a 980 | 0 | 0 a 2 | 0 |
 
 Conclusões (valem até a próxima revisão):
-1. Reels animados (gráfico que sobe, time montado em campo, narração) são o formato que mais alcança com conteúdo próprio: 10 a 11 mil de alcance e 90 a 130 compartilhamentos cada. Subiu para 2 por semana.
+1. Reels animados (gráfico que sobe, time montado em campo, narração) são o formato que mais alcança com conteúdo próprio: 10 a 11 mil de alcance e 90 a 130 compartilhamentos cada. Subiu para 2 por semana. O dono avaliou em 18/12/2026 que o time dos artilheiros foi um bom conteúdo e que conteúdo com narração tende a render mais: dos dois Reels animados, ambos com collab, o narrado teve mais alcance (11.257 contra 9.911), e o sem narração mais compartilhamentos (129 contra 92). A partir de 18/12, os Reels animados levam narração por padrão (ver "Narração").
 2. O que mais se compartilha é história com emoção (9x2: 611) e número ligado a assunto pop ou do momento (GTA: 387). Priorizar esses temas quando houver gancho.
 3. Imagem ou carrossel só com números (sem foto, sem animação) rende 3 a 5 vezes menos. Não usar mais esse formato puro: número sempre com foto, mapa, escudos ou animação.
 4. Os Reels de desafio ainda não pegaram: menos de 1 mil de alcance e nenhum comentário, mesmo pedindo o chute. Seguir as regras novas da seção "Reels dos Desafios" e revisar em 30/12/2026; se continuarem abaixo de 1 mil de alcance, propor ao dono passar para 3 por semana.
@@ -41,7 +41,7 @@ Conclusões (valem até a próxima revisão):
 ## Cardápio (um post a cada 2 dias, alternando)
 | Formato | Ferramenta | Frequência | Quando |
 |---|---|---|---|
-| Reel animado (gráfico que sobe, time em campo, ranking animado) | corrida.py + temas.json ou videos/ | 2 por semana | um no meio da semana, um no fim de semana |
+| Reel animado e narrado (gráfico que sobe, time em campo, ranking animado, sempre com narração) | corrida.py + temas.json ou videos/, voz com videos/narrar.py | 2 por semana | um no meio da semana, um no fim de semana |
 | Série "Toda semana um jogador do Galo com um ano melhor que...": temporada de um jogador do Galo x a mesma temporada de um craque gringo da mesma posição (ex.: Réver 2013 x Sergio Ramos 2013, Cazares 2018 x Modric 2018) | arte.py tipo comparativo | 1 por semana | fixo, mesmo dia da semana |
 | Ranking top 10 (viradas, goleadas, artilheiros por competição ou estádio, jogos sem sofrer gol, mais jogos) | arte.py tipo ranking | 1 por semana | qualquer semana |
 | Pré-jogo (retrospecto contra o adversário, artilheiros do Galo no confronto, marcos à vista) | arte.py tipo numeros ou ranking | extra | dia de jogo, 3 horas antes; nunca contra o Cruzeiro |
@@ -56,6 +56,15 @@ Conclusões (valem até a próxima revisão):
 - Para jogadores e confrontos, prefira os números que o site mostra (página /jogador/<slug>/ e /adversario/<id>/), que já usam a contagem aceita quando existe.
 - Imagem de feed: python3 automacao/arte.py spec.json assets/posts/auto/<nome>.png e publique como post (metadata.instagram.type "post"). Reel: corrida.py e type "reel".
 - Sempre olhe a arte pronta (abra o PNG ou 2 a 3 quadros do vídeo) antes de agendar.
+
+## Narração (pedido do dono em 18/12/2026)
+- Todo Reel animado (corrida, time em campo, ranking animado, data redonda) sai narrado. Voz: python3 automacao/videos/narrar.py texto.txt saida.mp3 (edge-tts, grátis, voz pt-BR-AntonioNeural, +12%); o .palavras.json gerado dá o tempo de cada palavra para a legenda. Modelo pronto: videos/time_artilheiros_v2.py.
+- Texto: português falado, frases curtas, gancho na primeira frase (um número ou um nome forte), sem travessões. Chamar o clube de Galo. Nada de "hoje" ou "ontem". Fechar com "Mais números do Galo em galometrics.com.br".
+- A narração manda no ritmo: cada barra, jogador ou número entra quando a voz fala dele. O hino instrumental fica baixo por baixo da voz.
+- Legenda palavra a palavra na tela (muita gente assiste sem som).
+- Carrossel de história com tema forte (ex.: 9x2, Campeão do Gelo) pode ganhar também uma versão em Reel narrado, com as fotos e escalações do carrossel; postar em outro dia, não no mesmo.
+- Reels de desafio continuam sem narração por enquanto; em 30/12/2026, se continuarem abaixo de 1 mil de alcance, testar um episódio narrado.
+- Em historico.json, marcar "narrado": true ou false em cada Reel, para comparar.
 
 ## Aprender com as métricas
 - Collab (informado pelo dono em 18/12/2026): até o time dos artilheiros (14/12/2026) ele mandava convite de collab em todos os posts; de 15/12 em diante, sem collab. O campo "collab" em historico.json marca isso (true = convite enviado; não sabemos se foi aceito em todos). Nunca comparar o alcance de um post com collab com o de um sem: compare só dentro do mesmo grupo. A tabela "Desempenho recente" mistura os dois grupos, então a distância entre os Reels de desafio e os outros posts está exagerada. Posts novos: registrar collab false, a não ser que o dono diga o contrário.
