@@ -142,7 +142,7 @@ def dicas(S,jogo):
     def q(t):
         im=BASE.copy().convert('RGBA')
         if t>=T_CTA: cta(im,t-T_CTA,CTA,jogo,FIM or ('EM QUAL DICA','VOCÊ ACERTOU?')); return im
-        if T0<=t<T_REV: chute(im,ys[-1]+alt[-1]+20,t,T0,T_REV,'EM QUAL DICA','VOCÊ ACERTOU?')
+        if T0<=t<T_REV: chute(im,ys[-1]+alt[-1]+20,t,T0,T_REV,*(FIM or ('EM QUAL DICA','VOCÊ ACERTOU?')))
         else: rodape(im,1560)
         cabeca(im,jogo,S.get('pergunta','QUEM É O JOGADOR?'),t)
         barra(im,1 if t<T0 else max(0,1-(t-T0)/(T_REV-T0)),410)
