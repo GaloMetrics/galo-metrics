@@ -9,6 +9,10 @@ from desafio_lib import *
 
 SPEC=json.load(open(sys.argv[1])); OUT=sys.argv[2]
 CTA=3.6
+SEM=bool(SPEC.get('sem_resposta'))  # true: o vídeo acaba sem revelar e pede a resposta nos comentários (galodle, quem, carreira)
+if SEM: revela_som=lambda ev,t: None  # sem revelação, sem carimbo
+FIM=('QUEM É ELE?','COMENTA O NOME') if SEM else None
+if SEM and SPEC['jogo'] not in ('galodle','quem','carreira'): sys.exit('sem_resposta só vale para galodle, quem e carreira')
 
 def cartao_nome(im,cx,y,w,h,nome,sub,rev,acesso=True,cr=None):
     """cartão vertical com escudo; antes da revelação mostra '?'"""
@@ -39,11 +43,11 @@ def galodle(S):
         for i,b in enumerate(g):
             if c[i]!='v' and b in resto: c[i]='a'; resto.remove(b)
         return c
-    T0=0.6; RT=1.05; nch=len(S['chutes']); T_TIM=T0+nch*RT; T_REV=T_TIM+TIMER; T_CTA=T_REV+2.4; dur=T_CTA+CTA
+    T0=0.6; RT=1.05; nch=len(S['chutes']); T_TIM=T0+nch*RT; T_REV=T_TIM+TIMER; T_CTA=T_REV+(0 if SEM else 2.4); dur=T_CTA+CTA
     tile=min(118,int((W-140-(n-1)*14)/n)); gx=(W-(n*tile+(n-1)*14))/2; gy=480
     def q(t):
         im=BASE.copy().convert('RGBA')
-        if t>=T_CTA: cta(im,t-T_CTA,CTA,'Galodle'); return im
+        if t>=T_CTA: cta(im,t-T_CTA,CTA,'Galodle',FIM); return im
         rodape_ou_chute(im,1420,t,T_TIM,T_REV); cabeca(im,'Galodle',S.get('pergunta','QUEM É O JOGADOR?'),t)
         barra(im,1 if t<T_TIM else max(0,1-(t-T_TIM)/TIMER),410)
         d=ImageDraw.Draw(im)
@@ -132,12 +136,12 @@ def dicas(S,jogo):
         if x[1]=='@grafico': its.append((x[0],serie_gols(nome),True))
         else: its.append((x[0],resolve(nome,x[1]),False))
     for r,v,g in its: print(f'  dica {r}: {v}')
-    T0=0.6; n=len(its); T_TIM=T0+n*DT; TF=3.0; T_REV=T_TIM+TF; T_CTA=T_REV+2.8; dur=T_CTA+CTA
+    T0=0.6; n=len(its); T_TIM=T0+n*DT; TF=3.0; T_REV=T_TIM+TF; T_CTA=T_REV+(0 if SEM else 2.8); dur=T_CTA+CTA
     alt=[300 if g else 100 for _,_,g in its]; ys=[]; y=480
     for h in alt: ys.append(y); y+=h+14
     def q(t):
         im=BASE.copy().convert('RGBA')
-        if t>=T_CTA: cta(im,t-T_CTA,CTA,jogo,('EM QUAL DICA','VOCÊ ACERTOU?')); return im
+        if t>=T_CTA: cta(im,t-T_CTA,CTA,jogo,FIM or ('EM QUAL DICA','VOCÊ ACERTOU?')); return im
         if T0<=t<T_REV: chute(im,ys[-1]+alt[-1]+20,t,T0,T_REV,'EM QUAL DICA','VOCÊ ACERTOU?')
         else: rodape(im,1560)
         cabeca(im,jogo,S.get('pergunta','QUEM É O JOGADOR?'),t)
@@ -192,11 +196,11 @@ def quem_tabela(S,jogo='Quem é?'):
                 ('POSIÇÃO',B['pos'],'v' if B['pos']==A['pos'] else 'x',''),
                 ('NASCEU EM',f"{B['cidade']} ({B['uf']})",'v' if (B['cidade'],B['uf'])==(A['cidade'],A['uf']) else ('a' if B['uf']==A['uf'] else 'x'),''),
                 ('VEIO DO',B['org'],'v' if B['org']==A['org'] else ('a' if B['ouf'] and B['ouf']==A['ouf'] else 'x'),'')]
-    RT=1.9; T0=0.6; T_TIM=T0+n*RT; T_REV=T_TIM+TIMER; T_CTA=T_REV+2.8; dur=T_CTA+CTA
+    RT=1.9; T0=0.6; T_TIM=T0+n*RT; T_REV=T_TIM+TIMER; T_CTA=T_REV+(0 if SEM else 2.8); dur=T_CTA+CTA
     cw=int((W-120-5*8)/6); ch=140; BH=50+ch+16; gy=530
     def q(t):
         im=BASE.copy().convert('RGBA')
-        if t>=T_CTA: cta(im,t-T_CTA,CTA,jogo); return im
+        if t>=T_CTA: cta(im,t-T_CTA,CTA,jogo,FIM); return im
         rodape_ou_chute(im,gy+4*BH+10,t,T_TIM,T_REV); cabeca(im,jogo,S.get('pergunta','QUEM É?'),t)
         barra(im,1 if t<T_TIM else max(0,1-(t-T_TIM)/TIMER),410); d=ImageDraw.Draw(im)
         if t>=0.3:

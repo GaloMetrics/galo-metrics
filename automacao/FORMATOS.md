@@ -119,6 +119,12 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
   - Legenda com a pergunta na primeira linha e só depois o convite para o site.
   - Pelo menos 1 vez por semana, usar como tema um assunto da semana (jogador que fez gol, aniversário, contratação), que é o que puxa compartilhamento nos outros posts.
 
+- Desafios sem resposta (pedido do dono em 18/12/2026), para puxar comentário:
+  - Galodle e Quem é? saem SEM a resposta: `"sem_resposta": true` no spec. O vídeo para depois do cronômetro e fecha com "QUEM É ELE? COMENTA O NOME". Os outros formatos continuam com a resposta.
+  - A resposta não pode aparecer na legenda, na capa nem no título do vídeo no Buffer. Legenda: pergunta na primeira linha e "A resposta sai na legenda do desafio de amanhã".
+  - Na legenda do desafio do dia seguinte, incluir a linha "Resposta do <jogo> de ontem: <nome>" (conferir em historico.json; se aquele Reel não foi publicado, não dar a resposta).
+  - Em historico.json, anotar "sem_resposta": true ou false em cada Reel de desafio. Em 30/12/2026, comparar comentários e alcance dos dois tipos.
+
 ## Linha do tempo: plano (pedido do dono em 15/12/2026)
 1. Começa com jogadores e técnicos (estreia no Galo, fonte: data/galo.json, jogadores[].primeiro e tecnicos[].primeiro). 4 itens por vídeo, pelo menos 2 épocas misturadas, nunca dois do mesmo ano.
    Ideias: ídolos de cada década (Reinaldo, Éder, Marques, Tardelli); técnicos campeões (Telê, Procópio, Levir, Cuca); camisas 10; goleiros (Kafunga, João Leite, Victor, Everson); estrangeiros (Cazares, Pratto, Vargas, Zaracho).
