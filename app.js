@@ -1714,6 +1714,8 @@ const FM_FRASE={gols:'Cite um jogador que fez gol pelo Galo',jogos:'Cite um joga
 const FM_RMIN=12, FM_RMAX=110;
 const FM_ICONES=['Reinaldo','Ronaldinho Gaúcho','Hulk','Marques','Éder Aleixo','Toninho Cerezo','Dario','Victor','Guilherme','Diego Tardelli','Paulo Isidoro','Luisinho','João Leite','Réver','Ubaldo','Kafunga','Said','Guará','Bernard','Jô'];
 const FM_RIVAIS=[['flamengo','o Flamengo'],['corinthians','o Corinthians'],['palmeiras','o Palmeiras'],['sao paulo','o São Paulo'],['fluminense','o Fluminense'],['botafogo','o Botafogo'],['vasco','o Vasco'],['gremio','o Grêmio'],['internacional','o Internacional'],['santos','o Santos'],['bahia','o Bahia'],['america mg','o América'],['villa nova','o Villa Nova']];
+const FM_CLUBES={'Cruzeiro-MG':['Cruzeiro','o'],'America-MG':['América','o'],'América-MG':['América','o'],'Flamengo-RJ':['Flamengo','o'],'Vasco da Gama-RJ':['Vasco','o'],'Fluminense-RJ':['Fluminense','o'],'Botafogo-RJ':['Botafogo','o'],'Palmeiras-SP':['Palmeiras','o'],'Santos-SP':['Santos','o'],'São Paulo-SP':['São Paulo','o'],'Corinthians-SP':['Corinthians','o'],'Grêmio-RS':['Grêmio','o'],'Internacional-RS':['Internacional','o'],'Bahia-BA':['Bahia','o'],'Vitória-BA':['Vitória','o'],'Sport-PE':['Sport','o'],'Coritiba-PR':['Coritiba','o'],'Athlético-PR':['Athletico','o'],'Atlético-PR':['Athletico','o'],'Goiás-GO':['Goiás','o'],'Guarani-SP':['Guarani','o'],'Ponte Preta-SP':['Ponte Preta','a'],'Portuguesa-SP':['Portuguesa','a'],'Villa Nova-MG':['Villa Nova','o'],'Ipatinga-MG':['Ipatinga','o'],'Náutico-PE':['Náutico','o'],'Ceará-CE':['Ceará','o'],'Fortaleza-CE':['Fortaleza','o']};
+const FM_PAISES={JAP:'no Japão',ITA:'na Itália',ESP:'na Espanha',POR:'em Portugal',FRA:'na França',ALE:'na Alemanha',ING:'na Inglaterra',MEX:'no México',ARG:'na Argentina',URU:'no Uruguai',ARS:'na Arábia Saudita',EAU:'nos Emirados Árabes',CAT:'no Catar',CHN:'na China',COR:'na Coreia do Sul',GRE:'na Grécia',TUR:'na Turquia',RUS:'na Rússia',SUI:'na Suíça',HOL:'na Holanda',BEL:'na Bélgica',CHI:'no Chile',PAR:'no Paraguai',COL:'na Colômbia',EUA:'nos Estados Unidos'};
 const FM_ESTADIOS=[['Arena MRV','na Arena MRV'],['Independência','no Independência'],['Maracanã','no Maracanã'],['Morumbi','no Morumbi'],['Mineirão','no Mineirão']];
 function fmCats(){ if(fmCats.c) return fmCats.c;
   const el=e=>e?[...new Set([...(e.titulares||[]),...(e.substituicoes||[]).map(x=>x.entrou)])].filter(Boolean):[];
@@ -1736,6 +1738,16 @@ function fmCats(){ if(fmCats.c) return fmCats.c;
     });
     FM_ICONES.forEach(ic=>{ if(P.includes(ic)) P.forEach(n=>{ if(n!==ic) put('co'+ic,'co',`Cite um jogador que jogou ao lado de ${nomeV(ic)} pelo Galo`,'jogos juntos',n); }); });
   });
+  /* fichas (O Canto do Galo): clubes da carreira, na ordem; "ATLÉTICO" marca as passagens pelo Galo */
+  const FB=(D.bios&&D.bios.jogadores)||{}, jgs=n=>((pjDe(n)||{}).jogos)||1;
+  Object.entries(FB).forEach(([n,b])=>{ const cl=Array.isArray(b.clubes)?b.clubes.map(x=>String(x).trim()):[], ba=Array.isArray(b.base)?b.base.map(x=>String(x).trim()):[];
+    const i0=cl.indexOf('ATLÉTICO'), i1=cl.lastIndexOf('ATLÉTICO'); if(i0<0) return; const v=jgs(n);
+    const visto=new Set(), antes=new Set(ba), depois=new Set(); cl.forEach((c,i)=>{ if(i<i0) antes.add(c); if(i>i1) depois.add(c); });
+    [...ba,...cl].forEach(c=>{ if(visto.has(c)) return; visto.add(c); const k=FM_CLUBES[c];
+      if(k){ put('cl'+k[0],'cl',`Cite um jogador que jogou no Galo e ${k[1]==='o'?'no':'na'} ${k[0]}`,'jogos pelo Galo',n,v);
+        if(antes.has(c)) put('ca'+k[0],'ca',`Cite um jogador que passou ${k[1]==='o'?'pelo':'pela'} ${k[0]} antes de chegar ao Galo`,'jogos pelo Galo',n,v);
+        if(depois.has(c)) put('cd'+k[0],'cd',`Cite um jogador que foi para ${k[1]} ${k[0]} depois de sair do Galo`,'jogos pelo Galo',n,v); }
+      const ps=(c.match(/-([A-Z]{3})$/)||[])[1], P_=FM_PAISES[ps]; if(P_&&!visto.has('#'+ps)){ visto.add('#'+ps); put('pa'+ps,'pa',`Cite um jogador do Galo que também jogou ${P_}`,'jogos pelo Galo',n,v); } }); });
   (D.jogadores||[]).forEach(p=>{ const a=+String(p.primeiro||'').slice(0,4); if(a>=1950&&(p.jogos||0)>0) put('es'+a+'x','est',`Cite um jogador que estreou pelo Galo em ${a}`,'jogos',p.nome,p.jogos); });
   const C=Object.values(M).map(c=>({id:c.id, fam:c.fam, txt:c.txt, un:c.un, n:Object.keys(c.o).length, V:()=>c.o}));
   /* as categorias antigas continuam na lista só para ler partidas já jogadas */
@@ -1745,8 +1757,10 @@ function fmCats(){ if(fmCats.c) return fmCats.c;
 const fmTxt=id=>((fmCats().find(c=>c.id===id)||{}).txt)||FM_FRASE[id]||'';
 function fmEstreia(n,tec){ if(tec){ const t=(D.tecnicos||[]).find(x=>x.nome===n); return (t&&t.primeiro)||''; } const p=pjDe(n); return (p&&p.primeiro)||''; }
 function fmAno(t){ const m=t.match(/\b(19|20)\d\d\b/); if(m) return +m[0]; const d=t.match(/anos (\d)0/); return d?1900+10*+d[1]:0; }
-const FM_GRUPO={br:'comp',lib:'comp',cdb:'comp',crg:'cru',crj:'cru'}, FM_GMAX={comp:2,cru:1};
+const FM_GRUPO={br:'comp',lib:'comp',cdb:'comp',crg:'cru',crj:'cru',cl:'clube',ca:'clube',cd:'clube'}, FM_GMAX={comp:2,cru:1,clube:1};
 function fmDia0(sem){ const r=rngDia('voagalo'+(sem||'')), C=embaralha(fmCats().filter(c=>c.fam&&c.n>=FM_RMIN&&c.n<=FM_RMAX&&!(fmAno(c.txt)&&fmAno(c.txt)<1950)),r), out=[], ja={};
+  /* toda rodada tem uma pergunta de carreira (Galo e outro clube, antes/depois do Galo), a preferida do dono */
+  const ic=C.findIndex(c=>FM_GRUPO[c.fam]==='clube'); if(ic>0) C.unshift(...C.splice(ic,1));
   /* variedade: uma pergunta por família, no máximo 2 de "jogou a competição X no ano Y", 1 de clássico, nunca dois anos iguais e só uma pergunta de antes de 1980 (difícil, mas não impossível) */
   for(const c of C){ if(out.length>=FM_N) break; const ano=fmAno(c.txt), g=FM_GRUPO[c.fam];
     if(ja[c.fam]||(ano&&ja['a'+ano])||(g&&(ja[g]||0)>=FM_GMAX[g])||(ano&&ano<1980&&ja.velho)) continue;
