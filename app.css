@@ -2865,3 +2865,9 @@ footer{font-size:13px;line-height:1.6;color:var(--ink2)}
 .vg-lin{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid rgba(23,23,20,.12);font-size:13px}.vg-lin b{font-size:14px}.vg-lin i{font:700 15px Oswald,sans-serif;font-style:normal;min-width:44px;text-align:right}
 .vg-bts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 @media (prefers-reduced-motion: reduce){.vg-galo,.vg-asa,.vg-luz{animation:none}.vg-ver{transition:none}}
+
+.vg-regra{display:flex;align-items:center;gap:8px;margin:8px auto 0;max-width:420px;font:700 10.5px Oswald,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:#cfc6b4}
+.vg-regra i{flex:1;height:6px;background:linear-gradient(90deg,#6b655c,#e5b52f);position:relative}
+.vg-regra i:after{content:"";position:absolute;right:-6px;top:-4px;border:7px solid transparent;border-left:9px solid #e5b52f;border-right:0}
+.vg-regra span:last-child{color:#e5b52f;margin-left:6px}
+@media(min-width:700px){.vg-palco{max-width:600px;margin-left:auto;margin-right:auto}}
