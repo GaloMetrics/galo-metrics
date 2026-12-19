@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galo Metrics · Histórias animadas · Ep. 1: De amarelo (1968)</title>
+<style>
+@font-face{font-family:"GMCond";src:url(__FONT__) format("woff2");font-weight:700}
+:root{--tinta:#171512;--papel:#f3ead6;--ouro:#e5b52f;--ouro2:#f1c40f}
+html,body{margin:0;height:100%;background:#0c0b0a;overflow:hidden;font-family:GMCond,"Arial Narrow",Impact,sans-serif}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{flex:none;width:1080px;height:1920px;position:relative;overflow:hidden;background:#000;transform-origin:center center}
+#film{position:absolute;inset:0}
+.ol{stroke:#1b1714;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.olg{stroke:#1b1714;stroke-width:4;stroke-linejoin:round;stroke-linecap:round;fill:none}
+/* HUD */
+#pill{position:absolute;top:226px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:var(--tinta);border:4px solid var(--ouro);border-radius:60px;padding:8px 30px 8px 10px;color:var(--papel);font-size:33px;letter-spacing:3px;white-space:nowrap;z-index:6}
+#pill img{width:56px;height:56px;object-fit:contain}
+#placar{position:absolute;top:340px;left:50%;transform:translateX(-50%) translateY(-30px);opacity:0;display:flex;align-items:stretch;border:4px solid #1b1714;border-radius:14px;overflow:hidden;z-index:6;box-shadow:0 8px 0 #1b1714;transition:opacity .3s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+#placar.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#placar .t{padding:10px 22px;font-size:42px;letter-spacing:2px;display:flex;align-items:center}
+#placar .g{background:var(--ouro2);color:#1b1714}
+#placar .i{background:var(--papel);color:#1b1714}
+#placar .n{background:var(--tinta);color:var(--papel);padding:4px 26px;font-size:66px;min-width:150px;text-align:center;white-space:nowrap}
+#placar .n.bate{animation:bate .7s}
+@keyframes bate{30%{transform:scale(1.35);color:var(--ouro)}}
+#leg{position:absolute;left:90px;right:90px;top:1590px;text-align:center;font-size:60px;line-height:1.12;color:#fff;letter-spacing:1px;text-transform:uppercase;z-index:6;
+     -webkit-text-stroke:9px #1b1714;paint-order:stroke fill}
+#leg span{display:inline-block;margin:0 7px;transition:color .1s,transform .1s}
+#leg span.at{color:var(--ouro2);transform:translateY(-4px)}
+.card{position:absolute;left:50%;z-index:7;white-space:nowrap;opacity:0;transform:translate(-50%,20px) rotate(-2.5deg);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.card.on{opacity:1;transform:translate(-50%,0) rotate(-2.5deg)}
+.card.ouro{background:var(--ouro);color:#1b1714;border:4px solid #1b1714;padding:8px 28px;font-size:54px;letter-spacing:2px;box-shadow:8px 8px 0 #1b1714}
+.card.tinta{background:var(--tinta);color:var(--papel);border:4px solid var(--ouro);padding:8px 28px;font-size:54px;letter-spacing:2px;box-shadow:8px 8px 0 #1b1714}
+/* ingresso (cena 4) */
+#ingresso{position:absolute;left:50%;top:470px;z-index:7;width:620px;transform:translate(-50%,40px) rotate(4deg);opacity:0;transition:opacity .3s,transform .5s cubic-bezier(.3,1.4,.5,1)}
+#ingresso.on{opacity:1;transform:translate(-50%,0) rotate(-3deg)}
+#ingresso .tk{background:#efe2bd;border:4px solid #1b1714;border-radius:10px;padding:18px 26px;color:#1b1714;box-shadow:10px 10px 0 rgba(0,0,0,.35);position:relative}
+#ingresso .tk:before,#ingresso .tk:after{content:"";position:absolute;top:50%;width:34px;height:34px;border-radius:50%;background:#2a241c;border:4px solid #1b1714;transform:translateY(-50%)}
+#ingresso .tk:before{left:-21px}#ingresso .tk:after{right:-21px}
+#ingresso .a{font-size:26px;letter-spacing:6px;opacity:.75}
+#ingresso .b{font-size:64px;letter-spacing:1px;line-height:1}
+#ingresso .c{display:flex;justify-content:space-between;font-size:30px;margin-top:8px;border-top:3px dashed #1b1714;padding-top:8px}
+/* fim */
+#fim{position:absolute;inset:0;z-index:9;background:radial-gradient(circle at 50% 42%,#2a241c 0,#141210 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;color:var(--papel);text-align:center;opacity:0;pointer-events:none;transition:opacity .45s}
+#fim.on{opacity:1}
+#fim .s{font-size:52px;letter-spacing:3px;max-width:640px;line-height:1.1}
+#fim .u{font-size:70px;color:var(--ouro);letter-spacing:3px;border-top:4px solid var(--ouro);border-bottom:4px solid var(--ouro);padding:10px 26px}
+#fim .ep{font-size:28px;letter-spacing:8px;opacity:.6}
+/* transições */
+#trans{position:absolute;inset:0;z-index:8;pointer-events:none}
+/* início */
+#inicio{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(12,11,10,.72);cursor:pointer}
+#inicio button{font:700 64px GMCond,Impact,sans-serif;letter-spacing:4px;background:var(--ouro);color:#1b1714;border:5px solid #1b1714;border-radius:90px;padding:26px 70px;box-shadow:10px 10px 0 #1b1714;cursor:pointer}
+#inicio small{display:block;color:var(--papel);font:400 30px system-ui;margin-top:30px;opacity:.8;text-align:center}
+/* controles */
+#ctl{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;background:rgba(18,16,14,.92);color:#eee;font:13px system-ui,sans-serif;border-radius:14px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:min(96vw,560px);border:1px solid #3a352c}
+#ctl button,#ctl select{background:#2b2722;color:#eee;border:1px solid #4a443a;border-radius:8px;padding:6px 10px;font:600 13px system-ui;cursor:pointer}
+#ctl button.pri{background:var(--ouro);color:#1b1714;border-color:var(--ouro)}
+#bar{position:relative;flex:1 1 100%;height:10px;background:#3a352c;border-radius:6px;cursor:pointer;order:-1}
+#bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ouro);border-radius:6px}
+#bar b{position:absolute;top:-3px;width:2px;height:16px;background:#888}
+#ctl label{display:flex;align-items:center;gap:5px}
+#ctl input[type=range]{width:70px}
+#ctl .dica{flex:1 1 100%;color:#9a9284;font-size:11.5px}
+body.limpo #ctl{display:none}
+body.limpo{cursor:none}
+@media (prefers-reduced-motion: reduce){.card,#placar{transition:none}}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <svg id="film" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs id="defs">
+      <filter id="desf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+      <filter id="desf2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+      <filter id="grao"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0"/></filter>
+      <radialGradient id="vinheta" cx="50%" cy="48%" r="70%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".55"/></radialGradient>
+      <linearGradient id="feixe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g id="cenas"></g>
+    <rect id="grade" width="1080" height="1920" fill="#000" opacity="0" style="mix-blend-mode:multiply"/>
+    <rect id="tom" width="1080" height="1920" fill="#ffb347" opacity="0" style="mix-blend-mode:soft-light"/>
+    <rect width="1080" height="1920" fill="url(#vinheta)"/>
+    <rect width="1080" height="1920" filter="url(#grao)" opacity=".9"/>
+  </svg>
+  <div id="pill"><img src="__ESC__" alt=""><span>GALO METRICS · HISTÓRIAS</span></div>
+  <div id="placar"><span class="t g">GALO</span><span class="n" id="pn">0 x 0</span><span class="t i">IUG</span></div>
+  <div class="card ouro" id="cVice" style="top:470px">VICE-CAMPEÃ DA EUROPA</div>
+  <div id="ingresso"><div class="tk"><div class="a">AMISTOSO INTERNACIONAL</div><div class="b">GALO x IUGOSLÁVIA</div><div class="c"><span>MINEIRÃO</span><span>19 · DEZ · 1968</span></div></div></div>
+  <div class="card tinta" id="cPub" style="top:1380px">37.592 TORCEDORES</div>
+  <div class="card ouro" id="cGol" style="top:500px"></div>
+  <div class="card tinta" id="cMas" style="top:500px">MAS ERA O GALO</div>
+  <div id="leg"></div>
+  <svg id="trans" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  <div id="fim"><img src="__ESC__" alt="" style="width:120px"><div id="logoFim"></div><div class="s">ESSA E OUTRAS HISTÓRIAS DO GALO</div><div class="u">GALOMETRICS.COM.BR</div><div class="ep">EPISÓDIO 1 · 1968</div></div>
+  <div id="inicio"><div><button id="btInicio">▶ ASSISTIR</button><small>Galo x Iugoslávia, 1968</small></div></div>
+</div></div>
+
+<div id="ctl">
+  <div id="bar"><i id="barI"></i></div>
+  <button class="pri" id="btPlay">▶ Play</button>
+  <button id="btRe">↺ Reiniciar</button>
+  <button id="btAnt">◀ Cena</button>
+  <button id="btProx">Cena ▶</button>
+  <select id="vel"><option value="0.5">0,5x</option><option value="0.75">0,75x</option><option value="1" selected>1x</option><option value="1.25">1,25x</option><option value="1.5">1,5x</option></select>
+  <label>🔊<input type="range" id="vol" min="0" max="1" step="0.05" value="1"></label>
+  <label><input type="checkbox" id="hino" checked>Hino</label>
+  <label>Narração: <input type="file" id="arq" accept="audio/*" style="width:150px"></label>
+  <div class="dica" id="dica">H esconde este painel · Espaço play/pausa · ← → troca de cena · R reinicia</div>
+</div>
+
+<audio id="narr" preload="auto" crossorigin="anonymous"></audio>
+<audio id="hinoA" src="__HINO__" preload="auto"></audio>
+
+<script>
+"use strict";
+/* =========================================================================
+   DADOS DA NARRAÇÃO (ElevenLabs, voz Marcelo, 44,24 s): tempo de cada palavra
+   ========================================================================= */
+const NARR_URL = "__NARR_URL__";
+const WORDS = __WORDS__;
+const DUR = 44.3;
+const REDUZ = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const ease=k=>{k=clamp(k,0,1);return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;};
+const easeOut=k=>{k=clamp(k,0,1);return 1-Math.pow(1-k,3);};
+const back=k=>{k=clamp(k,0,1);const c=1.7;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2);};
+function rnd(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};}
+const R=rnd(1968);
+/* ruído suave (soma de senos) para movimentos orgânicos */
+function ruido(t,f,ph){return Math.sin(t*f+ph)*.6+Math.sin(t*f*1.73+ph*2.1)*.3+Math.sin(t*f*3.1+ph*.7)*.1;}
+/* contorno levemente imperfeito: desloca pontos de controle */
+function treme(v,amp){return v+(R()-.5)*amp;}
+
+/* =========================================================================
+   SISTEMA DE PERSONAGENS
+   ========================================================================= */
+const PELE=['#f1c9a2','#d9a06e','#a86f45','#6f4528'];
+const EXPR={
+ neutro:     {bE:[0,0],bD:[0,0],boca:[1,0,.15],olho:1,pup:1,rubor:.25,feliz:0,inclina:0,altura:0},
+ feliz:      {bE:[-6,-4],bD:[-6,4],boca:[1.15,.35,.9],olho:.92,pup:1,rubor:.45,feliz:0,inclina:-2,altura:-4},
+ triste:     {bE:[6,14],bD:[6,-14],boca:[.8,.05,-.8],olho:.8,pup:.9,rubor:.1,feliz:0,inclina:4,altura:10},
+ surpresa:   {bE:[-18,-4],bD:[-18,4],boca:[.6,.9,0],olho:1.18,pup:.7,rubor:.2,feliz:0,inclina:-3,altura:-10},
+ medo:       {bE:[-12,12],bD:[-12,-12],boca:[.9,.45,-.6],olho:1.2,pup:.55,rubor:0,feliz:0,inclina:3,altura:6},
+ raiva:      {bE:[8,-18],bD:[8,18],boca:[1,.25,-.4],olho:.72,pup:1,rubor:.35,feliz:0,inclina:-4,altura:-2},
+ vergonha:   {bE:[2,10],bD:[2,-10],boca:[.55,0,-.2],olho:.65,pup:.9,rubor:1,feliz:0,inclina:7,altura:8},
+ desconfianca:{bE:[8,-6],bD:[-12,-10],boca:[.8,0,-.25],olho:.6,pup:1,rubor:.1,feliz:0,inclina:-5,altura:0},
+ gargalhada: {bE:[-10,-6],bD:[-10,6],boca:[1.3,1,1],olho:1,pup:1,rubor:.7,feliz:1,inclina:-6,altura:-8},
+ determinado:{bE:[6,-12],bD:[6,12],boca:[1,.05,.25],olho:.82,pup:1,rubor:.3,feliz:0,inclina:-3,altura:-4},
+};
+const PERS=[];
+function personagem(o){
+  const id=o.id, p={id,o, x:o.x, y:o.y, s:o.s||1, flip:!!o.flip, rot:0,
+    ex:{...EXPR[o.expr||'neutro']}, alvo:o.expr||'neutro', olhar:[0,0], olharAlvo:[0,0],
+    fala:0, piscaEm:1+R()*3, pisca:0, fase:R()*10, bracoD:o.bracoD||0, bracoE:o.bracoE||0, pulo:0, visivel:true};
+  const pele=o.pele||PELE[0], cab=o.cabelo||'#2a1d15';
+  const cam=o.camisa||'#f1c40f', cam2=o.camisaSombra||sombra(cam), gola=o.gola||'#1e7f3a';
+  const cal=o.calcao||'#fbf6ea', meia=o.meia||'#fbf6ea';
+  let listras='';
+  if(o.listras) for(let x=-70;x<80;x+=24) listras+=`<rect x="${x}" y="0" width="12" height="190" fill="${o.listras}"/>`;
+  const topete = o.topete!==false ? `<path class="ol" fill="${o.topeteCor||'#c8302a'}" d="M-14 -170 C-26 -204 -4 -214 0 -190 C8 -222 30 -214 22 -186 C40 -200 52 -178 30 -166 Z"/>` : '';
+  const forma = o.forma||'redonda';
+  const cabeca = forma==='quadrada'
+    ? `<path class="ol" fill="${pele}" d="M-92 -120 Q-96 -160 -60 -164 L60 -164 Q96 -160 92 -120 L90 10 Q86 40 50 42 L-50 42 Q-86 40 -90 10Z"/>`
+    : forma==='oval'
+    ? `<ellipse class="ol" cx="0" cy="-62" rx="90" ry="108" fill="${pele}"/>`
+    : `<circle class="ol" cx="0" cy="-60" r="102" fill="${pele}"/>`;
+  const cabelo = o.cabeloD || (forma==='quadrada'
+    ? `M-96 -100 Q-100 -176 0 -178 Q100 -176 96 -100 Q80 -140 36 -146 Q0 -128 -40 -148 Q-84 -138 -96 -100Z`
+    : `M-104 -64 C-112 -176 -40 -186 0 -170 C40 -186 112 -176 104 -64 C92 -120 54 -128 30 -122 C8 -104 -24 -134 -50 -124 C-80 -116 -96 -96 -104 -64Z`);
+  const bigode = o.bigode ? `<path class="ol" fill="${cab}" d="M-34 12 Q-18 0 0 10 Q18 0 34 12 Q20 22 0 16 Q-20 22 -34 12Z"/>` : '';
+  const oculos = o.oculos ? `<g class="olg" stroke-width="5"><rect x="-66" y="-80" width="56" height="50" rx="14"/><rect x="10" y="-80" width="56" height="50" rx="14"/><path d="M-10 -58 h20"/></g>` : '';
+  const chapeu = o.chapeu ? `<path class="ol" fill="${o.chapeu}" d="M-120 -128 Q0 -150 120 -128 Q110 -116 80 -118 Q76 -196 0 -198 Q-76 -196 -80 -118 Q-110 -116 -120 -128Z"/><path d="M-80 -134 Q0 -146 80 -134" stroke="#1b1714" stroke-width="10" fill="none"/>` : '';
+  const g=document.createElementNS(NS,'g'); g.id=id;
+  g.innerHTML=`
+   <ellipse cx="0" cy="300" rx="${100}" ry="18" fill="#000" opacity=".22" id="${id}-somb"/>
+   <g id="${id}-corpo">
+    <g id="${id}-pernas">
+     <path class="ol" fill="${pele}" d="M-42 206 h30 v58 h-30z"/><path class="ol" fill="${pele}" d="M12 206 h30 v58 h-30z"/>
+     <path class="ol" fill="${meia}" d="M-44 240 h34 v42 h-34z"/><path class="ol" fill="${meia}" d="M10 240 h34 v42 h-34z"/>
+     <path class="ol" fill="#1b1714" d="M-54 280 h46 q4 0 4 6 v10 h-56 q-2 -16 6 -16z M8 280 h46 q8 0 6 16 h-56 v-10 q0 -6 4 -6z"/>
+    </g>
+    <path class="ol" fill="${cal}" d="M-66 154 h132 l8 66 h-62 l-12 -24 l-12 24 h-62z"/>
+    <g id="${id}-bE"><path d="M-62 70 C-104 96 -110 140 -98 176" stroke="#1b1714" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M-62 70 C-104 96 -110 140 -98 176" stroke="${o.manga||cam}" stroke-width="21" fill="none" stroke-linecap="round"/><circle class="ol" cx="-98" cy="182" r="16" fill="${pele}"/></g>
+    <g id="${id}-bD"><path d="M62 70 C104 96 110 140 98 176" stroke="#1b1714" stroke-width="30" fill="none" stroke-linecap="round"/><path d="M62 70 C104 96 110 140 98 176" stroke="${o.manga||cam}" stroke-width="21" fill="none" stroke-linecap="round"/><circle class="ol" cx="98" cy="182" r="16" fill="${pele}"/></g>
+    <clipPath id="${id}-cl"><path d="M-66 44 Q-68 30 -50 26 h100 Q68 30 66 44 L70 162 h-140z"/></clipPath>
+    <g clip-path="url(#${id}-cl)"><rect x="-80" y="20" width="160" height="150" fill="${cam}"/>${listras}<path d="M20 20 h60 v150 h-90z" fill="#000" opacity=".12"/></g>
+    <path class="ol" fill="none" d="M-66 44 Q-68 30 -50 26 h100 Q68 30 66 44 L70 162 h-140z"/>
+    <path class="ol" fill="${gola}" d="M-24 27 Q0 56 24 27 Q0 38 -24 27Z"/>
+    ${o.numero?`<text x="0" y="118" text-anchor="middle" font-family="GMCond" font-size="54" fill="${o.numeroCor||'#1b1714'}" opacity=".85">${o.numero}</text>`:''}
+   </g>
+   <g id="${id}-cab">
+    <ellipse class="ol" cx="${forma==='quadrada'?-94:-100}" cy="-50" rx="16" ry="22" fill="${pele}"/>
+    <ellipse class="ol" cx="${forma==='quadrada'?94:100}" cy="-50" rx="16" ry="22" fill="${pele}"/>
+    ${cabeca}
+    <path d="M40 -150 Q100 -110 92 -10 Q70 30 40 36 Q86 -40 40 -150Z" fill="#000" opacity=".08"/>
+    ${topete}
+    <path class="ol" fill="${cab}" d="${cabelo}"/>
+    ${chapeu}
+    <g id="${id}-olhos">
+      <g id="${id}-oE" transform="translate(-38,-52)"><ellipse class="ol" rx="25" ry="31" fill="#fffdf6"/><g id="${id}-pE"><circle r="14" fill="#1b1714"/><circle cx="5" cy="-7" r="5.5" fill="#fff"/><circle cx="-5" cy="6" r="2.2" fill="#fff" opacity=".8"/></g>
+        <path id="${id}-lE" d="M-27 -33 h54 v0 h-54z" fill="${pele}" stroke="#1b1714" stroke-width="4"/></g>
+      <g id="${id}-oD" transform="translate(38,-52)"><ellipse class="ol" rx="25" ry="31" fill="#fffdf6"/><g id="${id}-pD"><circle r="14" fill="#1b1714"/><circle cx="5" cy="-7" r="5.5" fill="#fff"/><circle cx="-5" cy="6" r="2.2" fill="#fff" opacity=".8"/></g>
+        <path id="${id}-lD" d="M-27 -33 h54 v0 h-54z" fill="${pele}" stroke="#1b1714" stroke-width="4"/></g>
+      <g id="${id}-feliz" opacity="0"><path class="olg" stroke-width="7" d="M-62 -48 Q-38 -76 -14 -48"/><path class="olg" stroke-width="7" d="M14 -48 Q38 -76 62 -48"/></g>
+    </g>
+    ${oculos}
+    <path id="${id}-sE" class="olg" stroke-width="9" d="M-62 -100 Q-38 -112 -14 -102"/>
+    <path id="${id}-sD" class="olg" stroke-width="9" d="M14 -102 Q38 -112 62 -100"/>
+    <ellipse id="${id}-r1" cx="-64" cy="-6" rx="16" ry="9" fill="#ef7f72" opacity=".3"/><ellipse id="${id}-r2" cx="64" cy="-6" rx="16" ry="9" fill="#ef7f72" opacity=".3"/>
+    <path class="ol" fill="${o.narizCor||sombra(pele)}" d="M-6 -22 Q0 -12 8 -20" stroke-width="3.5"/>
+    <path id="${id}-boca" class="ol" fill="#6e2419" d="M-20 6 Q0 12 20 6"/>
+    <path id="${id}-lingua" fill="#e06a5a" d="M0 0" />
+    ${bigode}
+   </g>
+   ${o.extra||''}`;
+  p.el=g; p.dom={}; ['corpo','cab','olhos','pE','pD','lE','lD','sE','sD','boca','lingua','r1','r2','feliz','bE','bD','somb','oE','oD'].forEach(k=>p.dom[k]=g.querySelector('#'+id+'-'+k));
+  PERS.push(p); return p;
+}
+function sombra(hex){const n=parseInt(hex.slice(1),16);const f=.78;return '#'+[n>>16,(n>>8)&255,n&255].map(v=>Math.round(v*f).toString(16).padStart(2,'0')).join('');}
+function boca(w,abre,sorri){ // largura, abertura (0..1), sorriso (-1..1)
+  const W=20*w, A=abre*30, S=sorri*12;
+  if(A<2) return `M${-W} ${6-S*.4} Q0 ${10+S} ${W} ${6-S*.4}`;
+  return `M${-W} ${4-S*.4} Q0 ${2+S*.3} ${W} ${4-S*.4} Q${W*.8} ${8+A+S*.6} 0 ${10+A+S*.8} Q${-W*.8} ${8+A+S*.6} ${-W} ${4-S*.4}Z`;
+}
+function atualizaPersonagem(p,t,dt){
+  if(!p.visivel) return;
+  const alvo=EXPR[p.alvo]||EXPR.neutro, k=1-Math.pow(.0006,dt);
+  for(const c in alvo){ const a=alvo[c]; if(Array.isArray(a)) p.ex[c]=p.ex[c].map((v,i)=>lerp(v,a[i],k)); else p.ex[c]=lerp(p.ex[c],a,k); }
+  p.olhar=p.olhar.map((v,i)=>lerp(v,p.olharAlvo[i],1-Math.pow(.002,dt)));
+  const e=p.ex, d=p.dom;
+  // piscar com intervalos variados (às vezes duplo)
+  if(t>p.piscaEm){ p.pisca=1; p.piscaEm=t+1.8+R()*3.4; if(R()<.18) p.piscaDuplo=t+.28; }
+  if(p.piscaDuplo && t>p.piscaDuplo){ p.pisca=1; p.piscaDuplo=0; }
+  p.pisca=Math.max(0,p.pisca-dt*7);
+  const fech = clamp((1-e.olho)*0.9 + (p.pisca>0? Math.sin(p.pisca*Math.PI):0),0,1) * (1-e.feliz);
+  const lidH = 2 + fech*60;
+  d.lE.setAttribute('d',`M-29 -35 h58 v${lidH} q-29 ${e.olho<.75?-4:8} -58 0z`);
+  d.lD.setAttribute('d',`M-29 -35 h58 v${lidH} q-29 ${e.olho<.75?-4:8} -58 0z`);
+  const ey=clamp(e.olho,0,1.25);
+  d.oE.setAttribute('transform',`translate(-38,-52) scale(${1+(ey-1)*.35},${ey})`);
+  d.oD.setAttribute('transform',`translate(38,-52) scale(${1+(ey-1)*.35},${ey})`);
+  d.oE.style.opacity=d.oD.style.opacity=1-e.feliz; d.feliz.setAttribute('opacity',e.feliz);
+  const [ox,oy]=p.olhar;
+  const pt=`translate(${clamp(ox,-1,1)*9},${clamp(oy,-1,1)*10}) scale(${e.pup})`;
+  d.pE.setAttribute('transform',pt); d.pD.setAttribute('transform',pt);
+  // sobrancelhas reagem à fala
+  const falaS = p.fala*Math.max(0,Math.sin(t*9))*4;
+  d.sE.setAttribute('transform',`translate(0,${e.bE[0]-falaS}) rotate(${e.bE[1]} -38 -104)`);
+  d.sD.setAttribute('transform',`translate(0,${e.bD[0]-falaS}) rotate(${e.bD[1]} 38 -104)`);
+  d.r1.setAttribute('opacity',e.rubor*.75); d.r2.setAttribute('opacity',e.rubor*.75);
+  // boca: expressão + lip-sync
+  const abre = clamp(e.boca[1] + p.fala*(.35+.35*Math.abs(Math.sin(t*17+p.fase))+ .2*Math.abs(Math.sin(t*29))),0,1.1);
+  d.boca.setAttribute('d',boca(e.boca[0],abre,e.boca[2]));
+  // cabeça: pequenos movimentos orgânicos
+  const ht=ruido(t,1.3,p.fase)*3 + e.inclina + p.fala*Math.sin(t*6.5)*2.5;
+  const hy=ruido(t,1.1,p.fase+3)*3 + e.altura*.5;
+  d.cab.setAttribute('transform',`translate(${ox*4},${hy}) rotate(${ht} 0 30)`);
+  // respiração
+  const resp=Math.sin(t*2.4+p.fase);
+  d.corpo.setAttribute('transform',`translate(0,${e.altura*.3}) scale(${1+resp*.012},${1+resp*.022})`);
+  d.bE.setAttribute('transform',`rotate(${p.bracoE + Math.sin(t*2.4+p.fase)*2} -62 70)`);
+  d.bD.setAttribute('transform',`rotate(${p.bracoD - Math.sin(t*2.4+p.fase)*2} 62 70)`);
+  const sx=(p.flip?-1:1)*p.s;
+  p.el.setAttribute('transform',`translate(${p.x},${p.y-p.pulo}) rotate(${p.rot}) scale(${sx},${p.s})`);
+  d.somb.setAttribute('transform',`translate(0,${p.pulo/p.s}) scale(${1-clamp(p.pulo/400,0,.5)},1)`);
+}
+
+/* =========================================================================
+   SISTEMA DE CENÁRIOS (camadas com profundidade para o parallax)
+   ========================================================================= */
+function camada(pai,prof,html){const g=document.createElementNS(NS,'g');g.dataset.prof=prof;if(html)g.innerHTML=html;pai.appendChild(g);return g;}
+function gramado(y,c1,c2){let s=`<rect x="-400" y="${y}" width="1880" height="${2400-y}" fill="${c1}"/>`;for(let yy=y;yy<2400;yy+=130)s+=`<rect x="-400" y="${yy}" width="1880" height="65" fill="${c2}"/>`;return s;}
+function arquibancada(y0,linhas,cores,esc){let s='';let k=0;const e=esc||1;
+  for(let r=0;r<linhas;r++)for(let x=-300+(r%2)*34*e;x<1400;x+=68*e){const c=cores[(k++)%cores.length];const pl=PELE[k%4];
+    s+=`<g class="tor" data-f="${(k%9)/9}"><path d="M${x-28*e} ${y0+r*60*e+50*e} q${28*e} ${-40*e} ${56*e} 0z" fill="${c}" stroke="#1b1714" stroke-width="3"/><circle cx="${x}" cy="${y0+r*60*e+8*e}" r="${22*e}" fill="${pl}" stroke="#1b1714" stroke-width="3"/></g>`;}
+  return s;}
+function bandeira(x,y,esc,cor){return `<g transform="translate(${x},${y}) scale(${esc})"><line class="ol" x1="0" y1="0" x2="0" y2="260" stroke-width="8"/><g class="band"><path class="ol" fill="#fbf6ea" d="M0 0 C50 -14 100 14 160 0 V110 C100 124 50 96 0 110Z"/>${[0,1,2,3,4].map(i=>`<path d="M${i*32} ${i%2?2:-4} h16 v${110} h-16z" fill="${cor||'#1b1714'}" opacity=".95"/>`).join('')}<path class="olg" d="M0 0 C50 -14 100 14 160 0 V110 C100 124 50 96 0 110Z"/></g></g>`;}
+function gol(x,y,s){return `<g transform="translate(${x},${y}) scale(${s})"><g id="rede"><rect x="-230" y="-170" width="460" height="170" fill="#fff" opacity=".28"/>${Array.from({length:16},(_,i)=>`<line x1="${-230+i*30}" y1="-170" x2="${-230+i*30}" y2="0" stroke="#fff" stroke-width="2.5" opacity=".85"/>`).join('')}${Array.from({length:6},(_,i)=>`<line x1="-230" y1="${-170+i*30}" x2="230" y2="${-170+i*30}" stroke="#fff" stroke-width="2.5" opacity=".85"/>`).join('')}</g><path d="M-234 4 V-174 H234 V4" fill="none" stroke="#1b1714" stroke-width="22"/><path d="M-234 4 V-174 H234 V4" fill="none" stroke="#fbf6ea" stroke-width="13"/></g>`;}
+const BOLA=id=>`<g id="${id}"><circle r="26" fill="#fbf6ea" stroke="#1b1714" stroke-width="4"/><path d="M0 -11 l11 8 -4 13 h-14 l-4 -13z" fill="#1b1714"/><path d="M-22 -12 l8 4 M22 -12 l-8 4 M-14 20 l4 -8 M14 20 l-4 -8" stroke="#1b1714" stroke-width="3"/></g>`;
+function nuvem(x,y,s,op){return `<g class="nuvem" data-x="${x}" transform="translate(${x},${y}) scale(${s})" opacity="${op||1}"><path d="M0 40 Q-10 0 30 -2 Q40 -40 86 -28 Q120 -50 150 -14 Q190 -10 186 30 Q190 50 160 52 H20 Q-6 52 0 40Z" fill="#fff8e8" stroke="#1b1714" stroke-width="4"/></g>`;}
+
+const CENAS=[];
+function cena(def){CENAS.push(def);}
+const AMARELO={camisa:'#f1c40f',gola:'#1e7f3a',calcao:'#fbf6ea',meia:'#fbf6ea'};
+const AZUL={camisa:'#2457b8',gola:'#fbf6ea',calcao:'#fbf6ea',meia:'#c9372c',topete:false};
+
+/* ---- Cena 1 · Vestiário: super close na camisa listrada, câmera abre e ele vira de amarelo ---- */
+cena({nome:'Vestiário',ini:0,fim:4.62,trans:'whip',
+ montar(g){
+  camada(g,.35,`<rect x="-300" y="-300" width="1680" height="2520" fill="#e8d6ae"/>
+    <path d="M760 160 h220 v330 h-220z" fill="#fff3cf" stroke="#1b1714" stroke-width="4"/><path d="M870 160 v330 M760 325 h220" stroke="#1b1714" stroke-width="4"/>
+    <path d="M760 490 L380 1500 L1100 1500 L980 490Z" fill="url(#feixe)" opacity=".7"/>
+    ${[0,1,2,3,4,5,6].map(i=>`<g transform="translate(${-60+i*170},560)"><rect class="ol" width="152" height="820" rx="10" fill="${i%2?'#b6ad98':'#c9c0aa'}"/><rect class="ol" x="22" y="40" width="108" height="12" rx="6" fill="#8b836f"/><rect class="ol" x="22" y="64" width="108" height="12" rx="6" fill="#8b836f"/><circle cx="126" cy="420" r="9" fill="#1b1714"/></g>`).join('')}
+    <rect x="-300" y="1380" width="1680" height="900" fill="#b8936a"/><path d="M-300 1380 H1380" stroke="#1b1714" stroke-width="5"/>`);
+  camada(g,.6,`<rect class="ol" x="40" y="1330" width="1000" height="46" rx="12" fill="#8f6339"/><rect class="ol" x="120" y="1376" width="26" height="90" fill="#6d4a2a"/><rect class="ol" x="930" y="1376" width="26" height="90" fill="#6d4a2a"/>
+    <g transform="translate(880,1290) rotate(-8)"><rect class="ol" x="-60" y="-26" width="140" height="40" rx="8" fill="#1b1714"/><path class="olg" d="M-50 -26 l30 -24 M20 -26 l30 -24" stroke="#fbf6ea" stroke-width="4"/></g>`);
+  const mid=camada(g,1);
+  this.velho=personagem({id:'c1v',x:540,y:1040,s:1.6,...AMARELO,camisa:'#fbf6ea',listras:'#1b1714',gola:'#1b1714',calcao:'#1b1714',expr:'neutro'});
+  this.novo=personagem({id:'c1',x:540,y:1040,s:1.6,...AMARELO,expr:'feliz',numero:'9'});
+  mid.appendChild(this.velho.el); mid.appendChild(this.novo.el);
+  this.poeira=camada(g,1.1,Array.from({length:26},(_,i)=>`<circle class="poeira" cx="${700+R()*360}" cy="${520+R()*900}" r="${2+R()*4}" fill="#fff6d8" opacity=".7"/>`).join(''));
+  camada(g,1.6,`<rect x="-120" y="300" width="230" height="1700" rx="14" fill="#7c7462" stroke="#1b1714" stroke-width="6" filter="url(#desf)"/>`);
+ },
+ camera:[[0,540,880,3.4,0],[1.2,540,900,2.6,0],[2.6,540,960,1.15,0],[4.62,540,960,1.08,0]],
+ tick(l,t){
+  const giro=l-2.55, sx= giro>0&&giro<.45 ? Math.abs(Math.cos(giro/.45*Math.PI)) : 1, troca=l>=2.78;
+  [this.velho,this.novo].forEach(p=>{p.s=1.6; p.visivel=(p===this.novo)===troca; p.el.style.display=p.visivel?'':'none';});
+  const p=troca?this.novo:this.velho;
+  p.el.setAttribute('data-sx',sx);
+  p.s=1.6; p.sxExtra=sx;
+  p.olharAlvo = l<1.4?[0,-.3]: l<2.5?[-.8,.6]:[0,0];
+  this.velho.alvo = l<1.8?'neutro':'desconfianca';
+  this.novo.alvo = l<3.4?'feliz':'gargalhada';
+  this.novo.bracoD = l>3.3? -95+Math.sin(l*8)*10 : 0;
+  this.poeira.querySelectorAll('.poeira').forEach((c,i)=>c.setAttribute('transform',`translate(${Math.sin(t*.6+i)*14},${-((t*18+i*40)%120)})`));
+ }});
+
+/* ---- Cena 2 · Pista: avião pousa ao pôr do sol, os azuis descem confiantes ---- */
+cena({nome:'Chegada',ini:4.62,fim:9.02,trans:'corte',
+ montar(g){
+  camada(g,.15,`<rect x="-400" y="-400" width="1880" height="2700" fill="#f4b27a"/><rect x="-400" y="300" width="1880" height="900" fill="#f8c98f"/><rect x="-400" y="800" width="1880" height="500" fill="#fbdcaa"/>
+    <circle cx="300" cy="840" r="150" fill="#fff1c9" stroke="#1b1714" stroke-width="4"/>`);
+  this.nuvens=camada(g,.3,nuvem(-100,420,1.4,.95)+nuvem(600,560,1.1,.9)+nuvem(900,320,1.6,.95));
+  camada(g,.55,`<path d="M-400 1180 L80 1040 L320 1120 L560 1010 L820 1110 L1480 990 V1300 H-400Z" fill="#c77a52" stroke="#1b1714" stroke-width="4"/>
+    <rect class="ol" x="760" y="930" width="90" height="190" fill="#d9c7a2"/><path class="ol" d="M740 930 h130 l-20 -60 h-90z" fill="#8c8276"/>`);
+  camada(g,.8,`<rect x="-400" y="1240" width="1880" height="1200" fill="#8f877b"/><path d="M-400 1240 H1480" stroke="#1b1714" stroke-width="5"/>
+    ${[0,1,2,3,4,5].map(i=>`<rect x="${-120+i*240}" y="1560" width="130" height="20" fill="#f4efe2"/>`).join('')}`);
+  this.aviao=camada(g,.9,`<g id="aviao"><path class="ol" d="M-300 0 Q-300 -66 -210 -66 H230 Q330 -66 342 -10 Q342 34 250 34 H-230 Q-300 34 -300 0Z" fill="#f2efe8"/>
+     <path class="ol" d="M-40 0 L100 0 L-6 150 L-76 150Z" fill="#d8d2c6"/><path class="ol" d="M206 -66 L284 -190 L326 -190 L304 -66Z" fill="#c9372c"/>
+     ${[0,1,2,3,4,5,6].map(i=>`<circle class="ol" cx="${-190+i*56}" cy="-24" r="13" fill="#fff1c4"/>`).join('')}
+     <rect x="-300" y="-4" width="640" height="12" fill="#c9372c"/><path class="ol" d="M-300 -2 Q-320 0 -300 4" fill="none"/>
+     <g transform="translate(-120,34)"><rect class="ol" x="0" y="0" width="22" height="26" fill="#555"/><circle class="ol" cx="11" cy="40" r="17" fill="#2c2824"/></g>
+     <g transform="translate(170,34)"><circle class="ol" cx="11" cy="20" r="17" fill="#2c2824"/></g></g>`);
+  this.escada=camada(g,.9,`<g id="escada" opacity="0"><path class="ol" d="M0 0 L130 260 H178 L48 0Z" fill="#cbc3ae"/>${[1,2,3,4,5].map(i=>`<line class="ol" x1="${i*26}" y1="${i*50}" x2="${i*26+46}" y2="${i*50}"/>`).join('')}</g>`);
+  const mid=camada(g,1);
+  this.az=[personagem({id:'y1',x:420,y:1300,s:.95,...AZUL,cabelo:'#5a3b22',expr:'desconfianca',forma:'quadrada'}),
+           personagem({id:'y2',x:640,y:1340,s:1.08,...AZUL,cabelo:'#c99a4a',expr:'feliz',forma:'quadrada',bigode:true}),
+           personagem({id:'y3',x:860,y:1300,s:.95,...AZUL,cabelo:'#2a1d15',expr:'desconfianca',forma:'oval'})];
+  this.az.forEach(p=>mid.appendChild(p.el));
+  camada(g,1.5,`${[0,1,2].map(i=>`<g transform="translate(${80+i*470},1880)"><rect x="-14" y="-90" width="28" height="90" fill="#2c2824" filter="url(#desf2)"/><circle cx="0" cy="-100" r="22" fill="#ffd66b" filter="url(#desf2)"/></g>`).join('')}`);
+ },
+ camera:[[0,700,900,1.0,0],[1.9,620,1000,1.05,0],[2.4,560,1150,1.18,-1],[4.4,560,1160,1.24,-1]],
+ tick(l,t){
+  const k=easeOut(l/2.0);
+  this.aviao.firstElementChild.setAttribute('transform',`translate(${lerp(1500,650,k)},${lerp(640,1080,k)}) rotate(${lerp(-9,0,k)})`);
+  const e=this.escada.firstElementChild; e.setAttribute('opacity',l>2.0?1:0); e.setAttribute('transform','translate(400,1110)');
+  this.az.forEach((p,j)=>{ const kk=ease((l-2.05-j*.18)/1.35); p.visivel=l>2.05+j*.18; p.el.style.display=p.visivel?'':'none';
+    p.x=lerp(430+j*40,280+j*290,kk); p.y=lerp(1120,1410,kk)-(kk<1?Math.abs(Math.sin(l*10+j))*14:0); p.s=lerp(.45,[.95,1.08,.95][j],kk);
+    p.olharAlvo=[(j-1)*-.6,0]; });
+  if(l>3.4){ this.az[0].alvo='desconfianca'; this.az[1].alvo='gargalhada'; this.az[2].alvo='desconfianca'; }
+  this.nuvens.querySelectorAll('.nuvem').forEach((n,i)=>{const x=+n.dataset.x; n.setAttribute('transform',`translate(${x+t*12*(i+1)},${[420,560,320][i]}) scale(${[1.4,1.1,1.6][i]})`);});
+ }});
+
+/* ---- Cena 3 · Mineirão: contra-plongée, o Galo de amarelo entra no gramado ---- */
+cena({nome:'Mineirão',ini:9.02,fim:13.72,trans:'subida',
+ montar(g){
+  camada(g,.15,`<rect x="-400" y="-400" width="1880" height="2700" fill="#f6cf8c"/><rect x="-400" y="200" width="1880" height="700" fill="#f9dfaa"/>`);
+  this.nuvens=camada(g,.25,nuvem(100,260,1.2,.9)+nuvem(760,180,1.5,.9));
+  camada(g,.45,`<path class="ol" d="M-400 820 Q540 470 1480 820 V1120 H-400Z" fill="#b8ae9c"/>
+    ${[[-30,560],[1110,560]].map(([x,y])=>`<g transform="translate(${x},${y})"><rect class="ol" x="-18" y="0" width="36" height="420" fill="#8c8473"/><rect class="ol" x="-80" y="-80" width="160" height="90" rx="8" fill="#3b362e"/>${[0,1,2].map(i=>`<circle class="luz" cx="${-48+i*48}" cy="-36" r="16" fill="#fff4c2"/>`).join('')}</g>`).join('')}`);
+  this.torcida=camada(g,.55,`<g>${arquibancada(700,6,['#1b1714','#fbf6ea','#1b1714','#e8dfcb'],.9)}</g>`);
+  camada(g,.6,`<path class="ol" d="M-400 1040 Q540 950 1480 1040 V1120 H-400Z" fill="#9a9180"/>`);
+  camada(g,.8,gramado(1110,'#5aa84b','#53a044')+`<path d="M-400 1560 H1480" stroke="#fbf6ea" stroke-width="9"/><ellipse cx="540" cy="1560" rx="300" ry="90" fill="none" stroke="#fbf6ea" stroke-width="9"/><rect class="ol" x="420" y="1048" width="240" height="96" rx="18" fill="#3a352d"/>`);
+  const mid=camada(g,1);
+  this.t=[personagem({id:'m1',x:360,y:1330,s:.92,...AMARELO,pele:PELE[1],expr:'determinado',topete:false,numero:'7'}),
+          personagem({id:'m3',x:720,y:1330,s:.92,...AMARELO,pele:PELE[2],cabelo:'#1b1714',expr:'determinado',topete:false,numero:'10'}),
+          personagem({id:'m2',x:540,y:1400,s:1.08,...AMARELO,expr:'feliz',numero:'9'})];
+  this.t.forEach(p=>mid.appendChild(p.el));
+  camada(g,1.45,`<g filter="url(#desf)">${arquibancada(1850,2,['#1b1714','#fbf6ea'],1.6)}</g>`);
+ },
+ camera:[[0,540,1500,1.25,0],[2.4,540,1240,1.05,0],[4.7,540,1120,1.0,0]],
+ tick(l,t){
+  this.t.forEach((p,j)=>{const k=ease((l-j*.12)/2.8); p.y=lerp(2050,[1330,1330,1400][j],k)-(k<1?Math.abs(Math.sin(l*8+j*1.3))*14:0); p.s=lerp(1.45,[.92,.92,1.08][j],k); p.olharAlvo=[0,-.2];});
+  this.t[2].bracoD = l>2.6? -120+Math.sin(l*9)*16 : 0; this.t[2].alvo = l>2.6?'gargalhada':'feliz';
+  this.torcida.firstElementChild.setAttribute('transform',`translate(0,${Math.sin(t*7)*3})`);
+  this.nuvens.querySelectorAll('.nuvem').forEach((n,i)=>{const x=+n.dataset.x; n.setAttribute('transform',`translate(${x+t*10},${[260,180][i]}) scale(${[1.2,1.5][i]})`);});
+  document.querySelectorAll('.luz').forEach((c,i)=>c.setAttribute('opacity',.75+.25*Math.sin(t*13+i*2)));
+ }});
+
+/* ---- Cena 4 · Torcida: grua sobre a arquibancada, o ingresso da época e o público ---- */
+cena({nome:'Torcida',ini:13.72,fim:18.78,trans:'zoom',
+ montar(g){
+  camada(g,.2,`<rect x="-400" y="-400" width="1880" height="2700" fill="#efe3c7"/>`);
+  this.arq=camada(g,.7,`<g>${arquibancada(380,22,['#1b1714','#fbf6ea','#1b1714','#f1c40f','#e8dfcb'],1)}</g>`);
+  this.band=camada(g,.85,bandeira(120,760,1,'#1b1714')+bandeira(560,980,1.2,'#1b1714')+bandeira(860,690,.9,'#1b1714')+bandeira(300,1260,1.1,'#1b1714')+bandeira(780,1330,1,'#1b1714'));
+  this.conf=camada(g,1.2,Array.from({length:30},(_,i)=>`<rect class="pap" width="16" height="26" fill="${['#fbf6ea','#1b1714','#f1c40f'][i%3]}" stroke="#1b1714" stroke-width="2" data-x="${R()*1080}" data-v="${.6+R()}" data-f="${R()*6}"/>`).join(''));
+ },
+ camera:[[0,420,700,1.7,-3],[2.2,560,900,1.25,0],[5.06,540,960,.95,0]],
+ tick(l,t){
+  this.arq.querySelectorAll('.tor').forEach((n,i)=>{const f=+n.dataset.f; n.setAttribute('transform',`translate(0,${-Math.max(0,Math.sin(t*9+f*6))*18})`);});
+  this.band.querySelectorAll('.band').forEach((b,i)=>b.setAttribute('transform',`rotate(${Math.sin(t*5+i)*9}) skewY(${Math.sin(t*6+i)*4})`));
+  this.conf.querySelectorAll('.pap').forEach(p=>{const v=+p.dataset.v,f=+p.dataset.f; p.setAttribute('transform',`translate(${+p.dataset.x+Math.sin(t*2+f)*40},${((t*260*v+f*300)%2300)-300}) rotate(${t*200*v+f*50})`);});
+ }});
+
+/* ---- Cena 5 · Dois gols: a paleta esfria, o olhar acompanha a bola ---- */
+cena({nome:'0 x 2',ini:18.78,fim:23.88,trans:'corte',humor:'frio',
+ montar(g){
+  camada(g,.3,`<rect x="-400" y="-400" width="1880" height="2700" fill="#9fb98d"/>`+arquibancada(380,4,['#1b1714','#fbf6ea'],.8));
+  camada(g,.7,gramado(620,'#5aa84b','#53a044')+gol(540,930,1.7));
+  const mid=camada(g,1);
+  this.gk=personagem({id:'gk',x:540,y:960,s:.82,camisa:'#2b2622',gola:'#6a645b',calcao:'#1b1714',meia:'#1b1714',pele:PELE[1],expr:'determinado',topete:false});
+  this.at=personagem({id:'at',x:820,y:1380,s:1.05,...AZUL,cabelo:'#c99a4a',forma:'quadrada',bigode:true,expr:'determinado'});
+  this.pr=personagem({id:'pr5',x:250,y:1430,s:1.15,...AMARELO,expr:'neutro',numero:'9'});
+  [this.gk,this.at,this.pr].forEach(p=>mid.appendChild(p.el));
+  this.bola=camada(g,1,BOLA('b5'));
+  this.nuvemTriste=camada(g,1.05,`<g id="chuvinha" opacity="0"><path d="M-60 0 Q-70 -36 -30 -38 Q-20 -70 20 -58 Q52 -76 70 -40 Q100 -36 92 -6 Q96 10 70 10 H-50 Q-70 10 -60 0Z" fill="#8f8a80" stroke="#1b1714" stroke-width="4"/>${[0,1,2,3].map(i=>`<line class="gota" x1="${-40+i*30}" y1="20" x2="${-46+i*30}" y2="44" stroke="#6f6a60" stroke-width="5" stroke-linecap="round"/>`).join('')}</g>`);
+ },
+ camera:[[0,300,1260,1.75,0],[1.2,300,1240,1.6,0],[1.5,540,1050,1.0,0],[2.6,540,1050,1.02,0],[3.0,380,1260,1.55,2],[5.1,360,1250,1.7,3]],
+ gols:[1.38,4.1],
+ tick(l,t){
+  const [g1,g2]=this.gols; let bx,by,bs=1;
+  const chute=(ini,x0,y0,x1,y1)=>{const k=ease((l-ini)/.55);return [lerp(x0,x1,k),lerp(y0,y1,k)-Math.sin(k*Math.PI)*120,lerp(1,.62,k)];};
+  if(l<g1-.55){bx=780;by=1640;bs=1;}
+  else if(l<g1+.6){[bx,by,bs]=chute(g1-.55,780,1640,600,830);}
+  else if(l<g2-.55){bx=760;by=1640;bs=1;}
+  else{[bx,by,bs]=chute(g2-.55,760,1640,440,820);}
+  $('b5').setAttribute('transform',`translate(${bx},${by}) scale(${bs}) rotate(${l*500})`);
+  const pul = (l>g1-.25&&l<g1+.7)?-1:(l>g2-.25&&l<g2+.7)?1:0;
+  this.gk.x=540+pul*190; this.gk.y=960+(pul?50:0); this.gk.rot=pul*62; this.gk.alvo=pul?'medo':'determinado';
+  this.gk.olharAlvo=[clamp((bx-540)/300,-1,1),clamp((by-900)/400,-1,1)];
+  this.pr.olharAlvo=[clamp((bx-250)/400,-1,1),clamp((by-1200)/500,-1,1)];
+  this.pr.alvo = l<g1? 'neutro' : l<g1+1.4? 'surpresa' : l<g2? 'medo' : 'triste';
+  this.at.alvo = l>g1? 'gargalhada':'determinado'; this.at.bracoD = l>g1? -110+Math.sin(l*10)*12:0; this.at.bracoE = l>g1? 110-Math.sin(l*10)*12:0;
+  const c=$('chuvinha'); c.setAttribute('opacity', l>g2+.2?1:0); c.setAttribute('transform',`translate(250,${1430-255*1.15+Math.sin(t*3)*6}) scale(1.1)`);
+  c.querySelectorAll('.gota').forEach((d,i)=>d.setAttribute('transform',`translate(0,${(t*90+i*12)%40})`));
+ }});
+
+/* ---- Cena 6 · "Parecia vexame. Mas era o Galo.": a nuvem some, o olhar muda ---- */
+cena({nome:'Mas era o Galo',ini:23.88,fim:26.66,trans:'iris',humor:'frio2',
+ montar(g){
+  camada(g,.3,`<rect x="-400" y="-400" width="1880" height="2700" fill="#c8c2b2"/><path d="M-400 900 H1480 V2400 H-400Z" fill="#5aa84b"/>`);
+  camada(g,.5,`<path class="ol" d="M80 760 H1000 V980 H80Z" fill="#7d715d"/><path class="ol" d="M60 740 H1020 V780 H60Z" fill="#62584a"/>`);
+  const mid=camada(g,1);
+  this.tec=personagem({id:'tec',x:820,y:1070,s:.9,camisa:'#5d4632',gola:'#efe3c7',manga:'#5d4632',calcao:'#3b3026',meia:'#3b3026',pele:PELE[0],cabelo:'#3a2718',topete:false,chapeu:'#3b3026',oculos:true,expr:'raiva'});
+  this.pr=personagem({id:'pr6',x:430,y:1180,s:1.5,...AMARELO,expr:'triste',numero:'9'});
+  mid.appendChild(this.tec.el); mid.appendChild(this.pr.el);
+  this.raio=camada(g,1.02,`<g id="nv6"><path d="M-80 0 Q-90 -46 -40 -48 Q-26 -92 26 -76 Q66 -98 90 -52 Q128 -46 118 -8 Q122 12 90 12 H-64 Q-90 12 -80 0Z" fill="#7e796f" stroke="#1b1714" stroke-width="4"/></g>
+    <g id="sol6" opacity="0">${Array.from({length:12},(_,i)=>`<path d="M0 -150 L18 -260 L-18 -260Z" fill="#f1c40f" opacity=".55" transform="rotate(${i*30})"/>`).join('')}</g>`);
+ },
+ camera:[[0,430,950,1.9,0],[1.55,430,950,2.05,0],[1.75,560,1050,1.05,0],[2.78,560,1050,1.0,0]],
+ tick(l,t){
+  const vira=1.62;
+  this.pr.alvo = l<vira? 'triste' : 'determinado';
+  this.pr.olharAlvo = l<vira? [0,.7] : [0,0];
+  this.pr.bracoD = l>vira? -40:0; this.pr.bracoE = l>vira? 40:0;
+  this.tec.alvo='raiva'; this.tec.fala = l>vira-.1? 1:0; this.tec.bracoD = -100+Math.sin(l*14)*25;
+  const n=$('nv6'); const k=clamp((l-vira)/.4,0,1);
+  n.setAttribute('transform',`translate(${430+k*600},${1180-1.5*330+Math.sin(t*2)*8}) scale(${1-k*.4})`); n.setAttribute('opacity',1-k);
+  const s=$('sol6'); s.setAttribute('opacity',k*.9); s.setAttribute('transform',`translate(430,${1180-1.5*150}) rotate(${t*20}) scale(${.6+k*.6})`);
+ }});
+
+/* ---- Cena 7 · O empate: dois enquadramentos, chute rasteiro e cabeçada ---- */
+cena({nome:'Empate',ini:26.66,fim:30.66,trans:'whip',humor:'quente',
+ montar(g){
+  camada(g,.3,`<rect x="-400" y="-400" width="1880" height="2700" fill="#e9c98f"/>`+arquibancada(360,4,['#1b1714','#fbf6ea','#f1c40f'],.8));
+  camada(g,.7,gramado(620,'#5aa84b','#53a044')+gol(540,930,1.7));
+  const mid=camada(g,1);
+  this.gk=personagem({id:'gk7',x:540,y:960,s:.82,camisa:'#c9372c',gola:'#1b1714',calcao:'#fbf6ea',meia:'#1b1714',pele:PELE[0],cabelo:'#c99a4a',expr:'determinado',topete:false,forma:'quadrada'});
+  this.vg=personagem({id:'vg',x:300,y:1410,s:1.1,...AMARELO,pele:PELE[1],expr:'determinado',topete:false,numero:'7'});
+  this.ah=personagem({id:'ah',x:820,y:1330,s:1.0,...AMARELO,pele:PELE[0],cabelo:'#5a3b22',expr:'determinado',topete:false,numero:'8'});
+  [this.gk,this.vg,this.ah].forEach(p=>mid.appendChild(p.el));
+  this.bola=camada(g,1,BOLA('b7'));
+ },
+ camera:[[0,380,1280,1.35,0],[0.95,520,1000,1.1,0],[1.6,520,1000,1.1,0],[1.75,760,1100,1.3,-2],[4.0,700,1060,1.15,0]],
+ gols:[.72,2.42],
+ tick(l,t){
+  const [g1,g2]=this.gols; let bx,by,bs;
+  if(l<g1){const k=ease(l/g1); bx=lerp(390,620,k); by=lerp(1660,830,k); bs=lerp(1,.62,k);}
+  else if(l<g2-.75){bx=620;by=840;bs=.62;}
+  else if(l<g2){const k=ease((l-(g2-.75))/.75); bx=lerp(1080,820,k); by=lerp(500,880-k*120,k); bs=lerp(.9,.8,k);}
+  else{const k=ease((l-g2)/.35); bx=lerp(820,450,k); by=lerp(800,830,k); bs=lerp(.8,.62,k);}
+  $('b7').setAttribute('transform',`translate(${bx},${by}) scale(${bs}) rotate(${l*600})`);
+  const pul=(l>g1-.15&&l<g1+.7)?1:(l>g2-.1&&l<g2+.7)?-1:0;
+  this.gk.x=540+pul*190; this.gk.rot=pul*62; this.gk.y=960+(pul?50:0); this.gk.alvo=pul?'surpresa':'determinado';
+  this.vg.alvo= l>g1? 'gargalhada':'determinado'; this.vg.bracoD=l>g1?-120:0; this.vg.bracoE=l>g1?120:0;
+  this.ah.pulo = (l>g2-.6&&l<g2+.25)? Math.sin(clamp((l-(g2-.6))/.85,0,1)*Math.PI)*170 : 0;
+  this.ah.alvo= l>g2? 'gargalhada': l>g2-.8?'determinado':'neutro'; this.ah.olharAlvo=[clamp((bx-820)/300,-1,1),clamp((by-1000)/400,-1,1)];
+  this.vg.olharAlvo=[clamp((bx-300)/300,-1,1),-.4];
+ }});
+
+/* ---- Cena 8 · A virada: câmera lenta dramática, linhas de velocidade, flash ---- */
+cena({nome:'Virada',ini:30.66,fim:33.62,trans:'flash',humor:'ouro',
+ montar(g){
+  camada(g,.3,`<rect x="-400" y="-400" width="1880" height="2700" fill="#f0c46a"/>`+arquibancada(360,4,['#1b1714','#fbf6ea','#f1c40f'],.8));
+  camada(g,.7,gramado(620,'#5fb04f','#56a648')+gol(540,930,1.7));
+  this.linhas=camada(g,.9,Array.from({length:18},(_,i)=>`<line class="vel" x1="-200" y1="${700+i*70}" x2="${200+R()*500}" y2="${700+i*70}" stroke="#fff6d8" stroke-width="${3+R()*6}" stroke-linecap="round" opacity=".7"/>`).join(''));
+  const mid=camada(g,1);
+  this.gk=personagem({id:'gk8',x:540,y:960,s:.82,camisa:'#c9372c',gola:'#1b1714',calcao:'#fbf6ea',meia:'#1b1714',pele:PELE[0],cabelo:'#c99a4a',expr:'determinado',topete:false,forma:'quadrada'});
+  this.zg=personagem({id:'zg',x:640,y:1340,s:1.0,...AZUL,cabelo:'#2a1d15',expr:'determinado',forma:'oval'});
+  this.rn=personagem({id:'rn',x:220,y:1440,s:1.1,...AMARELO,pele:PELE[2],cabelo:'#1b1714',expr:'determinado',numero:'9'});
+  [this.gk,this.zg,this.rn].forEach(p=>mid.appendChild(p.el));
+  this.bola=camada(g,1,BOLA('b8'));
+ },
+ camera:[[0,320,1320,1.5,2],[1.3,560,1250,1.25,0],[1.9,560,1000,1.05,0],[2.96,540,980,1.0,0]],
+ gols:[2.0],
+ tick(l,t){
+  const g=this.gols[0], k=ease(l/(g-.5));
+  this.rn.x=lerp(220,560,k); this.rn.y=lerp(1440,1260,k)-(l<g-.5?Math.abs(Math.sin(l*9))*12:0); this.rn.s=lerp(1.1,1.0,k);
+  let bx,by,bs;
+  if(l<g-.5){bx=this.rn.x+110; by=this.rn.y+260; bs=1;}
+  else{const kk=ease((l-(g-.5))/.5); bx=lerp(this.rn.x+110,600,kk); by=lerp(this.rn.y+260,820,kk)-Math.sin(kk*Math.PI)*120; bs=lerp(1,.62,kk);}
+  $('b8').setAttribute('transform',`translate(${bx},${by}) scale(${bs}) rotate(${l*700})`);
+  const passou=l>g*.55;
+  this.zg.x=640+(passou?290:0); this.zg.y=1340+(passou?90:0); this.zg.rot=passou?34:0; this.zg.alvo=passou?'vergonha':'determinado'; this.zg.olharAlvo=[passou?-1:-.5,.3];
+  const pul=l>g-.15&&l<g+.9; this.gk.x=540+(pul?-200:0); this.gk.rot=pul?-62:0; this.gk.y=960+(pul?50:0); this.gk.alvo=pul?'medo':'determinado';
+  this.rn.alvo= l>g? 'gargalhada' : 'determinado'; this.rn.olharAlvo=[1,-.3];
+  if(l>g){ this.rn.bracoD=-130; this.rn.bracoE=130; this.rn.rot=-10; }
+  this.linhas.querySelectorAll('.vel').forEach((ln,i)=>ln.setAttribute('transform',`translate(${((t*2400+i*170)%1700)-300},0)`));
+ }});
+
+/* ---- Cena 9 · Festa: plano geral, gargalhadas, o zagueiro azul sentado no primeiro plano ---- */
+cena({nome:'Festa',ini:33.62,fim:38.66,trans:'iris',humor:'ouro2',
+ montar(g){
+  camada(g,.2,`<rect x="-400" y="-400" width="1880" height="2700" fill="#f6cf8c"/>`);
+  this.arq=camada(g,.45,`<g>${arquibancada(520,7,['#1b1714','#fbf6ea','#f1c40f'],.9)}</g>`+bandeira(80,560,.8)+bandeira(860,600,.8));
+  camada(g,.7,gramado(1000,'#5aa84b','#53a044'));
+  const mid=camada(g,1);
+  this.f=[personagem({id:'f1',x:300,y:1260,s:.95,...AMARELO,pele:PELE[1],expr:'gargalhada',topete:false,numero:'7'}),
+          personagem({id:'f3',x:780,y:1260,s:.95,...AMARELO,pele:PELE[2],cabelo:'#1b1714',expr:'gargalhada',topete:false,numero:'10'}),
+          personagem({id:'f2',x:540,y:1320,s:1.12,...AMARELO,expr:'gargalhada',numero:'9'})];
+  this.f.forEach(p=>mid.appendChild(p.el));
+  const fg=camada(g,1.3);
+  this.zg=personagem({id:'zg9',x:900,y:1700,s:1.25,...AZUL,cabelo:'#2a1d15',expr:'vergonha',forma:'oval'});
+  fg.appendChild(this.zg.el);
+  this.conf=camada(g,1.4,Array.from({length:44},(_,i)=>`<rect class="pap" width="18" height="30" fill="${['#f1c40f','#1b1714','#fbf6ea','#e5b52f'][i%4]}" stroke="#1b1714" stroke-width="2" data-x="${R()*1080}" data-v="${.6+R()}" data-f="${R()*6}"/>`).join(''));
+ },
+ camera:[[0,540,1100,1.25,0],[2.0,540,1080,1.0,0],[5.04,600,1200,1.12,1]],
+ tick(l,t){
+  this.f.forEach((p,j)=>{p.pulo=Math.abs(Math.sin(t*5.5+j*1.1))*110; p.bracoD=-130+Math.sin(t*11+j)*15; p.bracoE=130-Math.sin(t*11+j)*15; p.alvo=(l>2.6&&j===2)?'feliz':'gargalhada';});
+  this.zg.alvo='vergonha'; this.zg.olharAlvo=[-.8,.8]; this.zg.rot=-4;
+  this.arq.querySelectorAll('.tor').forEach((n)=>{const f=+n.dataset.f; n.setAttribute('transform',`translate(0,${-Math.max(0,Math.sin(t*9+f*6))*16})`);});
+  this.arq.querySelectorAll('.band').forEach((b,i)=>b.setAttribute('transform',`rotate(${Math.sin(t*5+i)*9})`));
+  this.conf.querySelectorAll('.pap').forEach(p=>{const v=+p.dataset.v,f=+p.dataset.f; p.setAttribute('transform',`translate(${+p.dataset.x+Math.sin(t*2+f)*40},${((t*300*v+f*300)%2300)-300}) rotate(${t*220*v+f*50})`);});
+ }});
+const FIM=38.66;
+
+/* =========================================================================
+   SISTEMA DE CÂMERA (parallax por camada + tremida nos gols)
+   ========================================================================= */
+function camAt(c,l){ const ks=c.camera; if(l<=ks[0][0]) return ks[0].slice(1); for(let i=1;i<ks.length;i++){ if(l<=ks[i][0]){ const a=ks[i-1],b=ks[i],k=ease((l-a[0])/(b[0]-a[0])); return [1,2,3,4].map(j=>lerp(a[j],b[j],k)); } } return ks[ks.length-1].slice(1); }
+let tremida=0;
+function aplicaCamera(c,l,t){
+  let [cx,cy,z,r]=camAt(c,l); if(REDUZ){ z=1+(z-1)*.4; cx=540+(cx-540)*.4; cy=960+(cy-960)*.4; r=0; }
+  const tx=REDUZ?0:Math.sin(t*61)*tremida*14, ty=REDUZ?0:Math.cos(t*53)*tremida*12;
+  c.g.querySelectorAll(':scope > g[data-prof]').forEach(L=>{ const k=+L.dataset.prof; const s=1+(z-1)*k;
+    L.setAttribute('transform',`translate(${540+tx*k},${960+ty*k}) rotate(${r*k}) scale(${s}) translate(${-540-(cx-540)*k},${-960-(cy-960)*k})`); });
+  tremida=Math.max(0,tremida-0.035);
+}
+
+/* =========================================================================
+   SISTEMA DE TRANSIÇÕES E HUMOR DE COR
+   ========================================================================= */
+const trans=$('trans');
+function desenhaTransicao(tipo,k){ // k: 0 → 1 (fim da cena atual) ; usado nos últimos 0,35 s
+  if(REDUZ||k<=0){ trans.innerHTML=''; return; }
+  if(tipo==='whip'){ trans.innerHTML=Array.from({length:14},(_,i)=>`<rect x="${-1200+k*2600+(i%3)*120}" y="${i*140}" width="${900}" height="${100}" fill="${['#f1c40f','#1b1714','#fbf6ea'][i%3]}" opacity="${.85*k}"/>`).join(''); }
+  else if(tipo==='flash'){ trans.innerHTML=`<rect width="1080" height="1920" fill="#fff8e0" opacity="${k}"/>`; }
+  else if(tipo==='iris'){ const r=lerp(1300,0,ease(k)); trans.innerHTML=`<defs><mask id="mk"><rect width="1080" height="1920" fill="#fff"/><circle cx="540" cy="900" r="${r}" fill="#000"/></mask></defs><rect width="1080" height="1920" fill="#171512" mask="url(#mk)"/>`; }
+  else if(tipo==='subida'){ trans.innerHTML=`<rect x="0" y="${1920-k*1920}" width="1080" height="1920" fill="#1b1714"/><rect x="0" y="${1920-k*1920-20}" width="1080" height="20" fill="#f1c40f"/>`; }
+  else if(tipo==='zoom'){ trans.innerHTML=`<circle cx="540" cy="960" r="${k*1300}" fill="#fbf6ea" opacity="${k*.9}"/>`; }
+  else trans.innerHTML='';
+}
+const HUMOR={frio:[.25,0],frio2:[.3,0],quente:[0,.25],ouro:[0,.45],ouro2:[0,.35]};
+function aplicaHumor(c){ const [esc,ouro]=HUMOR[c&&c.humor]||[0,0];
+  const g=$('grade'),tm=$('tom'); g.setAttribute('opacity',lerp(+g.getAttribute('opacity'),esc,.08)); tm.setAttribute('opacity',lerp(+tm.getAttribute('opacity'),ouro,.08));
+  $('film').style.filter = esc>0.2? `saturate(${1-esc*1.6})` : ''; }
+
+/* =========================================================================
+   SISTEMA DE NARRAÇÃO (legenda palavra a palavra + lip-sync)
+   ========================================================================= */
+const GRUPOS=[];{let g=[];WORDS.forEach((w,i)=>{const pv=WORDS[i-1];if(g.length&&(g.length>=4||w.t-(pv.t+pv.d)>.3||/[.:,]$/.test(pv.p)))(GRUPOS.push(g),g=[]);g.push(w);});if(g.length)GRUPOS.push(g);}
+const leg=$('leg'); let grupoAtual=-1;
+function legenda(t){
+  const gi=GRUPOS.findIndex(g=>t>=g[0].t-.05&&t<=g[g.length-1].t+g[g.length-1].d+.2);
+  if(gi<0||t>=FIM){ if(grupoAtual!==-1){leg.innerHTML='';grupoAtual=-1;} return false; }
+  if(gi!==grupoAtual){ leg.innerHTML=GRUPOS[gi].map(w=>`<span>${w.p.replace(/[.,:]$/,'')}</span>`).join(' '); grupoAtual=gi; }
+  let fala=false; GRUPOS[gi].forEach((w,k)=>{const on=t>=w.t&&t<w.t+w.d+.05; leg.children[k].classList.toggle('at',on); if(on)fala=true;}); return fala;
+}
+/* quem "fala" em cada cena (boca acompanha a narração) */
+const FALANTE={0:'c1',2:'m2',8:'f2'};
+
+/* =========================================================================
+   PLACAR, CARTÕES E FINAL
+   ========================================================================= */
+const GOLS=[[20.16,'0 x 1','BUKAL 5\'','tinta'],[22.88,'0 x 2','BJEKOVIC 8\'','tinta'],[27.38,'1 x 2','★ VAGUINHO 32\'','ouro'],[29.08,'2 x 2','★ AMAURI HORTA 45\'','ouro'],[32.66,'3 x 2','★ RONALDO 53\'','ouro']];
+let placarTxt='';
+function hud(t){
+  $('placar').classList.toggle('on',t>=18.9&&t<FIM);
+  let txt='0 x 0'; GOLS.forEach(g=>{if(t>=g[0])txt=g[1];});
+  if(txt!==placarTxt){ const n=$('pn'); n.textContent=txt; n.classList.remove('bate'); void n.offsetWidth; if(placarTxt&&txt!=='0 x 0'){n.classList.add('bate'); tremida=1;} placarTxt=txt; }
+  const g=GOLS.find(g=>t>=g[0]&&t<g[0]+1.7), c=$('cGol');
+  if(g){ c.textContent=g[2]; c.className='card on '+g[3]; } else c.className='card ouro';
+  $('cVice').classList.toggle('on',t>=5.8&&t<8.9);
+  $('ingresso').classList.toggle('on',t>=13.9&&t<16.9);
+  $('cPub').classList.toggle('on',t>=15.6&&t<18.7);
+  $('cMas').classList.toggle('on',t>=25.5&&t<26.6);
+  $('fim').classList.toggle('on',t>=FIM);
+}
+
+/* =========================================================================
+   MONTAGEM E LAÇO PRINCIPAL
+   ========================================================================= */
+const raiz=$('cenas');
+CENAS.forEach((c,i)=>{ const g=document.createElementNS(NS,'g'); g.id='cena'+i; g.style.display='none'; raiz.appendChild(g); c.g=g; c.montar(g); });
+$('logoFim').innerHTML=__LOGO_SVG__;
+
+const narr=$('narr'), hinoA=$('hinoA');
+let relogio={tocando:false,t:0,ultimo:performance.now()}, vel=1, escala=1, temAudio=false;
+narr.src=NARR_URL;
+narr.addEventListener('loadedmetadata',()=>{ temAudio=true; escala=narr.duration/44.24; });
+narr.addEventListener('error',()=>{ temAudio=false; $('dica').textContent='Não consegui abrir a narração do ElevenLabs (o link pode ter expirado). Baixe o MP3 e carregue em "Narração". Enquanto isso, a animação roda sem som no mesmo tempo.'; });
+function tempo(){ // tempo da história (escala da narração original)
+  if(relogio.tocando && temAudio && !narr.paused) return narr.currentTime/escala;
+  return relogio.t;
+}
+let cenaAtual=-2, ultimoT=0, falaAnt=0;
+function quadro(agora){
+  const dtReal=Math.min(.05,(agora-relogio.ultimo)/1000); relogio.ultimo=agora;
+  if(relogio.tocando && !(temAudio&&!narr.paused)) relogio.t+=dtReal*vel;
+  let t=tempo(); if(relogio.tocando&&temAudio&&!narr.paused) relogio.t=t;
+  if(t>=DUR){ if(relogio.tocando) pausa(); t=DUR; }
+  let ci=CENAS.findIndex(c=>t>=c.ini&&t<c.fim); if(t>=FIM) ci=-1;
+  if(ci!==cenaAtual){ CENAS.forEach((c,i)=>c.g.style.display=i===ci?'':'none'); cenaAtual=ci; }
+  const c=CENAS[ci];
+  if(c){ const l=t-c.ini; c.tick(l,t); aplicaCamera(c,l,t);
+    const kT = (c.fim-t)<.35 ? 1-(c.fim-t)/.35 : (l<.2 && CENAS[ci-1] && CENAS[ci-1].trans!=='corte' ? 1-l/.2 : 0);
+    desenhaTransicao((c.fim-t)<.35?c.trans:(CENAS[ci-1]||{}).trans, kT); }
+  else desenhaTransicao('',0);
+  aplicaHumor(c);
+  const fala=legenda(t);
+  const dt=Math.max(.001,Math.min(.05,Math.abs(t-ultimoT))); ultimoT=t;
+  PERS.forEach(p=>{ p.fala=lerp(p.fala, (fala && FALANTE[ci]===p.id)?1:(p.id==='tec'?p.fala:0), .35); atualizaPersonagem(p,t,dt||.016);
+    if(p.sxExtra!==undefined && p.visivel){ p.el.setAttribute('transform',`translate(${p.x},${p.y}) scale(${p.s*p.sxExtra},${p.s})`); } });
+  hud(t);
+  $('barI').style.width=(t/DUR*100)+'%';
+  requestAnimationFrame(quadro);
+}
+
+/* =========================================================================
+   SISTEMA DE INTERAÇÃO
+   ========================================================================= */
+function play(){ relogio.tocando=true; relogio.ultimo=performance.now();
+  if(temAudio){ narr.currentTime=relogio.t*escala; narr.playbackRate=vel; narr.play().catch(()=>{temAudio=false;}); }
+  if($('hino').checked){ hinoA.currentTime=Math.min(relogio.t, (hinoA.duration||46)-.5); hinoA.volume=.12*+$('vol').value; hinoA.playbackRate=vel; hinoA.play().catch(()=>{}); }
+  $('btPlay').textContent='❚❚ Pausar'; $('inicio').style.display='none'; }
+function pausa(){ relogio.tocando=false; narr.pause(); hinoA.pause(); $('btPlay').textContent='▶ Play'; }
+function irPara(s){ relogio.t=clamp(s,0,DUR-.01); PERS.forEach(p=>p.piscaEm=relogio.t+1); if(relogio.tocando) play(); }
+function cenaIdx(){ const t=relogio.t; const i=CENAS.findIndex(c=>t>=c.ini&&t<c.fim); return i<0?CENAS.length:i; }
+$('btInicio').onclick=()=>{ irPara(0); play(); };
+$('btPlay').onclick=()=>relogio.tocando?pausa():play();
+$('btRe').onclick=()=>{ irPara(0); play(); };
+$('btAnt').onclick=()=>{ const i=cenaIdx(); const alvo = (relogio.t-(CENAS[i]?CENAS[i].ini:FIM))>1 ? i : i-1; irPara(alvo<0?0:(CENAS[alvo]?CENAS[alvo].ini:FIM)); };
+$('btProx').onclick=()=>{ const i=cenaIdx(); irPara(CENAS[i+1]?CENAS[i+1].ini:FIM); };
+$('vel').onchange=e=>{ vel=+e.target.value; narr.playbackRate=vel; hinoA.playbackRate=vel; };
+$('vol').oninput=e=>{ narr.volume=+e.target.value; hinoA.volume=.12*+e.target.value; };
+$('hino').onchange=e=>{ if(!e.target.checked) hinoA.pause(); else if(relogio.tocando){ hinoA.currentTime=relogio.t; hinoA.play(); } };
+$('arq').onchange=e=>{ const f=e.target.files[0]; if(!f) return; pausa(); narr.src=URL.createObjectURL(f); narr.load(); $('dica').textContent='Narração carregada. Aperte Play.'; };
+$('bar').onclick=e=>{ const r=e.currentTarget.getBoundingClientRect(); irPara((e.clientX-r.left)/r.width*DUR); };
+$('bar').innerHTML+=CENAS.slice(1).map(c=>`<b style="left:${c.ini/DUR*100}%"></b>`).join('')+`<b style="left:${FIM/DUR*100}%"></b>`;
+addEventListener('keydown',e=>{
+  if(e.key==='h'||e.key==='H') document.body.classList.toggle('limpo');
+  else if(e.code==='Space'){ e.preventDefault(); $('btPlay').click(); }
+  else if(e.key==='ArrowRight') $('btProx').click();
+  else if(e.key==='ArrowLeft') $('btAnt').click();
+  else if(e.key==='r'||e.key==='R') $('btRe').click();
+});
+function ajusta(){ const k=Math.min(innerWidth/1080,innerHeight/1920); $('stage').style.transform=`scale(${k})`; }
+addEventListener('resize',ajusta); ajusta();
+window.seek=s=>{ relogio.tocando=false; relogio.t=s; $('inicio').style.display='none'; };
+requestAnimationFrame(quadro);
+</script>
+</body>
+</html>
