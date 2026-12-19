@@ -41,7 +41,7 @@ Conclusões (valem até a próxima revisão):
 ## Cardápio (um post a cada 2 dias, alternando)
 | Formato | Ferramenta | Frequência | Quando |
 |---|---|---|---|
-| Reel animado e narrado (gráfico que sobe, time em campo, ranking animado, sempre com narração) | corrida.py + temas.json ou videos/, voz com videos/narrar.py | 2 por semana | um no meio da semana, um no fim de semana |
+| Reel animado e narrado (gráfico que sobe, time em campo, ranking animado, sempre com narração) | corrida.py + temas.json ou videos/, voz ElevenLabs (ver "Narração") | 2 por semana | um no meio da semana, um no fim de semana |
 | Série "Toda semana um jogador do Galo com um ano melhor que...": temporada de um jogador do Galo x a mesma temporada de um craque gringo da mesma posição (ex.: Réver 2013 x Sergio Ramos 2013, Cazares 2018 x Modric 2018) | arte.py tipo comparativo | 1 por semana | fixo, mesmo dia da semana |
 | Ranking top 10 (viradas, goleadas, artilheiros por competição ou estádio, jogos sem sofrer gol, mais jogos) | arte.py tipo ranking | 1 por semana | qualquer semana |
 | Pré-jogo (retrospecto contra o adversário, artilheiros do Galo no confronto, marcos à vista) | arte.py tipo numeros ou ranking | extra | dia de jogo, 3 horas antes; nunca contra o Cruzeiro |
@@ -58,7 +58,14 @@ Conclusões (valem até a próxima revisão):
 - Sempre olhe a arte pronta (abra o PNG ou 2 a 3 quadros do vídeo) antes de agendar.
 
 ## Narração (pedido do dono em 18/12/2026)
-- Todo Reel animado (corrida, time em campo, ranking animado, data redonda) sai narrado. Voz: python3 automacao/videos/narrar.py texto.txt saida.mp3 (edge-tts, grátis, voz pt-BR-AntonioNeural, +12%); o .palavras.json gerado dá o tempo de cada palavra para a legenda. Modelo pronto: videos/time_artilheiros_v2.py.
+- Todo Reel animado (corrida, time em campo, ranking animado, data redonda) sai narrado.
+- VOZ: sempre ElevenLabs (pedido do dono em 19/12/2026: a voz do edge-tts é horrível, não usar mais narrar.py). Voz Marcelo, voice_id DteIEjMXUS22aWAXO1zG, modelo eleven_v4, generations_count 1 (a conta é grátis: 10 mil créditos por mês, cerca de 1 por caractere; conferir account_get_usage antes). Se não houver créditos ou o conector não estiver disponível, NÃO publicar Reel narrado com outra voz: avisar o dono e usar outro formato.
+- Passo a passo (daqui não dá para baixar o áudio):
+  1. creative_generate_speech com o texto ("galometrics ponto com ponto bê erre" no fim); creative_get_flow_run_status devolve "words" com o tempo de cada palavra.
+  2. Salvar em videos/rankings/<spec>.voz-<variante>.json (modelo: artilharias-por-clube.voz-a.json) e renderizar com videos/ranking_narrado.py em assets/reels/base/: sai o vídeo com hino e efeitos, sem voz. Commit, push e esperar o Pages.
+  3. creative_attach_reference_file com a URL do vídeo, no mesmo flow.
+  4. Nó "sandbox" (modelo eleven_sandbox, entradas clip e voice) que junta: ffmpeg com loudnorm I=-15 na voz, apad, amix duration=first normalize=0, vídeo em copy. O nó devolve download_url (creative_execute_sandbox não devolve).
+  5. upload_asset do Buffer com esse download_url e criar o post.
 - Texto: português falado, frases curtas, gancho na primeira frase (um número ou um nome forte), sem travessões. Chamar o clube de Galo. Nada de "hoje" ou "ontem". Fechar com "Mais números do Galo em galometrics.com.br".
 - A narração manda no ritmo: cada barra, jogador ou número entra quando a voz fala dele. O hino instrumental fica baixo por baixo da voz.
 - Legenda palavra a palavra na tela (muita gente assiste sem som).

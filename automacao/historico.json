@@ -298,12 +298,13 @@
    "variante": "a",
    "diferenca": "com hino",
    "status": "agendado",
-   "arquivo": "assets/reels/artilharias-por-clube-a-2026-12-20.mp4",
+   "arquivo": "assets/reels/base/artilharias-por-clube-a.mp4 (base sem voz; o final fica no Buffer)",
    "spec": "automacao/videos/rankings/artilharias-por-clube.json",
-   "buffer_asset": "6b26d9574068b6b35bd315f5",
+   "buffer_asset": "6b26df24437a3cfb8ff81cf0",
    "buffer_post": "6b26d96aba690c34a1f3b7c2",
    "narrado": true,
-   "collab": false
+   "collab": false,
+   "voz": "Marcelo (ElevenLabs, eleven_v4)"
   },
   {
    "data": "2026-12-20 12:35",
@@ -313,25 +314,27 @@
    "variante": "b",
    "diferenca": "sem hino",
    "status": "agendado",
-   "arquivo": "assets/reels/artilharias-por-clube-b-2026-12-20.mp4",
+   "arquivo": "assets/reels/base/artilharias-por-clube-b.mp4 (base sem voz; o final fica no Buffer)",
    "spec": "automacao/videos/rankings/artilharias-por-clube.json",
-   "buffer_asset": "6b26d958be1551a467d34ea1",
+   "buffer_asset": "6b26df259006684a26b2c52a",
    "buffer_post": "6b26d96bba690c34a1f3b7c4",
    "narrado": true,
-   "collab": false
+   "collab": false,
+   "voz": "Marcelo (ElevenLabs, eleven_v4)"
   },
   {
    "data": null,
    "formato": "reel narrado",
    "tema": "media-de-publico (10 vezes + 2006)",
    "status": "rascunho, esperando o dono",
-   "arquivo": "assets/reels/media-de-publico-a-2026-12-20.mp4",
+   "arquivo": "assets/reels/base/media-de-publico-a.mp4 (base sem voz; o final fica no Buffer)",
    "spec": "automacao/videos/rankings/media-de-publico.json",
-   "buffer_asset": "6b26d9599006684a26b2c09e",
+   "buffer_asset": "6b26df29cbd811272167561d",
    "buffer_post": "6b26d96b8853afb10be074d6",
    "narrado": true,
    "collab": false,
-   "obs": "as fontes concordam no total de 10, mas não nos anos: UOL conta 1997 e não 1971; Wikipédia conta 1971 e não 1997; RSSSF dá 1994 ao Corinthians e 1995 ao Flamengo"
+   "obs": "as fontes concordam no total de 10, mas não nos anos: UOL conta 1997 e não 1971; Wikipédia conta 1971 e não 1997; RSSSF dá 1994 ao Corinthians e 1995 ao Flamengo",
+   "voz": "Marcelo (ElevenLabs, eleven_v4)"
   },
   {
    "data": "2026-12-19 16:38",
@@ -545,26 +548,29 @@
     "tema": "artilharias-por-clube",
     "variante": "c",
     "diferenca": "outro gancho, com hino",
-    "arquivo": "assets/reels/artilharias-por-clube-c-2026-12-20.mp4"
+    "pendente": "gerar a narração no ElevenLabs (o gancho é outro)"
    },
    {
     "tema": "mais-de-110-mil",
     "variante": "a",
     "diferenca": "com hino",
-    "arquivo": "assets/reels/mais-de-110-mil-a-2026-12-20.mp4"
+    "buffer_asset": "6b26df263bc763acbf478fcf",
+    "voz": "Marcelo (ElevenLabs, eleven_v4)"
    },
    {
     "tema": "mais-de-110-mil",
     "variante": "b",
     "diferenca": "sem hino",
-    "arquivo": "assets/reels/mais-de-110-mil-b-2026-12-20.mp4"
+    "buffer_asset": "6b26df27cbd811272167561a",
+    "voz": "Marcelo (ElevenLabs, eleven_v4)"
    },
    {
     "tema": "mais-de-110-mil",
     "variante": "c",
     "diferenca": "outro gancho, com hino",
-    "arquivo": "assets/reels/mais-de-110-mil-c-2026-12-20.mp4"
+    "pendente": "gerar a narração no ElevenLabs (o gancho é outro)"
    }
-  ]
+  ],
+  "flow_elevenlabs": "Pu8Xq4ZjDjA4QsIXJqPA"
  }
 }
