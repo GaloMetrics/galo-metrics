@@ -2876,3 +2876,10 @@ footer{font-size:13px;line-height:1.6;color:var(--ink2)}
 .vg-dif a{font:700 14px Oswald,sans-serif;letter-spacing:2px;text-transform:uppercase;padding:8px 18px;color:#171714;text-decoration:none;background:#fffdf6}
 .vg-dif a+a{border-left:2px solid #171714}
 .vg-dif a.on{background:#171714;color:#e5b52f}
+
+.vg-som{position:absolute;right:10px;top:calc(50% - 58px);z-index:3;background:rgba(23,21,18,.85);color:#f5edda;border:2px solid #e5b52f;font:700 10px Oswald,sans-serif;letter-spacing:1.5px;padding:5px 8px;cursor:pointer}
+.vg-som[aria-pressed="false"]{color:#9a9180;border-color:#6b655c}
+.vg-palco.vg-foco{position:fixed;left:0;right:0;margin:0;max-width:none;z-index:60;border:0;box-shadow:none}
+.vg-palco.vg-foco .vg-regra,.vg-palco.vg-foco .vg-alt,.vg-palco.vg-foco .vg-som{display:none}
+.vg-palco.vg-foco .vg-topo{top:6px}.vg-palco.vg-foco .vg-card{padding:8px 10px}.vg-palco.vg-foco .vg-card b{font-size:18px}.vg-palco.vg-foco .vg-slots{margin-bottom:4px}
+.vg-palco.vg-foco .vg-baixo{bottom:6px}

@@ -1802,6 +1802,36 @@ function fmPontua(q,qi,x,L){ if(!x) return {pts:0, fonte:'base'};
 async function fmSalva(qi,nome){ const dia=vgDia(); if(!GDB||DIA_JOGO) return; const lim=o=>{ o ||= {}; Object.keys(o).sort().slice(0,-3).forEach(k=>delete o[k]); return o; };
   if(!GUID){ G.votoPub ||= {}; G.votoPub.fm=lim(G.votoPub.fm); (G.votoPub.fm[dia] ||= {})[qi]=nome||'-'; gSave(); await votosGrava(); return; }
   try{ const ref=GDB.doc('rankuser/'+GUID); const s=await ref.get(); const o=s.exists?s.data():{res:{}}; o.fm=lim(o.fm); (o.fm[dia] ||= {})[qi]=nome||'-'; o.ap=apAtual(o); await ref.set(o); RKU[GUID]=o; }catch(e){ console.warn('fmSalva',e); } }
+/* Sons do Voa, Galo! (sintetizados no navegador, sem arquivos): tecla, confirmar, voo com suspense, zona nova, veredito por faixa, contagem final */
+const VGS={on:(()=>{ try{ return localStorage.getItem('gm-vg-som')!=='0'; }catch(e){ return true; } })(), ctx:null};
+function vgSom(tipo,dur){ if(!VGS.on) return; try{ const C=VGS.ctx||(VGS.ctx=new (window.AudioContext||window.webkitAudioContext)()); if(C.state==='suspended') C.resume(); const t=C.currentTime;
+  const nota=(f,at,d,tp,vol)=>{ const o=C.createOscillator(), g=C.createGain(); o.type=tp||'triangle'; o.frequency.setValueAtTime(f,t+at); g.gain.setValueAtTime(0.0001,t+at); g.gain.exponentialRampToValueAtTime(vol||.15,t+at+.012); g.gain.exponentialRampToValueAtTime(.0001,t+at+d); o.connect(g).connect(C.destination); o.start(t+at); o.stop(t+at+d+.05); };
+  const arp=(fs,passo,d,tp,vol)=>fs.forEach((f,i)=>nota(f,i*passo,d,tp,vol));
+  if(tipo==='tecla') nota(1500,0,.035,'square',.025);
+  else if(tipo==='ok') arp([660,990],.06,.1,'square',.06);
+  else if(tipo==='tique') nota(1050,0,.06,'sine',.09);
+  else if(tipo==='zona') arp([784,988,1175,1568],.07,.4,'sine',.1);
+  else if(tipo==='perfeito') { arp([523,659,784,1047],.09,.45,'triangle',.15); arp([1047,1319,1568],.09,.7,'sine',.1); }
+  else if(tipo==='excelente') arp([523,659,784,1047],.09,.45,'triangle',.14);
+  else if(tipo==='otimo') arp([523,659,784],.09,.4,'triangle',.13);
+  else if(tipo==='bom') arp([587,784],.1,.35,'triangle',.12);
+  else if(tipo==='fraco') arp([440,349],.14,.35,'triangle',.11);
+  else if(tipo==='nulo') { nota(150,0,.35,'sawtooth',.06); nota(112,.16,.45,'sawtooth',.06); }
+  else if(tipo==='fim') { arp([392,523,659,784],.12,.35,'triangle',.13); arp([1047,1047],.18,.6,'triangle',.14); }
+  else if(tipo==='voo'){ const D_=dur||1.5, o=C.createOscillator(), lfo=C.createOscillator(), lg=C.createGain(), f=C.createBiquadFilter(), g=C.createGain();
+    o.type='sawtooth'; f.type='lowpass'; f.frequency.value=1400; lfo.frequency.value=9; lg.gain.value=12; lfo.connect(lg).connect(o.frequency);
+    o.frequency.setValueAtTime(170,t); o.frequency.exponentialRampToValueAtTime(520,t+D_*.45); o.frequency.setValueAtTime(520,t+D_*.66); o.frequency.exponentialRampToValueAtTime(820,t+D_);
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(.045,t+.12); g.gain.setValueAtTime(.045,t+D_-.12); g.gain.exponentialRampToValueAtTime(.0001,t+D_);
+    o.connect(f).connect(g).connect(C.destination); o.start(t); lfo.start(t); o.stop(t+D_+.05); lfo.stop(t+D_+.05); } }catch(e){} }
+function vgSomBotao(){ return `<button type="button" class="vg-som" id="vgsom" aria-pressed="${VGS.on}" aria-label="${VGS.on?'Desligar sons':'Ligar sons'}">${VGS.on?'SOM ON':'SOM OFF'}</button>`; }
+function vgSomLiga(){ const b=$('#vgsom'); if(!b||b.dataset.ok) return; b.dataset.ok=1; b.onclick=()=>{ VGS.on=!VGS.on; try{ localStorage.setItem('gm-vg-som',VGS.on?'1':'0'); }catch(e){} b.textContent=VGS.on?'SOM ON':'SOM OFF'; b.setAttribute('aria-pressed',VGS.on); b.setAttribute('aria-label',VGS.on?'Desligar sons':'Ligar sons'); if(VGS.on) vgSom('ok'); }; }
+/* Celular com teclado aberto: o palco ocupa só a área visível (acima do teclado), com a pergunta em cima e o campo logo acima das teclas */
+function vgTeclado(inp,alt){ const vv=window.visualViewport, p=$('#vgpalco'); if(!vv||!p||!inp) return;
+  const ajusta=()=>{ const pal=$('#vgpalco'); if(!pal) { vv.removeEventListener('resize',ajusta); vv.removeEventListener('scroll',ajusta); return; }
+    const aberto=document.activeElement===inp && vv.height<window.innerHeight*.8;
+    pal.classList.toggle('vg-foco',aberto); if(aberto){ pal.style.top=vv.offsetTop+'px'; pal.style.height=vv.height+'px'; } else { pal.style.top=''; pal.style.height=''; }
+    vgCamera(alt); };
+  vv.addEventListener('resize',ajusta); vv.addEventListener('scroll',ajusta); inp.addEventListener('focus',()=>setTimeout(ajusta,350)); inp.addEventListener('blur',()=>setTimeout(ajusta,250)); }
 let FM_TIMER=null;
 /* ---------- Voa, Galo!: palco com o galo subindo por zonas, a altura é a soma dos pontos (0 a 700) ---------- */
 const VG_ZH=560, VG_ZONAS=[['GRAMADO','A decolagem'],['ARQUIBANCADA','Acima da Massa'],['MINEIRÃO','O Gigante visto de cima'],['SERRA DO CURRAL','Vista de BH'],['NUVENS','Acima das nuvens'],['ESTRATOSFERA','Onde poucos chegam'],['ESPAÇO','Fora do mapa'],['GALÁXIA ALVINEGRA','Raiz de outro planeta']];
@@ -1860,13 +1890,13 @@ function vgMundo(){ if(vgMundo.c) return vgMundo.c; const Z=VG_ZH, R=rnd2(19681)
 function rnd2(s){ return ()=>{ s=(s*16807)%2147483647; return (s-1)/2147483646; }; }
 const VG_GALO=`<svg viewBox="0 0 160 160" width="96" height="96" aria-hidden="true"><g class="vg-galo-c"><g>  <path d="M46 92 C18 70 10 40 22 30 C28 52 38 62 52 72 C40 48 42 26 56 20 C56 44 62 60 70 70Z" fill="#1b1714" stroke="#1b1714" stroke-width="3" stroke-linejoin="round"/>  <path d="M40 74 C24 60 26 44 34 40" fill="none" stroke="#f5edda" stroke-width="3" opacity=".5"/>  <ellipse cx="82" cy="96" rx="44" ry="34" fill="#f5edda" stroke="#1b1714" stroke-width="4"/>  <path d="M66 118 Q82 132 106 120" fill="none" stroke="#1b1714" stroke-width="3" opacity=".25"/>  <g stroke="#e0a21a" stroke-width="5" stroke-linecap="round"><path d="M76 128 L72 146 M72 146 l-7 4 M72 146 l3 7"/><path d="M92 128 L94 146 M94 146 l-6 5 M94 146 l5 6"/></g>  <path d="M104 80 C106 60 112 48 122 44 L132 70 C124 78 114 86 104 80Z" fill="#f5edda" stroke="#1b1714" stroke-width="4" stroke-linejoin="round"/>  <circle cx="124" cy="46" r="17" fill="#f5edda" stroke="#1b1714" stroke-width="4"/>  <path d="M112 32 C110 20 118 18 120 28 C120 14 130 14 129 27 C133 17 142 20 136 32Z" fill="#c8302a" stroke="#1b1714" stroke-width="3" stroke-linejoin="round"/>  <path d="M139 44 L154 49 L139 54Z" fill="#e5b52f" stroke="#1b1714" stroke-width="3" stroke-linejoin="round"/>  <path d="M136 56 C138 66 130 68 130 58Z" fill="#c8302a" stroke="#1b1714" stroke-width="2.5"/>  <circle cx="129" cy="42" r="4" fill="#1b1714"/><circle cx="130.5" cy="40.5" r="1.4" fill="#fff"/>  <g class="vg-asa"><path d="M88 88 C70 60 40 48 22 52 C40 60 46 66 50 72 C38 70 30 74 26 80 C44 80 52 86 58 92 C50 94 46 100 44 106 C62 100 80 100 92 98Z" fill="#2a2622" stroke="#1b1714" stroke-width="4" stroke-linejoin="round"/>  <path d="M84 90 C66 74 48 66 34 64" fill="none" stroke="#f5edda" stroke-width="2.5" opacity=".35"/></g></g></g></svg>`;
 function vgMostra(){ const p=$('#vgpalco'); if(!p||vgMostra.feito===location.hash+jdHoje()[vgK()]?.i) return; vgMostra.feito=location.hash+jdHoje()[vgK()]?.i; const r=p.getBoundingClientRect(); const y=r.bottom+scrollY-innerHeight+12; if(y>scrollY+20) scrollTo({top:y,behavior:'smooth'}); }
-function vgCamera(alt){ vgMostra(); const p=$('#vgpalco'), w=$('#vgmundo'), g=$('#vggalo'); if(!p||!w) return; const H=p.clientHeight, base=H*(p.classList.contains('rev')?.68:.40), gy=vgGy(alt);
+function vgCamera(alt){ vgMostra(); vgSomLiga(); const p=$('#vgpalco'), w=$('#vgmundo'), g=$('#vggalo'); if(!p||!w) return; const H=p.clientHeight, base=H*(p.classList.contains('rev')?.68:.40), gy=vgGy(alt);
   w.style.transform=`translateY(${Math.max(0,gy-base)}px)`; g.style.bottom=Math.max(p.classList.contains('rev')?0:96, gy-Math.max(0,gy-base)-40)+'px';
   const z=vgZona(alt); if(p.dataset.z!==String(z)){ p.dataset.z=z; const zn=$('#vgzn'); if(zn) zn.textContent=VG_ZONAS[z][0]; } }
-function vgAnuncia(z){ const b=$('#vgzona'); if(!b) return; b.innerHTML=`<small>Zona ${z+1} de 8</small><b>${VG_ZONAS[z][0]}</b><span>${VG_ZONAS[z][1]}</span>`; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); }
+function vgAnuncia(z){ const b=$('#vgzona'); if(!b) return; vgSom('zona'); b.innerHTML=`<small>Zona ${z+1} de 8</small><b>${VG_ZONAS[z][0]}</b><span>${VG_ZONAS[z][1]}</span>`; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); }
 function vgVoa(de,para,fim){ const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches, g=$('#vggalo');
   if(reduz||de===para){ vgCamera(para); if(para>de&&vgZona(para)>vgZona(de)) vgAnuncia(vgZona(para)); fim&&fim(); return; }
-  const D_=600+Math.min(2600,(para-de)*28), t0=performance.now(); let zAnt=vgZona(de); g.classList.add('voa');
+  const D_=600+Math.min(2600,(para-de)*28), t0=performance.now(); let zAnt=vgZona(de); g.classList.add('voa'); vgSom('voo',D_/1000);
   (function p(t){ const k=Math.min(1,(t-t0)/D_); let u; if(k<.45) u=.7*(1-Math.pow(1-k/.45,3)); else if(k<.66) u=.7; else u=.7+.3*(1-Math.pow(1-(k-.66)/.34,4));
     const a=de+(para-de)*u; vgCamera(a); const z=vgZona(a); if(z>zAnt){ zAnt=z; vgAnuncia(z); }
     const n=$('#vgtot'); if(n) n.textContent=Math.round(a);
@@ -1883,12 +1913,12 @@ function vFalaMassa(){
    <p class="count">${VG_DIF==='d'?'Modo difícil: anos antigos, clubes menores e ídolos de outras épocas. ':'Modo fácil: Galo dos últimos 20 anos e clubes grandes. '}Sete perguntas, 30 segundos cada. Modo ${md[0]}: ${esc(md[1].charAt(0).toLowerCase()+md[1].slice(1))} Quanto mais rara a sua resposta certa, mais pontos (de 5 a 100), e cada ponto faz o galo subir: até onde ele chega?</p>`;
   const palco=(topo,baixo,alt,rev)=>`<div class="vg-palco${rev?' rev':''}" id="vgpalco" data-z=""><div class="vg-mundo" id="vgmundo">${vgMundo()}</div>
      <div class="vg-galo" id="vggalo">${VG_GALO}</div><div class="vg-zona" id="vgzona" aria-live="polite"></div>
-     <div class="vg-alt"><small>Altitude</small><b id="vgzn">${VG_ZONAS[vgZona(alt)][0]}</b></div>
+     ${vgSomBotao()}<div class="vg-alt"><small>Altitude</small><b id="vgzn">${VG_ZONAS[vgZona(alt)][0]}</b></div>
      <div class="vg-topo">${topo}</div><div class="vg-baixo">${baixo}</div></div>`;
   const q=Q[Math.min(st.i,FM_N-1)], {c,L}=fmVal(q), feito=st.r[st.i];
   const cartaPerg=`${slots}<div class="vg-card"><small>${md[0]} · Pergunta ${Math.min(st.i,FM_N-1)+1} de ${FM_N}</small><b>${esc(fmTxt(q.cat))}</b><div class="vg-regra" aria-label="Quanto mais rara a resposta certa, mais pontos"><span>óbvia · 5 pts</span><i></i><span>rara · 100 pts</span></div>${!feito&&!st.fim?`<div class="vg-tempo"><i id="fmbar"></i></div>`:''}</div>`;
   if(st.fim){
-    setTimeout(()=>{ vgCamera(st.total); const s=$('#fmshare'); if(s){ const _t=()=>textoRank(VG_DIF==='d'?'Voa, Galo! (difícil)':'Voa, Galo!', `${st.total} de 700 · ${VG_ZONAS[vgZona(st.total)][0]}`, Math.round(st.total/70)); s.onclick=()=>compartilha(_t()); autoRank(_t()); const w=$('#fmtw'); if(w) w.href=twHref(_t()); } });
+    setTimeout(()=>{ vgCamera(st.total); if(!st.somFim){ st.somFim=1; gSave(); vgSom('fim'); } const s=$('#fmshare'); if(s){ const _t=()=>textoRank(VG_DIF==='d'?'Voa, Galo! (difícil)':'Voa, Galo!', `${st.total} de 700 · ${VG_ZONAS[vgZona(st.total)][0]}`, Math.round(st.total/70)); s.onclick=()=>compartilha(_t()); autoRank(_t()); const w=$('#fmtw'); if(w) w.href=twHref(_t()); } });
     const z=vgZona(st.total);
     return cab+palco(slots,`<div class="vg-ver fim"><div class="vg-ver-cab"><b>O GALO CHEGOU EM: ${VG_ZONAS[z][0]}</b><span>${st.total}<small> pts</small></span></div>
       <div class="vg-ver-corpo">${Q.map((q,i)=>{ const r=st.r[i]||{}; const T=VG_TIER(r.pts||0); return `<div class="vg-lin ${T[1]}"><span>${esc(fmTxt(q.cat).replace(/^Cite um /,'').replace(/^jogador que /,''))}</span><b>${r.nome?esc(nomeV(r.nome)):'—'}</b><i>${T[2]} ${r.pts||0}</i></div>`; }).join('')}
@@ -1909,7 +1939,7 @@ function vFalaMassa(){
     setTimeout(()=>{ const ver=$('#vgver'); const b=$('#fmprox'); if(b) b.onclick=()=>{ if(st.i>=FM_N-1){ st.fim=true; st.ok=st.total>=350; jdFim(vgK(), st.ok, Math.round(st.total/35)); } else { st.i++; st.ini=null; gSave(); } route.keep=true; route(); };
       vgCamera(jaViu?st.total:de);
       if(jaViu){ ver.classList.add('on'); return; }
-      setTimeout(()=>vgVoa(de, st.total, ()=>{ st.vis[st.i]=1; gSave(); ver.classList.add('on'); const it=[...ver.querySelectorAll('.vg-exl')]; it.reverse().forEach((li,k)=>{ li.style.animationDelay=(.25+k*.14)+'s'; li.classList.add('fm-sobe'); }); }), 450); });
+      setTimeout(()=>vgVoa(de, st.total, ()=>{ st.vis[st.i]=1; gSave(); ver.classList.add('on'); vgSom(T[1]); const it=[...ver.querySelectorAll('.vg-exl')]; it.reverse().forEach((li,k)=>{ li.style.animationDelay=(.25+k*.14)+'s'; li.classList.add('fm-sobe'); }); }), 450); });
     return cab+palco(cartaPerg,`<div class="vg-ver ${T[1]}" id="vgver"><div class="vg-ver-cab"><b>${T[2]} ${T[0]}</b><span>+${feito.pts}<small> pts</small></span></div>
       <div class="vg-ver-corpo"><p><b>${feito.nome?esc(nomeV(feito.nome)):(feito.txt?esc(feito.txt):'Sem resposta')}</b>${eu?` · ${fmEra(eu)}`:''}. ${esc(expl)}</p>${lista}
       <button type="button" class="vg-prox" id="fmprox">${st.i>=FM_N-1?'VER ATÉ ONDE O GALO CHEGOU':'PRÓXIMA PERGUNTA'}</button></div></div>`, de, true);
@@ -1917,7 +1947,7 @@ function vFalaMassa(){
   if(!st.ini){ st.ini=Date.now(); gSave(); }
   const resta=()=>Math.max(0,FM_T-(Date.now()-st.ini)/1000);
   const responde=(txt,exato)=>{ clearInterval(FM_TIMER); if(st.r[st.i]) return; const x=exato!=null? (L.find(y=>y.n===exato)||null) : fmAcha(txt,L,q.modo); const p=fmPontua(q,st.i,x,L); if(exato!=null) txt=nomeV(exato);
-    st.r[st.i]={nome:x?x.n:null, txt:(txt||'').slice(0,40), ...p}; st.total=st.r.reduce((s,r)=>s+((r&&r.pts)||0),0); gSave(); fmSalva(st.i, x?x.n:null); route.keep=true; route(); };
+    vgSom('ok'); st.r[st.i]={nome:x?x.n:null, txt:(txt||'').slice(0,40), ...p}; st.total=st.r.reduce((s,r)=>s+((r&&r.pts)||0),0); gSave(); fmSalva(st.i, x?x.n:null); route.keep=true; route(); };
   const pool=c.tec? (D.tecnicos||[]).filter(t=>t.jogos).map(t=>({n:t.nome, j:t.jogos, a:String(t.primeiro||'').slice(0,4), b:String(t.ultimo||'').slice(0,4)}))
     : D.jogadores.filter(p=>p.jogos).map(p=>({n:p.nome, j:p.jogos, a:String(p.primeiro||'').slice(0,4), b:String(p.ultimo||'').slice(0,4)}));
   pool.forEach(x=>{ x.k=fmNorm(nomeV(x.n)); x.k2=fmNorm(x.n); });
@@ -1928,12 +1958,12 @@ function vFalaMassa(){
     const homon=n=>pool.filter(y=>y.k===fmNorm(nomeV(n))).length>1;
     const pinta=()=>{ box.innerHTML=atual.map((x,i)=>`<button type="button" class="fm-sug${i===sel?' on':''}" data-i="${i}"><b>${esc(nomeV(x.n))}</b><small>${x.a===x.b?x.a:x.a+'–'+x.b}${homon(x.n)?' · '+x.j+' jogos':''}</small></button>`).join(''); box.hidden=!atual.length;
       box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>responde('',atual[+b.dataset.i].n)); };
-    inp.oninput=()=>{ atual=sugere(inp.value); sel=atual.length?0:-1; pinta(); };
+    vgTeclado(inp,st.total); inp.oninput=()=>{ vgSom('tecla'); atual=sugere(inp.value); sel=atual.length?0:-1; pinta(); };
     $('#fmok').onclick=()=>{ if(sel>=0&&atual[sel]) responde('',atual[sel].n); else responde(inp.value); };
     inp.onkeydown=e=>{ if(e.key==='ArrowDown'&&atual.length){ e.preventDefault(); sel=(sel+1)%atual.length; pinta(); }
       else if(e.key==='ArrowUp'&&atual.length){ e.preventDefault(); sel=(sel-1+atual.length)%atual.length; pinta(); }
       else if(e.key==='Enter'){ e.preventDefault(); $('#fmok').click(); } };
-    const tick=()=>{ if(!$('#fmbar')){ clearInterval(FM_TIMER); return; } const r=resta(); bar.style.width=(r/FM_T*100)+'%'; bar.classList.toggle('pouco',r<8); if(r<=0) responde(inp.value); };
+    let ultS=99; const tick=()=>{ if(!$('#fmbar')){ clearInterval(FM_TIMER); return; } const r=resta(); const sI=Math.ceil(r); if(sI<=5&&sI>0&&sI<ultS){ ultS=sI; vgSom('tique'); } bar.style.width=(r/FM_T*100)+'%'; bar.classList.toggle('pouco',r<8); if(r<=0) responde(inp.value); };
     tick(); FM_TIMER=setInterval(tick,200); });
   return cab+palco(cartaPerg,`<div class="vg-resp"><div class="fm-sugs vg-sugs" id="fmsug" role="listbox" hidden></div><div class="vg-campo"><input id="fminp" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="${c.tec?'Nome do técnico (4 letras ou mais)':'Nome do jogador (4 letras ou mais)'}" aria-label="Sua resposta" aria-controls="fmsug"><button type="button" id="fmok">CONFIRMAR</button></div></div>`, st.total);
 }
