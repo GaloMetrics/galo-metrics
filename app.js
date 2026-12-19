@@ -1743,57 +1743,99 @@ async function fmSalva(qi,nome){ const dia=diaDesafio(); if(!GDB||DIA_JOGO) retu
   if(!GUID){ G.votoPub ||= {}; G.votoPub.fm=lim(G.votoPub.fm); (G.votoPub.fm[dia] ||= {})[qi]=nome||'-'; gSave(); await votosGrava(); return; }
   try{ const ref=GDB.doc('rankuser/'+GUID); const s=await ref.get(); const o=s.exists?s.data():{res:{}}; o.fm=lim(o.fm); (o.fm[dia] ||= {})[qi]=nome||'-'; o.ap=apAtual(o); await ref.set(o); RKU[GUID]=o; }catch(e){ console.warn('fmSalva',e); } }
 let FM_TIMER=null;
+/* ---------- Voa, Galo!: palco com o galo subindo por zonas, a altura é a soma dos pontos (0 a 700) ---------- */
+const VG_ZH=560, VG_ZONAS=[['GRAMADO','A decolagem'],['ARQUIBANCADA','Acima da Massa'],['REFLETORES','Luz do estádio'],['SERRA DO CURRAL','Vista de BH'],['NUVENS','Acima das nuvens'],['ESTRATOSFERA','Onde poucos chegam'],['ESPAÇO','Fora do mapa'],['GALÁXIA ALVINEGRA','Raiz de outro planeta']];
+const VG_TIER=p=>p>=95?['PERFEITO','perfeito','★']:p>=80?['EXCELENTE','excelente','◆']:p>=60?['ÓTIMO','otimo','▲']:p>=35?['BOM','bom','●']:p>0?['FRACO','fraco','↑']:['NÃO VALE','nulo','✕'];
+const vgZona=alt=>Math.min(7,Math.floor(alt/100));
+const vgGy=alt=>VG_ZH*.45+alt/700*7*VG_ZH;
+function vgGaloSVG(){ return document.querySelector('#vg-galo-tpl')?.innerHTML||''; }
+function vgMundo(){ if(vgMundo.c) return vgMundo.c; const Z=VG_ZH, R=rnd2(19681);
+  const est=(n,op)=>Array.from({length:n},()=>`<circle cx="${(R()*400).toFixed(1)}" cy="${(R()*Z).toFixed(1)}" r="${(R()*1.6+.4).toFixed(2)}" fill="#fff6dc" opacity="${(op*(.4+R()*.6)).toFixed(2)}"/>`).join('');
+  const nuv=(x,y,s,c)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 30 Q-8 0 22 -2 Q30 -30 64 -20 Q90 -38 112 -10 Q142 -8 138 22 Q142 38 120 38 H14 Q-4 38 0 30Z" fill="${c||'#fff6e8'}" stroke="#1b1714" stroke-width="2.5"/></g>`;
+  const sec=[
+   /* 0 gramado */ `<rect width="400" height="${Z}" fill="url(#vgg0)"/>${Array.from({length:8},(_,i)=>`<rect y="${300+i*34}" width="400" height="17" fill="#53a044"/>`).join('')}<path d="M0 300 H400" stroke="#f5edda" stroke-width="4"/><ellipse cx="200" cy="420" rx="90" ry="26" fill="none" stroke="#f5edda" stroke-width="4"/><g transform="translate(200,300)"><path d="M-70 0 V-46 H70 V0" fill="none" stroke="#1b1714" stroke-width="9"/><path d="M-70 0 V-46 H70 V0" fill="none" stroke="#f5edda" stroke-width="5"/>${Array.from({length:9},(_,i)=>`<line x1="${-70+i*17.5}" y1="-46" x2="${-70+i*17.5}" y2="0" stroke="#f5edda" stroke-width="1" opacity=".6"/>`).join('')}</g>${Array.from({length:44},(_,i)=>`<circle cx="${(i*9.3)%400}" cy="${150+((i*37)%90)}" r="6" fill="${['#1b1714','#f5edda','#e5b52f'][i%3]}" stroke="#1b1714" stroke-width="1.5"/>`).join('')}<path d="M0 140 Q200 90 400 140 V250 H0Z" fill="#9a9180" opacity=".35"/>`,
+   /* 1 arquibancada */ `<rect width="400" height="${Z}" fill="url(#vgg1)"/>${Array.from({length:9},(_,r)=>Array.from({length:22},(_,i)=>`<circle cx="${i*19+(r%2)*9}" cy="${110+r*40}" r="7" fill="${['#1b1714','#f5edda','#1b1714','#e5b52f'][(i+r)%4]}" stroke="#1b1714" stroke-width="1.5"/>`).join('')).join('')}${[60,250].map(x=>`<g transform="translate(${x},70)"><rect width="110" height="70" fill="#f5edda" stroke="#1b1714" stroke-width="3"/>${[0,1,2,3,4].map(k=>`<rect x="${k*22}" width="11" height="70" fill="#1b1714"/>`).join('')}</g>`).join('')}`,
+   /* 2 refletores */ `<rect width="400" height="${Z}" fill="url(#vgg2)"/>${[50,350].map(x=>`<g transform="translate(${x},${Z})"><rect x="-6" y="-${Z-120}" width="12" height="${Z-120}" fill="#3a352d" stroke="#1b1714" stroke-width="2"/><rect x="-40" y="-${Z-80}" width="80" height="46" rx="4" fill="#2a261f" stroke="#1b1714" stroke-width="3"/>${[0,1,2].map(k=>`<circle class="vg-luz" cx="${-24+k*24}" cy="-${Z-103}" r="9" fill="#fff4c2"/>`).join('')}<circle cx="0" cy="-${Z-103}" r="70" fill="#fff4c2" opacity=".18"/></g>`).join('')}`,
+   /* 3 serra */ `<rect width="400" height="${Z}" fill="url(#vgg3)"/><circle cx="300" cy="200" r="46" fill="#fff0c4" opacity=".9"/><path d="M0 340 L40 300 L80 318 L130 270 L170 296 L220 250 L270 288 L320 262 L360 292 L400 276 V${Z} H0Z" fill="#6b3f34" stroke="#1b1714" stroke-width="3"/>${Array.from({length:16},(_,i)=>{const w=16+(i*7)%14,h=40+(i*29)%70,x=i*25; return `<rect x="${x}" y="${Z-h}" width="${w}" height="${h}" fill="#2a1d1a" stroke="#1b1714" stroke-width="1.5"/>${Array.from({length:4},(_,k)=>`<rect x="${x+4}" y="${Z-h+8+k*10}" width="3" height="4" fill="#f1c40f" opacity="${(i+k)%3?0.9:0.2}"/>`).join('')}`}).join('')}`,
+   /* 4 nuvens */ `<rect width="400" height="${Z}" fill="url(#vgg4)"/>${nuv(-20,420,1.3)}${nuv(230,380,1.1)}${nuv(120,250,.9,'#ffeedd')}${nuv(280,140,1)}${nuv(-30,90,.8,'#ffe8d6')}`,
+   /* 5 estratosfera */ `<rect width="400" height="${Z}" fill="url(#vgg5)"/>${est(40,.5)}${nuv(240,460,.8,'#d9b7a8')}<g transform="translate(90,220) rotate(-8)"><path d="M0 0 H70 Q84 0 84 6 Q84 12 70 12 H0 Z M26 6 L46 -14 H54 L44 6 Z M26 6 L46 26 H54 L44 6 Z" fill="#f5edda" stroke="#1b1714" stroke-width="2"/></g>`,
+   /* 6 espaço */ `<rect width="400" height="${Z}" fill="#15110f"/>${est(110,1)}<circle cx="290" cy="240" r="58" fill="#efe3c3" stroke="#1b1714" stroke-width="3"/><circle cx="272" cy="226" r="10" fill="#d8caa6"/><circle cx="306" cy="262" r="7" fill="#d8caa6"/><circle cx="300" cy="214" r="5" fill="#d8caa6"/>`,
+   /* 7 galáxia */ `<rect width="400" height="${Z}" fill="#0f0c0b"/>${est(160,1)}<ellipse cx="200" cy="280" rx="170" ry="60" fill="#e5b52f" opacity=".12" transform="rotate(-18 200 280)"/><ellipse cx="200" cy="280" rx="110" ry="30" fill="#fff6dc" opacity=".12" transform="rotate(-18 200 280)"/><g stroke="#e5b52f" stroke-width="1.5" opacity=".8" fill="none"><path d="M140 330 L170 300 L200 310 L230 280 L262 270 L270 240 L250 228 M230 280 L240 330 L210 350"/></g>${[[140,330],[170,300],[200,310],[230,280],[262,270],[270,240],[250,228],[240,330],[210,350]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#fff6dc"/>`).join('')}<path d="M200 80 l9 26 h27 l-22 16 9 26 -23 -16 -23 16 9 -26 -22 -16 h27z" fill="#e5b52f" stroke="#1b1714" stroke-width="2"/>`];
+  const grad=`<defs>
+   <linearGradient id="vgg0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d9a6"/><stop offset=".5" stop-color="#f3cf92"/><stop offset=".54" stop-color="#5aa84b"/></linearGradient>
+   <linearGradient id="vgg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c07c"/><stop offset="1" stop-color="#f6d9a6"/></linearGradient>
+   <linearGradient id="vgg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e89a5c"/><stop offset="1" stop-color="#f2c07c"/></linearGradient>
+   <linearGradient id="vgg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9775a"/><stop offset="1" stop-color="#e89a5c"/></linearGradient>
+   <linearGradient id="vgg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c5662"/><stop offset="1" stop-color="#d9775a"/></linearGradient>
+   <linearGradient id="vgg5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a1f"/><stop offset="1" stop-color="#9c5662"/></linearGradient></defs>`;
+  vgMundo.c=sec.map((s,i)=>`<svg class="vg-sec" style="bottom:${i*Z}px;height:${Z}px" viewBox="0 0 400 ${Z}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${i===0?grad:''}${s}</svg>`).join('');
+  return vgMundo.c; }
+function rnd2(s){ return ()=>{ s=(s*16807)%2147483647; return (s-1)/2147483646; }; }
+const VG_GALO=`<svg viewBox="0 0 160 160" width="96" height="96" aria-hidden="true"><g class="vg-galo-c"><g>  <path d="M46 92 C18 70 10 40 22 30 C28 52 38 62 52 72 C40 48 42 26 56 20 C56 44 62 60 70 70Z" fill="#1b1714" stroke="#1b1714" stroke-width="3" stroke-linejoin="round"/>  <path d="M40 74 C24 60 26 44 34 40" fill="none" stroke="#f5edda" stroke-width="3" opacity=".5"/>  <ellipse cx="82" cy="96" rx="44" ry="34" fill="#f5edda" stroke="#1b1714" stroke-width="4"/>  <path d="M66 118 Q82 132 106 120" fill="none" stroke="#1b1714" stroke-width="3" opacity=".25"/>  <g stroke="#e0a21a" stroke-width="5" stroke-linecap="round"><path d="M76 128 L72 146 M72 146 l-7 4 M72 146 l3 7"/><path d="M92 128 L94 146 M94 146 l-6 5 M94 146 l5 6"/></g>  <path d="M104 80 C106 60 112 48 122 44 L132 70 C124 78 114 86 104 80Z" fill="#f5edda" stroke="#1b1714" stroke-width="4" stroke-linejoin="round"/>  <circle cx="124" cy="46" r="17" fill="#f5edda" stroke="#1b1714" stroke-width="4"/>  <path d="M112 32 C110 20 118 18 120 28 C120 14 130 14 129 27 C133 17 142 20 136 32Z" fill="#c8302a" stroke="#1b1714" stroke-width="3" stroke-linejoin="round"/>  <path d="M139 44 L154 49 L139 54Z" fill="#e5b52f" stroke="#1b1714" stroke-width="3" stroke-linejoin="round"/>  <path d="M136 56 C138 66 130 68 130 58Z" fill="#c8302a" stroke="#1b1714" stroke-width="2.5"/>  <circle cx="129" cy="42" r="4" fill="#1b1714"/><circle cx="130.5" cy="40.5" r="1.4" fill="#fff"/>  <g class="vg-asa"><path d="M88 88 C70 60 40 48 22 52 C40 60 46 66 50 72 C38 70 30 74 26 80 C44 80 52 86 58 92 C50 94 46 100 44 106 C62 100 80 100 92 98Z" fill="#2a2622" stroke="#1b1714" stroke-width="4" stroke-linejoin="round"/>  <path d="M84 90 C66 74 48 66 34 64" fill="none" stroke="#f5edda" stroke-width="2.5" opacity=".35"/></g></g></g></svg>`;
+function vgMostra(){ const p=$('#vgpalco'); if(!p||vgMostra.feito===location.hash+jdHoje().voagalo?.i) return; vgMostra.feito=location.hash+jdHoje().voagalo?.i; const r=p.getBoundingClientRect(); const y=r.bottom+scrollY-innerHeight+12; if(y>scrollY+20) scrollTo({top:y,behavior:'smooth'}); }
+function vgCamera(alt){ vgMostra(); const p=$('#vgpalco'), w=$('#vgmundo'), g=$('#vggalo'); if(!p||!w) return; const H=p.clientHeight, base=H*(p.classList.contains('rev')?.68:.40), gy=vgGy(alt);
+  w.style.transform=`translateY(${Math.max(0,gy-base)}px)`; g.style.bottom=(gy-Math.max(0,gy-base)-40)+'px';
+  const z=vgZona(alt); if(p.dataset.z!==String(z)){ p.dataset.z=z; const zn=$('#vgzn'); if(zn) zn.textContent=VG_ZONAS[z][0]; } }
+function vgAnuncia(z){ const b=$('#vgzona'); if(!b) return; b.innerHTML=`<small>Zona ${z+1} de 8</small><b>${VG_ZONAS[z][0]}</b><span>${VG_ZONAS[z][1]}</span>`; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); }
+function vgVoa(de,para,fim){ const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches, g=$('#vggalo');
+  if(reduz||de===para){ vgCamera(para); if(para>de&&vgZona(para)>vgZona(de)) vgAnuncia(vgZona(para)); fim&&fim(); return; }
+  const D_=600+Math.min(2600,(para-de)*28), t0=performance.now(); let zAnt=vgZona(de); g.classList.add('voa');
+  (function p(t){ const k=Math.min(1,(t-t0)/D_); let u; if(k<.45) u=.7*(1-Math.pow(1-k/.45,3)); else if(k<.66) u=.7; else u=.7+.3*(1-Math.pow(1-(k-.66)/.34,4));
+    const a=de+(para-de)*u; vgCamera(a); const z=vgZona(a); if(z>zAnt){ zAnt=z; vgAnuncia(z); }
+    const n=$('#vgtot'); if(n) n.textContent=Math.round(a);
+    if(k<1) requestAnimationFrame(p); else { g.classList.remove('voa'); fim&&fim(); } })(t0); }
 function vFalaMassa(){
   const Q=fmDia(); if(!Q||Q.length<FM_N) return `<a class="back" href="#desafios">← Desafios</a><p class="empty">Sem perguntas hoje.</p>`;
-  const st=(jdHoje().voagalo ||= {i:0, r:[], fim:false, ok:false, total:0, ini:null});
+  const st=(jdHoje().voagalo ||= {i:0, r:[], fim:false, ok:false, total:0, ini:null}); st.vis ||= [];
   clearInterval(FM_TIMER);
+  const md=FM_MODOS[FM_MODO_DIA];
+  const slots=`<div class="vg-slots">${Q.map((q,i)=>{ const r=st.r[i]; const T=r?VG_TIER(r.pts):null; return `<span class="vg-slot ${T?T[1]:''} ${i===st.i&&!st.fim?'on':''}">${T?T[2]:i+1}</span>`; }).join('')}<b class="vg-tot"><span id="vgtot">${st.total}</span> <small>pts</small></b></div>`;
   const cab=`<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Voa, Galo!</h1>
-   <p class="count">Sete perguntas, 30 segundos cada, até 100 pontos por pergunta. Modo ${FM_MODOS[FM_MODO_DIA][0]}: ${esc(FM_MODOS[FM_MODO_DIA][1].charAt(0).toLowerCase()+FM_MODOS[FM_MODO_DIA][1].slice(1))}</p>
-   <div class="fm-dots">${Q.map((q,i)=>{ const r=st.r[i]; return `<span class="fm-dot ${r?(r.pts>=70?'bom':r.pts>0?'meio':'zero'):''} ${i===st.i&&!st.fim?'on':''}" title="${FM_MODOS[q.modo][0]}">${r?r.pts:FM_MODOS[q.modo][0].charAt(0)}</span>`; }).join('')}<b class="fm-tot">${st.total} <small>/ 700</small></b></div>`;
+   <p class="count">Sete perguntas, 30 segundos cada. Modo ${md[0]}: ${esc(md[1].charAt(0).toLowerCase()+md[1].slice(1))} Cada ponto faz o galo subir: até onde ele chega com as suas respostas?</p>`;
+  const palco=(topo,baixo,alt,rev)=>`<div class="vg-palco${rev?' rev':''}" id="vgpalco" data-z=""><div class="vg-mundo" id="vgmundo">${vgMundo()}</div>
+     <div class="vg-galo" id="vggalo">${VG_GALO}</div><div class="vg-zona" id="vgzona" aria-live="polite"></div>
+     <div class="vg-alt"><small>Altitude</small><b id="vgzn">${VG_ZONAS[vgZona(alt)][0]}</b></div>
+     <div class="vg-topo">${topo}</div><div class="vg-baixo">${baixo}</div></div>`;
+  const q=Q[Math.min(st.i,FM_N-1)], {c,L}=fmVal(q), feito=st.r[st.i];
+  const cartaPerg=`${slots}<div class="vg-card"><small>${md[0]} · Pergunta ${Math.min(st.i,FM_N-1)+1} de ${FM_N}</small><b>${esc(FM_FRASE[q.cat])}</b>${!feito&&!st.fim?`<div class="vg-tempo"><i id="fmbar"></i></div>`:''}</div>`;
   if(st.fim){
-    setTimeout(()=>{ const s=$('#fmshare'); if(s){ const _t=()=>textoRank('Voa, Galo!', `${st.total} de 700`, Math.round(st.total/70)); s.onclick=()=>compartilha(_t()); autoRank(_t()); const w=$('#fmtw'); if(w) w.href=twHref(_t()); } });
-    return cab+`<div class="desaf-fim"><p class="osw">${st.total>=500?'★ Voou alto! Torcedor raiz de verdade.':st.total>=350?'★ Bom jogo!':'Fim de jogo.'} ${st.total} de 700 pontos.</p>
-      <div class="fm-res">${Q.map((q,i)=>{ const r=st.r[i]||{}; return `<div class="fm-linha"><span class="fm-modo ${q.modo}">${FM_MODOS[q.modo][0]}</span><span>${esc(FM_FRASE[q.cat])}</span><b>${r.nome?esc(nomeV(r.nome)):'—'}</b><b class="fm-p">${r.pts||0}</b></div>`; }).join('')}</div>
-      <button type="button" class="more" id="fmshare">Copiar resultado</button><a class="ghost tw" id="fmtw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>
-      <p class="count">Nas perguntas MASSA e RAIZ, a nota passa a vir das respostas da torcida quando a pergunta junta ${FM_MIN} respostas. Antes disso, vale a base do Galo Metrics: números na categoria, gols e jogos pelo Galo, e há quanto tempo o jogador atuou.</p></div>`;
+    setTimeout(()=>{ vgCamera(st.total); const s=$('#fmshare'); if(s){ const _t=()=>textoRank('Voa, Galo!', `${st.total} de 700 · ${VG_ZONAS[vgZona(st.total)][0]}`, Math.round(st.total/70)); s.onclick=()=>compartilha(_t()); autoRank(_t()); const w=$('#fmtw'); if(w) w.href=twHref(_t()); } });
+    const z=vgZona(st.total);
+    return cab+palco(slots,`<div class="vg-ver fim"><div class="vg-ver-cab"><b>O GALO CHEGOU EM: ${VG_ZONAS[z][0]}</b><span>${st.total}<small> pts</small></span></div>
+      <div class="vg-ver-corpo">${Q.map((q,i)=>{ const r=st.r[i]||{}; const T=VG_TIER(r.pts||0); return `<div class="vg-lin ${T[1]}"><span>${esc(FM_FRASE[q.cat].replace(/^Cite um /,'').replace(/^jogador que /,''))}</span><b>${r.nome?esc(nomeV(r.nome)):'—'}</b><i>${T[2]} ${r.pts||0}</i></div>`; }).join('')}
+      <div class="vg-bts"><button type="button" class="more" id="fmshare">Copiar resultado</button><a class="ghost tw" id="fmtw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a></div></div></div>`,st.total,true);
   }
-  const q=Q[st.i], {c,L}=fmVal(q), md=FM_MODOS[q.modo], feito=st.r[st.i];
   if(feito){ // revelação
-    const T=fmTorcida(diaDesafio(),st.i); let lista='';
-    if(feito.fonte==='torcida'){ const tot=T.tot||1; lista=`<p class="count">O que a torcida respondeu (${T.tot} respostas):</p><div class="fm-anim">`+barras(Object.entries(T.c).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([n,k])=>[nomeV(n),k,n===feito.nome]),tot)+'</div>'; }
-    else if(q.modo==='massa'){ const S=L.slice().sort((a,b)=>b.s-a.s).slice(0,5); lista=`<p class="count">As respostas que mais valiam:</p><ol class="fm-top">${S.map(x=>`<li><span>${esc(nomeV(x.n))}</span><small>${fmEra(x)} · ${x.v} ${esc(fmUn(c.un,x.v))}</small><b>100</b></li>`).join('')}</ol>`; }
-    else if(q.modo==='raiz'){ const S=L.slice().sort((a,b)=>a.s-b.s).slice(0,40); const E=embaralha(S,rngDia('fmraiz'+st.i)).slice(0,5); lista=`<p class="count">Respostas bem raiz, que valiam perto de 100:</p><ol class="fm-top">${E.map(x=>`<li><span>${esc(nomeV(x.n))}</span><small>${fmEra(x)} · ${x.v} ${esc(fmUn(c.un,x.v))}</small><b>${fmPontua(q,-1,x,L).pts}</b></li>`).join('')}</ol>`; }
-    else { const S=L.filter(x=>x.e).sort((a,b)=>q.modo==='antigo'?a.e.localeCompare(b.e):b.e.localeCompare(a.e)).slice(0,5); lista=`<p class="count">${q.modo==='antigo'?'As estreias mais antigas':'As estreias mais recentes'}:</p><ol class="fm-top">${S.map((x,i)=>`<li><span>${esc(nomeV(x.n))}</span><small>estreia ${fmtD(x.e)}</small><b>${i===0?100:''}</b></li>`).join('')}</ol>`; }
-    setTimeout(()=>{ const b=$('#fmprox'); if(b) b.onclick=()=>{ if(st.i>=FM_N-1){ st.fim=true; st.ok=st.total>=350; jdFim('voagalo', st.ok, Math.round(st.total/35)); } else { st.i++; st.ini=null; gSave(); } route.keep=true; route(); };
-      const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches, alvo=feito.pts, D_=alvo?2800:900;
-      const verd=alvo>=90?'RAIZ DEMAIS!':alvo>=70?'Muito raiz!':alvo>=40?'Boa lembrança':alvo>0?'Essa a Massa toda sabe':'Não vale';
-      if(!reduz){ const it=[...document.querySelectorAll('.fm-top li, .fm-anim .fin-bar')]; it.reverse().forEach((li,k)=>{ li.style.animationDelay=(D_/1000+.3+k*.16)+'s'; li.classList.add('fm-sobe'); }); }
-      const bal=$('#fmbalao'), n=$('#fmpts'), vd=$('#fmverd'), tri=$('#fmtrilho');
-      const pos=h=>{ bal.style.bottom=`calc(${h}% - ${h*0.7}px)`; n.textContent=Math.round(h); };
-      const fim=()=>{ pos(alvo); vd.textContent=verd; vd.classList.add('on'); tri.classList.add(alvo>=70?'bom':alvo>0?'meio':'zero'); if(alvo>=90) tri.classList.add('festa'); };
-      if(reduz||!bal){ fim(); return; }
-      /* sobe rápido até 70% do alvo, segura (o balão balança), e termina devagar: suspense */
-      const t0=performance.now(); (function p(t){ const k=Math.min(1,(t-t0)/D_); let h;
-        if(k<.45) h=alvo*.7*(1-Math.pow(1-k/.45,3)); else if(k<.68) h=alvo*.7+Math.sin((k-.45)*60)*1.2; else { const u=(k-.68)/.32; h=alvo*.7+alvo*.3*(1-Math.pow(1-u,4)); }
-        bal.style.transform=`translateX(-50%) rotate(${k<1?-10+Math.sin(t/180)*4:-3}deg)`; bal.classList.toggle('voa',k<1); pos(Math.max(0,h)); if(k<1) requestAnimationFrame(p); else fim(); })(t0); });
-    return cab+`<div class="pir-cab fm-cab"><small><span class="fm-modo ${q.modo}">${md[0]}</span> Pergunta ${st.i+1} de ${FM_N}</small><b>${esc(FM_FRASE[q.cat])}</b></div>
-      <div class="fm-sus"><div class="fm-trilho" id="fmtrilho"><span class="fm-m" style="bottom:100%">100</span><span class="fm-m" style="bottom:50%">50</span><span class="fm-m" style="bottom:0">0</span>
-        <div class="fm-balao" id="fmbalao" style="bottom:0"><svg viewBox="0 0 160 160" width="78" height="78" aria-hidden="true"><g class="fm-galo-c">  <path d="M46 92 C18 70 10 40 22 30 C28 52 38 62 52 72 C40 48 42 26 56 20 C56 44 62 60 70 70Z" fill="#1b1714" stroke="#1b1714" stroke-width="3" stroke-linejoin="round"/>  <path d="M40 74 C24 60 26 44 34 40" fill="none" stroke="#f5edda" stroke-width="3" opacity=".5"/>  <ellipse cx="82" cy="96" rx="44" ry="34" fill="#f5edda" stroke="#1b1714" stroke-width="4"/>  <path d="M66 118 Q82 132 106 120" fill="none" stroke="#1b1714" stroke-width="3" opacity=".25"/>  <g stroke="#e0a21a" stroke-width="5" stroke-linecap="round"><path d="M76 128 L72 146 M72 146 l-7 4 M72 146 l3 7"/><path d="M92 128 L94 146 M94 146 l-6 5 M94 146 l5 6"/></g>  <path d="M104 80 C106 60 112 48 122 44 L132 70 C124 78 114 86 104 80Z" fill="#f5edda" stroke="#1b1714" stroke-width="4" stroke-linejoin="round"/>  <circle cx="124" cy="46" r="17" fill="#f5edda" stroke="#1b1714" stroke-width="4"/>  <path d="M112 32 C110 20 118 18 120 28 C120 14 130 14 129 27 C133 17 142 20 136 32Z" fill="#c8302a" stroke="#1b1714" stroke-width="3" stroke-linejoin="round"/>  <path d="M139 44 L154 49 L139 54Z" fill="#e5b52f" stroke="#1b1714" stroke-width="3" stroke-linejoin="round"/>  <path d="M136 56 C138 66 130 68 130 58Z" fill="#c8302a" stroke="#1b1714" stroke-width="2.5"/>  <circle cx="129" cy="42" r="4" fill="#1b1714"/><circle cx="130.5" cy="40.5" r="1.4" fill="#fff"/>  <g class="fm-asa"><path d="M88 88 C70 60 40 48 22 52 C40 60 46 66 50 72 C38 70 30 74 26 80 C44 80 52 86 58 92 C50 94 46 100 44 106 C62 100 80 100 92 98Z" fill="#2a2622" stroke="#1b1714" stroke-width="4" stroke-linejoin="round"/>  <path d="M84 90 C66 74 48 66 34 64" fill="none" stroke="#f5edda" stroke-width="2.5" opacity=".35"/></g></g></svg></div></div>
-        <div class="fm-info"><small>Sua resposta</small><b class="fm-nome">${feito.nome?esc(nomeV(feito.nome)):(feito.txt?esc(feito.txt)+' <em>(não vale)</em>':'Sem resposta')}</b>${feito.nome&&L.find(y=>y.n===feito.nome)?`<small>${fmEra(L.find(y=>y.n===feito.nome))}</small>`:''}${feito.fonte==='torcida'?`<small>${feito.n||0} de ${feito.tot} torcedores responderam igual</small>`:''}<b class="fm-pts" id="fmpts">0</b><span class="fm-verd" id="fmverd"></span></div></div>
-      ${lista}<button type="button" class="more" id="fmprox">${st.i>=FM_N-1?'Ver resultado':'Próxima pergunta →'}</button>`;
+    const T=VG_TIER(feito.pts), de=st.total-feito.pts, jaViu=st.vis[st.i];
+    let ex=[], expl='';
+    const eu=feito.nome?L.find(y=>y.n===feito.nome):null;
+    if(feito.fonte==='torcida'){ const Tt=fmTorcida(diaDesafio(),st.i), tot=Tt.tot||1; ex=Object.entries(Tt.c).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,k])=>({n, txt:nomeV(n), v:Math.round(100*k/tot), un:'%'})); expl=`${feito.n||0} de ${feito.tot} torcedores responderam igual.`; }
+    else { const S=L.slice().sort((a,b)=>b.s-a.s), N=S.length; const pegos=new Set(); const alvos=[.995,.86,.62,.35,.04];
+      alvos.forEach(fr=>{ let i=Math.round(fr*(N-1)); while(i<N&&(pegos.has(S[i].n)||(eu&&S[i].n===eu.n)||/\(/.test(S[i].n))) i++; if(i<N){ pegos.add(S[i].n); ex.push({n:S[i].n, txt:nomeV(S[i].n), sub:fmEra(S[i]), v:fmPontua(q,-1,S[i],L).pts, un:'pts'}); } });
+      if(eu){ const r=S.findIndex(y=>y.s<=eu.s); expl=feito.pts>=60?`Mais raiz que ${Math.round(100*r/Math.max(1,N-1))}% das ${N} respostas certas.`:`Ainda tem ${N-1-r} respostas certas mais raiz que essa.`; }
+      else expl=feito.txt?'Essa resposta não vale para a pergunta.':'O tempo acabou.'; }
+    if(eu||feito.fonte==='torcida'){ if(feito.nome) ex.push({n:feito.nome, txt:nomeV(feito.nome), sub:eu?fmEra(eu):'', v:feito.fonte==='torcida'?Math.round(100*(feito.n||0)/Math.max(1,feito.tot)):feito.pts, un:feito.fonte==='torcida'?'%':'pts', voce:true}); }
+    ex.sort((a,b)=>b.v-a.v);
+    const lista=`<div class="vg-ex"><small>${feito.fonte==='torcida'?'O que a torcida respondeu':'Outras respostas certas'}</small>${ex.map(x=>`<div class="vg-exl ${x.voce?'voce':''}"><span>${esc(x.txt)}${x.voce?' <em>(você)</em>':''}${x.sub?`<small>${esc(x.sub)}</small>`:''}</span><i style="--w:${Math.max(3,x.v)}%"></i><b>${x.v}${x.un==='%'?'%':''}</b></div>`).join('')}</div>`;
+    setTimeout(()=>{ const ver=$('#vgver'); const b=$('#fmprox'); if(b) b.onclick=()=>{ if(st.i>=FM_N-1){ st.fim=true; st.ok=st.total>=350; jdFim('voagalo', st.ok, Math.round(st.total/35)); } else { st.i++; st.ini=null; gSave(); } route.keep=true; route(); };
+      vgCamera(jaViu?st.total:de);
+      if(jaViu){ ver.classList.add('on'); return; }
+      setTimeout(()=>vgVoa(de, st.total, ()=>{ st.vis[st.i]=1; gSave(); ver.classList.add('on'); const it=[...ver.querySelectorAll('.vg-exl')]; it.reverse().forEach((li,k)=>{ li.style.animationDelay=(.25+k*.14)+'s'; li.classList.add('fm-sobe'); }); }), 450); });
+    return cab+palco(cartaPerg,`<div class="vg-ver ${T[1]}" id="vgver"><div class="vg-ver-cab"><b>${T[2]} ${T[0]}</b><span>+${feito.pts}<small> pts</small></span></div>
+      <div class="vg-ver-corpo"><p><b>${feito.nome?esc(nomeV(feito.nome)):(feito.txt?esc(feito.txt):'Sem resposta')}</b>${eu?` · ${fmEra(eu)}`:''}. ${esc(expl)}</p>${lista}
+      <button type="button" class="vg-prox" id="fmprox">${st.i>=FM_N-1?'VER ATÉ ONDE O GALO CHEGOU':'PRÓXIMA PERGUNTA'}</button></div></div>`, de, true);
   }
   if(!st.ini){ st.ini=Date.now(); gSave(); }
   const resta=()=>Math.max(0,FM_T-(Date.now()-st.ini)/1000);
   const responde=(txt,exato)=>{ clearInterval(FM_TIMER); if(st.r[st.i]) return; const x=exato!=null? (L.find(y=>y.n===exato)||null) : fmAcha(txt,L,q.modo); const p=fmPontua(q,st.i,x,L); if(exato!=null) txt=nomeV(exato);
     st.r[st.i]={nome:x?x.n:null, txt:(txt||'').slice(0,40), ...p}; st.total=st.r.reduce((s,r)=>s+((r&&r.pts)||0),0); gSave(); fmSalva(st.i, x?x.n:null); route.keep=true; route(); };
-  /* sugestões enquanto digita: todos os nomes da base (não só os que valem, para não entregar a resposta), com a época para separar homônimos */
   const pool=c.tec? (D.tecnicos||[]).filter(t=>t.jogos).map(t=>({n:t.nome, j:t.jogos, a:String(t.primeiro||'').slice(0,4), b:String(t.ultimo||'').slice(0,4)}))
     : D.jogadores.filter(p=>p.jogos).map(p=>({n:p.nome, j:p.jogos, a:String(p.primeiro||'').slice(0,4), b:String(p.ultimo||'').slice(0,4)}));
   pool.forEach(x=>{ x.k=fmNorm(nomeV(x.n)); x.k2=fmNorm(x.n); });
   const sugere=txt=>{ const k=fmNorm(txt); if(k.replace(/ /g,'').length<4) return [];
     const ini=x=>x.k.startsWith(k)||x.k2.startsWith(k)?0:(' '+x.k).includes(' '+k)||(' '+x.k2).includes(' '+k)?1:x.k.includes(k)?2:9;
-    return pool.map(x=>[ini(x),x]).filter(([r])=>r<9).sort((a,b)=>a[0]-b[0]||b[1].j-a[1].j).slice(0,7).map(([,x])=>x); };
-  setTimeout(()=>{ const inp=$('#fminp'), bar=$('#fmbar'), box=$('#fmsug'); if(!inp) return; inp.focus(); let sel=-1, atual=[];
+    return pool.map(x=>[ini(x),x]).filter(([r])=>r<9).sort((a,b)=>a[0]-b[0]||b[1].j-a[1].j).slice(0,6).map(([,x])=>x); };
+  setTimeout(()=>{ vgCamera(st.total); const inp=$('#fminp'), bar=$('#fmbar'), box=$('#fmsug'); if(!inp) return; inp.focus({preventScroll:true}); let sel=-1, atual=[];
     const homon=n=>pool.filter(y=>y.k===fmNorm(nomeV(n))).length>1;
     const pinta=()=>{ box.innerHTML=atual.map((x,i)=>`<button type="button" class="fm-sug${i===sel?' on':''}" data-i="${i}"><b>${esc(nomeV(x.n))}</b><small>${x.a===x.b?x.a:x.a+'–'+x.b}${homon(x.n)?' · '+x.j+' jogos':''}</small></button>`).join(''); box.hidden=!atual.length;
       box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>responde('',atual[+b.dataset.i].n)); };
@@ -1802,12 +1844,9 @@ function vFalaMassa(){
     inp.onkeydown=e=>{ if(e.key==='ArrowDown'&&atual.length){ e.preventDefault(); sel=(sel+1)%atual.length; pinta(); }
       else if(e.key==='ArrowUp'&&atual.length){ e.preventDefault(); sel=(sel-1+atual.length)%atual.length; pinta(); }
       else if(e.key==='Enter'){ e.preventDefault(); $('#fmok').click(); } };
-    FM_TIMER=setInterval(()=>{ if(!location.hash.startsWith('#desafio-voagalo')){ clearInterval(FM_TIMER); return; } const r=resta(); bar.style.width=(r/FM_T*100)+'%'; bar.classList.toggle('pouco',r<8); $('#fmseg').textContent=Math.ceil(r); if(r<=0) responde(inp.value); },200); });
-  return cab+`<div class="pir-cab fm-cab"><small><span class="fm-modo ${q.modo}">${md[0]}</span> Pergunta ${st.i+1} de ${FM_N}</small><b>${esc(FM_FRASE[q.cat])}</b></div>
-    <p class="fm-expl">${esc(md[1])}</p>
-    <div class="fm-tempo"><i id="fmbar" style="width:${resta()/FM_T*100}%"></i><span id="fmseg">${Math.ceil(resta())}</span></div>
-    <div class="fm-resp"><div class="fm-campo"><input id="fminp" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="${c.tec?'Comece a digitar o técnico':'Comece a digitar o jogador'}" aria-label="Sua resposta" aria-controls="fmsug"><div class="fm-sugs" id="fmsug" role="listbox" hidden></div></div><button type="button" class="more" id="fmok">Responder</button></div>
-    <p class="count">Digite pelo menos 4 letras para ver as opções. Toque no nome para responder.</p>`;
+    const tick=()=>{ if(!$('#fmbar')){ clearInterval(FM_TIMER); return; } const r=resta(); bar.style.width=(r/FM_T*100)+'%'; bar.classList.toggle('pouco',r<8); if(r<=0) responde(inp.value); };
+    tick(); FM_TIMER=setInterval(tick,200); });
+  return cab+palco(cartaPerg,`<div class="vg-resp"><div class="fm-sugs vg-sugs" id="fmsug" role="listbox" hidden></div><div class="vg-campo"><input id="fminp" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="${c.tec?'Nome do técnico (4 letras ou mais)':'Nome do jogador (4 letras ou mais)'}" aria-label="Sua resposta" aria-controls="fmsug"><button type="button" id="fmok">CONFIRMAR</button></div></div>`, st.total);
 }
 
 /* Mais ou menos */

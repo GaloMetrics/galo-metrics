@@ -2814,3 +2814,54 @@ footer{font-size:13px;line-height:1.6;color:var(--ink2)}
 .fm-balao.voa .fm-asa{animation-play-state:running;animation-duration:.16s}
 @keyframes fmAsa{from{transform:rotate(-22deg)}to{transform:rotate(18deg)}}
 @media (prefers-reduced-motion: reduce){.fm-asa{animation:none}}
+
+/* Voa, Galo! palco */
+.vg-palco{position:relative;height:clamp(560px,80vh,780px);overflow:hidden;border:3px solid #171714;margin:14px 0 8px;background:#f6d9a6;box-shadow:6px 6px 0 #171714;isolation:isolate}
+.vg-mundo{position:absolute;left:0;right:0;bottom:0;height:4480px;will-change:transform;z-index:0}
+.vg-sec{position:absolute;left:0;width:100%;display:block}
+.vg-luz{animation:vgLuz 1.6s ease-in-out infinite alternate}@keyframes vgLuz{to{opacity:.55}}
+.vg-galo{position:absolute;left:50%;transform:translateX(-50%);z-index:2;animation:vgBoia 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes vgBoia{50%{margin-bottom:10px}}
+.vg-asa{transform-origin:88px 92px;animation:fmAsa .5s ease-in-out infinite alternate}
+.vg-galo.voa{animation:none}.vg-galo.voa .vg-asa{animation-duration:.14s}
+.vg-galo.voa svg{transform:rotate(-14deg)}
+.vg-zona{position:absolute;left:0;right:0;top:44%;z-index:3;text-align:center;color:#f5edda;opacity:0;pointer-events:none;-webkit-text-stroke:6px #171714;paint-order:stroke fill}
+.vg-zona.on{animation:vgZona 2s ease forwards}
+@keyframes vgZona{0%{opacity:0;transform:scale(.8)}15%{opacity:1;transform:scale(1.04)}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
+.vg-zona small{display:block;font:700 13px Oswald,sans-serif;letter-spacing:3px;-webkit-text-stroke:4px #171714}
+.vg-zona b{display:block;font:700 clamp(36px,9vw,58px)/1 Oswald,sans-serif;letter-spacing:2px}
+.vg-zona span{display:block;font:700 16px Oswald,sans-serif;letter-spacing:2px;-webkit-text-stroke:4px #171714}
+.vg-alt{position:absolute;right:10px;top:50%;z-index:3;background:rgba(23,21,18,.85);color:#f5edda;border:2px solid #e5b52f;padding:4px 8px;text-align:right;transform:translateY(-50%)}
+.vg-alt small{display:block;font:700 9px Oswald,sans-serif;letter-spacing:2px;opacity:.7}.vg-alt b{font:700 12px Oswald,sans-serif;letter-spacing:1px}
+.vg-topo{position:absolute;left:10px;right:10px;top:10px;z-index:4}
+.vg-baixo{position:absolute;left:10px;right:10px;bottom:10px;z-index:4}
+.vg-slots{display:flex;align-items:center;gap:5px;justify-content:center;margin-bottom:6px}
+.vg-slot{width:30px;height:30px;border:2px solid #171714;background:#f5edda;display:flex;align-items:center;justify-content:center;font:700 13px Oswald,sans-serif;color:#171714}
+.vg-slot.on{background:#171714;color:#e5b52f;box-shadow:0 0 0 2px #e5b52f}
+.vg-slot.perfeito{background:#e5b52f}.vg-slot.excelente{background:#c9971f;color:#fff8e8}.vg-slot.otimo{background:#2f8a4a;color:#fff8e8}.vg-slot.bom{background:#8a6a3d;color:#fff8e8}.vg-slot.fraco{background:#c2412d;color:#fff8e8}.vg-slot.nulo{background:#6b655c;color:#fff8e8}
+.vg-tot{margin-left:8px;background:#171714;color:#f5edda;padding:3px 10px;font:700 18px Oswald,sans-serif;border:2px solid #e5b52f}.vg-tot small{font-size:11px;opacity:.7}
+.vg-card{background:rgba(23,21,18,.94);color:#f5edda;border:3px solid #171714;box-shadow:4px 4px 0 rgba(0,0,0,.35);padding:12px 14px 10px;text-align:center}
+.vg-card small{display:block;font:700 11px Oswald,sans-serif;letter-spacing:2.5px;color:#e5b52f}
+.vg-card b{display:block;font:700 clamp(19px,4.6vw,26px)/1.15 Oswald,sans-serif;margin-top:4px}
+.vg-tempo{height:6px;background:#3a352c;margin-top:10px;overflow:hidden}.vg-tempo i{display:block;height:100%;background:#e5b52f;transition:width .2s linear}.vg-tempo i.pouco{background:#c2412d}
+.vg-resp{position:relative}
+.vg-campo{display:flex;gap:6px;background:rgba(23,21,18,.94);border:3px solid #171714;padding:8px}
+.vg-campo input{flex:1;min-width:0;font-size:17px;padding:11px;border:2px solid #e5b52f;background:#fffdf6;border-radius:0}
+.vg-campo button{font:700 14px Oswald,sans-serif;letter-spacing:1.5px;background:#e5b52f;color:#171714;border:2px solid #171714;padding:0 14px;cursor:pointer}
+.vg-sugs{position:absolute!important;left:0;right:0;bottom:calc(100% + 4px);top:auto!important;margin:0!important;z-index:6}
+.vg-ver{background:#fffdf6;border:3px solid #171714;box-shadow:5px 5px 0 rgba(0,0,0,.4);transform:translateY(120%);opacity:0;transition:transform .5s cubic-bezier(.2,1.2,.4,1),opacity .3s;max-height:calc(clamp(560px,80vh,780px) * .56);overflow:auto}
+.vg-ver.on,.vg-ver.fim{transform:none;opacity:1}
+.vg-ver-cab{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;background:#6b655c;color:#fff8e8}
+.vg-ver-cab b{font:700 22px Oswald,sans-serif;letter-spacing:2px}.vg-ver-cab span{font:700 30px Oswald,sans-serif}.vg-ver-cab small{font-size:13px}
+.vg-ver.perfeito .vg-ver-cab{background:#e5b52f;color:#171714}.vg-ver.excelente .vg-ver-cab{background:#c9971f}.vg-ver.otimo .vg-ver-cab{background:#2f8a4a}.vg-ver.bom .vg-ver-cab{background:#8a6a3d}.vg-ver.fraco .vg-ver-cab{background:#c2412d}.vg-ver.fim .vg-ver-cab{background:#171714;color:#e5b52f}
+.vg-ver-corpo{padding:10px 14px 12px}.vg-ver-corpo>p{margin:0 0 6px;font-size:13.5px;line-height:1.35}
+.vg-ex>small{display:block;font:700 11px Oswald,sans-serif;letter-spacing:2px;opacity:.6;margin-bottom:4px}
+.vg-exl{display:grid;grid-template-columns:1fr 30% 34px;gap:8px;align-items:center;padding:2px 0;font-size:13.5px}
+.vg-exl span small{display:inline;font-size:11px;opacity:.6;margin-left:6px}
+.vg-exl i{height:8px;background:#e2d9c6;position:relative}.vg-exl i:after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#171714}
+.vg-exl b{font:700 16px Oswald,sans-serif;text-align:right}
+.vg-exl.voce{background:#f6e7b8;margin:0 -6px;padding:4px 6px}.vg-exl.voce em{font-style:normal;color:#9a7414;font-size:12px}.vg-exl.voce i:after{background:#e5b52f}
+.vg-prox{width:100%;margin-top:8px;position:sticky;bottom:0;font:700 15px Oswald,sans-serif;letter-spacing:2px;background:#171714;color:#f5edda;border:0;padding:12px;cursor:pointer}
+.vg-lin{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid rgba(23,23,20,.12);font-size:13px}.vg-lin b{font-size:14px}.vg-lin i{font:700 15px Oswald,sans-serif;font-style:normal;min-width:44px;text-align:right}
+.vg-bts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media (prefers-reduced-motion: reduce){.vg-galo,.vg-asa,.vg-luz{animation:none}.vg-ver{transition:none}}
