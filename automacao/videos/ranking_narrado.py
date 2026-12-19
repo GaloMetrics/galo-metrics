@@ -37,6 +37,8 @@ for c in CENAS:
 @lru_cache(maxsize=None)
 def esc(nome,hh):
     cr=crest(9999,hh) if nome=='galo' else Image.open(f'{R}/escudos/{nome}.webp').convert('RGBA')
+    if nome=='cruzeiro-mg':  # pedido do dono em 19/12/2026: de cabeça para baixo e em preto e branco
+        al=cr.getchannel('A'); cr=cr.convert('L').convert('RGBA'); cr.putalpha(al); cr=cr.rotate(180)
     s=min(hh/cr.height,hh/cr.width); return cr.resize((int(cr.width*s),int(cr.height*s)),Image.LANCZOS)
 def cola(im,e,cx,cy): im.paste(e,(int(cx-e.width/2),int(cy-e.height/2)),e)
 def cab(im,c):
