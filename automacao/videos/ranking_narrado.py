@@ -127,7 +127,7 @@ else:
         if 'tn' in c: ev.append([c['tn']+0.9,'impacto',0.6])
     json.dump(ev,open(TMP+'.json','w')); subprocess.run(['python3',R+'/automacao/videos/sfx.py',TMP+'.json',TMP+'.wav',str(DUR)],check=True,stdout=subprocess.DEVNULL)
     # com hino: hino baixo por baixo da voz. sem hino: só voz e efeitos.
-    h=0.22 if V['hino'] else 0  # 0.22 para a diferença entre com e sem hino ser audível no teste
+    h=0.14 if V['hino'] else 0  # 0.14: o dono pediu o hino mais baixo em 19/12/2026 (era 0.22)
     cmd=['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-f','lavfi','-i','anullsrc=r=44100:cl=stereo','-i',R+'/automacao/audio/hino-base.mp3','-i',TMP+'.wav',
      '-filter_complex',f'[1:a]anull[v];[2:a]volume={h},afade=t=out:st={DUR-2}:d=2[h];[3:a]volume=0.18[s];[v][h][s]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[a]',
      '-map','0:v','-map','[a]','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-t',f'{DUR:.2f}','-movflags','+faststart',OUT]

@@ -1,6 +1,6 @@
 {
  "pilula": "MÉDIA DE PÚBLICO",
- "fonte_dados": "Levantamento do UOL Esporte desde 1972 (via Bolavip, 2023), atualizado com Flamengo de 2023 a 2026. CONFERIR: RSSSF e Wikipédia divergem em alguns anos (1971, 1994, 1995, 1997).",
+ "fonte_dados": "UOL Esporte desde 1972 (via Bolavip, 2023), com Flamengo de 2022 a 2026. 1971 incluído por decisão do dono em 19/12/2026: a Wikipédia dá o Galo como líder (33.359), outro levantamento dá o Flamengo (37.026). Divergem também 1994, 1995 e 1997.",
  "variantes": {
   "a": {
    "gancho": "Nem na Série B a torcida do Galo perdeu pra ninguém.",
@@ -44,7 +44,7 @@
    "hino": true
   }
  },
- "corpo": "Bahia liderou a média de público 3 vezes. Cruzeiro, 4. Corinthians, 10. Flamengo, 19. E o Galo, 10 vezes. Foi em 1977, 1990, 1991, 1994, 1995, 1996, 1997, 1999, 2001 e 2021. E ainda falta uma. Em 2006, na Série B, o Galo levou 31.915 pessoas por jogo. Foi a maior média do Brasil, acima de todos os times da Série A. Você foi em algum jogo de 2006? Comenta aqui. Mais números do Galo em galometrics.com.br.",
+ "corpo": "Bahia liderou a média de público 3 vezes. Cruzeiro, 4. Corinthians, 10. Flamengo, 19. E o Galo, 11 vezes. Foi em 1971, 1977, 1990, 1991, 1994, 1995, 1996, 1997, 1999, 2001 e 2021. E ainda falta uma. Em 2006, na Série B, o Galo levou 31.915 pessoas por jogo. Foi a maior média do Brasil, acima de todos os times da Série A. Você foi em algum jogo de 2006? Comenta aqui. Mais números do Galo em galometrics.com.br.",
  "cenas": [
   {
    "tipo": "ranking",
@@ -52,7 +52,7 @@
     "VEZES COM A MAIOR MÉDIA",
     "DE PÚBLICO DO BRASILEIRÃO"
    ],
-   "fonte": "desde 1972 · levantamento UOL Esporte, atualizado",
+   "fonte": "UOL Esporte, atualizado, com 1971 para o Galo",
    "itens": [
     {
      "nome": "Flamengo",
@@ -63,7 +63,7 @@
     {
      "nome": "Galo",
      "escudo": "galo",
-     "v": 10,
+     "v": 11,
      "gatilho": "Galo"
     },
     {
@@ -89,12 +89,18 @@
   {
    "tipo": "lista",
    "colunas": 2,
-   "gatilho": "1977",
+   "gatilho": "1971",
    "titulo": [
-    "OS 10 ANOS",
+    "OS 11 ANOS",
     "DO GALO"
    ],
    "itens": [
+    {
+     "ano": "1971",
+     "nome": "",
+     "sub": "",
+     "gatilho": "1971"
+    },
     {
      "ano": "1977",
      "nome": "",
@@ -155,7 +161,8 @@
      "sub": "",
      "gatilho": "2021"
     }
-   ]
+   ],
+   "fonte": "1971 varia conforme a fonte"
   },
   {
    "tipo": "numero",
