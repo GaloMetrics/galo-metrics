@@ -1763,17 +1763,30 @@ function vFalaMassa(){
   }
   if(!st.ini){ st.ini=Date.now(); gSave(); }
   const resta=()=>Math.max(0,FM_T-(Date.now()-st.ini)/1000);
-  const responde=(txt)=>{ clearInterval(FM_TIMER); if(st.r[st.i]) return; const x=fmAcha(txt,L,q.modo); const p=fmPontua(q,st.i,x,L);
+  const responde=(txt,exato)=>{ clearInterval(FM_TIMER); if(st.r[st.i]) return; const x=exato!=null? (L.find(y=>y.n===exato)||null) : fmAcha(txt,L,q.modo); const p=fmPontua(q,st.i,x,L); if(exato!=null) txt=nomeV(exato);
     st.r[st.i]={nome:x?x.n:null, txt:(txt||'').slice(0,40), ...p}; st.total=st.r.reduce((s,r)=>s+((r&&r.pts)||0),0); gSave(); fmSalva(st.i, x?x.n:null); route.keep=true; route(); };
-  setTimeout(()=>{ const inp=$('#fminp'), bar=$('#fmbar'); if(!inp) return; inp.focus();
-    $('#fmok').onclick=()=>responde(inp.value); inp.onkeydown=e=>{ if(e.key==='Enter'){ e.preventDefault(); responde(inp.value); } };
+  /* sugestões enquanto digita: todos os nomes da base (não só os que valem, para não entregar a resposta), com a época para separar homônimos */
+  const pool=c.tec? (D.tecnicos||[]).filter(t=>t.jogos).map(t=>({n:t.nome, j:t.jogos, a:String(t.primeiro||'').slice(0,4), b:String(t.ultimo||'').slice(0,4)}))
+    : D.jogadores.filter(p=>p.jogos).map(p=>({n:p.nome, j:p.jogos, a:String(p.primeiro||'').slice(0,4), b:String(p.ultimo||'').slice(0,4)}));
+  pool.forEach(x=>{ x.k=fmNorm(nomeV(x.n)); x.k2=fmNorm(x.n); });
+  const sugere=txt=>{ const k=fmNorm(txt); if(k.length<2) return [];
+    const ini=x=>x.k.startsWith(k)||x.k2.startsWith(k)?0:(' '+x.k).includes(' '+k)||(' '+x.k2).includes(' '+k)?1:x.k.includes(k)?2:9;
+    return pool.map(x=>[ini(x),x]).filter(([r])=>r<9).sort((a,b)=>a[0]-b[0]||b[1].j-a[1].j).slice(0,7).map(([,x])=>x); };
+  setTimeout(()=>{ const inp=$('#fminp'), bar=$('#fmbar'), box=$('#fmsug'); if(!inp) return; inp.focus(); let sel=-1, atual=[];
+    const homon=n=>pool.filter(y=>y.k===fmNorm(nomeV(n))).length>1;
+    const pinta=()=>{ box.innerHTML=atual.map((x,i)=>`<button type="button" class="fm-sug${i===sel?' on':''}" data-i="${i}"><b>${esc(nomeV(x.n))}</b><small>${x.a===x.b?x.a:x.a+'–'+x.b}${homon(x.n)?' · '+x.j+' jogos':''}</small></button>`).join(''); box.hidden=!atual.length;
+      box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>responde('',atual[+b.dataset.i].n)); };
+    inp.oninput=()=>{ atual=sugere(inp.value); sel=atual.length?0:-1; pinta(); };
+    $('#fmok').onclick=()=>{ if(sel>=0&&atual[sel]) responde('',atual[sel].n); else responde(inp.value); };
+    inp.onkeydown=e=>{ if(e.key==='ArrowDown'&&atual.length){ e.preventDefault(); sel=(sel+1)%atual.length; pinta(); }
+      else if(e.key==='ArrowUp'&&atual.length){ e.preventDefault(); sel=(sel-1+atual.length)%atual.length; pinta(); }
+      else if(e.key==='Enter'){ e.preventDefault(); $('#fmok').click(); } };
     FM_TIMER=setInterval(()=>{ if(!location.hash.startsWith('#desafio-falamassa')){ clearInterval(FM_TIMER); return; } const r=resta(); bar.style.width=(r/FM_T*100)+'%'; bar.classList.toggle('pouco',r<8); $('#fmseg').textContent=Math.ceil(r); if(r<=0) responde(inp.value); },200); });
-  const nomes=[...new Set((c.tec?(D.tecnicos||[]).map(t=>t.nome):D.jogadores.map(p=>p.nome)).map(n=>nomeV(n)))].sort((a,b)=>a.localeCompare(b,'pt'));
   return cab+`<div class="pir-cab fm-cab"><small><span class="fm-modo ${q.modo}">${md[0]}</span> Pergunta ${st.i+1} de ${FM_N}</small><b>${esc(FM_FRASE[q.cat])}</b></div>
     <p class="fm-expl">${esc(md[1])}</p>
     <div class="fm-tempo"><i id="fmbar" style="width:${resta()/FM_T*100}%"></i><span id="fmseg">${Math.ceil(resta())}</span></div>
-    <div class="fm-resp"><input id="fminp" list="fml" autocomplete="off" placeholder="${c.tec?'Nome do técnico':'Nome do jogador'}" aria-label="Sua resposta"><button type="button" class="more" id="fmok">Responder</button></div>
-    <datalist id="fml">${nomes.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`;
+    <div class="fm-resp"><div class="fm-campo"><input id="fminp" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="${c.tec?'Comece a digitar o técnico':'Comece a digitar o jogador'}" aria-label="Sua resposta" aria-controls="fmsug"><div class="fm-sugs" id="fmsug" role="listbox" hidden></div></div><button type="button" class="more" id="fmok">Responder</button></div>
+    <p class="count">As opções aparecem enquanto você digita. Toque no nome para responder.</p>`;
 }
 
 /* Mais ou menos */
