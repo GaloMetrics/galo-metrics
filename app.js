@@ -1709,12 +1709,48 @@ const FM_MODO_DIA='raiz', FM_SEQ=Array(7).fill(FM_MODO_DIA);
 const FM_FRASE={gols:'Cite um jogador que fez gol pelo Galo',jogos:'Cite um jogador que já jogou pelo Galo',bra:'Cite um jogador que fez gol pelo Galo no Campeonato Brasileiro',min:'Cite um jogador que fez gol pelo Galo no Campeonato Mineiro',
   sula:'Cite um jogador que fez gol pelo Galo em Libertadores ou Sul-Americana',cdb:'Cite um jogador que fez gol pelo Galo na Copa do Brasil',ame:'Cite um jogador que fez gol contra o América',mineirao:'Cite um jogador que fez gol pelo Galo no Mineirão',
   fora:'Cite um jogador que fez gol pelo Galo fora de casa',vit:'Cite um jogador que venceu jogos com a camisa do Galo',pen:'Cite um jogador que fez gol de pênalti pelo Galo',lib:'Cite um jogador que jogou a Libertadores pelo Galo',tec:'Cite um técnico do Galo'};
-function fmCats(){ const C=pirCats().filter(c=>FM_FRASE[c.id]).map(c=>({id:c.id, V:c.v, un:c.un}));
-  C.push({id:'tec', un:'jogos', tec:true, V:()=>{ const o={}; (D.tecnicos||[]).forEach(t=>{ if(t.jogos) o[t.nome]=t.jogos; }); return o; }}); return C; }
+/* Perguntas específicas (pedido do dono em 19/12/2026: nada de "jogou pelo Galo", que vale para quase todo mundo).
+   Cada pergunta é um recorte (um ano, um rival, um estádio, um companheiro) com entre FM_RMIN e FM_RMAX respostas certas na base. */
+const FM_RMIN=12, FM_RMAX=110;
+const FM_ICONES=['Reinaldo','Ronaldinho Gaúcho','Hulk','Marques','Éder Aleixo','Toninho Cerezo','Dario','Victor','Guilherme','Diego Tardelli','Paulo Isidoro','Luisinho','João Leite','Réver','Ubaldo','Kafunga','Said','Guará','Bernard','Jô'];
+const FM_RIVAIS=[['flamengo','o Flamengo'],['corinthians','o Corinthians'],['palmeiras','o Palmeiras'],['sao paulo','o São Paulo'],['fluminense','o Fluminense'],['botafogo','o Botafogo'],['vasco','o Vasco'],['gremio','o Grêmio'],['internacional','o Internacional'],['santos','o Santos'],['bahia','o Bahia'],['america mg','o América'],['villa nova','o Villa Nova']];
+const FM_ESTADIOS=[['Arena MRV','na Arena MRV'],['Independência','no Independência'],['Maracanã','no Maracanã'],['Morumbi','no Morumbi'],['Mineirão','no Mineirão']];
+function fmCats(){ if(fmCats.c) return fmCats.c;
+  const el=e=>e?[...new Set([...(e.titulares||[]),...(e.substituicoes||[]).map(x=>x.entrou)])].filter(Boolean):[];
+  const add=(o,k,v=1)=>{ o[k]=(o[k]||0)+v; }, M={}, put=(id,fam,txt,un,k,v)=>{ const c=(M[id] ||= {id,fam,txt,un,o:{}}); add(c.o,k,v); };
+  const cru=j=>/^cruzeiro|^palestra/.test(j.adversario_id||'')||j.adversario==='Palestra Itália';
+  const dec=a=>`anos ${String(a).slice(2,3)}0`, decT=a=>a>=2000?`na década de ${Math.floor(a/10)*10}`:`nos ${dec(a)}`;
+  J.forEach(j=>{ const a=+j.temporada||0, P=el(j.escalacao_galo), G=(j.gols||[]).filter(isGoal);
+    if(j.grupo==='Campeonato Brasileiro'&&a>=1971) P.forEach(n=>put('br'+a,'br',`Cite um jogador que jogou pelo Galo no Brasileirão de ${a}`,'jogos',n));
+    if(j.grupo==='Libertadores') P.forEach(n=>put('lib'+a,'lib',`Cite um jogador que jogou a Libertadores de ${a} pelo Galo`,'jogos',n));
+    if(j.grupo==='Copa do Brasil') P.forEach(n=>put('cdb'+a,'cdb',`Cite um jogador que jogou a Copa do Brasil de ${a} pelo Galo`,'jogos',n));
+    if(cru(j)&&a>=1930) P.forEach(n=>put('crj'+Math.floor(a/10),'crj',`Cite um jogador que jogou clássico contra o Cruzeiro ${decT(a)}`,'clássicos',n));
+    G.forEach(g=>{ const n=g.jogador, t=nrm(g.tipo||'');
+      if(a) put('ga'+a,'ga',`Cite um jogador que fez gol pelo Galo em ${a}`,'gols',n);
+      if(cru(j)) put('crg'+Math.floor(a/10),'crg',`Cite um jogador que fez gol no Cruzeiro ${decT(a)}`,'gols',n);
+      const rv=FM_RIVAIS.find(([k])=>(j.adversario_id||'').startsWith(k)); if(rv) put('rv'+rv[0],'rv',`Cite um jogador que fez gol contra ${rv[1]}`,'gols',n);
+      const es=FM_ESTADIOS.find(([k])=>j.estadio===k); if(es&&!(es[0]==='Mineirão'&&a<1965)) put('es'+es[0]+(es[0]==='Mineirão'?Math.floor(a/10):''),'es',`Cite um jogador que fez gol pelo Galo ${es[1]}${es[0]==='Mineirão'?' '+decT(a):''}`,'gols',n);
+      if(t.includes('falta')) put('falta','falta','Cite um jogador que fez gol de falta pelo Galo','gols',n);
+      if(j.grupo==='Libertadores') put('libg','libg','Cite um jogador que fez gol pelo Galo na Libertadores','gols',n);
+      if(j.fase&&/final/i.test(j.fase)&&!/semi|quartas|oitavas/i.test(j.fase)) put('final','final','Cite um jogador que fez gol pelo Galo em jogo de final','gols',n);
+    });
+    FM_ICONES.forEach(ic=>{ if(P.includes(ic)) P.forEach(n=>{ if(n!==ic) put('co'+ic,'co',`Cite um jogador que jogou ao lado de ${nomeV(ic)} pelo Galo`,'jogos juntos',n); }); });
+  });
+  (D.jogadores||[]).forEach(p=>{ const a=+String(p.primeiro||'').slice(0,4); if(a>=1950&&(p.jogos||0)>0) put('es'+a+'x','est',`Cite um jogador que estreou pelo Galo em ${a}`,'jogos',p.nome,p.jogos); });
+  const C=Object.values(M).map(c=>({id:c.id, fam:c.fam, txt:c.txt, un:c.un, n:Object.keys(c.o).length, V:()=>c.o}));
+  /* as categorias antigas continuam na lista só para ler partidas já jogadas */
+  pirCats().filter(c=>FM_FRASE[c.id]).forEach(c=>C.push({id:c.id, V:c.v, un:c.un, txt:FM_FRASE[c.id]}));
+  C.push({id:'tec', un:'jogos', tec:true, txt:FM_FRASE.tec, V:()=>{ const o={}; (D.tecnicos||[]).forEach(t=>{ if(t.jogos) o[t.nome]=t.jogos; }); return o; }});
+  if(ESC_OK) fmCats.c=C; return C; }
+const fmTxt=id=>((fmCats().find(c=>c.id===id)||{}).txt)||FM_FRASE[id]||'';
 function fmEstreia(n,tec){ if(tec){ const t=(D.tecnicos||[]).find(x=>x.nome===n); return (t&&t.primeiro)||''; } const p=pjDe(n); return (p&&p.primeiro)||''; }
-function fmDia0(){ const r=rngDia('voagalo'), C=embaralha(fmCats(),r), out=[], usados=new Set();
-  FM_SEQ.forEach(modo=>{ for(const c of C){ if(usados.has(c.id)) continue; if((modo==='antigo'||modo==='recente')&&['jogos','gols'].includes(c.id)===false&&r()<.5) continue;
-      const V=c.V(); const n=Object.keys(V).filter(k=>V[k]>0).length; if(n<15) continue; usados.add(c.id); out.push({cat:c.id, modo}); return; } });
+function fmAno(t){ const m=t.match(/\b(19|20)\d\d\b/); if(m) return +m[0]; const d=t.match(/anos (\d)0/); return d?1900+10*+d[1]:0; }
+const FM_GRUPO={br:'comp',lib:'comp',cdb:'comp',crg:'cru',crj:'cru'}, FM_GMAX={comp:2,cru:1};
+function fmDia0(sem){ const r=rngDia('voagalo'+(sem||'')), C=embaralha(fmCats().filter(c=>c.fam&&c.n>=FM_RMIN&&c.n<=FM_RMAX&&!(fmAno(c.txt)&&fmAno(c.txt)<1950)),r), out=[], ja={};
+  /* variedade: uma pergunta por família, no máximo 2 de "jogou a competição X no ano Y", 1 de clássico, nunca dois anos iguais e só uma pergunta de antes de 1980 (difícil, mas não impossível) */
+  for(const c of C){ if(out.length>=FM_N) break; const ano=fmAno(c.txt), g=FM_GRUPO[c.fam];
+    if(ja[c.fam]||(ano&&ja['a'+ano])||(g&&(ja[g]||0)>=FM_GMAX[g])||(ano&&ano<1980&&ja.velho)) continue;
+    ja[c.fam]=1; if(ano) ja['a'+ano]=1; if(g) ja[g]=(ja[g]||0)+1; if(ano&&ano<1980) ja.velho=1; out.push({cat:c.id, modo:FM_MODO_DIA}); }
   return out; }
 function fmDia(){ return diaMemo('voagalo', fmDia0); }
 function fmNorm(s){ return semAc(String(s||'')).replace(/\(.*?\)/g,'').replace(/[^A-Z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
@@ -1813,7 +1849,8 @@ function vgVoa(de,para,fim){ const reduz=matchMedia('(prefers-reduced-motion: re
     if(k<1) requestAnimationFrame(p); else { g.classList.remove('voa'); fim&&fim(); } })(t0); }
 function vFalaMassa(){
   const Q=fmDia(); if(!Q||Q.length<FM_N) return `<a class="back" href="#desafios">← Desafios</a><p class="empty">Sem perguntas hoje.</p>`;
-  const st=(jdHoje().voagalo ||= {i:0, r:[], fim:false, ok:false, total:0, ini:null}); st.vis ||= [];
+  const qk=Q.map(q=>q.cat).join(','); if(jdHoje().voagalo&&jdHoje().voagalo.qk!==qk) delete jdHoje().voagalo;
+  const st=(jdHoje().voagalo ||= {i:0, r:[], fim:false, ok:false, total:0, ini:null, qk}); st.vis ||= [];
   clearInterval(FM_TIMER);
   const md=FM_MODOS[FM_MODO_DIA];
   const slots=`<div class="vg-slots">${Q.map((q,i)=>{ const r=st.r[i]; const T=r?VG_TIER(r.pts):null; return `<span class="vg-slot ${T?T[1]:''} ${i===st.i&&!st.fim?'on':''}">${T?T[2]:i+1}</span>`; }).join('')}<b class="vg-tot"><span id="vgtot">${st.total}</span> <small>pts</small></b></div>`;
@@ -1824,12 +1861,12 @@ function vFalaMassa(){
      <div class="vg-alt"><small>Altitude</small><b id="vgzn">${VG_ZONAS[vgZona(alt)][0]}</b></div>
      <div class="vg-topo">${topo}</div><div class="vg-baixo">${baixo}</div></div>`;
   const q=Q[Math.min(st.i,FM_N-1)], {c,L}=fmVal(q), feito=st.r[st.i];
-  const cartaPerg=`${slots}<div class="vg-card"><small>${md[0]} · Pergunta ${Math.min(st.i,FM_N-1)+1} de ${FM_N}</small><b>${esc(FM_FRASE[q.cat])}</b>${!feito&&!st.fim?`<div class="vg-tempo"><i id="fmbar"></i></div>`:''}</div>`;
+  const cartaPerg=`${slots}<div class="vg-card"><small>${md[0]} · Pergunta ${Math.min(st.i,FM_N-1)+1} de ${FM_N}</small><b>${esc(fmTxt(q.cat))}</b>${!feito&&!st.fim?`<div class="vg-tempo"><i id="fmbar"></i></div>`:''}</div>`;
   if(st.fim){
     setTimeout(()=>{ vgCamera(st.total); const s=$('#fmshare'); if(s){ const _t=()=>textoRank('Voa, Galo!', `${st.total} de 700 · ${VG_ZONAS[vgZona(st.total)][0]}`, Math.round(st.total/70)); s.onclick=()=>compartilha(_t()); autoRank(_t()); const w=$('#fmtw'); if(w) w.href=twHref(_t()); } });
     const z=vgZona(st.total);
     return cab+palco(slots,`<div class="vg-ver fim"><div class="vg-ver-cab"><b>O GALO CHEGOU EM: ${VG_ZONAS[z][0]}</b><span>${st.total}<small> pts</small></span></div>
-      <div class="vg-ver-corpo">${Q.map((q,i)=>{ const r=st.r[i]||{}; const T=VG_TIER(r.pts||0); return `<div class="vg-lin ${T[1]}"><span>${esc(FM_FRASE[q.cat].replace(/^Cite um /,'').replace(/^jogador que /,''))}</span><b>${r.nome?esc(nomeV(r.nome)):'—'}</b><i>${T[2]} ${r.pts||0}</i></div>`; }).join('')}
+      <div class="vg-ver-corpo">${Q.map((q,i)=>{ const r=st.r[i]||{}; const T=VG_TIER(r.pts||0); return `<div class="vg-lin ${T[1]}"><span>${esc(fmTxt(q.cat).replace(/^Cite um /,'').replace(/^jogador que /,''))}</span><b>${r.nome?esc(nomeV(r.nome)):'—'}</b><i>${T[2]} ${r.pts||0}</i></div>`; }).join('')}
       <div class="vg-bts"><button type="button" class="more" id="fmshare">Copiar resultado</button><a class="ghost tw" id="fmtw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a></div></div></div>`,st.total,true);
   }
   if(feito){ // revelação
