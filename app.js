@@ -1585,7 +1585,7 @@ function popLogin(jogo){ try{
   el.querySelector('#gmpopno').onclick=nao; el.onclick=e=>{ if(e.target===el) nao(); };
   document.addEventListener('keydown',esc_); el.querySelector('#gmpopok').focus();
 }catch(e){ console.warn('popLogin',e); } }
-const DESAF=[['conexoes','Conexões alvinegras','Separe 16 jogadores em 4 grupos com algo em comum.'],['impostor','Impostor','Uma categoria e 10 jogadores: marque quem se encaixa e fuja dos impostores.'],['carreira','Adivinhe pela carreira','Descubra o jogador pelos números da passagem dele pelo Galo.'],['galodle','Galodle','Adivinhe o jogador em 6 chutes. O nome pode ter qualquer tamanho.'],['quem','Quem é?','Descubra o jogador do dia pelas pistas: época, gols, jogos e raridade.'],['piramide','Pirâmide','Dez jogadores, uma categoria: monte a pirâmide do maior para o menor.'],['linha','Linha do tempo','De 1908 a 2027: onde entra cada carta? Vale até errar 3.'],['maismenos','Mais ou menos','Quem fez mais gols pelo Galo? Faça a maior sequência.'],['escalacao','Complete a escalação','Um jogo marcante deste século com o time titular inteiro escondido.'],['voagalo','Voa, Galo!','Sete perguntas no modo RAIZ: vale mais a resposta mais rara, desde que esteja certa.']];
+const DESAF=[['conexoes','Conexões alvinegras','Separe 16 jogadores em 4 grupos com algo em comum.'],['impostor','Impostor','Uma categoria e 10 jogadores: marque quem se encaixa e fuja dos impostores.'],['carreira','Adivinhe pela carreira','Descubra o jogador pelos números da passagem dele pelo Galo.'],['galodle','Galodle','Adivinhe o jogador em 6 chutes. O nome pode ter qualquer tamanho.'],['quem','Quem é?','Descubra o jogador do dia pelas pistas: época, gols, jogos e raridade.'],['piramide','Pirâmide','Dez jogadores, uma categoria: monte a pirâmide do maior para o menor.'],['linha','Linha do tempo','De 1908 a 2027: onde entra cada carta? Vale até errar 3.'],['maismenos','Mais ou menos','Quem fez mais gols pelo Galo? Faça a maior sequência.'],['escalacao','Complete a escalação','Um jogo marcante deste século com o time titular inteiro escondido.'],['voagalo','Voa, Galo!','Sete perguntas, nos modos fácil e difícil: vale mais a resposta mais rara, desde que esteja certa.']];
 function vDesafios(){ const d=jdHoje();
   const dias=[]; for(let d=new Date(LANC_DESAF+'T12:00:00'); ; d.setDate(d.getDate()+1)){ const k=d.toISOString().slice(0,10); if(k>=hojeStr()) break; dias.push(k); }
   const arq=dias.length?`<h2>Jogar dias anteriores</h2><p class="count">Os desafios de cada dia continuam disponíveis. Jogar o arquivo dá Metricoins, mas não entra no ranking.</p><div class="arq-dias">${dias.reverse().map(k=>{ const x=G.jd[k]||{}, v=DESAF.filter(([c])=>x[c]&&x[c].ok).length, f=DESAF.filter(([c])=>x[c]&&x[c].fim).length; return `<a class="arq-dia${k===DIA_JOGO?' on':''}" href="#desafios?dia=${k}"><b>${fmtD(k).slice(0,5)}</b><small>${f?`${v}/${DESAF.length} vencidos`:'não jogado'}</small></a>`; }).join('')}</div>`:'';
@@ -1712,9 +1712,10 @@ const FM_FRASE={gols:'Cite um jogador que fez gol pelo Galo',jogos:'Cite um joga
 /* Perguntas específicas (pedido do dono em 19/12/2026: nada de "jogou pelo Galo", que vale para quase todo mundo).
    Cada pergunta é um recorte (um ano, um rival, um estádio, um companheiro) com entre FM_RMIN e FM_RMAX respostas certas na base. */
 const FM_RMIN=12, FM_RMAX=110;
-const FM_ICONES=['Reinaldo','Ronaldinho Gaúcho','Hulk','Marques','Éder Aleixo','Toninho Cerezo','Victor','Guilherme','Diego Tardelli','Paulo Isidoro','Luisinho','João Leite','Réver','Bernard','Jô','Gilberto Silva','Leonardo Silva','Ricardo Oliveira','Everson','Guilherme Arana'];
+const FM_ICONES=['Reinaldo','Ronaldinho Gaúcho','Hulk','Marques','Éder Aleixo','Toninho Cerezo','Victor','Guilherme','Diego Tardelli','Paulo Isidoro','Luisinho','João Leite','Réver','Bernard','Jô','Gilberto Silva','Leonardo Silva','Ricardo Oliveira','Everson','Guilherme Arana','Dario','Ubaldo','Kafunga','Said','Guará'];
 const FM_RIVAIS=[['flamengo','o Flamengo'],['corinthians','o Corinthians'],['palmeiras','o Palmeiras'],['sao paulo','o São Paulo'],['fluminense','o Fluminense'],['botafogo','o Botafogo'],['vasco','o Vasco'],['gremio','o Grêmio'],['internacional','o Internacional'],['santos','o Santos'],['bahia','o Bahia'],['america mg','o América'],['villa nova','o Villa Nova']];
 const FM_CLUBES={'Cruzeiro-MG':['Cruzeiro','o'],'America-MG':['América','o'],'América-MG':['América','o'],'Flamengo-RJ':['Flamengo','o'],'Vasco da Gama-RJ':['Vasco','o'],'Fluminense-RJ':['Fluminense','o'],'Botafogo-RJ':['Botafogo','o'],'Palmeiras-SP':['Palmeiras','o'],'Santos-SP':['Santos','o'],'São Paulo-SP':['São Paulo','o'],'Corinthians-SP':['Corinthians','o'],'Grêmio-RS':['Grêmio','o'],'Internacional-RS':['Internacional','o'],'Bahia-BA':['Bahia','o'],'Athlético-PR':['Athletico','o'],'Atlético-PR':['Athletico','o']};
+const FM_CLUBES_P={'Villa Nova-MG':['Villa Nova','o'],'Ipatinga-MG':['Ipatinga','o'],'Ponte Preta-SP':['Ponte Preta','a'],'Portuguesa-SP':['Portuguesa','a'],'Náutico-PE':['Náutico','o'],'Ceará-CE':['Ceará','o'],'Fortaleza-CE':['Fortaleza','o'],'Guarani-SP':['Guarani','o'],'Coritiba-PR':['Coritiba','o'],'Goiás-GO':['Goiás','o'],'Vitória-BA':['Vitória','o'],'Sport-PE':['Sport','o'],'Uberlândia-MG':['Uberlândia','o'],'Tupi-MG':['Tupi','o']};
 const FM_PAISES={JAP:'no Japão',ITA:'na Itália',ESP:'na Espanha',POR:'em Portugal',FRA:'na França',ALE:'na Alemanha',ING:'na Inglaterra',MEX:'no México',ARG:'na Argentina',URU:'no Uruguai',ARS:'na Arábia Saudita',EAU:'nos Emirados Árabes',CAT:'no Catar',CHN:'na China',COR:'na Coreia do Sul',GRE:'na Grécia',TUR:'na Turquia',RUS:'na Rússia',SUI:'na Suíça',HOL:'na Holanda',BEL:'na Bélgica',CHI:'no Chile',PAR:'no Paraguai',COL:'na Colômbia',EUA:'nos Estados Unidos'};
 const FM_ESTADIOS=[['Arena MRV','na Arena MRV'],['Independência','no Independência'],['Maracanã','no Maracanã'],['Morumbi','no Morumbi'],['Mineirão','no Mineirão']];
 function fmCats(){ if(fmCats.c) return fmCats.c;
@@ -1743,10 +1744,10 @@ function fmCats(){ if(fmCats.c) return fmCats.c;
   Object.entries(FB).forEach(([n,b])=>{ const cl=Array.isArray(b.clubes)?b.clubes.map(x=>String(x).trim()):[], ba=Array.isArray(b.base)?b.base.map(x=>String(x).trim()):[];
     const i0=cl.indexOf('ATLÉTICO'), i1=cl.lastIndexOf('ATLÉTICO'); if(i0<0) return; const v=jgs(n);
     const visto=new Set(), antes=new Set(ba), depois=new Set(); cl.forEach((c,i)=>{ if(i<i0) antes.add(c); if(i>i1) depois.add(c); });
-    [...ba,...cl].forEach(c=>{ if(visto.has(c)) return; visto.add(c); const k=FM_CLUBES[c];
-      if(k){ put('cl'+k[0],'cl',`Cite um jogador que jogou no Galo e ${k[1]==='o'?'no':'na'} ${k[0]}`,'jogos pelo Galo',n,v);
-        if(antes.has(c)) put('ca'+k[0],'ca',`Cite um jogador que passou ${k[1]==='o'?'pelo':'pela'} ${k[0]} antes de chegar ao Galo`,'jogos pelo Galo',n,v);
-        if(depois.has(c)) put('cd'+k[0],'cd',`Cite um jogador que foi para ${k[1]} ${k[0]} depois de sair do Galo`,'jogos pelo Galo',n,v); }
+    [...ba,...cl].forEach(c=>{ if(visto.has(c)) return; visto.add(c); const k=FM_CLUBES[c]||FM_CLUBES_P[c], pq=!FM_CLUBES[c];
+      if(k){ put('cl'+k[0],'cl'+(pq?'p':''),`Cite um jogador que jogou no Galo e ${k[1]==='o'?'no':'na'} ${k[0]}`,'jogos pelo Galo',n,v);
+        if(antes.has(c)) put('ca'+k[0],'ca'+(pq?'p':''),`Cite um jogador que passou ${k[1]==='o'?'pelo':'pela'} ${k[0]} antes de chegar ao Galo`,'jogos pelo Galo',n,v);
+        if(depois.has(c)) put('cd'+k[0],'cd'+(pq?'p':''),`Cite um jogador que foi para ${k[1]} ${k[0]} depois de sair do Galo`,'jogos pelo Galo',n,v); }
       const ps=(c.match(/-([A-Z]{3})$/)||[])[1], P_=FM_PAISES[ps]; if(P_&&!visto.has('#'+ps)){ visto.add('#'+ps); put('pa'+ps,'pa',`Cite um jogador do Galo que também jogou ${P_}`,'jogos pelo Galo',n,v); } }); });
   (D.jogadores||[]).forEach(p=>{ const a=+String(p.primeiro||'').slice(0,4); if(a>=1950&&(p.jogos||0)>0) put('es'+a+'x','est',`Cite um jogador que estreou pelo Galo em ${a}`,'jogos',p.nome,p.jogos); });
   const C=Object.values(M).map(c=>({id:c.id, fam:c.fam, txt:c.txt, un:c.un, n:Object.keys(c.o).length, V:()=>c.o}));
@@ -1757,21 +1758,25 @@ function fmCats(){ if(fmCats.c) return fmCats.c;
 const fmTxt=id=>((fmCats().find(c=>c.id===id)||{}).txt)||FM_FRASE[id]||'';
 function fmEstreia(n,tec){ if(tec){ const t=(D.tecnicos||[]).find(x=>x.nome===n); return (t&&t.primeiro)||''; } const p=pjDe(n); return (p&&p.primeiro)||''; }
 function fmAno(t){ const m=t.match(/\b(19|20)\d\d\b/); if(m) return +m[0]; const d=t.match(/anos (\d)0/); return d?1900+10*+d[1]:0; }
-const FM_GRUPO={br:'ano',lib:'ano',cdb:'ano',ga:'ano',est:'ano',crg:'cru',crj:'cru',cl:'clube',ca:'clube',cd:'clube'}, FM_GMAX={ano:2,cru:1,clube:1};
+const FM_GRUPO={br:'ano',lib:'ano',cdb:'ano',ga:'ano',est:'ano',crg:'cru',crj:'cru',cl:'clube',ca:'clube',cd:'clube',clp:'clube',cap:'clube',cdp:'clube'}, FM_GMAX={ano:2,cru:1,clube:1};
 /* dificuldade (dono, 19/12/2026: "Villa Nova antes, estreou em 1988, marcou em 1975 estão difíceis demais"):
    pergunta de um ano só a partir de 2003 (pontos corridos), de década a partir dos anos 70, e com pelo menos 6 respostas que o torcedor conhece */
 const FM_FAM_ANO=['br','lib','cdb','ga','est'];
 function fmConhecidos(c){ const ano=new Date().getFullYear(); return Object.keys(c.V()).filter(n=>{ const p=pjDe(n)||{}; const u=+String(p.ultimo||'').slice(0,4)||0; return (p.jogos||0)>=100||(u>=2008&&(p.jogos||0)>=20); }).length; }
-function fmBoa(c){ if(!c.fam||c.n<FM_RMIN||c.n>FM_RMAX) return false; const a=fmAno(c.txt); if(a&&a<(FM_FAM_ANO.includes(c.fam)?2003:1970)) return false; return fmConhecidos(c)>=6; }
-function fmDia0(sem){ const r=rngDia('voagalo'+(sem||'')), C=embaralha(fmCats().filter(fmBoa),r), out=[], ja={};
+function fmBoa(c){ if(!c.fam||c.n<FM_RMIN||c.n>FM_RMAX||/p$/.test(c.fam)) return false; const a=fmAno(c.txt); if(a&&a<(FM_FAM_ANO.includes(c.fam)?2003:1970)) return false; return fmConhecidos(c)>=6; }
+function fmDura(c){ if(!c.fam||c.n<FM_RMIN||c.n>FM_RMAX) return false; const a=fmAno(c.txt); if(a&&a<1950) return false; return !fmBoa(c); }
+let VG_DIF='f'; const vgK=()=>VG_DIF==='d'?'voagalo_d':'voagalo', vgDia=()=>diaDesafio()+(VG_DIF==='d'?'d':'');
+function fmDia0(sem,dif){ dif=dif||VG_DIF; const r=rngDia('voagalo'+(dif==='d'?'-d':'')+(sem||'')), C=embaralha(fmCats().filter(dif==='d'?fmDura:fmBoa),r), out=[], ja={};
   /* toda rodada tem uma pergunta de carreira (Galo e outro clube, antes/depois do Galo), a preferida do dono */
   const ic=C.findIndex(c=>FM_GRUPO[c.fam]==='clube'); if(ic>0) C.unshift(...C.splice(ic,1));
   /* variedade: uma pergunta por família, no máximo 2 de "jogou a competição X no ano Y", 1 de clássico, nunca dois anos iguais e só uma pergunta de antes de 1980 (difícil, mas não impossível) */
   for(const c of C){ if(out.length>=FM_N) break; const ano=fmAno(c.txt), g=FM_GRUPO[c.fam];
     if(ja[c.fam]||(ano&&ja['a'+ano])||(g&&(ja[g]||0)>=FM_GMAX[g])) continue;
     ja[c.fam]=1; if(ano) ja['a'+ano]=1; if(g) ja[g]=(ja[g]||0)+1; out.push({cat:c.id, modo:FM_MODO_DIA}); }
+  /* se faltar pergunta (o difícil tem menos famílias), completa sem o limite por grupo */
+  for(const c of C){ if(out.length>=FM_N) break; const ano=fmAno(c.txt); if(out.some(q=>q.cat===c.id)||(ano&&ja['a'+ano])||(ja[c.fam]||0)>=2) continue; ja[c.fam]=(ja[c.fam]||0)+1; if(ano) ja['a'+ano]=1; out.push({cat:c.id, modo:FM_MODO_DIA}); }
   return out; }
-function fmDia(){ return diaMemo('voagalo', fmDia0); }
+function fmDia(){ const d=VG_DIF; return diaMemo(vgK(), ()=>fmDia0('',d)); }
 function fmNorm(s){ return semAc(String(s||'')).replace(/\(.*?\)/g,'').replace(/[^A-Z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
 const fmUn=(un,v)=>v===1?({gols:'gol',jogos:'jogo','vitórias':'vitória'}[un]||un):un;
 /* Fama de uma resposta: números na categoria, gols e jogos pelo Galo, e o quanto faz tempo que jogou.
@@ -1788,13 +1793,13 @@ function fmTorcida(dia,qi){ const c={}; let tot=0; const eu=GUID||('v:'+trkVid);
   fontesVoto().forEach(([uid,o])=>{ if(uid===eu) return; const a=o&&o.fm&&o.fm[dia]&&o.fm[dia][qi]; if(a&&a!=='-'){ c[a]=(c[a]||0)+1; tot++; } }); return {c, tot}; }
 function fmPontua(q,qi,x,L){ if(!x) return {pts:0, fonte:'base'};
   if(q.modo==='antigo'||q.modo==='recente'){ const S=L.slice().sort((a,b)=>q.modo==='antigo'?a.e.localeCompare(b.e):b.e.localeCompare(a.e)); const r=S.findIndex(y=>y.e===x.e); return {pts:Math.max(5,Math.round(100*(1-r/Math.max(1,S.length-1)))), fonte:'base'}; }
-  const T=fmTorcida(diaDesafio(),qi);
+  const T=fmTorcida(vgDia(),qi);
   if(T.tot>=FM_MIN){ const mx=Math.max(1,...Object.values(T.c)), n=T.c[x.n]||0;
     return {pts: q.modo==='massa'? Math.max(5,Math.round(100*n/mx)) : Math.max(5,Math.round(100*(1-n/mx))), fonte:'torcida', tot:T.tot, n}; }
   /* base: posição da resposta na fama (dentro da categoria). RAIZ: quanto mais gente mais famosa na frente, mais pontos. */
   const S=L.map(y=>y.s).sort((a,b)=>b-a), r=S.findIndex(v=>v<=x.s), fr=r/Math.max(1,S.length-1);
   return {pts: q.modo==='massa'? Math.max(5,Math.round(100*Math.pow(1-fr,1.5))) : Math.max(5,Math.round(100*Math.pow(fr,1.5))), fonte:'base'}; }
-async function fmSalva(qi,nome){ const dia=diaDesafio(); if(!GDB||DIA_JOGO) return; const lim=o=>{ o ||= {}; Object.keys(o).sort().slice(0,-3).forEach(k=>delete o[k]); return o; };
+async function fmSalva(qi,nome){ const dia=vgDia(); if(!GDB||DIA_JOGO) return; const lim=o=>{ o ||= {}; Object.keys(o).sort().slice(0,-3).forEach(k=>delete o[k]); return o; };
   if(!GUID){ G.votoPub ||= {}; G.votoPub.fm=lim(G.votoPub.fm); (G.votoPub.fm[dia] ||= {})[qi]=nome||'-'; gSave(); await votosGrava(); return; }
   try{ const ref=GDB.doc('rankuser/'+GUID); const s=await ref.get(); const o=s.exists?s.data():{res:{}}; o.fm=lim(o.fm); (o.fm[dia] ||= {})[qi]=nome||'-'; o.ap=apAtual(o); await ref.set(o); RKU[GUID]=o; }catch(e){ console.warn('fmSalva',e); } }
 let FM_TIMER=null;
@@ -1854,7 +1859,7 @@ function vgMundo(){ if(vgMundo.c) return vgMundo.c; const Z=VG_ZH, R=rnd2(19681)
   return vgMundo.c; }
 function rnd2(s){ return ()=>{ s=(s*16807)%2147483647; return (s-1)/2147483646; }; }
 const VG_GALO=`<svg viewBox="0 0 160 160" width="96" height="96" aria-hidden="true"><g class="vg-galo-c"><g>  <path d="M46 92 C18 70 10 40 22 30 C28 52 38 62 52 72 C40 48 42 26 56 20 C56 44 62 60 70 70Z" fill="#1b1714" stroke="#1b1714" stroke-width="3" stroke-linejoin="round"/>  <path d="M40 74 C24 60 26 44 34 40" fill="none" stroke="#f5edda" stroke-width="3" opacity=".5"/>  <ellipse cx="82" cy="96" rx="44" ry="34" fill="#f5edda" stroke="#1b1714" stroke-width="4"/>  <path d="M66 118 Q82 132 106 120" fill="none" stroke="#1b1714" stroke-width="3" opacity=".25"/>  <g stroke="#e0a21a" stroke-width="5" stroke-linecap="round"><path d="M76 128 L72 146 M72 146 l-7 4 M72 146 l3 7"/><path d="M92 128 L94 146 M94 146 l-6 5 M94 146 l5 6"/></g>  <path d="M104 80 C106 60 112 48 122 44 L132 70 C124 78 114 86 104 80Z" fill="#f5edda" stroke="#1b1714" stroke-width="4" stroke-linejoin="round"/>  <circle cx="124" cy="46" r="17" fill="#f5edda" stroke="#1b1714" stroke-width="4"/>  <path d="M112 32 C110 20 118 18 120 28 C120 14 130 14 129 27 C133 17 142 20 136 32Z" fill="#c8302a" stroke="#1b1714" stroke-width="3" stroke-linejoin="round"/>  <path d="M139 44 L154 49 L139 54Z" fill="#e5b52f" stroke="#1b1714" stroke-width="3" stroke-linejoin="round"/>  <path d="M136 56 C138 66 130 68 130 58Z" fill="#c8302a" stroke="#1b1714" stroke-width="2.5"/>  <circle cx="129" cy="42" r="4" fill="#1b1714"/><circle cx="130.5" cy="40.5" r="1.4" fill="#fff"/>  <g class="vg-asa"><path d="M88 88 C70 60 40 48 22 52 C40 60 46 66 50 72 C38 70 30 74 26 80 C44 80 52 86 58 92 C50 94 46 100 44 106 C62 100 80 100 92 98Z" fill="#2a2622" stroke="#1b1714" stroke-width="4" stroke-linejoin="round"/>  <path d="M84 90 C66 74 48 66 34 64" fill="none" stroke="#f5edda" stroke-width="2.5" opacity=".35"/></g></g></g></svg>`;
-function vgMostra(){ const p=$('#vgpalco'); if(!p||vgMostra.feito===location.hash+jdHoje().voagalo?.i) return; vgMostra.feito=location.hash+jdHoje().voagalo?.i; const r=p.getBoundingClientRect(); const y=r.bottom+scrollY-innerHeight+12; if(y>scrollY+20) scrollTo({top:y,behavior:'smooth'}); }
+function vgMostra(){ const p=$('#vgpalco'); if(!p||vgMostra.feito===location.hash+jdHoje()[vgK()]?.i) return; vgMostra.feito=location.hash+jdHoje()[vgK()]?.i; const r=p.getBoundingClientRect(); const y=r.bottom+scrollY-innerHeight+12; if(y>scrollY+20) scrollTo({top:y,behavior:'smooth'}); }
 function vgCamera(alt){ vgMostra(); const p=$('#vgpalco'), w=$('#vgmundo'), g=$('#vggalo'); if(!p||!w) return; const H=p.clientHeight, base=H*(p.classList.contains('rev')?.68:.40), gy=vgGy(alt);
   w.style.transform=`translateY(${Math.max(0,gy-base)}px)`; g.style.bottom=Math.max(p.classList.contains('rev')?0:96, gy-Math.max(0,gy-base)-40)+'px';
   const z=vgZona(alt); if(p.dataset.z!==String(z)){ p.dataset.z=z; const zn=$('#vgzn'); if(zn) zn.textContent=VG_ZONAS[z][0]; } }
@@ -1868,13 +1873,14 @@ function vgVoa(de,para,fim){ const reduz=matchMedia('(prefers-reduced-motion: re
     if(k<1) requestAnimationFrame(p); else { g.classList.remove('voa'); fim&&fim(); } })(t0); }
 function vFalaMassa(){
   const Q=fmDia(); if(!Q||Q.length<FM_N) return `<a class="back" href="#desafios">← Desafios</a><p class="empty">Sem perguntas hoje.</p>`;
-  const qk=Q.map(q=>q.cat).join(','); if(jdHoje().voagalo&&jdHoje().voagalo.qk!==qk) delete jdHoje().voagalo;
-  const st=(jdHoje().voagalo ||= {i:0, r:[], fim:false, ok:false, total:0, ini:null, qk}); st.vis ||= [];
+  const qk=Q.map(q=>q.cat).join(','), K=vgK(); if(jdHoje()[K]&&jdHoje()[K].qk!==qk) delete jdHoje()[K];
+  const st=(jdHoje()[K] ||= {i:0, r:[], fim:false, ok:false, total:0, ini:null, qk}); st.vis ||= [];
   clearInterval(FM_TIMER);
   const md=FM_MODOS[FM_MODO_DIA];
   const slots=`<div class="vg-slots">${Q.map((q,i)=>{ const r=st.r[i]; const T=r?VG_TIER(r.pts):null; return `<span class="vg-slot ${T?T[1]:''} ${i===st.i&&!st.fim?'on':''}">${T?T[2]:i+1}</span>`; }).join('')}<b class="vg-tot"><span id="vgtot">${st.total}</span> <small>pts</small></b></div>`;
   const cab=`<a class="back" href="#desafios">← Desafios</a><div class="kicker">Desafio do dia</div><h1>Voa, Galo!</h1>
-   <p class="count">Sete perguntas, 30 segundos cada. Modo ${md[0]}: ${esc(md[1].charAt(0).toLowerCase()+md[1].slice(1))} Quanto mais rara a sua resposta certa, mais pontos (de 5 a 100), e cada ponto faz o galo subir: até onde ele chega?</p>`;
+   <nav class="vg-dif" aria-label="Dificuldade">${[['f','Fácil','desafio-voagalo'],['d','Difícil','desafio-voagalo-dificil']].map(([k,t,h])=>{ const fe=(jdHoje()[k==='d'?'voagalo_d':'voagalo']||{}).fim; return `<a href="#${h}" class="${VG_DIF===k?'on':''}"${VG_DIF===k?' aria-current="page"':''}>${t}${fe?' ✓':''}</a>`; }).join('')}</nav>
+   <p class="count">${VG_DIF==='d'?'Modo difícil: anos antigos, clubes menores e ídolos de outras épocas. ':'Modo fácil: Galo dos últimos 20 anos e clubes grandes. '}Sete perguntas, 30 segundos cada. Modo ${md[0]}: ${esc(md[1].charAt(0).toLowerCase()+md[1].slice(1))} Quanto mais rara a sua resposta certa, mais pontos (de 5 a 100), e cada ponto faz o galo subir: até onde ele chega?</p>`;
   const palco=(topo,baixo,alt,rev)=>`<div class="vg-palco${rev?' rev':''}" id="vgpalco" data-z=""><div class="vg-mundo" id="vgmundo">${vgMundo()}</div>
      <div class="vg-galo" id="vggalo">${VG_GALO}</div><div class="vg-zona" id="vgzona" aria-live="polite"></div>
      <div class="vg-alt"><small>Altitude</small><b id="vgzn">${VG_ZONAS[vgZona(alt)][0]}</b></div>
@@ -1882,7 +1888,7 @@ function vFalaMassa(){
   const q=Q[Math.min(st.i,FM_N-1)], {c,L}=fmVal(q), feito=st.r[st.i];
   const cartaPerg=`${slots}<div class="vg-card"><small>${md[0]} · Pergunta ${Math.min(st.i,FM_N-1)+1} de ${FM_N}</small><b>${esc(fmTxt(q.cat))}</b><div class="vg-regra" aria-label="Quanto mais rara a resposta certa, mais pontos"><span>óbvia · 5 pts</span><i></i><span>rara · 100 pts</span></div>${!feito&&!st.fim?`<div class="vg-tempo"><i id="fmbar"></i></div>`:''}</div>`;
   if(st.fim){
-    setTimeout(()=>{ vgCamera(st.total); const s=$('#fmshare'); if(s){ const _t=()=>textoRank('Voa, Galo!', `${st.total} de 700 · ${VG_ZONAS[vgZona(st.total)][0]}`, Math.round(st.total/70)); s.onclick=()=>compartilha(_t()); autoRank(_t()); const w=$('#fmtw'); if(w) w.href=twHref(_t()); } });
+    setTimeout(()=>{ vgCamera(st.total); const s=$('#fmshare'); if(s){ const _t=()=>textoRank(VG_DIF==='d'?'Voa, Galo! (difícil)':'Voa, Galo!', `${st.total} de 700 · ${VG_ZONAS[vgZona(st.total)][0]}`, Math.round(st.total/70)); s.onclick=()=>compartilha(_t()); autoRank(_t()); const w=$('#fmtw'); if(w) w.href=twHref(_t()); } });
     const z=vgZona(st.total);
     return cab+palco(slots,`<div class="vg-ver fim"><div class="vg-ver-cab"><b>O GALO CHEGOU EM: ${VG_ZONAS[z][0]}</b><span>${st.total}<small> pts</small></span></div>
       <div class="vg-ver-corpo">${Q.map((q,i)=>{ const r=st.r[i]||{}; const T=VG_TIER(r.pts||0); return `<div class="vg-lin ${T[1]}"><span>${esc(fmTxt(q.cat).replace(/^Cite um /,'').replace(/^jogador que /,''))}</span><b>${r.nome?esc(nomeV(r.nome)):'—'}</b><i>${T[2]} ${r.pts||0}</i></div>`; }).join('')}
@@ -1892,7 +1898,7 @@ function vFalaMassa(){
     const T=VG_TIER(feito.pts), de=st.total-feito.pts, jaViu=st.vis[st.i];
     let ex=[], expl='';
     const eu=feito.nome?L.find(y=>y.n===feito.nome):null;
-    if(feito.fonte==='torcida'){ const Tt=fmTorcida(diaDesafio(),st.i), tot=Tt.tot||1; ex=Object.entries(Tt.c).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,k])=>({n, txt:nomeV(n), v:Math.round(100*k/tot), un:'%'})); expl=`${feito.n||0} de ${feito.tot} torcedores responderam igual.`; }
+    if(feito.fonte==='torcida'){ const Tt=fmTorcida(vgDia(),st.i), tot=Tt.tot||1; ex=Object.entries(Tt.c).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,k])=>({n, txt:nomeV(n), v:Math.round(100*k/tot), un:'%'})); expl=`${feito.n||0} de ${feito.tot} torcedores responderam igual.`; }
     else { const S=L.slice().sort((a,b)=>b.s-a.s), N=S.length; const pegos=new Set(); const alvos=[.995,.86,.62,.35,.04];
       alvos.forEach(fr=>{ let i=Math.round(fr*(N-1)); while(i<N&&(pegos.has(S[i].n)||(eu&&S[i].n===eu.n)||/\(/.test(S[i].n))) i++; if(i<N){ pegos.add(S[i].n); ex.push({n:S[i].n, txt:nomeV(S[i].n), sub:fmEra(S[i]), v:fmPontua(q,-1,S[i],L).pts, un:'pts'}); } });
       if(eu){ const r=S.findIndex(y=>y.s<=eu.s); expl=feito.pts>=60?`Mais raiz que ${Math.round(100*r/Math.max(1,N-1))}% das ${N} respostas certas.`:`Ainda tem ${N-1-r} respostas certas mais raiz que essa.`; }
@@ -1900,7 +1906,7 @@ function vFalaMassa(){
     if(eu||feito.fonte==='torcida'){ if(feito.nome) ex.push({n:feito.nome, txt:nomeV(feito.nome), sub:eu?fmEra(eu):'', v:feito.fonte==='torcida'?Math.round(100*(feito.n||0)/Math.max(1,feito.tot)):feito.pts, un:feito.fonte==='torcida'?'%':'pts', voce:true}); }
     ex.sort((a,b)=>b.v-a.v);
     const lista=`<div class="vg-ex"><small>${feito.fonte==='torcida'?'O que a torcida respondeu':'Outras respostas certas'}</small>${ex.map(x=>`<div class="vg-exl ${x.voce?'voce':''}"><span>${esc(x.txt)}${x.voce?' <em>(você)</em>':''}${x.sub?`<small>${esc(x.sub)}</small>`:''}</span><i style="--w:${Math.max(3,x.v)}%"></i><b>${x.v}${x.un==='%'?'%':''}</b></div>`).join('')}</div>`;
-    setTimeout(()=>{ const ver=$('#vgver'); const b=$('#fmprox'); if(b) b.onclick=()=>{ if(st.i>=FM_N-1){ st.fim=true; st.ok=st.total>=350; jdFim('voagalo', st.ok, Math.round(st.total/35)); } else { st.i++; st.ini=null; gSave(); } route.keep=true; route(); };
+    setTimeout(()=>{ const ver=$('#vgver'); const b=$('#fmprox'); if(b) b.onclick=()=>{ if(st.i>=FM_N-1){ st.fim=true; st.ok=st.total>=350; jdFim(vgK(), st.ok, Math.round(st.total/35)); } else { st.i++; st.ini=null; gSave(); } route.keep=true; route(); };
       vgCamera(jaViu?st.total:de);
       if(jaViu){ ver.classList.add('on'); return; }
       setTimeout(()=>vgVoa(de, st.total, ()=>{ st.vis[st.i]=1; gSave(); ver.classList.add('on'); const it=[...ver.querySelectorAll('.vg-exl')]; it.reverse().forEach((li,k)=>{ li.style.animationDelay=(.25+k*.14)+'s'; li.classList.add('fm-sobe'); }); }), 450); });
@@ -2912,7 +2918,7 @@ function route0(){
   else if(h==='desafio-placar') {html=vPlacar(); sec='desafios';}
   else if(h==='desafio-linha') {html=vLinha(); sec='desafios';}
   else if(h==='desafio-piramide') {html=vPiramide(); sec='desafios';}
-  else if(h==='desafio-voagalo'||h==='desafio-falamassa') {html=vFalaMassa(); sec='desafios';}
+  else if(h==='desafio-voagalo'||h==='desafio-falamassa'||h==='desafio-voagalo-dificil') {VG_DIF=h==='desafio-voagalo-dificil'?'d':'f'; html=vFalaMassa(); sec='desafios';}
   else if(h==='desafio-maismenos') {html=vMaisMenos(); sec='desafios';}
   else if(h==='desafio-conexoes') {html=vConexoes(); sec='desafios';}
   else if(h==='desafio-impostor') {html=vImpostor(); sec='desafios';}

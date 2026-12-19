@@ -2871,3 +2871,8 @@ footer{font-size:13px;line-height:1.6;color:var(--ink2)}
 .vg-regra i:after{content:"";position:absolute;right:-6px;top:-4px;border:7px solid transparent;border-left:9px solid #e5b52f;border-right:0}
 .vg-regra span:last-child{color:#e5b52f;margin-left:6px}
 @media(min-width:700px){.vg-palco{max-width:600px;margin-left:auto;margin-right:auto}}
+
+.vg-dif{display:inline-flex;border:2px solid #171714;margin:4px 0 10px}
+.vg-dif a{font:700 14px Oswald,sans-serif;letter-spacing:2px;text-transform:uppercase;padding:8px 18px;color:#171714;text-decoration:none;background:#fffdf6}
+.vg-dif a+a{border-left:2px solid #171714}
+.vg-dif a.on{background:#171714;color:#e5b52f}
