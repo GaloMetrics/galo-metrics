@@ -154,8 +154,8 @@ def cta(im,t,dur,destaque=None,chamada=None):
         s4='galometrics.com.br'; f4=arch(70,900,68); w4=L(ld,s4,f4)+90
         bt=Image.new('RGBA',(int(w4),130),(0,0,0,0)); bd=ImageDraw.Draw(bt); bd.rounded_rectangle([0,0,bt.width-1,129],radius=65,fill=OURO+(255,))
         bd.text((45,22),s4,font=f4,fill=TINTA); bt=bt.resize((max(1,int(bt.width*ab)),max(1,int(130*ab))),Image.LANCZOS)
-        lay.paste(bt,(int(W/2-bt.width/2),int(1065-bt.height/2)),bt)
-    centro(ld,'link na bio · menu Desafios',1160,cour(36),CINZA)
+        lay.paste(bt,(int(W/2-bt.width/2),int(1090-bt.height/2)),bt)
+    centro(ld,'link na bio · menu Desafios',1185,cour(36),CINZA)
     lay.putalpha(lay.getchannel('A').point(lambda v:int(v*a*(1-out)))); im.paste(lay,(0,0),lay)
 
 def ticks(ev,ini,fim,passo=0.25):

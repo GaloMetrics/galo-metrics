@@ -1,0 +1,25 @@
+{
+ "jogo": "conexoes",
+ "pergunta": "O QUE ELES TÊM EM COMUM?",
+ "timer": 5,
+ "grupos": [
+  {
+   "tema": "Titulares na final da Libertadores 2013",
+   "nomes": [
+    "Jô",
+    "Bernard",
+    "Pierre",
+    "Josué"
+   ]
+  },
+  {
+   "tema": "Jogaram no Galo e foram técnicos do Galo",
+   "nomes": [
+    "Nelinho",
+    "Palhinha",
+    "Vantuir",
+    "Procópio"
+   ]
+  }
+ ]
+}

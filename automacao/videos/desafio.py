@@ -285,14 +285,16 @@ def conexoes(S):
     G=S['grupos']; cores=[OURO,LARANJA,VERDE,(214,210,200)]
     T0=0.5; TM=S.get('timer',4.5); RD=0.6+TM+1.3; ini=[T0+k*RD for k in range(len(G))]
     T_CTA=T0+len(G)*RD+0.4; dur=T_CTA+CTA
-    cw,ch,gap=220,122,12; gx=(W-(4*cw+3*gap))/2; gy=500; BH=ch+100
+    cw,ch,gap=220,122,12; gx=(W-(4*cw+3*gap))/2; gy=500
+    if len(G)<=2: ch=250; gy=520  # poucos grupos: cartões maiores para ocupar a tela
+    BH=ch+(150 if len(G)<=2 else 100)
     def fases(k): a=ini[k]; return a, a+0.6, a+0.6+TM   # entra, começa cronômetro, revela
     def q(t):
         im=BASE.copy().convert('RGBA')
         if t>=T_CTA: cta(im,t-T_CTA,CTA,'Conexões'); return im
         k=min(len(G)-1,max(i for i in range(len(G)) if ini[i]<=t) if t>=ini[0] else 0)
         e,tt,rv=fases(k)
-        rodape_ou_chute(im,1480,t,tt,rv); cabeca(im,'Conexões',S.get('pergunta','O QUE ELES TÊM EM COMUM?'),t)
+        rodape_ou_chute(im,1480,t,tt,rv); cabeca(im,'Conexões',S.get('pergunta','O QUE ELES TÊM EM COMUM?'),t+0.4)
         barra(im,1 if t<tt else max(0,1-(t-tt)/TM) if t<rv else 0,410)
         d=ImageDraw.Draw(im)
         for g in range(k+1):

@@ -1,0 +1,92 @@
+{
+ "pilula": "MAIS DE 110 MIL",
+ "fonte_dados": "Base Galo Metrics, RSSSF Brasil (interestaduais) e Lance (Fonte Nova)",
+ "variantes": {
+  "a": {
+   "gancho": "Fora do Rio e de São Paulo, só dois clubes colocaram mais de 110 mil pagantes num jogo de Brasileirão.",
+   "linhas": [
+    "SÓ 2 CLUBES FORA",
+    "DO RIO E DE SP",
+    "LEVARAM MAIS DE",
+    "110 MIL"
+   ],
+   "ouro": [
+    3
+   ],
+   "hino": true
+  },
+  "b": {
+   "gancho": "Fora do Rio e de São Paulo, só dois clubes colocaram mais de 110 mil pagantes num jogo de Brasileirão.",
+   "linhas": [
+    "SÓ 2 CLUBES FORA",
+    "DO RIO E DE SP",
+    "LEVARAM MAIS DE",
+    "110 MIL"
+   ],
+   "ouro": [
+    3
+   ],
+   "hino": false
+  },
+  "c": {
+   "gancho": "113.749 pagantes. Num zero a zero.",
+   "linhas": [
+    "113.749",
+    "PAGANTES",
+    "NUM 0 A 0"
+   ],
+   "ouro": [
+    0
+   ],
+   "hino": true
+  }
+ },
+ "corpo": "Um deles é o Bahia. Fevereiro de 1989, semifinal do campeonato de 1988. Bahia 2, Fluminense 1, na Fonte Nova, com 110.438 pagantes. O outro é o Galo. Maio de 1983, semifinal contra o Santos, no Mineirão. O jogo ficou no zero a zero, mas o público foi ainda maior: 113.749 pagantes. Alguém da sua família estava lá? Comenta aqui. Mais números do Galo em galometrics.com.br.",
+ "cenas": [
+  {
+   "tipo": "jogo",
+   "titulo": [
+    "SEMIFINAL DO",
+    "BRASILEIRÃO DE 1988"
+   ],
+   "casa": "bahia-ba",
+   "fora": "fluminense-rj",
+   "placar": "2 x 1",
+   "detalhes": [
+    "Bahia x Fluminense",
+    "12/02/1989 · Fonte Nova"
+   ],
+   "v": 110438,
+   "gatilho_numero": "110.438",
+   "fonte": "RSSSF Brasil e Lance"
+  },
+  {
+   "tipo": "jogo",
+   "gatilho": "outro",
+   "titulo": [
+    "SEMIFINAL DO",
+    "BRASILEIRÃO DE 1983"
+   ],
+   "casa": "galo",
+   "fora": "santos-sp",
+   "placar": "0 x 0",
+   "detalhes": [
+    "Galo x Santos",
+    "15/05/1983 · Mineirão"
+   ],
+   "v": 113749,
+   "gatilho_numero": "113.749",
+   "fonte": "base Galo Metrics e RSSSF Brasil"
+  },
+  {
+   "tipo": "chamada",
+   "gatilho": "Alguém",
+   "linhas": [
+    "ALGUÉM DA SUA",
+    "FAMÍLIA",
+    "ESTAVA LÁ?"
+   ],
+   "botao": "COMENTA AQUI"
+  }
+ ]
+}

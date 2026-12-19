@@ -1,0 +1,188 @@
+{
+ "pilula": "MÉDIA DE PÚBLICO",
+ "fonte_dados": "Levantamento do UOL Esporte desde 1972 (via Bolavip, 2023), atualizado com Flamengo de 2023 a 2026. CONFERIR: RSSSF e Wikipédia divergem em alguns anos (1971, 1994, 1995, 1997).",
+ "variantes": {
+  "a": {
+   "gancho": "Nem na Série B a torcida do Galo perdeu pra ninguém.",
+   "linhas": [
+    "NEM NA SÉRIE B",
+    "A TORCIDA DO GALO",
+    "PERDEU PRA",
+    "NINGUÉM"
+   ],
+   "ouro": [
+    1
+   ],
+   "hino": true
+  },
+  "b": {
+   "gancho": "Nem na Série B a torcida do Galo perdeu pra ninguém.",
+   "linhas": [
+    "NEM NA SÉRIE B",
+    "A TORCIDA DO GALO",
+    "PERDEU PRA",
+    "NINGUÉM"
+   ],
+   "ouro": [
+    1
+   ],
+   "hino": false
+  },
+  "c": {
+   "gancho": "Qual torcida de fora do Rio e de São Paulo mais encheu estádio no Brasileirão?",
+   "linhas": [
+    "QUAL TORCIDA FORA",
+    "DO RIO E DE SP",
+    "MAIS ENCHEU",
+    "ESTÁDIO?"
+   ],
+   "ouro": [
+    2,
+    3
+   ],
+   "hino": true
+  }
+ },
+ "corpo": "Bahia liderou a média de público 3 vezes. Cruzeiro, 4. Corinthians, 10. Flamengo, 19. E o Galo, 10 vezes. Foi em 1977, 1990, 1991, 1994, 1995, 1996, 1997, 1999, 2001 e 2021. E ainda falta uma. Em 2006, na Série B, o Galo levou 31.915 pessoas por jogo. Foi a maior média do Brasil, acima de todos os times da Série A. Você foi em algum jogo de 2006? Comenta aqui. Mais números do Galo em galometrics.com.br.",
+ "cenas": [
+  {
+   "tipo": "ranking",
+   "titulo": [
+    "VEZES COM A MAIOR MÉDIA",
+    "DE PÚBLICO DO BRASILEIRÃO"
+   ],
+   "fonte": "desde 1972 · levantamento UOL Esporte, atualizado",
+   "itens": [
+    {
+     "nome": "Flamengo",
+     "escudo": "flamengo-rj",
+     "v": 19,
+     "gatilho": "Flamengo"
+    },
+    {
+     "nome": "Galo",
+     "escudo": "galo",
+     "v": 10,
+     "gatilho": "Galo"
+    },
+    {
+     "nome": "Corinthians",
+     "escudo": "corinthians-sp",
+     "v": 10,
+     "gatilho": "Corinthians"
+    },
+    {
+     "nome": "Cruzeiro",
+     "escudo": "cruzeiro-mg",
+     "v": 4,
+     "gatilho": "Cruzeiro"
+    },
+    {
+     "nome": "Bahia",
+     "escudo": "bahia-ba",
+     "v": 3,
+     "gatilho": "Bahia"
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "colunas": 2,
+   "gatilho": "1977",
+   "titulo": [
+    "OS 10 ANOS",
+    "DO GALO"
+   ],
+   "itens": [
+    {
+     "ano": "1977",
+     "nome": "",
+     "sub": "",
+     "gatilho": "1977"
+    },
+    {
+     "ano": "1990",
+     "nome": "",
+     "sub": "",
+     "gatilho": "1990"
+    },
+    {
+     "ano": "1991",
+     "nome": "",
+     "sub": "",
+     "gatilho": "1991"
+    },
+    {
+     "ano": "1994",
+     "nome": "",
+     "sub": "",
+     "gatilho": "1994"
+    },
+    {
+     "ano": "1995",
+     "nome": "",
+     "sub": "",
+     "gatilho": "1995"
+    },
+    {
+     "ano": "1996",
+     "nome": "",
+     "sub": "",
+     "gatilho": "1996"
+    },
+    {
+     "ano": "1997",
+     "nome": "",
+     "sub": "",
+     "gatilho": "1997"
+    },
+    {
+     "ano": "1999",
+     "nome": "",
+     "sub": "",
+     "gatilho": "1999"
+    },
+    {
+     "ano": "2001",
+     "nome": "",
+     "sub": "",
+     "gatilho": "2001"
+    },
+    {
+     "ano": "2021",
+     "nome": "",
+     "sub": "",
+     "gatilho": "2021"
+    }
+   ]
+  },
+  {
+   "tipo": "numero",
+   "gatilho": [
+    "2006",
+    0
+   ],
+   "gatilho_numero": "31.915",
+   "titulo": [
+    "E TEVE 2006,",
+    "NA SÉRIE B"
+   ],
+   "v": 31915,
+   "rotulo": "por jogo, a maior do Brasil",
+   "notas": [
+    "Série A: Grêmio, 25.630"
+   ],
+   "fonte": "19 jogos em casa · base Galo Metrics"
+  },
+  {
+   "tipo": "chamada",
+   "gatilho": "Você",
+   "linhas": [
+    "VOCÊ FOI EM",
+    "ALGUM JOGO",
+    "DE 2006?"
+   ],
+   "botao": "COMENTA AQUI"
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "pilula": "ARTILHEIROS DO BRASILEIRÃO",
+ "fonte_dados": "Lista de artilheiros do Brasileirão por clube (Wikipédia, até 2026), gols do Galo conferidos na base do site",
+ "variantes": {
+  "a": {
+   "gancho": "Só um clube teve mais artilharias do Brasileirão que o Galo.",
+   "linhas": [
+    "SÓ UM CLUBE TEVE",
+    "MAIS ARTILHARIAS",
+    "DO BRASILEIRÃO",
+    "QUE O GALO"
+   ],
+   "ouro": [
+    1,
+    3
+   ],
+   "hino": true
+  },
+  "b": {
+   "gancho": "Só um clube teve mais artilharias do Brasileirão que o Galo.",
+   "linhas": [
+    "SÓ UM CLUBE TEVE",
+    "MAIS ARTILHARIAS",
+    "DO BRASILEIRÃO",
+    "QUE O GALO"
+   ],
+   "ouro": [
+    1,
+    3
+   ],
+   "hino": false
+  },
+  "c": {
+   "gancho": "Dario, Reinaldo, Hulk. Quantas vezes o artilheiro do Brasileirão foi do Galo?",
+   "linhas": [
+    "DARIO, REINALDO,",
+    "HULK... QUANTAS",
+    "VEZES O ARTILHEIRO",
+    "FOI DO GALO?"
+   ],
+   "ouro": [
+    3
+   ],
+   "hino": true
+  }
+ },
+ "corpo": "Fluminense e São Paulo têm 5. Flamengo e Vasco, 7. O Santos é o líder, com 14. E o Galo vem logo atrás, com 10 artilharias. Paulista abriu a lista em 1937. Dario foi duas vezes seguidas, em 1971 e 1972. Reinaldo fez 28 gols em 1977. Renaldo, em 1996. Guilherme também fez 28, em 1999. Tardelli, em 2009. Fred, em 2016. Hulk, em 2021. E Paulinho, em 2023. Qual deles foi o maior? Comenta o nome. Mais números do Galo em galometrics.com.br.",
+ "cenas": [
+  {
+   "tipo": "ranking",
+   "titulo": [
+    "VEZES COM O ARTILHEIRO",
+    "DO BRASILEIRÃO"
+   ],
+   "fonte": "de 1937 a 2026 · conta artilharia dividida",
+   "itens": [
+    {
+     "nome": "Santos",
+     "escudo": "santos-sp",
+     "v": 14,
+     "gatilho": "Santos"
+    },
+    {
+     "nome": "Galo",
+     "escudo": "galo",
+     "v": 10,
+     "gatilho": "Galo"
+    },
+    {
+     "nome": "Flamengo",
+     "escudo": "flamengo-rj",
+     "v": 7,
+     "gatilho": "Flamengo"
+    },
+    {
+     "nome": "Vasco",
+     "escudo": "vasco-da-gama-rj",
+     "v": 7,
+     "gatilho": "Vasco"
+    },
+    {
+     "nome": "Fluminense",
+     "escudo": "fluminense-rj",
+     "v": 5,
+     "gatilho": "Fluminense"
+    },
+    {
+     "nome": "São Paulo",
+     "escudo": "sao-paulo-sp",
+     "v": 5,
+     "gatilho": "Paulo"
+    }
+   ]
+  },
+  {
+   "tipo": "lista",
+   "gatilho": "Paulista",
+   "titulo": [
+    "AS 10 ARTILHARIAS",
+    "DO GALO"
+   ],
+   "fonte": "* 12 pelo Galo e 2 pelo Fluminense",
+   "itens": [
+    {
+     "ano": "1937",
+     "nome": "Paulista",
+     "sub": "8 gols",
+     "gatilho": "Paulista"
+    },
+    {
+     "ano": "1971",
+     "nome": "Dario",
+     "sub": "15 gols",
+     "gatilho": "1971"
+    },
+    {
+     "ano": "1972",
+     "nome": "Dario",
+     "sub": "17 gols",
+     "gatilho": "1972"
+    },
+    {
+     "ano": "1977",
+     "nome": "Reinaldo",
+     "sub": "28 gols",
+     "gatilho": "Reinaldo"
+    },
+    {
+     "ano": "1996",
+     "nome": "Renaldo",
+     "sub": "16 gols",
+     "gatilho": "Renaldo"
+    },
+    {
+     "ano": "1999",
+     "nome": "Guilherme",
+     "sub": "28 gols",
+     "gatilho": "Guilherme"
+    },
+    {
+     "ano": "2009",
+     "nome": "Tardelli",
+     "sub": "19 gols",
+     "gatilho": "Tardelli"
+    },
+    {
+     "ano": "2016",
+     "nome": "Fred",
+     "sub": "14 gols*",
+     "gatilho": "Fred"
+    },
+    {
+     "ano": "2021",
+     "nome": "Hulk",
+     "sub": "19 gols",
+     "gatilho": "Hulk"
+    },
+    {
+     "ano": "2023",
+     "nome": "Paulinho",
+     "sub": "20 gols",
+     "gatilho": "Paulinho"
+    }
+   ]
+  },
+  {
+   "tipo": "chamada",
+   "gatilho": "Qual",
+   "linhas": [
+    "QUAL DELES",
+    "FOI O MAIOR?"
+   ],
+   "botao": "COMENTA O NOME"
+  }
+ ]
+}
