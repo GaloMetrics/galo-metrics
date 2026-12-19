@@ -153,3 +153,8 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
 - Dificuldade crescente: as primeiras cartas vêm de épocas bem distantes (fácil achar o espaço); a cada acerto, o sorteio passa a preferir cartas que caem entre anos já ocupados e cada vez mais perto deles. Cartas do mesmo ano se ordenam pelo mês (cada carta guarda a data completa; a linha mostra mês e ano quando há empate no ano). Só no mesmo mês e ano vale dos dois lados.
 - Cada carta tem que ser de um fato só, sem ambiguidade: nada de "Galo campeão brasileiro" (1937, 1971 ou 2021?). Identifique pelo jogo ou pelo herói ("Galo campeão brasileiro com gol do Dadá", "Botafogo 0 x 1 Galo"). Nunca "primeiro título brasileiro" nem "primeiro Brasileirão": a torcida conta 1937 e vai ler como desprezo ao título.
 - No Reel pode ser o contrário: cartas de anos próximos desde o começo, para render discussão.
+
+## Fala, Massa! (desafio novo, 19/12/2026, inspirado no Wonderhop)
+- No site: #desafio-falamassa. 7 perguntas por dia ("Cite um jogador que fez gol na Copa do Brasil"), 30 s cada, até 100 pontos. Modos: MASSA (vale a resposta mais comum), RAIZ (a mais rara, desde que esteja certa), ANTIGO e RECENTE (estreia pelo Galo).
+- Nota: pela base no começo (MASSA = mais gols ou jogos na categoria; RAIZ = menos); quando a pergunta do dia junta 25 respostas da torcida, MASSA e RAIZ passam a usar a porcentagem de quem respondeu igual (decisão do dono: "os dois juntos"). As respostas ficam em votos/<aparelho>.fm e rankuser/<uid>.fm.
+- Reel (a fazer): uma pergunta MASSA por vídeo, cronômetro de 5 s com "COMENTA SUA RESPOSTA", depois as 5 respostas que mais valiam em barras, e "Jogue as 7 de hoje em galometrics.com.br". Postar a resposta da torcida quando já houver 25 respostas.
