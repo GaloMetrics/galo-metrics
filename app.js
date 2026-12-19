@@ -1712,9 +1712,9 @@ const FM_FRASE={gols:'Cite um jogador que fez gol pelo Galo',jogos:'Cite um joga
 /* Perguntas específicas (pedido do dono em 19/12/2026: nada de "jogou pelo Galo", que vale para quase todo mundo).
    Cada pergunta é um recorte (um ano, um rival, um estádio, um companheiro) com entre FM_RMIN e FM_RMAX respostas certas na base. */
 const FM_RMIN=12, FM_RMAX=110;
-const FM_ICONES=['Reinaldo','Ronaldinho Gaúcho','Hulk','Marques','Éder Aleixo','Toninho Cerezo','Dario','Victor','Guilherme','Diego Tardelli','Paulo Isidoro','Luisinho','João Leite','Réver','Ubaldo','Kafunga','Said','Guará','Bernard','Jô'];
+const FM_ICONES=['Reinaldo','Ronaldinho Gaúcho','Hulk','Marques','Éder Aleixo','Toninho Cerezo','Victor','Guilherme','Diego Tardelli','Paulo Isidoro','Luisinho','João Leite','Réver','Bernard','Jô','Gilberto Silva','Leonardo Silva','Ricardo Oliveira','Everson','Guilherme Arana'];
 const FM_RIVAIS=[['flamengo','o Flamengo'],['corinthians','o Corinthians'],['palmeiras','o Palmeiras'],['sao paulo','o São Paulo'],['fluminense','o Fluminense'],['botafogo','o Botafogo'],['vasco','o Vasco'],['gremio','o Grêmio'],['internacional','o Internacional'],['santos','o Santos'],['bahia','o Bahia'],['america mg','o América'],['villa nova','o Villa Nova']];
-const FM_CLUBES={'Cruzeiro-MG':['Cruzeiro','o'],'America-MG':['América','o'],'América-MG':['América','o'],'Flamengo-RJ':['Flamengo','o'],'Vasco da Gama-RJ':['Vasco','o'],'Fluminense-RJ':['Fluminense','o'],'Botafogo-RJ':['Botafogo','o'],'Palmeiras-SP':['Palmeiras','o'],'Santos-SP':['Santos','o'],'São Paulo-SP':['São Paulo','o'],'Corinthians-SP':['Corinthians','o'],'Grêmio-RS':['Grêmio','o'],'Internacional-RS':['Internacional','o'],'Bahia-BA':['Bahia','o'],'Vitória-BA':['Vitória','o'],'Sport-PE':['Sport','o'],'Coritiba-PR':['Coritiba','o'],'Athlético-PR':['Athletico','o'],'Atlético-PR':['Athletico','o'],'Goiás-GO':['Goiás','o'],'Guarani-SP':['Guarani','o'],'Ponte Preta-SP':['Ponte Preta','a'],'Portuguesa-SP':['Portuguesa','a'],'Villa Nova-MG':['Villa Nova','o'],'Ipatinga-MG':['Ipatinga','o'],'Náutico-PE':['Náutico','o'],'Ceará-CE':['Ceará','o'],'Fortaleza-CE':['Fortaleza','o']};
+const FM_CLUBES={'Cruzeiro-MG':['Cruzeiro','o'],'America-MG':['América','o'],'América-MG':['América','o'],'Flamengo-RJ':['Flamengo','o'],'Vasco da Gama-RJ':['Vasco','o'],'Fluminense-RJ':['Fluminense','o'],'Botafogo-RJ':['Botafogo','o'],'Palmeiras-SP':['Palmeiras','o'],'Santos-SP':['Santos','o'],'São Paulo-SP':['São Paulo','o'],'Corinthians-SP':['Corinthians','o'],'Grêmio-RS':['Grêmio','o'],'Internacional-RS':['Internacional','o'],'Bahia-BA':['Bahia','o'],'Athlético-PR':['Athletico','o'],'Atlético-PR':['Athletico','o']};
 const FM_PAISES={JAP:'no Japão',ITA:'na Itália',ESP:'na Espanha',POR:'em Portugal',FRA:'na França',ALE:'na Alemanha',ING:'na Inglaterra',MEX:'no México',ARG:'na Argentina',URU:'no Uruguai',ARS:'na Arábia Saudita',EAU:'nos Emirados Árabes',CAT:'no Catar',CHN:'na China',COR:'na Coreia do Sul',GRE:'na Grécia',TUR:'na Turquia',RUS:'na Rússia',SUI:'na Suíça',HOL:'na Holanda',BEL:'na Bélgica',CHI:'no Chile',PAR:'no Paraguai',COL:'na Colômbia',EUA:'nos Estados Unidos'};
 const FM_ESTADIOS=[['Arena MRV','na Arena MRV'],['Independência','no Independência'],['Maracanã','no Maracanã'],['Morumbi','no Morumbi'],['Mineirão','no Mineirão']];
 function fmCats(){ if(fmCats.c) return fmCats.c;
@@ -1757,14 +1757,19 @@ function fmCats(){ if(fmCats.c) return fmCats.c;
 const fmTxt=id=>((fmCats().find(c=>c.id===id)||{}).txt)||FM_FRASE[id]||'';
 function fmEstreia(n,tec){ if(tec){ const t=(D.tecnicos||[]).find(x=>x.nome===n); return (t&&t.primeiro)||''; } const p=pjDe(n); return (p&&p.primeiro)||''; }
 function fmAno(t){ const m=t.match(/\b(19|20)\d\d\b/); if(m) return +m[0]; const d=t.match(/anos (\d)0/); return d?1900+10*+d[1]:0; }
-const FM_GRUPO={br:'comp',lib:'comp',cdb:'comp',crg:'cru',crj:'cru',cl:'clube',ca:'clube',cd:'clube'}, FM_GMAX={comp:2,cru:1,clube:1};
-function fmDia0(sem){ const r=rngDia('voagalo'+(sem||'')), C=embaralha(fmCats().filter(c=>c.fam&&c.n>=FM_RMIN&&c.n<=FM_RMAX&&!(fmAno(c.txt)&&fmAno(c.txt)<1950)),r), out=[], ja={};
+const FM_GRUPO={br:'ano',lib:'ano',cdb:'ano',ga:'ano',est:'ano',crg:'cru',crj:'cru',cl:'clube',ca:'clube',cd:'clube'}, FM_GMAX={ano:2,cru:1,clube:1};
+/* dificuldade (dono, 19/12/2026: "Villa Nova antes, estreou em 1988, marcou em 1975 estão difíceis demais"):
+   pergunta de um ano só a partir de 2003 (pontos corridos), de década a partir dos anos 70, e com pelo menos 6 respostas que o torcedor conhece */
+const FM_FAM_ANO=['br','lib','cdb','ga','est'];
+function fmConhecidos(c){ const ano=new Date().getFullYear(); return Object.keys(c.V()).filter(n=>{ const p=pjDe(n)||{}; const u=+String(p.ultimo||'').slice(0,4)||0; return (p.jogos||0)>=100||(u>=2008&&(p.jogos||0)>=20); }).length; }
+function fmBoa(c){ if(!c.fam||c.n<FM_RMIN||c.n>FM_RMAX) return false; const a=fmAno(c.txt); if(a&&a<(FM_FAM_ANO.includes(c.fam)?2003:1970)) return false; return fmConhecidos(c)>=6; }
+function fmDia0(sem){ const r=rngDia('voagalo'+(sem||'')), C=embaralha(fmCats().filter(fmBoa),r), out=[], ja={};
   /* toda rodada tem uma pergunta de carreira (Galo e outro clube, antes/depois do Galo), a preferida do dono */
   const ic=C.findIndex(c=>FM_GRUPO[c.fam]==='clube'); if(ic>0) C.unshift(...C.splice(ic,1));
   /* variedade: uma pergunta por família, no máximo 2 de "jogou a competição X no ano Y", 1 de clássico, nunca dois anos iguais e só uma pergunta de antes de 1980 (difícil, mas não impossível) */
   for(const c of C){ if(out.length>=FM_N) break; const ano=fmAno(c.txt), g=FM_GRUPO[c.fam];
-    if(ja[c.fam]||(ano&&ja['a'+ano])||(g&&(ja[g]||0)>=FM_GMAX[g])||(ano&&ano<1980&&ja.velho)) continue;
-    ja[c.fam]=1; if(ano) ja['a'+ano]=1; if(g) ja[g]=(ja[g]||0)+1; if(ano&&ano<1980) ja.velho=1; out.push({cat:c.id, modo:FM_MODO_DIA}); }
+    if(ja[c.fam]||(ano&&ja['a'+ano])||(g&&(ja[g]||0)>=FM_GMAX[g])) continue;
+    ja[c.fam]=1; if(ano) ja['a'+ano]=1; if(g) ja[g]=(ja[g]||0)+1; out.push({cat:c.id, modo:FM_MODO_DIA}); }
   return out; }
 function fmDia(){ return diaMemo('voagalo', fmDia0); }
 function fmNorm(s){ return semAc(String(s||'')).replace(/\(.*?\)/g,'').replace(/[^A-Z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
