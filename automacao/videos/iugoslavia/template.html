@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Galo x Iugoslávia 1968 · animação</title>
+<style>
+  html,body{margin:0;height:100%;background:#0d0d0c;overflow:hidden;font-family:"Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif}
+  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+  #stage{flex:none;width:1080px;height:1920px;position:relative;transform-origin:center center;overflow:hidden;background:#f3ead6}
+  svg{display:block}
+  .ol{stroke:#111;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+  .cena{opacity:0}
+  .cena.on{opacity:1}
+  .breathe{animation:breathe 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+  @keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,1.03)}}
+  .lid{animation:blink 3.7s infinite;transform-box:fill-box;transform-origin:50% 0%}
+  .lid.b2{animation-delay:1.3s}.lid.b3{animation-delay:2.4s}.lid.b4{animation-delay:.7s}
+  @keyframes blink{0%,93%,100%{transform:scaleY(0)}95.5%{transform:scaleY(1)}}
+  .bob{animation:bob .5s ease-in-out infinite alternate}
+  @keyframes bob{to{transform:translateY(-22px)}}
+  .wave{animation:wave .7s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0% 100%}
+  @keyframes wave{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+  .jump{animation:jump .55s cubic-bezier(.3,0,.4,1) infinite alternate}
+  @keyframes jump{to{transform:translateY(-70px)}}
+  .conf{animation:cai 2.2s linear infinite}
+  @keyframes cai{from{transform:translateY(-200px) rotate(0)}to{transform:translateY(2000px) rotate(720deg)}}
+  /* legenda */
+  #leg{position:absolute;left:60px;right:60px;top:1540px;text-align:center;font-weight:900;font-size:78px;line-height:1.05;letter-spacing:.5px;color:#fff;text-transform:uppercase;
+       -webkit-text-stroke:10px #111;paint-order:stroke fill;font-family:Impact,"Arial Black","Arial Narrow",sans-serif}
+  #leg span{display:inline-block;margin:0 10px;transition:transform .08s}
+  #leg span.at{color:#f1b52c;transform:scale(1.12)}
+  /* pílula */
+  #pill{position:absolute;top:230px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;background:#171714;border:4px solid #e5b52f;border-radius:60px;padding:10px 34px 10px 12px;color:#f5edda;font:900 34px Impact,"Arial Black",sans-serif;letter-spacing:2px;z-index:5;white-space:nowrap}
+  #pill img{width:62px;height:62px;object-fit:contain}
+  /* placar */
+  #placar{position:absolute;top:360px;left:50%;transform:translateX(-50%) scale(0);display:flex;align-items:center;background:#171714;border:5px solid #111;border-radius:22px;overflow:hidden;z-index:5;transition:transform .35s cubic-bezier(.3,1.6,.5,1);box-shadow:0 10px 0 #111}
+  #placar.on{transform:translateX(-50%) scale(1)}
+  #placar .t{padding:14px 28px;font:900 50px Impact,"Arial Black",sans-serif;letter-spacing:2px}
+  #placar .g{background:#f1c40f;color:#111}
+  #placar .i{background:#f5edda;color:#111}
+  #placar .n{white-space:nowrap;padding:10px 30px;font:900 78px Impact,"Arial Black",sans-serif;color:#f5edda;min-width:170px;text-align:center}
+  #placar.flash .n{animation:flash .6s 2}
+  @keyframes flash{50%{color:#e5b52f;transform:scale(1.25)}}
+  /* faixas de texto */
+  .tag{position:absolute;left:50%;transform:translateX(-50%) rotate(-3deg) scale(0);background:#e5b52f;color:#111;border:5px solid #111;padding:12px 34px;font:900 64px Impact,"Arial Black",sans-serif;letter-spacing:2px;white-space:nowrap;z-index:6;box-shadow:10px 10px 0 #111;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+  .tag.on{transform:translateX(-50%) rotate(-3deg) scale(1)}
+  .tag.esc{background:#171714;color:#f5edda;border-color:#e5b52f}
+  /* final */
+  #fim{position:absolute;inset:0;background:#171714;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;opacity:0;transition:opacity .4s;z-index:8;color:#f5edda;text-align:center}
+  #fim.on{opacity:1}
+  #fim img.logo{width:420px}
+  #fim .s{font:900 56px Impact,"Arial Black",sans-serif;letter-spacing:2px;max-width:860px;line-height:1.1}
+  #fim .u{font:900 76px Impact,"Arial Black",sans-serif;color:#e5b52f;letter-spacing:2px;border-top:5px solid #e5b52f;border-bottom:5px solid #e5b52f;padding:12px 30px}
+  #fim .e{width:150px}
+  /* controles */
+  #ctl{position:fixed;right:18px;bottom:18px;z-index:50;background:rgba(20,20,18,.88);color:#eee;font:13px system-ui,sans-serif;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;width:250px;border:1px solid #444}
+  #ctl button{background:#e5b52f;border:0;border-radius:8px;padding:9px 12px;font:700 14px system-ui;cursor:pointer;color:#111}
+  #ctl .bar{height:8px;background:#333;border-radius:6px;overflow:hidden;cursor:pointer}
+  #ctl .bar i{display:block;height:100%;width:0;background:#e5b52f}
+  #ctl small{color:#aaa;line-height:1.35}
+  #ctl label{display:flex;align-items:center;gap:6px}
+  body.limpo #ctl{display:none}
+  body.limpo{cursor:none}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+<svg id="cenas" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<div id="pill"><img src="__ESC__" alt=""><span>GALO METRICS · HISTÓRIA</span></div>
+<div id="placar"><span class="t g">GALO</span><span class="n" id="pn">0 x 0</span><span class="t i">IUG</span></div>
+<div class="tag" id="tagData" style="top:470px">19 DE DEZEMBRO DE 1968</div>
+<div class="tag esc" id="tagPub" style="top:1330px">37.592 NO MINEIRÃO</div>
+<div class="tag esc" id="tagMas" style="top:580px">MAS ERA O GALO</div>
+<div class="tag" id="tagGol" style="top:560px"></div>
+<div class="tag" id="tagVice" style="top:470px">VICE-CAMPEÃ DA EUROPA</div>
+<div id="leg"></div>
+<div id="fim"><img class="e" src="__ESC__" alt=""><img class="logo" src="__LOGO__" alt="Galo Metrics"><div class="s">ESSA E OUTRAS HISTÓRIAS DO GALO</div><div class="u">GALOMETRICS.COM.BR</div></div>
+</div></div>
+
+<div id="ctl">
+  <button id="bt">▶ Play</button>
+  <div class="bar" id="bar"><i id="barI"></i></div>
+  <label><input type="checkbox" id="hino" checked> Hino baixinho por baixo</label>
+  <label style="flex-direction:column;align-items:flex-start">Trocar narração (opcional):<input type="file" id="arq" accept="audio/*"></label>
+  <small>H esconde/mostra este painel · Espaço pausa · R reinicia. Com outra narração, as cenas se ajustam à duração dela.</small>
+</div>
+
+<audio id="narr" src="__NARR__" preload="auto"></audio>
+<audio id="hinoA" src="__HINO__" preload="auto"></audio>
+
+<script>
+const WORDS = __WORDS__;
+const BASE_DUR = 44.0;
+const NS = 'http://www.w3.org/2000/svg';
+const svg = document.getElementById('cenas');
+
+/* ---------- personagens ---------- */
+const PELE = ['#f2c9a0','#d9a273','#a8714a','#7a4c2e'];
+const CABELO = ['#2b1d14','#3a2718','#111','#5a3b22'];
+const BOCAS = {
+  fechada:'M-20 0 Q0 7 20 0',
+  sorriso:'M-26 -4 Q0 26 26 -4 Q0 8 -26 -4Z',
+  fala1:'M-18 -6 Q0 -10 18 -6 Q14 16 0 18 Q-14 16 -18 -6Z',
+  fala2:'M-14 -4 Q0 -7 14 -4 Q10 8 0 9 Q-10 8 -14 -4Z',
+  oh:'M0 -12 a13 17 0 1 0 0.1 0Z',
+  grito:'M-26 -8 Q0 -14 26 -8 Q20 30 0 32 Q-20 30 -26 -8Z',
+  firme:'M-22 2 L22 2'
+};
+let uid=0;
+function chibi(o){
+  const id = o.id || ('p'+(++uid));
+  const pele = o.pele||PELE[0], cab = o.cabelo||CABELO[0];
+  const shirt = o.camisa||'#f1c40f', gola = o.gola||'#1f8a3c', calcao = o.calcao||'#ffffff';
+  let listras = '';
+  if(o.listras){ for(let x=-62;x<70;x+=26) listras += `<rect x="${x}" y="0" width="13" height="150" fill="${o.listras}"/>`; }
+  const bl = 'b'+(1+(uid%4));
+  return `
+  <g id="${id}" transform="translate(${o.x||0},${o.y||0}) scale(${(o.flip?-1:1)*(o.s||1)},${o.s||1})">
+   <g class="breathe">
+    <!-- pernas -->
+    <rect class="ol" x="-38" y="200" width="28" height="70" rx="12" fill="${pele}"/>
+    <rect class="ol" x="10" y="200" width="28" height="70" rx="12" fill="${pele}"/>
+    <rect class="ol" x="-40" y="246" width="32" height="34" rx="8" fill="${o.meia||'#fff'}"/>
+    <rect class="ol" x="8" y="246" width="32" height="34" rx="8" fill="${o.meia||'#fff'}"/>
+    <path class="ol" d="M-48 280 h42 v14 h-46z M4 280 h42 v14 h-42z" fill="#111"/>
+    <!-- calção -->
+    <path class="ol" d="M-62 150 h124 l6 62 h-58 l-10 -22 l-10 22 h-58z" fill="${calcao}"/>
+    <!-- braços -->
+    <g class="${o.acenar?'wave':''}" id="${id}-bd"><path class="ol" d="M60 70 q40 30 30 90" fill="none" stroke-width="26"/><path d="M60 70 q40 30 30 90" fill="none" stroke="${o.mangaD||shirt}" stroke-width="18" stroke-linecap="round"/><circle class="ol" cx="90" cy="165" r="15" fill="${pele}"/></g>
+    <g id="${id}-be"><path class="ol" d="M-60 70 q-40 30 -30 90" fill="none" stroke-width="26"/><path d="M-60 70 q-40 30 -30 90" fill="none" stroke="${o.mangaD||shirt}" stroke-width="18" stroke-linecap="round"/><circle class="ol" cx="-90" cy="165" r="15" fill="${pele}"/></g>
+    <!-- tronco -->
+    <clipPath id="${id}-cl"><path d="M-64 40 Q-66 30 -50 26 h100 Q66 30 64 40 L66 158 h-132z"/></clipPath>
+    <g id="${id}-camisa">
+      <g clip-path="url(#${id}-cl)"><rect x="-70" y="20" width="140" height="150" fill="${shirt}"/>${listras}</g>
+      <path class="ol" d="M-64 40 Q-66 30 -50 26 h100 Q66 30 64 40 L66 158 h-132z" fill="none"/>
+      <path class="ol" d="M-22 27 Q0 52 22 27" fill="${gola}"/>
+    </g>
+    <g id="${id}-camisa2" style="display:none"></g>
+   </g>
+   <!-- cabeça -->
+   <g id="${id}-cab">
+    <ellipse class="ol" cx="-96" cy="-50" rx="16" ry="22" fill="${pele}"/>
+    <ellipse class="ol" cx="96" cy="-50" rx="16" ry="22" fill="${pele}"/>
+    <circle class="ol" cx="0" cy="-60" r="100" fill="${pele}"/>
+    <path class="ol" d="${o.cabeloD||'M-100 -62 Q-104 -170 0 -166 Q104 -170 100 -62 Q86 -112 40 -120 Q10 -96 -30 -122 Q-80 -114 -100 -62Z'}" fill="${cab}"/>
+    <!-- olhos -->
+    <g id="${id}-olhos">
+     <ellipse cx="-38" cy="-52" rx="24" ry="30" fill="#fff" class="ol"/>
+     <ellipse cx="38" cy="-52" rx="24" ry="30" fill="#fff" class="ol"/>
+     <g id="${id}-pup"><circle cx="-34" cy="-46" r="14" fill="#111"/><circle cx="34" cy="-46" r="14" fill="#111"/>
+     <circle cx="-29" cy="-53" r="5.5" fill="#fff"/><circle cx="39" cy="-53" r="5.5" fill="#fff"/></g>
+     <rect class="lid ${bl}" x="-64" y="-84" width="52" height="64" rx="20" fill="${pele}"/>
+     <rect class="lid ${bl}" x="12" y="-84" width="52" height="64" rx="20" fill="${pele}"/>
+    </g>
+    <g id="${id}-sob"><path id="${id}-sbE" class="ol" d="M-60 -96 Q-38 -108 -16 -98" fill="none" stroke-width="9"/><path id="${id}-sbD" class="ol" d="M16 -98 Q38 -108 60 -96" fill="none" stroke-width="9"/></g>
+    <ellipse cx="-62" cy="-8" rx="14" ry="8" fill="#f08a7a" opacity=".55"/><ellipse cx="62" cy="-8" rx="14" ry="8" fill="#f08a7a" opacity=".55"/>
+    <path id="${id}-boca" class="ol" transform="translate(0,4)" d="${BOCAS[o.boca||'fechada']}" fill="#7a2a1e"/>
+   </g>
+   ${o.extra||''}
+  </g>`;
+}
+function boca(id,b){ const e=document.getElementById(id+'-boca'); if(e) e.setAttribute('d',BOCAS[b]); }
+function sobr(id,dy,rot){ const g=document.getElementById(id+'-sob'); if(g) g.setAttribute('transform',`translate(0,${dy}) `); const e=document.getElementById(id+'-sbE'), d=document.getElementById(id+'-sbD'); if(e&&d){ e.setAttribute('transform',`rotate(${rot||0} -38 -100)`); d.setAttribute('transform',`rotate(${-(rot||0)} 38 -100)`);} }
+function pos(id,x,y,s,flip,rot){ const g=document.getElementById(id); if(g) g.setAttribute('transform',`translate(${x},${y}) rotate(${rot||0}) scale(${(flip?-1:1)*s},${s})`); }
+
+/* ---------- cenários ---------- */
+const AMARELO={camisa:'#f1c40f',gola:'#1f8a3c',calcao:'#ffffff',meia:'#ffffff'};
+const AZUL={camisa:'#2457b8',gola:'#ffffff',calcao:'#ffffff',meia:'#d23a2a'};
+function campo(h){ // gramado com listras
+  let s=`<rect x="0" y="${h}" width="1080" height="${1920-h}" fill="#5fae4e"/>`;
+  for(let y=h;y<1920;y+=120) s+=`<rect x="0" y="${y}" width="1080" height="60" fill="#58a347"/>`;
+  return s;
+}
+function torcida(y0,linhas,cores){
+  let s=''; let k=0;
+  for(let r=0;r<linhas;r++){ for(let x=20+(r%2)*35;x<1080;x+=70){ const c=cores[(k++)%cores.length];
+    s+=`<g class="${(k%3==0)?'bob':''}" style="animation-delay:${(k%7)*0.07}s"><circle class="ol" cx="${x}" cy="${y0+r*62}" r="24" fill="${PELE[k%4]}"/><path class="ol" d="M${x-30} ${y0+r*62+56} q30 -40 60 0z" fill="${c}"/></g>`; } }
+  return s;
+}
+function gol(x,y,s){ return `<g transform="translate(${x},${y}) scale(${s})"><rect x="-210" y="-150" width="420" height="150" fill="#fff" opacity=".35"/>${Array.from({length:14},(_,i)=>`<line x1="${-210+i*30}" y1="-150" x2="${-210+i*30}" y2="0" stroke="#fff" stroke-width="2" opacity=".8"/>`).join('')}${Array.from({length:5},(_,i)=>`<line x1="-210" y1="${-150+i*30}" x2="210" y2="${-150+i*30}" stroke="#fff" stroke-width="2" opacity=".8"/>`).join('')}<path class="ol" d="M-214 2 V-154 H214 V2" fill="none" stroke="#fff" stroke-width="16"/><path d="M-214 2 V-154 H214 V2" fill="none" stroke="#fff" stroke-width="10"/></g>`; }
+const BOLA = id=>`<g id="${id}"><circle class="ol" r="26" fill="#fff"/><path d="M0 -10 l10 7 -4 12 h-12 l-4 -12z" fill="#111"/></g>`;
+
+const CENAS = [
+ {ini:0, fim:4.2, nome:'vestiario', svg:()=>`
+   <rect width="1080" height="1920" fill="#efe1c2"/>
+   <rect y="1250" width="1080" height="670" fill="#c9a77a"/>
+   ${[0,1,2,3,4,5].map(i=>`<g transform="translate(${40+i*172},430)"><rect class="ol" width="150" height="760" rx="10" fill="${i%2?'#b9b2a1':'#cfc8b6'}"/><rect class="ol" x="20" y="40" width="110" height="14" rx="6" fill="#8d8676"/><rect class="ol" x="20" y="70" width="110" height="14" rx="6" fill="#8d8676"/><circle cx="120" cy="400" r="10" fill="#111"/></g>`).join('')}
+   <rect class="ol" x="80" y="1210" width="920" height="46" rx="12" fill="#9a6b3f"/>
+   ${chibi({id:'c1x',x:540,y:1010,s:1.55,...AMARELO,camisa:'#ffffff',listras:'#111',gola:'#111',calcao:'#111',meia:'#fff',boca:'sorriso'})}
+   ${chibi({id:'c1',x:540,y:1010,s:1.55,...AMARELO,boca:'sorriso'})}`},
+ {ini:4.2, fim:8.3, nome:'aeroporto', svg:()=>`
+   <defs><linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c98b"/><stop offset="1" stop-color="#fbe6c4"/></linearGradient></defs>
+   <rect width="1080" height="1920" fill="url(#ceu)"/>
+   <circle cx="830" cy="560" r="110" fill="#fff4d6"/>
+   <rect y="1180" width="1080" height="740" fill="#9c9488"/><rect y="1180" width="1080" height="20" fill="#7d766b"/>
+   ${[0,1,2,3,4].map(i=>`<rect x="${60+i*220}" y="1480" width="120" height="18" fill="#f4efe2"/>`).join('')}
+   <g id="aviao"><path class="ol" d="M-260 0 Q-260 -60 -180 -60 H200 Q290 -60 300 -10 Q300 30 220 30 H-200 Q-260 30 -260 0Z" fill="#f2efe8"/>
+     <path class="ol" d="M-40 0 L80 0 L-10 130 L-70 130Z" fill="#d8d2c6"/><path class="ol" d="M180 -60 L250 -170 L290 -170 L270 -60Z" fill="#d23a2a"/>
+     ${[0,1,2,3,4,5].map(i=>`<circle class="ol" cx="${-170+i*55}" cy="-22" r="13" fill="#fdf3d0"/>`).join('')}
+     <rect x="-262" y="-6" width="560" height="12" fill="#d23a2a"/>
+     <g transform="translate(-110,30)"><path class="ol" d="M0 0 h30 v20 h-30z" fill="#555"/><circle class="ol" cx="15" cy="34" r="16" fill="#333"/></g>
+     <g transform="translate(150,30)"><circle class="ol" cx="15" cy="22" r="16" fill="#333"/></g></g>
+   <g id="escada" opacity="0"><path class="ol" d="M0 0 L120 230 H160 L40 0Z" fill="#cfc8b6"/>${[1,2,3,4,5].map(i=>`<line class="ol" x1="${i*24}" y1="${i*44}" x2="${i*24+40}" y2="${i*44}"/>`).join('')}</g>
+   ${chibi({id:'y1',x:420,y:1240,s:.9,...AZUL,cabelo:'#5a3b22',boca:'sorriso'})}
+   ${chibi({id:'y2',x:640,y:1300,s:1,...AZUL,cabelo:'#c99a4a',boca:'fechada'})}
+   ${chibi({id:'y3',x:850,y:1260,s:.92,...AZUL,cabelo:'#2b1d14',boca:'sorriso',pele:PELE[0]})}`},
+ {ini:8.3, fim:12.6, nome:'mineirao', svg:()=>`
+   <rect width="1080" height="1920" fill="#f6d9a6"/>
+   <path class="ol" d="M-80 780 Q540 420 1160 780 V1060 H-80Z" fill="#bdb5a4"/>
+   ${torcida(640,6,['#111','#fff','#111','#e8e1cf'])}
+   <path class="ol" d="M-80 1000 Q540 900 1160 1000 V1080 H-80Z" fill="#a39b8b"/>
+   ${campo(1060)}
+   <path d="M0 1500 H1080" stroke="#fff" stroke-width="8"/><ellipse cx="540" cy="1500" rx="260" ry="80" fill="none" stroke="#fff" stroke-width="8"/>
+   <rect class="ol" x="430" y="1000" width="220" height="90" rx="16" fill="#3a3630"/>
+   ${chibi({id:'m1',x:380,y:1260,s:.9,...AMARELO,pele:PELE[1],boca:'sorriso'})}
+   ${chibi({id:'m2',x:540,y:1330,s:1.05,...AMARELO,boca:'sorriso',acenar:true})}
+   ${chibi({id:'m3',x:700,y:1260,s:.9,...AMARELO,pele:PELE[2],cabelo:'#111',boca:'sorriso'})}`},
+ {ini:12.6, fim:17.5, nome:'torcida', svg:()=>`
+   <rect width="1080" height="1920" fill="#e9dfc8"/>
+   ${torcida(560,14,['#111','#fff','#111','#f1c40f','#e8e1cf'])}
+   ${[[170,720],[520,840],[880,700],[330,1180],[760,1150]].map(([x,y],i)=>`<g transform="translate(${x},${y})"><line class="ol" x1="0" y1="0" x2="0" y2="230" stroke-width="8"/><g class="wave" style="animation-delay:${i*.12}s"><path class="ol" d="M0 0 h150 v100 h-150z" fill="#fff"/>${[0,1,2,3,4].map(k=>`<rect x="${k*30}" y="0" width="15" height="100" fill="#111"/>`).join('')}<path class="ol" d="M0 0 h150 v100 h-150z" fill="none"/></g></g>`).join('')}`},
+ {ini:17.5, fim:22.9, nome:'iugoslavia_gols', svg:()=>`
+   <rect width="1080" height="1920" fill="#5fae4e"/>${campo(560)}
+   ${gol(540,880,1.6)}
+   ${chibi({id:'gk',x:540,y:900,s:.85,camisa:'#222',gola:'#555',calcao:'#111',meia:'#111',boca:'firme',pele:PELE[1]})}
+   ${chibi({id:'at',x:760,y:1360,s:1.05,...AZUL,cabelo:'#c99a4a',boca:'fechada'})}
+   ${chibi({id:'pr5',x:260,y:1400,s:1.1,...AMARELO,boca:'fechada'})}
+   ${BOLA('b5')}`},
+ {ini:22.9, fim:26.4, nome:'banco', svg:()=>`
+   <rect width="1080" height="1920" fill="#dfe8d2"/>
+   <rect y="1150" width="1080" height="770" fill="#5fae4e"/>
+   <path class="ol" d="M60 760 H1020 V1000 H60Z" fill="#8a7d68"/><path class="ol" d="M40 740 H1040 V780 H40Z" fill="#6e624f"/>
+   <rect class="ol" x="120" y="1050" width="840" height="40" rx="10" fill="#9a6b3f"/>
+   ${chibi({id:'tec',x:540,y:1080,s:1.35,camisa:'#6b4f36',gola:'#f3ead6',calcao:'#3d3328',meia:'#3d3328',mangaD:'#6b4f36',pele:PELE[0],cabelo:'#3a2718',boca:'grito',
+      cabeloD:'M-100 -62 Q-100 -160 0 -160 Q100 -160 100 -62 Q70 -130 0 -128 Q-70 -130 -100 -62Z'})}
+   ${chibi({id:'bc1',x:200,y:1160,s:.8,...AMARELO,pele:PELE[2],boca:'fechada'})}
+   ${chibi({id:'bc2',x:880,y:1160,s:.8,...AMARELO,pele:PELE[1],boca:'fechada'})}`},
+ {ini:26.4, fim:31.0, nome:'empate', svg:()=>`
+   <rect width="1080" height="1920" fill="#5fae4e"/>${campo(560)}
+   ${gol(540,880,1.6)}
+   ${chibi({id:'gk7',x:540,y:900,s:.85,camisa:'#d23a2a',gola:'#111',calcao:'#fff',meia:'#111',boca:'oh',pele:PELE[0],cabelo:'#c99a4a'})}
+   ${chibi({id:'vg',x:300,y:1380,s:1.1,...AMARELO,pele:PELE[1],boca:'firme'})}
+   ${chibi({id:'ah',x:800,y:1300,s:1.0,...AMARELO,pele:PELE[0],cabelo:'#5a3b22',boca:'firme'})}
+   ${BOLA('b7')}`},
+ {ini:31.0, fim:35.6, nome:'virada', svg:()=>`
+   <rect width="1080" height="1920" fill="#5fae4e"/>${campo(560)}
+   ${gol(540,880,1.6)}
+   ${chibi({id:'gk8',x:540,y:900,s:.85,camisa:'#d23a2a',gola:'#111',calcao:'#fff',meia:'#111',boca:'oh',pele:PELE[0],cabelo:'#c99a4a'})}
+   ${chibi({id:'zg',x:620,y:1320,s:1.0,...AZUL,cabelo:'#2b1d14',boca:'oh'})}
+   ${chibi({id:'rn',x:220,y:1420,s:1.1,...AMARELO,pele:PELE[2],cabelo:'#111',boca:'firme'})}
+   ${BOLA('b8')}`},
+ {ini:35.6, fim:39.2, nome:'festa', svg:()=>`
+   <rect width="1080" height="1920" fill="#f6d9a6"/>
+   ${torcida(520,6,['#111','#fff','#f1c40f'])}
+   ${campo(900)}
+   ${Array.from({length:40},(_,i)=>`<rect class="conf" x="${(i*97)%1080}" y="0" width="18" height="30" fill="${['#f1c40f','#111','#fff','#e5b52f'][i%4]}" style="animation-delay:${(i%10)*-.22}s;animation-duration:${1.8+(i%5)*.3}s"/>`).join('')}
+   <g class="jump">${chibi({id:'f1',x:300,y:1280,s:.95,...AMARELO,pele:PELE[1],boca:'sorriso',acenar:true})}</g>
+   <g class="jump" style="animation-delay:.2s">${chibi({id:'f2',x:540,y:1330,s:1.1,...AMARELO,boca:'grito',acenar:true})}</g>
+   <g class="jump" style="animation-delay:.35s">${chibi({id:'f3',x:780,y:1280,s:.95,...AMARELO,pele:PELE[2],cabelo:'#111',boca:'sorriso',acenar:true})}</g>`},
+];
+const FIM_INI = 39.2;
+
+/* monta as cenas */
+svg.innerHTML = CENAS.map((c,i)=>`<g class="cena" id="cena${i}">${c.svg()}</g>`).join('');
+
+/* falantes por cena (lip-sync): o personagem principal mexe a boca enquanto a narração fala */
+const FALA = ['c1',null,'m2',null,'pr5','tec','vg','rn','f2'];
+
+/* ---------- tempo e áudio ---------- */
+const narr=document.getElementById('narr'), hinoA=document.getElementById('hinoA');
+let escala=1, tocando=false, t0=0, tPausa=0;
+function agora(){ if(!tocando) return tPausa; if(!narr.paused && !narr.ended) return narr.currentTime/escala; return (performance.now()-t0)/1000; }
+function T(x){ return x*escala; }
+
+/* legenda em blocos de até 4 palavras */
+const GRUPOS=[]; { let g=[]; WORDS.forEach((w,i)=>{ const prev=WORDS[i-1]; if(g.length && (g.length>=4 || (w.t-(prev.t+prev.d))>0.32)){ GRUPOS.push(g); g=[]; } g.push(w); }); if(g.length) GRUPOS.push(g); }
+const leg=document.getElementById('leg'); let grupoAtual=-1;
+function legenda(t){
+  let gi=GRUPOS.findIndex(g=> t>=g[0].t-0.05 && t<= g[g.length-1].t+g[g.length-1].d+0.25);
+  if(gi<0 || t>=FIM_INI){ if(grupoAtual!==-1){ leg.innerHTML=''; grupoAtual=-1; } return false; }
+  if(gi!==grupoAtual){ leg.innerHTML=GRUPOS[gi].map(w=>`<span>${w.p}</span>`).join(' '); grupoAtual=gi; }
+  let falando=false;
+  GRUPOS[gi].forEach((w,k)=>{ const on= t>=w.t && t<w.t+w.d; leg.children[k].classList.toggle('at',on); if(on) falando=true; });
+  return falando;
+}
+
+/* ---------- placar e faixas ---------- */
+const placar=document.getElementById('placar'), pn=document.getElementById('pn');
+const GOLS=[[18.7,'0 x 1'],[21.5,'0 x 2'],[26.5,'1 x 2'],[29.0,'2 x 2'],[32.7,'3 x 2']];
+let placarTxt='';
+function atualizaPlacar(t){
+  placar.classList.toggle('on', t>=17.6 && t<FIM_INI);
+  let txt='0 x 0'; GOLS.forEach(([g,p])=>{ if(t>=g) txt=p; });
+  if(txt!==placarTxt){ pn.textContent=txt; placar.classList.remove('flash'); void placar.offsetWidth; if(placarTxt) placar.classList.add('flash'); placarTxt=txt; }
+}
+const TAGS=[['tagVice',5.0,8.2],['tagData',12.7,17.4],['tagPub',14.6,17.4],['tagMas',24.7,26.3]];
+const GOLTAG=[[18.8,21.3,'BUKAL 5\''],[21.6,22.8,'BJEKOVIC 8\''],[26.6,28.9,'★ VAGUINHO 32\''],[29.1,30.9,'★ AMAURI HORTA 45\''],[32.8,35.5,'★ RONALDO 53\'']];
+const tagGol=document.getElementById('tagGol');
+function faixas(t){
+  TAGS.forEach(([id,a,b])=>document.getElementById(id).classList.toggle('on',t>=a&&t<b));
+  const g=GOLTAG.find(([a,b])=>t>=a&&t<b); if(g){ if(tagGol.textContent!==g[2]) tagGol.textContent=g[2]; tagGol.className='tag on'+(g[2].startsWith('★')?'':' esc'); } else tagGol.className='tag';
+}
+
+/* ---------- animações de cada cena ---------- */
+const lerp=(a,b,k)=>a+(b-a)*Math.max(0,Math.min(1,k));
+const ease=k=>{k=Math.max(0,Math.min(1,k));return k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;};
+function bolaEm(id,x,y,s){ const b=document.getElementById(id); if(b) b.setAttribute('transform',`translate(${x},${y}) scale(${s||1})`); }
+function anima(i,l,t){
+  switch(i){
+   case 0:{ // troca de camisa aos 2 s, com giro
+     const k=l-1.7; const sx = (k>0&&k<0.5) ? Math.max(.05,Math.abs(Math.cos(k/0.5*Math.PI))) : 1;
+     const novo = l>=1.95;
+     ['c1x','c1'].forEach(id=>{ const g=document.getElementById(id); g.style.display = (id==='c1')===novo ? '' : 'none'; g.setAttribute('transform',`translate(540,1010) scale(${1.55*sx},1.55)`); });
+     sobr('c1', l>2.3?-10:0, 0); break; }
+   case 1:{ // avião pousa, jogadores andam
+     const k=ease(l/2.0); document.getElementById('aviao').setAttribute('transform',`translate(${lerp(1400,560,k)},${lerp(700,1040,k)}) rotate(${lerp(-8,0,k)})`);
+     const e=document.getElementById('escada'); e.setAttribute('opacity', l>2.0?1:0); e.setAttribute('transform','translate(330,1060)');
+     ['y1','y2','y3'].forEach((id,j)=>{ const kk=ease((l-2.1-j*.15)/1.4); pos(id, lerp(400+j*60, 220+j*300, kk), lerp(1060,1360,kk)+Math.abs(Math.sin(l*9+j))*10*(kk<1?1:0), lerp(.5,1,kk)); document.getElementById(id).style.opacity = l>2.1+j*.15?1:0; });
+     sobr('y1',4,10); sobr('y3',4,10); break; }
+   case 2:{ ['m1','m2','m3'].forEach((id,j)=>{ const k=ease(l/2.6); const x=[380,540,700][j]; pos(id, x, lerp(1900,[1260,1330,1260][j],k)+Math.abs(Math.sin(l*8+j))*12*(k<1?1:0), lerp(1.3,[.9,1.05,.9][j],k)); }); break; }
+   case 3:{ break; }
+   case 4:{ // dois gols da Iugoslávia: 18,7 e 21,5
+     const g1=T(18.7)-T(17.5), g2=T(21.5)-T(17.5);
+     let bx=760, by=1420, bs=1;
+     if(l<g1){ const k=ease((l-(g1-0.6))/0.6); bx=lerp(720,560,k); by=lerp(1440,800,k); bs=lerp(1,.6,k); }
+     else if(l<g2-0.7){ bx=700; by=1440; bs=1; }
+     else if(l<g2){ const k=ease((l-(g2-0.6))/0.6); bx=lerp(720,420,k); by=lerp(1440,790,k); bs=lerp(1,.6,k); }
+     else { bx=420; by=790; bs=.6; }
+     if(l>=g1 && l<g1+0.8){ bx=560; by=790; bs=.6; }
+     bolaEm('b5',bx,by,bs);
+     const pulo = (l>g1-0.3&&l<g1+0.6) ? -1 : (l>g2-0.3&&l<g2+0.6) ? 1 : 0;
+     pos('gk', 540+pulo*170, 900+(pulo?40:0), .85, false, pulo*60);
+     boca('pr5', l>g1? (l>g2? 'oh':'oh') : 'fechada'); sobr('pr5', l>g1?-16:0, l>g1?-8:0);
+     boca('at', l>g1? 'sorriso':'fechada'); break; }
+   case 5:{ // técnico grita e bate punho
+     const s=Math.sin(l*10); document.getElementById('tec-bd').setAttribute('transform',`rotate(${-70+s*20} 60 70)`);
+     sobr('tec', 6, 14); ['bc1','bc2'].forEach(id=>{ sobr(id, l>1.8?4:-10, l>1.8?10:-6); boca(id, l>1.8?'firme':'oh'); }); break; }
+   case 6:{ // Vaguinho chuta (26,5), Amauri de cabeça (29,0)
+     const g1=T(26.5)-T(26.4), g2=T(29.0)-T(26.4);
+     let bx,by,bs=1;
+     if(l<g1+0.5){ const k=ease((l)/ (g1+0.5)); bx=lerp(380,600,k); by=lerp(1480,800,k); bs=lerp(1,.6,k); }
+     else if(l<g2-0.9){ bx=600; by=800; bs=.6; }
+     else if(l<g2){ const k=ease((l-(g2-0.9))/0.9); bx=lerp(820,470,k); by=lerp(1080,790,k); bs=lerp(.9,.6,k); }
+     else { bx=470; by=790; bs=.6; }
+     bolaEm('b7',bx,by,bs);
+     pos('gk7', 540 + (l>g1&&l<g1+.8? 170:0) + (l>g2-.2&&l<g2+.8? -170:0), 900, .85, false, (l>g1&&l<g1+.8?60:0)+(l>g2-.2&&l<g2+.8?-60:0));
+     boca('vg', l>g1? 'grito':'firme'); boca('ah', l>g2? 'grito':'firme');
+     pos('ah', 800, 1300 - (l>g2-0.6&&l<g2+0.2? 120:0), 1.0); break; }
+   case 7:{ // Ronaldo dribla e vira (32,7)
+     const g=T(32.7)-T(31.0);
+     const k=ease(l/g);
+     pos('rn', lerp(220,560,k), lerp(1420,1240,k), lerp(1.1,1.0,k));
+     bolaEm('b8', l<g? lerp(330,600,ease((l-g+0.5)/0.5)) : 600, l<g? lerp(1640,800,ease((l-g+0.5)/0.5)) : 800, l<g? lerp(1,.6,ease((l-g+0.5)/0.5)) : .6);
+     if(l<g-0.5) bolaEm('b8', lerp(330,620,k), 1650-k*180, 1);
+     pos('zg', 620 + (l>g*0.55? 120:0), 1320, 1.0, false, l>g*0.55? 25:0);
+     pos('gk8', 540 + (l>g-.2&&l<g+.9? -180:0), 900, .85, false, l>g-.2&&l<g+.9? -60:0);
+     if(l>g){ boca('rn','grito'); pos('rn', 560, 1240+Math.min(1,(l-g)/.4)*60, 1.0, false, -8); } break; }
+   case 8:{ break; }
+  }
+}
+/* ---------- laço principal ---------- */
+const fim=document.getElementById('fim'), barI=document.getElementById('barI');
+let cenaAtual=-1, frameFala=0;
+function quadro(){
+  const tAudio = agora(); // tempo no relógio da narração original (0 a 44 s)
+  const t = tAudio;
+  let ci = CENAS.findIndex(c=> t>=c.ini && t<c.fim);
+  if(t>=FIM_INI) ci=-2;
+  if(ci!==cenaAtual){
+    CENAS.forEach((c,i)=>{ const g=document.getElementById('cena'+i); g.classList.toggle('on', i===ci); });
+    if(ci>=0){ const g=document.getElementById('cena'+ci); g.animate([{transform:'scale(1.07)',transformOrigin:'540px 960px'},{transform:'scale(1)',transformOrigin:'540px 960px'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'}); }
+    cenaAtual=ci;
+  }
+  fim.classList.toggle('on', ci===-2);
+  if(ci>=0){
+    const l=t-CENAS[ci].ini;
+    anima(ci,l,t);
+    const falando=legenda(t);
+    const quem=FALA[ci];
+    if(quem && !['pr5','vg','ah','rn','f2'].includes(quem) ){ frameFala++; boca(quem, falando ? (Math.floor(frameFala/4)%2?'fala1':'fala2') : (quem==='tec'?'grito':'sorriso')); }
+  } else legenda(t);
+  atualizaPlacar(t); faixas(t);
+  barI.style.width = Math.min(100, t/BASE_DUR*100)+'%';
+  if(tocando && t>=BASE_DUR+0.6){ tocando=false; tPausa=BASE_DUR; bt.textContent='↺ Reiniciar'; hinoA.pause(); }
+  requestAnimationFrame(quadro);
+}
+
+/* ---------- controles ---------- */
+const bt=document.getElementById('bt');
+function play(desde){
+  tocando=true; const d=desde||0;
+  narr.currentTime=d*escala; narr.play().catch(()=>{});
+  t0=performance.now()-d*1000;
+  if(document.getElementById('hino').checked){ hinoA.volume=0.13; hinoA.currentTime=d*escala; hinoA.playbackRate=1; hinoA.play().catch(()=>{}); }
+  bt.textContent='❚❚ Pausar';
+}
+function pausa(){ tPausa=agora(); tocando=false; narr.pause(); hinoA.pause(); bt.textContent='▶ Continuar'; }
+function reinicia(){ narr.pause(); hinoA.pause(); tPausa=0; cenaAtual=-1; play(0); }
+bt.onclick=()=>{ if(bt.textContent.includes('Reiniciar')) reinicia(); else if(tocando) pausa(); else play(tPausa); };
+document.getElementById('bar').onclick=e=>{ const r=e.currentTarget.getBoundingClientRect(); const d=(e.clientX-r.left)/r.width*BASE_DUR; tocando?play(d):(tPausa=d); };
+document.getElementById('hino').onchange=e=>{ if(!e.target.checked) hinoA.pause(); else if(tocando){ hinoA.currentTime=agora()*escala; hinoA.volume=0.13; hinoA.play(); } };
+document.getElementById('arq').onchange=e=>{ const f=e.target.files[0]; if(!f) return; narr.src=URL.createObjectURL(f); narr.onloadedmetadata=()=>{ escala = narr.duration/BASE_DUR; }; };
+addEventListener('keydown',e=>{
+  if(e.key==='h'||e.key==='H') document.body.classList.toggle('limpo');
+  else if(e.code==='Space'){ e.preventDefault(); bt.click(); }
+  else if(e.key==='r'||e.key==='R') reinicia();
+});
+/* relógio pela narração quando houver outra narração: tempo do áudio / escala */
+function ajusta(){ const st=document.getElementById('stage'); const k=Math.min(innerWidth/1080, innerHeight/1920); st.style.transform=`scale(${k})`; }
+addEventListener('resize',ajusta); ajusta();
+window.seek=d=>{tocando=false;tPausa=d;};
+quadro();
+</script>
+</body>
+</html>
