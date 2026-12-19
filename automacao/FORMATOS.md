@@ -161,8 +161,8 @@ Modelos prontos em automacao/carrosseis/ (selecao.json, mascote.json, sp.json). 
 - Cada carta tem que ser de um fato só, sem ambiguidade: nada de "Galo campeão brasileiro" (1937, 1971 ou 2021?). Identifique pelo jogo ou pelo herói ("Galo campeão brasileiro com gol do Dadá", "Botafogo 0 x 1 Galo"). Nunca "primeiro título brasileiro" nem "primeiro Brasileirão": a torcida conta 1937 e vai ler como desprezo ao título.
 - No Reel pode ser o contrário: cartas de anos próximos desde o começo, para render discussão.
 
-## Fala, Massa! (desafio novo, 19/12/2026, inspirado no Wonderhop)
-- No site: #desafio-falamassa. 7 perguntas por dia ("Cite um jogador que fez gol na Copa do Brasil"), 30 s cada, até 100 pontos. Modos: MASSA (vale a resposta mais comum), RAIZ (a mais rara, desde que esteja certa), ANTIGO e RECENTE (estreia pelo Galo).
+## Voa, Galo! (antes "Fala, Massa!", renomeado em 19/12/2026 porque já existe um portal com esse nome; desafio novo, 19/12/2026, inspirado no Wonderhop)
+- No site: #desafio-voagalo. 7 perguntas por dia ("Cite um jogador que fez gol na Copa do Brasil"), 30 s cada, até 100 pontos. Modos: MASSA (vale a resposta mais comum), RAIZ (a mais rara, desde que esteja certa), ANTIGO e RECENTE (estreia pelo Galo).
 - Nota: pela base no começo (MASSA = mais gols ou jogos na categoria; RAIZ = menos); quando a pergunta do dia junta 25 respostas da torcida, MASSA e RAIZ passam a usar a porcentagem de quem respondeu igual (decisão do dono: "os dois juntos"). As respostas ficam em votos/<aparelho>.fm e rankuser/<uid>.fm.
 - Sem Reel próprio (decisão do dono em 19/12/2026: esse formato "explicação, cite um..." já existe muito por aí; funciona melhor como animação no site). A revelação no site sobe as respostas uma a uma.
 - Um modo por vez: começou com RAIZ (FM_MODO_DIA em app.js). Os modos MASSA, ANTIGO e RECENTE estão prontos para usar depois.
