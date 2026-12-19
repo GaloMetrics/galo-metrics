@@ -2816,7 +2816,7 @@ footer{font-size:13px;line-height:1.6;color:var(--ink2)}
 @media (prefers-reduced-motion: reduce){.fm-asa{animation:none}}
 
 /* Voa, Galo! palco */
-.vg-palco{position:relative;height:clamp(560px,80vh,780px);overflow:hidden;border:3px solid #171714;margin:14px 0 8px;background:#f6d9a6;box-shadow:6px 6px 0 #171714;isolation:isolate}
+.vg-palco{position:relative;height:clamp(560px,80vh,780px);overflow:hidden;border:3px solid #171714;margin:14px 0 8px;background:#0f0c0b;box-shadow:6px 6px 0 #171714;isolation:isolate}
 .vg-mundo{position:absolute;left:0;right:0;bottom:0;height:4480px;will-change:transform;z-index:0}
 .vg-sec{position:absolute;left:0;width:100%;display:block}
 .vg-luz{animation:vgLuz 1.6s ease-in-out infinite alternate}@keyframes vgLuz{to{opacity:.55}}
