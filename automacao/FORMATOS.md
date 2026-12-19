@@ -68,6 +68,8 @@ Conclusões (valem até a próxima revisão):
   5. upload_asset do Buffer com esse download_url e criar o post.
 - Texto: português falado, frases curtas, gancho na primeira frase (um número ou um nome forte), sem travessões. Chamar o clube de Galo. Nada de "hoje" ou "ontem". Fechar com "Mais números do Galo em galometrics.com.br".
 - A narração manda no ritmo: cada barra, jogador ou número entra quando a voz fala dele. O hino instrumental fica baixo por baixo da voz.
+- Volume do hino: 0.14 em ranking_narrado.py (o dono pediu mais baixo em 19/12/2026). Não aumentar.
+- Média de público: o Galo tem 11 lideranças, contando 1971 (decisão do dono em 19/12/2026, com o aviso "1971 varia conforme a fonte"), mais 2006 na Série B.
 - Legenda palavra a palavra na tela (muita gente assiste sem som).
 - Carrossel de história com tema forte (ex.: 9x2, Campeão do Gelo) pode ganhar também uma versão em Reel narrado, com as fotos e escalações do carrossel; postar em outro dia, não no mesmo.
 - Reels de desafio continuam sem narração por enquanto; em 30/12/2026, se continuarem abaixo de 1 mil de alcance, testar um episódio narrado.
