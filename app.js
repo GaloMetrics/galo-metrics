@@ -1719,7 +1719,13 @@ function fmDia0(){ const r=rngDia('falamassa'), C=embaralha(fmCats(),r), out=[],
 function fmDia(){ return diaMemo('falamassa', fmDia0); }
 function fmNorm(s){ return semAc(String(s||'')).replace(/\(.*?\)/g,'').replace(/[^A-Z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
 const fmUn=(un,v)=>v===1?({gols:'gol',jogos:'jogo','vitórias':'vitória'}[un]||un):un;
-function fmVal(q){ const c=fmCats().find(x=>x.id===q.cat); const V=c.V(); const L=Object.keys(V).filter(k=>V[k]>0).map(n=>({n, v:V[n], e:fmEstreia(n,c.tec)})); return {c, L}; }
+/* Fama de uma resposta: números na categoria, gols e jogos pelo Galo, e o quanto faz tempo que jogou.
+   Quem jogou 200 jogos em 1950 é menos lembrado que quem jogou 100 em 2020 (a fama cai pela metade a cada 25 anos). */
+function fmFama(n,v,tec){ const ano=new Date().getFullYear();
+  if(tec){ const t=(D.tecnicos||[]).find(x=>x.nome===n)||{}; const u=+String(t.ultimo||'').slice(0,4)||ano; return v*Math.pow(.5,(ano-u)/25); }
+  const p=pjDe(n)||{}; const u=+String(p.ultimo||'').slice(0,4)||ano; return (v+.5*golsBest(p)+.2*(p.jogos||0))*Math.pow(.5,Math.max(0,ano-u)/25); }
+function fmVal(q){ const c=fmCats().find(x=>x.id===q.cat); const V=c.V(); const L=Object.keys(V).filter(k=>V[k]>0).map(n=>{ const p=c.tec?((D.tecnicos||[]).find(t=>t.nome===n)||{}):(pjDe(n)||{}); return {n, v:V[n], e:fmEstreia(n,c.tec), s:fmFama(n,V[n],c.tec), a:String(p.primeiro||'').slice(0,4), b:String(p.ultimo||'').slice(0,4)}; }); return {c, L}; }
+const fmEra=x=>x.a&&x.b?(x.a===x.b?x.a:x.a+'–'+x.b):'';
 function fmAcha(txt,L,modo){ const k=fmNorm(txt); if(!k) return null; const m=L.filter(x=>fmNorm(nomeV(x.n))===k||fmNorm(x.n)===k); if(!m.length) return null;
   /* homônimos: vale o mais conhecido (mais jogos pelo Galo), para ninguém ganhar 100 no RAIZ citando um craque com xará obscuro */
   const fama=x=>{ const p=pjDe(x.n); return p?(p.jogos||0):(((D.tecnicos||[]).find(t=>t.nome===x.n)||{}).jogos||0); }; return m.sort((a,b)=>fama(b)-fama(a)||b.v-a.v)[0]; }
@@ -1730,8 +1736,9 @@ function fmPontua(q,qi,x,L){ if(!x) return {pts:0, fonte:'base'};
   const T=fmTorcida(diaDesafio(),qi);
   if(T.tot>=FM_MIN){ const mx=Math.max(1,...Object.values(T.c)), n=T.c[x.n]||0;
     return {pts: q.modo==='massa'? Math.max(5,Math.round(100*n/mx)) : Math.max(5,Math.round(100*(1-n/mx))), fonte:'torcida', tot:T.tot, n}; }
-  const vs=L.map(y=>y.v), mx=Math.max(...vs), mn=Math.min(...vs);
-  return {pts: q.modo==='massa'? Math.max(5,Math.round(100*x.v/mx)) : Math.max(5,Math.round(100*Math.sqrt(mn/x.v))), fonte:'base'}; }
+  /* base: posição da resposta na fama (dentro da categoria). RAIZ: quanto mais gente mais famosa na frente, mais pontos. */
+  const S=L.map(y=>y.s).sort((a,b)=>b-a), r=S.findIndex(v=>v<=x.s), fr=r/Math.max(1,S.length-1);
+  return {pts: q.modo==='massa'? Math.max(5,Math.round(100*Math.pow(1-fr,1.5))) : Math.max(5,Math.round(100*Math.pow(fr,1.5))), fonte:'base'}; }
 async function fmSalva(qi,nome){ const dia=diaDesafio(); if(!GDB||DIA_JOGO) return; const lim=o=>{ o ||= {}; Object.keys(o).sort().slice(0,-3).forEach(k=>delete o[k]); return o; };
   if(!GUID){ G.votoPub ||= {}; G.votoPub.fm=lim(G.votoPub.fm); (G.votoPub.fm[dia] ||= {})[qi]=nome||'-'; gSave(); await votosGrava(); return; }
   try{ const ref=GDB.doc('rankuser/'+GUID); const s=await ref.get(); const o=s.exists?s.data():{res:{}}; o.fm=lim(o.fm); (o.fm[dia] ||= {})[qi]=nome||'-'; o.ap=apAtual(o); await ref.set(o); RKU[GUID]=o; }catch(e){ console.warn('fmSalva',e); } }
@@ -1748,20 +1755,31 @@ function vFalaMassa(){
     return cab+`<div class="desaf-fim"><p class="osw">${st.total>=500?'★ Fala, Massa! Você pensa igual à torcida.':st.total>=350?'★ Bom jogo!':'Fim de jogo.'} ${st.total} de 700 pontos.</p>
       <div class="fm-res">${Q.map((q,i)=>{ const r=st.r[i]||{}; return `<div class="fm-linha"><span class="fm-modo ${q.modo}">${FM_MODOS[q.modo][0]}</span><span>${esc(FM_FRASE[q.cat])}</span><b>${r.nome?esc(nomeV(r.nome)):'—'}</b><b class="fm-p">${r.pts||0}</b></div>`; }).join('')}</div>
       <button type="button" class="more" id="fmshare">Copiar resultado</button><a class="ghost tw" id="fmtw" href="#" target="_blank" rel="noopener">Pronto para tweet ↗︎</a>
-      <p class="count">Nas perguntas MASSA e RAIZ, a nota passa a vir das respostas da torcida quando a pergunta junta ${FM_MIN} respostas. Antes disso, vale a base do Galo Metrics (quem tem mais gols ou jogos na categoria).</p></div>`;
+      <p class="count">Nas perguntas MASSA e RAIZ, a nota passa a vir das respostas da torcida quando a pergunta junta ${FM_MIN} respostas. Antes disso, vale a base do Galo Metrics: números na categoria, gols e jogos pelo Galo, e há quanto tempo o jogador atuou.</p></div>`;
   }
   const q=Q[st.i], {c,L}=fmVal(q), md=FM_MODOS[q.modo], feito=st.r[st.i];
   if(feito){ // revelação
     const T=fmTorcida(diaDesafio(),st.i); let lista='';
     if(feito.fonte==='torcida'){ const tot=T.tot||1; lista=`<p class="count">O que a torcida respondeu (${T.tot} respostas):</p><div class="fm-anim">`+barras(Object.entries(T.c).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([n,k])=>[nomeV(n),k,n===feito.nome]),tot)+'</div>'; }
-    else if(q.modo==='massa'){ const S=L.slice().sort((a,b)=>b.v-a.v).slice(0,5); lista=`<p class="count">As respostas que mais valiam:</p><ol class="fm-top">${S.map(x=>`<li><span>${esc(nomeV(x.n))}</span><small>${x.v} ${esc(fmUn(c.un,x.v))}</small><b>${Math.round(100*x.v/S[0].v)}</b></li>`).join('')}</ol>`; }
-    else if(q.modo==='raiz'){ const mn=Math.min(...L.map(x=>x.v)); const S=embaralha(L.filter(x=>x.v===mn),rngDia('fmraiz'+st.i)).slice(0,5); lista=`<p class="count">Respostas raiz que valiam 100:</p><ol class="fm-top">${S.map(x=>`<li><span>${esc(nomeV(x.n))}</span><small>${x.v} ${esc(fmUn(c.un,x.v))}</small><b>100</b></li>`).join('')}</ol>`; }
+    else if(q.modo==='massa'){ const S=L.slice().sort((a,b)=>b.s-a.s).slice(0,5); lista=`<p class="count">As respostas que mais valiam:</p><ol class="fm-top">${S.map(x=>`<li><span>${esc(nomeV(x.n))}</span><small>${fmEra(x)} · ${x.v} ${esc(fmUn(c.un,x.v))}</small><b>100</b></li>`).join('')}</ol>`; }
+    else if(q.modo==='raiz'){ const S=L.slice().sort((a,b)=>a.s-b.s).slice(0,40); const E=embaralha(S,rngDia('fmraiz'+st.i)).slice(0,5); lista=`<p class="count">Respostas bem raiz, que valiam perto de 100:</p><ol class="fm-top">${E.map(x=>`<li><span>${esc(nomeV(x.n))}</span><small>${fmEra(x)} · ${x.v} ${esc(fmUn(c.un,x.v))}</small><b>${fmPontua(q,-1,x,L).pts}</b></li>`).join('')}</ol>`; }
     else { const S=L.filter(x=>x.e).sort((a,b)=>q.modo==='antigo'?a.e.localeCompare(b.e):b.e.localeCompare(a.e)).slice(0,5); lista=`<p class="count">${q.modo==='antigo'?'As estreias mais antigas':'As estreias mais recentes'}:</p><ol class="fm-top">${S.map((x,i)=>`<li><span>${esc(nomeV(x.n))}</span><small>estreia ${fmtD(x.e)}</small><b>${i===0?100:''}</b></li>`).join('')}</ol>`; }
     setTimeout(()=>{ const b=$('#fmprox'); if(b) b.onclick=()=>{ if(st.i>=FM_N-1){ st.fim=true; st.ok=st.total>=350; jdFim('falamassa', st.ok, Math.round(st.total/35)); } else { st.i++; st.ini=null; gSave(); } route.keep=true; route(); };
-      if(!matchMedia('(prefers-reduced-motion: reduce)').matches){ const it=[...document.querySelectorAll('.fm-top li, .fm-anim .fin-bar')]; it.reverse().forEach((li,k)=>{ li.style.animationDelay=(0.35+k*0.16)+'s'; li.classList.add('fm-sobe'); }); }
-      const n=$('#fmpts'); if(n&&!matchMedia('(prefers-reduced-motion: reduce)').matches){ const alvo=feito.pts, t0=performance.now(); (function p(t){ const k=Math.min(1,(t-t0)/700); n.textContent=Math.round(alvo*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(p); })(t0); } });
+      const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches, alvo=feito.pts, D_=alvo?2800:900;
+      const verd=alvo>=90?'RAIZ DEMAIS!':alvo>=70?'Muito raiz!':alvo>=40?'Boa lembrança':alvo>0?'Essa a Massa toda sabe':'Não vale';
+      if(!reduz){ const it=[...document.querySelectorAll('.fm-top li, .fm-anim .fin-bar')]; it.reverse().forEach((li,k)=>{ li.style.animationDelay=(D_/1000+.3+k*.16)+'s'; li.classList.add('fm-sobe'); }); }
+      const bal=$('#fmbalao'), n=$('#fmpts'), vd=$('#fmverd'), tri=$('#fmtrilho');
+      const pos=h=>{ bal.style.bottom=`calc(${h}% - ${h*0.7}px)`; n.textContent=Math.round(h); };
+      const fim=()=>{ pos(alvo); vd.textContent=verd; vd.classList.add('on'); tri.classList.add(alvo>=70?'bom':alvo>0?'meio':'zero'); if(alvo>=90) tri.classList.add('festa'); };
+      if(reduz||!bal){ fim(); return; }
+      /* sobe rápido até 70% do alvo, segura (o balão balança), e termina devagar: suspense */
+      const t0=performance.now(); (function p(t){ const k=Math.min(1,(t-t0)/D_); let h;
+        if(k<.45) h=alvo*.7*(1-Math.pow(1-k/.45,3)); else if(k<.68) h=alvo*.7+Math.sin((k-.45)*60)*1.2; else { const u=(k-.68)/.32; h=alvo*.7+alvo*.3*(1-Math.pow(1-u,4)); }
+        bal.style.transform=`translateX(-50%) rotate(${k<1?-10+Math.sin(t/180)*4:-3}deg)`; bal.classList.toggle('voa',k<1); pos(Math.max(0,h)); if(k<1) requestAnimationFrame(p); else fim(); })(t0); });
     return cab+`<div class="pir-cab fm-cab"><small><span class="fm-modo ${q.modo}">${md[0]}</span> Pergunta ${st.i+1} de ${FM_N}</small><b>${esc(FM_FRASE[q.cat])}</b></div>
-      <div class="fm-rev ${feito.pts>=70?'bom':feito.pts>0?'meio':'zero'}"><div><small>Sua resposta</small><b>${feito.nome?esc(nomeV(feito.nome)):(feito.txt?esc(feito.txt)+' <em>(não vale)</em>':'Sem resposta')}</b>${feito.fonte==='torcida'?`<small>${feito.n||0} de ${feito.tot} torcedores responderam igual</small>`:''}</div><b class="fm-pts" id="fmpts">${feito.pts}</b></div>
+      <div class="fm-sus"><div class="fm-trilho" id="fmtrilho"><span class="fm-m" style="bottom:100%">100</span><span class="fm-m" style="bottom:50%">50</span><span class="fm-m" style="bottom:0">0</span>
+        <div class="fm-balao" id="fmbalao" style="bottom:0"><svg viewBox="0 0 160 160" width="78" height="78" aria-hidden="true"><g class="fm-galo-c">  <path d="M46 92 C18 70 10 40 22 30 C28 52 38 62 52 72 C40 48 42 26 56 20 C56 44 62 60 70 70Z" fill="#1b1714" stroke="#1b1714" stroke-width="3" stroke-linejoin="round"/>  <path d="M40 74 C24 60 26 44 34 40" fill="none" stroke="#f5edda" stroke-width="3" opacity=".5"/>  <ellipse cx="82" cy="96" rx="44" ry="34" fill="#f5edda" stroke="#1b1714" stroke-width="4"/>  <path d="M66 118 Q82 132 106 120" fill="none" stroke="#1b1714" stroke-width="3" opacity=".25"/>  <g stroke="#e0a21a" stroke-width="5" stroke-linecap="round"><path d="M76 128 L72 146 M72 146 l-7 4 M72 146 l3 7"/><path d="M92 128 L94 146 M94 146 l-6 5 M94 146 l5 6"/></g>  <path d="M104 80 C106 60 112 48 122 44 L132 70 C124 78 114 86 104 80Z" fill="#f5edda" stroke="#1b1714" stroke-width="4" stroke-linejoin="round"/>  <circle cx="124" cy="46" r="17" fill="#f5edda" stroke="#1b1714" stroke-width="4"/>  <path d="M112 32 C110 20 118 18 120 28 C120 14 130 14 129 27 C133 17 142 20 136 32Z" fill="#c8302a" stroke="#1b1714" stroke-width="3" stroke-linejoin="round"/>  <path d="M139 44 L154 49 L139 54Z" fill="#e5b52f" stroke="#1b1714" stroke-width="3" stroke-linejoin="round"/>  <path d="M136 56 C138 66 130 68 130 58Z" fill="#c8302a" stroke="#1b1714" stroke-width="2.5"/>  <circle cx="129" cy="42" r="4" fill="#1b1714"/><circle cx="130.5" cy="40.5" r="1.4" fill="#fff"/>  <g class="fm-asa"><path d="M88 88 C70 60 40 48 22 52 C40 60 46 66 50 72 C38 70 30 74 26 80 C44 80 52 86 58 92 C50 94 46 100 44 106 C62 100 80 100 92 98Z" fill="#2a2622" stroke="#1b1714" stroke-width="4" stroke-linejoin="round"/>  <path d="M84 90 C66 74 48 66 34 64" fill="none" stroke="#f5edda" stroke-width="2.5" opacity=".35"/></g></g></svg></div></div>
+        <div class="fm-info"><small>Sua resposta</small><b class="fm-nome">${feito.nome?esc(nomeV(feito.nome)):(feito.txt?esc(feito.txt)+' <em>(não vale)</em>':'Sem resposta')}</b>${feito.nome&&L.find(y=>y.n===feito.nome)?`<small>${fmEra(L.find(y=>y.n===feito.nome))}</small>`:''}${feito.fonte==='torcida'?`<small>${feito.n||0} de ${feito.tot} torcedores responderam igual</small>`:''}<b class="fm-pts" id="fmpts">0</b><span class="fm-verd" id="fmverd"></span></div></div>
       ${lista}<button type="button" class="more" id="fmprox">${st.i>=FM_N-1?'Ver resultado':'Próxima pergunta →'}</button>`;
   }
   if(!st.ini){ st.ini=Date.now(); gSave(); }
@@ -1772,7 +1790,7 @@ function vFalaMassa(){
   const pool=c.tec? (D.tecnicos||[]).filter(t=>t.jogos).map(t=>({n:t.nome, j:t.jogos, a:String(t.primeiro||'').slice(0,4), b:String(t.ultimo||'').slice(0,4)}))
     : D.jogadores.filter(p=>p.jogos).map(p=>({n:p.nome, j:p.jogos, a:String(p.primeiro||'').slice(0,4), b:String(p.ultimo||'').slice(0,4)}));
   pool.forEach(x=>{ x.k=fmNorm(nomeV(x.n)); x.k2=fmNorm(x.n); });
-  const sugere=txt=>{ const k=fmNorm(txt); if(k.length<2) return [];
+  const sugere=txt=>{ const k=fmNorm(txt); if(k.replace(/ /g,'').length<4) return [];
     const ini=x=>x.k.startsWith(k)||x.k2.startsWith(k)?0:(' '+x.k).includes(' '+k)||(' '+x.k2).includes(' '+k)?1:x.k.includes(k)?2:9;
     return pool.map(x=>[ini(x),x]).filter(([r])=>r<9).sort((a,b)=>a[0]-b[0]||b[1].j-a[1].j).slice(0,7).map(([,x])=>x); };
   setTimeout(()=>{ const inp=$('#fminp'), bar=$('#fmbar'), box=$('#fmsug'); if(!inp) return; inp.focus(); let sel=-1, atual=[];
@@ -1789,7 +1807,7 @@ function vFalaMassa(){
     <p class="fm-expl">${esc(md[1])}</p>
     <div class="fm-tempo"><i id="fmbar" style="width:${resta()/FM_T*100}%"></i><span id="fmseg">${Math.ceil(resta())}</span></div>
     <div class="fm-resp"><div class="fm-campo"><input id="fminp" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="${c.tec?'Comece a digitar o técnico':'Comece a digitar o jogador'}" aria-label="Sua resposta" aria-controls="fmsug"><div class="fm-sugs" id="fmsug" role="listbox" hidden></div></div><button type="button" class="more" id="fmok">Responder</button></div>
-    <p class="count">As opções aparecem enquanto você digita. Toque no nome para responder.</p>`;
+    <p class="count">Digite pelo menos 4 letras para ver as opções. Toque no nome para responder.</p>`;
 }
 
 /* Mais ou menos */

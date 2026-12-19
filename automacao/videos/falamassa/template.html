@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fala, Massa! · Reel</title>
+<style>
+@font-face{font-family:"GMCond";src:url(__FONT__) format("woff2");font-weight:700}
+html,body{margin:0;height:100%;background:#0c0b0a;overflow:hidden;font-family:GMCond,Impact,sans-serif}
+#wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{flex:none;width:1080px;height:1920px;position:relative;overflow:hidden;transform-origin:center}
+#ceu{position:absolute;inset:0}
+#mundo{position:absolute;left:0;top:0;width:1080px;will-change:transform}
+.ol{stroke:#1b1714;stroke-width:4;stroke-linejoin:round}
+#pill{position:absolute;top:226px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:#171512;border:4px solid #e5b52f;border-radius:60px;padding:8px 30px 8px 10px;color:#f5edda;font-size:33px;letter-spacing:3px;white-space:nowrap;z-index:6}
+#pill img{width:56px;height:56px;object-fit:contain}
+.placa{position:absolute;left:470px;width:560px;box-sizing:border-box;background:#f5edda;border:5px solid #1b1714;box-shadow:10px 10px 0 #1b1714;padding:16px 22px 14px;color:#1b1714;transform-origin:0 50%}
+.placa .n{font-size:58px;line-height:1;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;margin-right:120px}
+.placa .d{font-size:28px;letter-spacing:2px;opacity:.75;margin-top:6px}
+.placa .r{position:absolute;right:-5px;top:-5px;bottom:-5px;width:120px;background:#171512;color:#e5b52f;border:5px solid #1b1714;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:62px;line-height:1}
+.placa .r small{font-size:18px;letter-spacing:3px;color:#f5edda;opacity:.8}
+.placa.topo{background:#e5b52f}
+.placa.topo .r{background:#1b1714}
+.placa .misterio{position:absolute;inset:0;background:#171512;color:#e5b52f;display:flex;align-items:center;justify-content:center;font-size:80px;letter-spacing:10px}
+#medidor{position:absolute;left:40px;top:420px;width:70px;height:1200px;z-index:4}
+#medidor .t{position:absolute;left:28px;top:0;bottom:0;width:14px;background:rgba(23,21,18,.55);border:4px solid #1b1714;border-radius:10px;overflow:hidden}
+#medidor .f{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#f1c40f,#e5b52f)}
+#medidor .v{position:absolute;left:-6px;width:110px;transform:translateY(50%);font-size:40px;color:#f5edda;-webkit-text-stroke:7px #1b1714;paint-order:stroke fill}
+#medidor .rot{position:absolute;left:-18px;top:-70px;font-size:26px;letter-spacing:3px;color:#f5edda;-webkit-text-stroke:6px #1b1714;paint-order:stroke fill;white-space:nowrap}
+.card{position:absolute;left:70px;right:70px;text-align:center;z-index:7}
+#intro{top:560px}
+#intro .k{display:inline-block;background:#e5b52f;color:#1b1714;font-size:44px;letter-spacing:6px;padding:6px 26px;border:4px solid #1b1714;box-shadow:8px 8px 0 #1b1714}
+#intro .x{font-size:92px;line-height:1.02;color:#f5edda;margin-top:34px;-webkit-text-stroke:12px #1b1714;paint-order:stroke fill;letter-spacing:1px}
+#perg{top:520px}
+#perg .k{display:inline-block;background:#171512;color:#e5b52f;font-size:40px;letter-spacing:5px;padding:6px 24px;border:4px solid #e5b52f}
+#perg .x{font-size:96px;line-height:1.02;color:#fff;margin-top:30px;-webkit-text-stroke:13px #1b1714;paint-order:stroke fill}
+#perg .c{display:inline-block;margin-top:40px;background:#e5b52f;color:#1b1714;font-size:46px;letter-spacing:3px;padding:8px 26px;border:4px solid #1b1714;box-shadow:8px 8px 0 #1b1714}
+#fim{position:absolute;inset:0;z-index:9;background:radial-gradient(circle at 50% 42%,#2a241c 0,#141210 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;color:#f5edda;text-align:center;opacity:0}
+#fim .a{font-size:86px;line-height:1.05;max-width:900px}
+#fim .b{font-size:44px;letter-spacing:3px;opacity:.85;max-width:820px}
+#fim .u{font-size:72px;color:#e5b52f;letter-spacing:3px;border-top:5px solid #e5b52f;border-bottom:5px solid #e5b52f;padding:10px 28px}
+#ctl{position:fixed;left:12px;bottom:12px;z-index:50;background:rgba(18,16,14,.9);color:#eee;font:13px system-ui;padding:8px 10px;border-radius:10px}
+#ctl button{background:#e5b52f;border:0;border-radius:6px;padding:6px 10px;font:600 13px system-ui;cursor:pointer}
+body.limpo #ctl{display:none}
+</style></head><body>
+<div id="wrap"><div id="stage">
+ <canvas id="ceu" width="1080" height="1920"></canvas>
+ <div id="mundo"></div>
+ <div id="medidor"><div class="rot">NÍVEL DE RAIZ</div><div class="t"><div class="f" id="mf"></div></div><div class="v" id="mv">0</div></div>
+ <div id="pill"><img src="__ESC__" alt=""><span>FALA, MASSA!</span></div>
+ <div class="card" id="intro"><div class="k">EXPLICAÇÃO</div><div class="x">QUANTO MAIS ALTO O GALO VOA, MAIS RAIZ É A RESPOSTA</div></div>
+ <div class="card" id="perg"><div class="k">MODO RAIZ</div><div class="x" id="pf"></div><div class="c">PENSA NO SEU ANTES DE SUBIR</div></div>
+ <div id="fim"><img src="__ESC__" alt="" style="width:130px"><div class="a">E VOCÊ, CITARIA QUEM?<br>COMENTA 👇</div><div class="b">Sete perguntas por dia no Fala, Massa!</div><div class="u">GALOMETRICS.COM.BR</div></div>
+</div></div>
+<div id="ctl"><button id="bt">▶ Play</button> H esconde</div>
+<audio id="hino" src="__HINO__"></audio>
+<script>
+const S=__SPEC__;
+const $=id=>document.getElementById(id), clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,k)=>a+(b-a)*k;
+const ease=k=>{k=clamp(k,0,1);return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;}, eOut=k=>1-Math.pow(1-clamp(k,0,1),3);
+const back=k=>{k=clamp(k,0,1);const c=1.7;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2);};
+/* linha do tempo */
+const T_PERG=2.6, T_SOBE=5.4, PASSO=1.75, N=S.niveis.length, T_ULT=T_SOBE+.6+(N-1)*PASSO+1.0, T_FIM=T_ULT+2.6, DUR=T_FIM+3.2;
+const chegada=k=>k<N-1? T_SOBE+.6+k*PASSO : T_ULT;  // a última tem pausa de suspense antes
+const ALT0=520, DALT=430;                                  // altura (px do mundo) de cada nível
+const altura=k=>ALT0+k*DALT;
+$('pf').textContent=S.frase;
+/* mundo: chão, placas, nuvens e balão; coordenada y cresce para cima a partir do gramado */
+const H=ALT0+N*DALT+1400, mundo=$('mundo'); mundo.style.height=H+'px';
+const Y=a=>H-a; // altura -> top
+let html=`<svg width="1080" height="${H}" style="position:absolute;left:0;top:0">
+  <rect x="0" y="${Y(0)}" width="1080" height="1400" fill="#5aa84b"/>${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="0" y="${Y(0)+i*150}" width="1080" height="75" fill="#53a044"/>`).join('')}
+  <path d="M-40 ${Y(0)-0} Q540 ${Y(260)} 1120 ${Y(0)} V${Y(0)+20} H-40Z" fill="#b8ae9c" class="ol"/>
+  ${Array.from({length:60},(_,i)=>`<circle cx="${(i*37)%1100}" cy="${Y(80+((i*53)%140))}" r="16" fill="${['#1b1714','#f5edda','#1b1714','#e5b52f'][i%4]}" stroke="#1b1714" stroke-width="3"/>`).join('')}
+  <path d="M0 ${Y(0)+60} H1080" stroke="#f5edda" stroke-width="10"/>
+  ${Array.from({length:22},(_,i)=>{const a=1400+i*((N*DALT)/22), x=(i*397)%1000; return `<g class="nv" data-a="${a}" transform="translate(${x},${Y(a)}) scale(${1.2+(i%3)*.5})" opacity="${.55+(i%2)*.3}"><path d="M0 40 Q-10 0 30 -2 Q40 -40 86 -28 Q120 -50 150 -14 Q190 -10 186 30 Q190 50 160 52 H20 Q-6 52 0 40Z" fill="#fff6e4" stroke="#1b1714" stroke-width="4"/></g>`}).join('')}
+</svg>`;
+S.niveis.forEach((v,k)=>{ html+=`<div class="placa${k===N-1?' topo':''}" id="pl${k}" style="top:${Y(altura(k))-80}px;opacity:0"><div class="n" style="font-size:${v.nome.length>15?40:v.nome.length>12?48:58}px">${v.nome}</div><div class="d">${v.era} · ${v.v} ${v.un}</div><div class="r"><small>RAIZ</small>${v.pts}</div>${k===N-1?'<div class="misterio" id="mist">???</div>':''}</div>`; });
+html+=`<svg id="balao" width="340" height="340" viewBox="0 0 160 160" style="position:absolute;left:120px;top:0;overflow:visible"><g id="vento">${[0,1,2].map(i=>`<line x1="${-20-i*14}" y1="${70+i*22}" x2="${-70-i*14}" y2="${70+i*22}" stroke="#f5edda" stroke-width="5" stroke-linecap="round" opacity=".7"/>`).join("")}</g><g id="galoV">
+  <path d="M46 92 C18 70 10 40 22 30 C28 52 38 62 52 72 C40 48 42 26 56 20 C56 44 62 60 70 70Z" fill="#1b1714" stroke="#1b1714" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M40 74 C24 60 26 44 34 40" fill="none" stroke="#f5edda" stroke-width="3" opacity=".5"/>
+  <ellipse cx="82" cy="96" rx="44" ry="34" fill="#f5edda" stroke="#1b1714" stroke-width="4"/>
+  <path d="M66 118 Q82 132 106 120" fill="none" stroke="#1b1714" stroke-width="3" opacity=".25"/>
+  <g stroke="#e0a21a" stroke-width="5" stroke-linecap="round"><path d="M76 128 L72 146 M72 146 l-7 4 M72 146 l3 7"/><path d="M92 128 L94 146 M94 146 l-6 5 M94 146 l5 6"/></g>
+  <path d="M104 80 C106 60 112 48 122 44 L132 70 C124 78 114 86 104 80Z" fill="#f5edda" stroke="#1b1714" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="124" cy="46" r="17" fill="#f5edda" stroke="#1b1714" stroke-width="4"/>
+  <path d="M112 32 C110 20 118 18 120 28 C120 14 130 14 129 27 C133 17 142 20 136 32Z" fill="#c8302a" stroke="#1b1714" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M139 44 L154 49 L139 54Z" fill="#e5b52f" stroke="#1b1714" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M136 56 C138 66 130 68 130 58Z" fill="#c8302a" stroke="#1b1714" stroke-width="2.5"/>
+  <circle cx="129" cy="42" r="4" fill="#1b1714"/><circle cx="130.5" cy="40.5" r="1.4" fill="#fff"/>
+  <g id="asa"><path d="M88 88 C70 60 40 48 22 52 C40 60 46 66 50 72 C38 70 30 74 26 80 C44 80 52 86 58 92 C50 94 46 100 44 106 C62 100 80 100 92 98Z" fill="#2a2622" stroke="#1b1714" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M84 90 C66 74 48 66 34 64" fill="none" stroke="#f5edda" stroke-width="2.5" opacity=".35"/></g>
+</g></svg>`;
+mundo.innerHTML=html;
+const balao=$('balao'), placas=S.niveis.map((_,k)=>$('pl'+k));
+/* céu: muda com a altura (gramado → entardecer → noite com estrelas). Nada de azul. */
+const cv=$('ceu'), cx=cv.getContext('2d'); const EST=Array.from({length:120},(_,i)=>[(i*131)%1080,(i*277)%1920,1+(i%3)]);
+function ceu(fr){ const c1=[[246,208,150],[236,150,92],[120,64,70],[42,30,30],[18,15,13]];
+  const at=f=>{ const x=clamp(f,0,1)*(c1.length-1), i=Math.min(c1.length-2,Math.floor(x)), k=x-i; return c1[i].map((v,j)=>Math.round(lerp(v,c1[i+1][j],k))); };
+  const g=cx.createLinearGradient(0,0,0,1920); g.addColorStop(0,`rgb(${at(fr+.18)})`); g.addColorStop(1,`rgb(${at(fr)})`); cx.fillStyle=g; cx.fillRect(0,0,1080,1920);
+  const e=clamp((fr-.5)*2.2,0,1); if(e>0){ cx.fillStyle=`rgba(255,246,220,${e})`; EST.forEach(([x,y,r])=>{ cx.beginPath(); cx.arc(x,y,r,0,7); cx.fill(); }); } }
+/* posição do balão no tempo: sobe, desacelera em cada placa, segura antes da última */
+function altBalao(t){ if(t<T_SOBE) return 120+Math.sin(t*3)*6;
+  for(let k=0;k<N;k++){ const tc=chegada(k), tp=k?chegada(k-1):T_SOBE, a0=k?altura(k-1):120, a1=altura(k);
+    if(t<=tc){ const u=(t-tp)/(tc-tp); return lerp(a0,a1, k===N-1? (u<.55?eOut(u/.55)*.82:.82+.18*ease((u-.55)/.45)) : eOut(u)); } }
+  return altura(N-1)+Math.sin((t-T_ULT)*2)*10; }
+function render(t){
+  const a=altBalao(t), fr=clamp((a-120)/(altura(N-1)),0,1);
+  ceu(fr);
+  const camY = Y(a) - 1050; // balão fica em y≈1050 da tela
+  mundo.style.transform=`translateY(${-Math.max(0,Math.min(camY,H-1920))}px)`;
+  const sob=t>=T_SOBE?1:0;
+  balao.style.top=(Y(a)-230)+'px'; balao.style.transform=`rotate(${Math.sin(t*1.6)*3}deg)`;
+  // asas batendo: mais rápido subindo, devagar planando no alto
+  const voo = t<T_SOBE? .25 : (t>T_ULT? .5 : 1); const bat=Math.sin(t*(voo>.6?26:12));
+  $('asa').setAttribute('transform',`rotate(${bat*28*voo} 88 92)`); $('vento').style.opacity = t>=T_SOBE&&t<T_ULT? .8:0;
+  $('galoV').setAttribute('transform',`translate(0,${-bat*4*voo}) rotate(${t>=T_SOBE&&t<T_ULT?-12:-4} 82 96)`);
+  document.querySelectorAll('.nv').forEach((n,i)=>{ const a0=+n.dataset.a; n.setAttribute('transform',`translate(${((i*397)+t*(20+i%3*14))%1300-200},${Y(a0)}) scale(${1.2+(i%3)*.5})`); });
+  // placas: aparecem quando o balão chega
+  let nivelAtual=-1;
+  placas.forEach((p,k)=>{ const tc=chegada(k)-.15, u=(t-tc)/.45; p.style.opacity=clamp(u*2,0,1); p.style.transform=`scale(${u<0?.6:lerp(.6,1,back(u))}) rotate(${k%2?1.5:-1.5}deg)`; if(t>=chegada(k)) nivelAtual=k; });
+  const m=$('mist'); if(m){ const r=(t-(T_ULT+.9))/.35; m.style.opacity=1-clamp(r,0,1); m.style.letterSpacing=(10+Math.sin(t*14)*4)+'px'; }
+  // medidor: segue a pontuação do último nível alcançado
+  const alvo = nivelAtual<0?0:(nivelAtual===N-1&&t<T_ULT+.9? S.niveis[N-2].pts : S.niveis[nivelAtual].pts);
+  render.m = lerp(render.m||0, alvo, .12); $('mf').style.height=render.m+'%'; $('mv').style.bottom=render.m+'%'; $('mv').textContent=Math.round(render.m);
+  $('medidor').style.opacity=clamp((t-T_SOBE)/.4,0,1)*(1-clamp((t-T_FIM)/.3,0,1));
+  // textos
+  const io=Math.min(clamp(t/.3,0,1),clamp((T_PERG-t)/.3,0,1)); $('intro').style.opacity=io; $('intro').style.transform=`scale(${.9+.1*back(t/.5)})`;
+  const po=Math.min(clamp((t-T_PERG)/.3,0,1),clamp((T_SOBE+.2-t)/.4,0,1)); $('perg').style.opacity=po; $('perg').style.transform=`translateY(${(1-eOut((t-T_PERG)/.5))*40}px)`;
+  $('fim').style.opacity=clamp((t-T_FIM)/.45,0,1);
+}
+window.renderAt=t=>{ window.GRAVANDO=true; document.body.classList.add('limpo'); render(t); };
+window.DUR=DUR;
+/* reprodução ao vivo */
+let t0=null; const hino=$('hino');
+$('bt').onclick=()=>{ t0=performance.now(); hino.currentTime=0; hino.volume=.3; hino.play().catch(()=>{}); };
+(function loop(now){ if(window.GRAVANDO) return; if(t0!=null){ const t=(now-t0)/1000; render(Math.min(t,DUR)); } else render(.8); requestAnimationFrame(loop); })(performance.now());
+addEventListener('keydown',e=>{ if(e.key==='h'||e.key==='H') document.body.classList.toggle('limpo'); if(e.code==='Space') $('bt').click(); });
+function ajusta(){ const k=Math.min(innerWidth/1080,innerHeight/1920); $('stage').style.transform=`scale(${k})`; } addEventListener('resize',ajusta); ajusta();
+</script></body></html>

@@ -1,0 +1,63 @@
+{
+ "cat": "sula",
+ "frase": "CITE UM JOGADOR QUE FEZ GOL PELO GALO NA LIBERTADORES OU NA SUL-AMERICANA",
+ "total": 128,
+ "niveis": [
+  {
+   "nome": "Hulk",
+   "v": 20,
+   "un": "gols",
+   "era": "2021–2026",
+   "pts": 5
+  },
+  {
+   "nome": "Bernard",
+   "v": 12,
+   "un": "gols",
+   "era": "2011–2026",
+   "pts": 5
+  },
+  {
+   "nome": "Matías Zaracho",
+   "v": 3,
+   "un": "gols",
+   "era": "2020–2024",
+   "pts": 5
+  },
+  {
+   "nome": "Rómulo Otero",
+   "v": 2,
+   "un": "gols",
+   "era": "2016–2020",
+   "pts": 13
+  },
+  {
+   "nome": "Valdir Benedito",
+   "v": 2,
+   "un": "gols",
+   "era": "1992–2000",
+   "pts": 27
+  },
+  {
+   "nome": "Obina",
+   "v": 3,
+   "un": "gols",
+   "era": "2010",
+   "pts": 49
+  },
+  {
+   "nome": "Ziza",
+   "v": 3,
+   "un": "gols",
+   "era": "1977–1979",
+   "pts": 74
+  },
+  {
+   "nome": "Capria",
+   "v": 1,
+   "un": "gol",
+   "era": "2000",
+   "pts": 99
+  }
+ ]
+}
