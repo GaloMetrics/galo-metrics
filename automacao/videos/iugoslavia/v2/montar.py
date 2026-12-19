@@ -9,7 +9,7 @@ for i,w in enumerate(W):
         out.append({'t':w['start'],'d':W[-1]['end']-w['start'],'p':'GALOMETRICS.COM.BR'}); break
     out.append({'t':w['start'],'d':round(w['end']-w['start'],3),'p':w['text']})
 s=open('template.html').read()
-rep={'__WORDS__':json.dumps(out,ensure_ascii=False),'__NARR_URL__':open('eleven_url.txt').read().strip(),
+rep={'__WORDS__':json.dumps(out,ensure_ascii=False),'__NARR_URL__':b64('narracao-eleven.mp3','audio/mpeg'),
  '__HINO__':b64('../hino46.mp3','audio/mpeg'),'__ESC__':b64(R+'escudos/galo/1960-1970.webp','image/webp'),
  '__FONT__':b64('/tmp/fnt/node_modules/@fontsource/oswald/files/oswald-latin-700-normal.woff2','font/woff2'),
  '__LOGO_SVG__':json.dumps(logo_svg(largura=330))}

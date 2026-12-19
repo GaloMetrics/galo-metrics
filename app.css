@@ -2788,3 +2788,8 @@ footer{font-size:13px;line-height:1.6;color:var(--ink2)}
 .fm-sug{display:flex;justify-content:space-between;align-items:baseline;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid rgba(23,23,20,.12);padding:11px 12px;font:inherit;cursor:pointer;color:#171714}
 .fm-sug:last-child{border-bottom:0}.fm-sug b{font-weight:700;font-size:16px}.fm-sug small{opacity:.65;font-size:13px;white-space:nowrap}
 .fm-sug.on,.fm-sug:hover{background:#f3e3b0}
+
+.fm-sobe{opacity:0;animation:fmSobe .55s cubic-bezier(.2,1.3,.4,1) forwards}
+@keyframes fmSobe{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+.fm-rev{animation:fmSobe .45s cubic-bezier(.2,1.3,.4,1)}
+@media (prefers-reduced-motion: reduce){.fm-sobe,.fm-rev{animation:none;opacity:1}}

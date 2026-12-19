@@ -16,7 +16,7 @@ html,body{margin:0;height:100%;background:#0c0b0a;overflow:hidden;font-family:GM
 /* HUD */
 #pill{position:absolute;top:226px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:var(--tinta);border:4px solid var(--ouro);border-radius:60px;padding:8px 30px 8px 10px;color:var(--papel);font-size:33px;letter-spacing:3px;white-space:nowrap;z-index:6}
 #pill img{width:56px;height:56px;object-fit:contain}
-#placar{position:absolute;top:340px;left:50%;transform:translateX(-50%) translateY(-30px);opacity:0;display:flex;align-items:stretch;border:4px solid #1b1714;border-radius:14px;overflow:hidden;z-index:6;box-shadow:0 8px 0 #1b1714;transition:opacity .3s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+#placar{position:absolute;top:340px;left:50%;transform:translateX(-50%) translateY(-30px);opacity:0;display:flex;align-items:stretch;border:4px solid #1b1714;border-radius:14px;overflow:hidden;z-index:6;box-shadow:0 8px 0 #1b1714}
 #placar.on{opacity:1;transform:translateX(-50%) translateY(0)}
 #placar .t{padding:10px 22px;font-size:42px;letter-spacing:2px;display:flex;align-items:center}
 #placar .g{background:var(--ouro2);color:#1b1714}
@@ -26,14 +26,14 @@ html,body{margin:0;height:100%;background:#0c0b0a;overflow:hidden;font-family:GM
 @keyframes bate{30%{transform:scale(1.35);color:var(--ouro)}}
 #leg{position:absolute;left:90px;right:90px;top:1590px;text-align:center;font-size:60px;line-height:1.12;color:#fff;letter-spacing:1px;text-transform:uppercase;z-index:6;
      -webkit-text-stroke:9px #1b1714;paint-order:stroke fill}
-#leg span{display:inline-block;margin:0 7px;transition:color .1s,transform .1s}
+#leg span{display:inline-block;margin:0 7px}
 #leg span.at{color:var(--ouro2);transform:translateY(-4px)}
-.card{position:absolute;left:50%;z-index:7;white-space:nowrap;opacity:0;transform:translate(-50%,20px) rotate(-2.5deg);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.card{position:absolute;left:50%;z-index:7;white-space:nowrap;opacity:0;transform:translate(-50%,20px) rotate(-2.5deg)}
 .card.on{opacity:1;transform:translate(-50%,0) rotate(-2.5deg)}
 .card.ouro{background:var(--ouro);color:#1b1714;border:4px solid #1b1714;padding:8px 28px;font-size:54px;letter-spacing:2px;box-shadow:8px 8px 0 #1b1714}
 .card.tinta{background:var(--tinta);color:var(--papel);border:4px solid var(--ouro);padding:8px 28px;font-size:54px;letter-spacing:2px;box-shadow:8px 8px 0 #1b1714}
 /* ingresso (cena 4) */
-#ingresso{position:absolute;left:50%;top:470px;z-index:7;width:620px;transform:translate(-50%,40px) rotate(4deg);opacity:0;transition:opacity .3s,transform .5s cubic-bezier(.3,1.4,.5,1)}
+#ingresso{position:absolute;left:50%;top:470px;z-index:7;width:620px;transform:translate(-50%,40px) rotate(4deg);opacity:0}
 #ingresso.on{opacity:1;transform:translate(-50%,0) rotate(-3deg)}
 #ingresso .tk{background:#efe2bd;border:4px solid #1b1714;border-radius:10px;padding:18px 26px;color:#1b1714;box-shadow:10px 10px 0 rgba(0,0,0,.35);position:relative}
 #ingresso .tk:before,#ingresso .tk:after{content:"";position:absolute;top:50%;width:34px;height:34px;border-radius:50%;background:#2a241c;border:4px solid #1b1714;transform:translateY(-50%)}
@@ -42,7 +42,7 @@ html,body{margin:0;height:100%;background:#0c0b0a;overflow:hidden;font-family:GM
 #ingresso .b{font-size:64px;letter-spacing:1px;line-height:1}
 #ingresso .c{display:flex;justify-content:space-between;font-size:30px;margin-top:8px;border-top:3px dashed #1b1714;padding-top:8px}
 /* fim */
-#fim{position:absolute;inset:0;z-index:9;background:radial-gradient(circle at 50% 42%,#2a241c 0,#141210 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;color:var(--papel);text-align:center;opacity:0;pointer-events:none;transition:opacity .45s}
+#fim{position:absolute;inset:0;z-index:9;background:radial-gradient(circle at 50% 42%,#2a241c 0,#141210 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;color:var(--papel);text-align:center;opacity:0;pointer-events:none}
 #fim.on{opacity:1}
 #fim .s{font-size:52px;letter-spacing:3px;max-width:640px;line-height:1.1}
 #fim .u{font-size:70px;color:var(--ouro);letter-spacing:3px;border-top:4px solid var(--ouro);border-bottom:4px solid var(--ouro);padding:10px 26px}
@@ -588,18 +588,19 @@ const FALANTE={0:'c1',2:'m2',8:'f2'};
    PLACAR, CARTÕES E FINAL
    ========================================================================= */
 const GOLS=[[20.16,'0 x 1','BUKAL 5\'','tinta'],[22.88,'0 x 2','BJEKOVIC 8\'','tinta'],[27.38,'1 x 2','★ VAGUINHO 32\'','ouro'],[29.08,'2 x 2','★ AMAURI HORTA 45\'','ouro'],[32.66,'3 x 2','★ RONALDO 53\'','ouro']];
-let placarTxt='';
-function hud(t){
-  $('placar').classList.toggle('on',t>=18.9&&t<FIM);
-  let txt='0 x 0'; GOLS.forEach(g=>{if(t>=g[0])txt=g[1];});
-  if(txt!==placarTxt){ const n=$('pn'); n.textContent=txt; n.classList.remove('bate'); void n.offsetWidth; if(placarTxt&&txt!=='0 x 0'){n.classList.add('bate'); tremida=1;} placarTxt=txt; }
+function janela(t,a,b,d){ return Math.min(ease((t-a)/d), ease((b-t)/d)); }
+function hud(t){ // tudo calculado pelo tempo da história: o mesmo quadro sai igual ao vivo e na gravação
+  const kp=janela(t,18.9,FIM,.3), P=$('placar'); P.style.opacity=kp; P.style.transform=`translateX(-50%) translateY(${(1-kp)*-30}px)`;
+  let txt='0 x 0', ult=null; GOLS.forEach(g=>{ if(t>=g[0]){ txt=g[1]; ult=g; } });
+  const n=$('pn'); if(n.textContent!==txt) n.textContent=txt;
+  const kb=ult? clamp((t-ult[0])/.7,0,1):1; n.style.transform=`scale(${1+.35*Math.sin(kb*Math.PI)})`; n.style.color=kb<1?'#e5b52f':'';
+  if(ult&&t-ult[0]<.05) tremida=1;
+  const card=(el,a,b,rot)=>{ const k=janela(t,a,b,.28); el.style.opacity=k; el.style.transform=`translate(-50%,${(1-k)*24}px) rotate(${rot||-2.5}deg) scale(${.82+.18*back(k)})`; };
   const g=GOLS.find(g=>t>=g[0]&&t<g[0]+1.7), c=$('cGol');
-  if(g){ c.textContent=g[2]; c.className='card on '+g[3]; } else c.className='card ouro';
-  $('cVice').classList.toggle('on',t>=5.8&&t<8.9);
-  $('ingresso').classList.toggle('on',t>=13.9&&t<16.9);
-  $('cPub').classList.toggle('on',t>=15.6&&t<18.7);
-  $('cMas').classList.toggle('on',t>=25.5&&t<26.6);
-  $('fim').classList.toggle('on',t>=FIM);
+  if(g){ if(c.textContent!==g[2]) c.textContent=g[2]; c.className='card '+g[3]; card(c,g[0],g[0]+1.7); } else c.style.opacity=0;
+  card($('cVice'),5.8,8.9); card($('cPub'),15.6,18.7); card($('cMas'),25.5,26.6);
+  const ki=janela(t,13.9,16.9,.4), I=$('ingresso'); I.style.opacity=ki; I.style.transform=`translate(-50%,${(1-ki)*40}px) rotate(${lerp(4,-3,ease(ki))}deg)`;
+  const kf=clamp((t-FIM)/.45,0,1); $('fim').style.opacity=kf;
 }
 
 /* =========================================================================
@@ -619,7 +620,8 @@ function tempo(){ // tempo da história (escala da narração original)
   return relogio.t;
 }
 let cenaAtual=-2, ultimoT=0, falaAnt=0;
-function quadro(agora){
+function quadro(agora){ desenha(agora); if(!window.GRAVANDO) requestAnimationFrame(quadro); }
+function desenha(agora){
   const dtReal=Math.min(.05,(agora-relogio.ultimo)/1000); relogio.ultimo=agora;
   if(relogio.tocando && !(temAudio&&!narr.paused)) relogio.t+=dtReal*vel;
   let t=tempo(); if(relogio.tocando&&temAudio&&!narr.paused) relogio.t=t;
@@ -638,8 +640,8 @@ function quadro(agora){
     if(p.sxExtra!==undefined && p.visivel){ p.el.setAttribute('transform',`translate(${p.x},${p.y}) scale(${p.s*p.sxExtra},${p.s})`); } });
   hud(t);
   $('barI').style.width=(t/DUR*100)+'%';
-  requestAnimationFrame(quadro);
 }
+window.renderAt=s=>{ window.GRAVANDO=true; relogio.tocando=false; relogio.t=s; $('inicio').style.display='none'; document.body.classList.add('limpo'); desenha(performance.now()); };
 
 /* =========================================================================
    SISTEMA DE INTERAÇÃO
