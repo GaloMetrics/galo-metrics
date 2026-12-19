@@ -9,17 +9,17 @@
    "publicado_em": "2026-12-13 15:19",
    "formato": "reel corrida",
    "metricas": {
-    "atualizado": "2026-12-18",
-    "alcance": 10131,
-    "visualizacoes": 16191,
-    "compartilhamentos": 130,
-    "salvamentos": 32,
-    "comentarios": 21,
-    "curtidas": 560,
+    "atualizado": "2026-12-19",
     "seguidores": null,
-    "engajamento_pct": 7.46,
-    "tempo_medio_s": 26.64,
-    "obs": "Buffer atualizou as métricas em 17/12 15:13 (Brasília)"
+    "curtidas": 571,
+    "comentarios": 21,
+    "engajamento_pct": 7.35,
+    "visualizacoes": 16586,
+    "compartilhamentos": 130,
+    "salvamentos": 35,
+    "tempo_medio_s": 26.51,
+    "alcance": 10485,
+    "obs": "Buffer atualizou as métricas em 19/12 15:14 (Brasília)"
    },
    "collab": true
   },
@@ -31,8 +31,16 @@
    "buffer_post": "6b1ee505409ff95798886c88",
    "publicado_em": "2026-12-17 19:32",
    "metricas": {
-    "atualizado": "2026-12-18",
-    "status": "Buffer ainda sem métricas"
+    "atualizado": "2026-12-19",
+    "curtidas": 129,
+    "comentarios": 4,
+    "engajamento_pct": 4.22,
+    "visualizacoes": 5592,
+    "compartilhamentos": 14,
+    "salvamentos": 6,
+    "seguidores": 6,
+    "alcance": 3624,
+    "obs": "Buffer atualizou as métricas em 19/12 15:14 (Brasília)"
    },
    "collab": false
   },
@@ -103,16 +111,16 @@
    "obs": "antecipado de 19:30 para 14:00 a pedido do dono",
    "publicado_em": "2026-12-15 14:08",
    "metricas": {
-    "atualizado": "2026-12-18",
-    "alcance": 478,
-    "visualizacoes": 942,
-    "compartilhamentos": 47,
-    "salvamentos": 3,
+    "atualizado": "2026-12-19",
+    "curtidas": 120,
     "comentarios": 0,
-    "curtidas": 88,
+    "engajamento_pct": 24.15,
+    "visualizacoes": 1350,
+    "compartilhamentos": 51,
+    "salvamentos": 3,
     "seguidores": 1,
-    "engajamento_pct": 29.5,
-    "obs": "Buffer atualizou as métricas em 17/12 15:13 (Brasília)"
+    "alcance": 737,
+    "obs": "Buffer atualizou as métricas em 19/12 15:14 (Brasília)"
    },
    "collab": false
   },
@@ -134,7 +142,8 @@
     "atualizado": "2026-12-16",
     "status": "Buffer sem métricas"
    },
-   "collab": true
+   "collab": true,
+   "publicado_em": "2026-12-14 18:01"
   },
   {
    "data": "2026-12-16 10:00",
@@ -146,17 +155,17 @@
    "obs": "primeiro Reel diário dos Desafios (10h)",
    "buffer_post": "6b21690e1629a3ea57d31136",
    "metricas": {
-    "atualizado": "2026-12-18",
-    "alcance": 1601,
-    "visualizacoes": 2116,
+    "atualizado": "2026-12-19",
+    "seguidores": null,
+    "curtidas": 63,
+    "comentarios": 0,
+    "engajamento_pct": 4.16,
+    "visualizacoes": 2213,
     "compartilhamentos": 3,
     "salvamentos": 2,
-    "comentarios": 0,
-    "curtidas": 62,
-    "seguidores": null,
-    "engajamento_pct": 4.31,
-    "tempo_medio_s": 12.16,
-    "obs": "Buffer atualizou as métricas em 17/12 15:13 (Brasília)"
+    "tempo_medio_s": 12.14,
+    "alcance": 1684,
+    "obs": "Buffer atualizou as métricas em 19/12 15:14 (Brasília)"
    },
    "publicado_em": "2026-12-16 10:06",
    "collab": false
@@ -173,17 +182,17 @@
    "obs": "conteúdo novo em vez do exemplo ex-galodle (Marques), porque Marques apareceu no Mais ou menos de 16/12",
    "obs2": "publica hoje 17/12 10:00",
    "metricas": {
-    "atualizado": "2026-12-18",
-    "alcance": 346,
-    "visualizacoes": 507,
+    "atualizado": "2026-12-19",
+    "seguidores": null,
+    "curtidas": 14,
+    "comentarios": 0,
+    "engajamento_pct": 3.21,
+    "visualizacoes": 708,
     "compartilhamentos": 1,
     "salvamentos": 1,
-    "comentarios": 0,
-    "curtidas": 10,
-    "seguidores": null,
-    "engajamento_pct": 3.47,
-    "tempo_medio_s": 6.88,
-    "obs": "Buffer atualizou as métricas em 17/12 15:13 (Brasília)"
+    "tempo_medio_s": 6.68,
+    "alcance": 498,
+    "obs": "Buffer atualizou as métricas em 19/12 15:14 (Brasília)"
    },
    "publicado_em": "2026-12-17 10:06",
    "collab": false
@@ -192,34 +201,137 @@
    "data": "2026-12-18 10:00",
    "formato": "reel desafio: Quem é?",
    "tema": "Quem é? 01: Reinaldo, chutes Dario, Paulo Isidoro, João Leite",
-   "status": "agendado",
+   "status": "publicado",
    "arquivo": "assets/reels/quem-01-2026-12-18.mp4",
    "spec": "automacao/videos/desafios/quem-2026-12-18.json",
    "buffer_asset": "6b23d2ec88876e5df5adbb9a",
    "buffer_post": "6b23d2f2894c5f9a36ad78be",
-   "obs": "conteúdo novo em vez do ex-quem (Guilherme e Tardelli apareceram no Mais ou menos de 16/12); 17,7 s"
+   "obs": "conteúdo novo em vez do ex-quem (Guilherme e Tardelli apareceram no Mais ou menos de 16/12); 17,7 s",
+   "publicado_em": "2026-12-18 10:06",
+   "collab": false,
+   "metricas": {
+    "atualizado": "2026-12-19",
+    "seguidores": null,
+    "curtidas": 5,
+    "comentarios": 0,
+    "engajamento_pct": 2.21,
+    "visualizacoes": 346,
+    "compartilhamentos": 0,
+    "salvamentos": 0,
+    "tempo_medio_s": 6.21,
+    "alcance": 226,
+    "obs": "Buffer atualizou as métricas em 19/12 15:14 (Brasília)"
+   },
+   "sem_resposta": false
   },
   {
    "data": "2026-12-19 10:00",
    "formato": "reel desafio: Pela carreira",
    "tema": "Pela carreira 01: Éder Aleixo (posição, gols por temporada, clubes, estreia)",
-   "status": "agendado",
+   "status": "publicado",
    "arquivo": "assets/reels/carreira-01-sem-resposta-2026-12-19.mp4",
    "spec": "automacao/videos/desafios/carreira-2026-12-19.json",
    "buffer_asset": "6b2556da85aea7c220d4b17a",
    "buffer_post": "6b2524b5897aab219c596c56",
    "obs": "trocado em 18/12 pela versão sem resposta (17,2 s) a pedido do dono. A legenda do desafio de 20/12 (Conexões) deve trazer: \"Resposta do Pela carreira de ontem: Éder Aleixo\"",
    "sem_resposta": true,
-   "resposta": "Éder Aleixo"
+   "resposta": "Éder Aleixo",
+   "publicado_em": "2026-12-19 10:03",
+   "collab": false,
+   "metricas": {
+    "atualizado": "2026-12-19",
+    "seguidores": null,
+    "curtidas": 9,
+    "comentarios": 0,
+    "engajamento_pct": 3.42,
+    "visualizacoes": 394,
+    "compartilhamentos": 0,
+    "salvamentos": 0,
+    "tempo_medio_s": 7.23,
+    "alcance": 263,
+    "obs": "Buffer atualizou as métricas em 19/12 15:14 (Brasília)"
+   }
   },
   {
    "data": "2026-12-19 12:30",
    "formato": "reel corrida (post extra, data redonda)",
    "tema": "gols-titulo-1971: 55 anos do título brasileiro de 1971",
-   "status": "agendado",
+   "status": "publicado",
    "arquivo": "assets/reels/gols-titulo-1971-2026-12-19.mp4",
    "buffer_asset": "6b2524a64d4707b26cd0997e",
-   "buffer_post": "6b2524b560466eaf3e6fc59a"
+   "buffer_post": "6b2524b560466eaf3e6fc59a",
+   "publicado_em": "2026-12-19 12:31",
+   "collab": false,
+   "metricas": {
+    "atualizado": "2026-12-19",
+    "seguidores": null,
+    "curtidas": 13,
+    "comentarios": 0,
+    "engajamento_pct": 6.17,
+    "visualizacoes": 324,
+    "compartilhamentos": 1,
+    "salvamentos": 1,
+    "tempo_medio_s": 6.93,
+    "alcance": 243,
+    "obs": "Buffer atualizou as métricas em 19/12 15:14 (Brasília)"
+   }
+  },
+  {
+   "data": "2026-12-20 10:00",
+   "formato": "reel desafio: Conexões",
+   "tema": "Conexões 01: titulares na final da Libertadores 2013; jogaram no Galo e foram técnicos do Galo",
+   "status": "agendado",
+   "arquivo": "assets/reels/conexoes-01-2026-12-20.mp4",
+   "spec": "automacao/videos/desafios/conexoes-2026-12-20.json",
+   "buffer_asset": "6b26d9569006684a26b2c09b",
+   "buffer_post": "6b26d96acdca2b4c2a32e521",
+   "sem_resposta": false,
+   "narrado": false,
+   "collab": false,
+   "obs": "2 grupos, 18,3 s; legenda com a resposta do Pela carreira 01"
+  },
+  {
+   "data": "2026-12-20 12:30",
+   "formato": "reel de teste (narrado)",
+   "tema": "artilharias-por-clube",
+   "teste": true,
+   "variante": "a",
+   "diferenca": "com hino",
+   "status": "agendado",
+   "arquivo": "assets/reels/artilharias-por-clube-a-2026-12-20.mp4",
+   "spec": "automacao/videos/rankings/artilharias-por-clube.json",
+   "buffer_asset": "6b26d9574068b6b35bd315f5",
+   "buffer_post": "6b26d96aba690c34a1f3b7c2",
+   "narrado": true,
+   "collab": false
+  },
+  {
+   "data": "2026-12-20 12:35",
+   "formato": "reel de teste (narrado)",
+   "tema": "artilharias-por-clube",
+   "teste": true,
+   "variante": "b",
+   "diferenca": "sem hino",
+   "status": "agendado",
+   "arquivo": "assets/reels/artilharias-por-clube-b-2026-12-20.mp4",
+   "spec": "automacao/videos/rankings/artilharias-por-clube.json",
+   "buffer_asset": "6b26d958be1551a467d34ea1",
+   "buffer_post": "6b26d96bba690c34a1f3b7c4",
+   "narrado": true,
+   "collab": false
+  },
+  {
+   "data": null,
+   "formato": "reel narrado",
+   "tema": "media-de-publico (10 vezes + 2006)",
+   "status": "rascunho, esperando o dono",
+   "arquivo": "assets/reels/media-de-publico-a-2026-12-20.mp4",
+   "spec": "automacao/videos/rankings/media-de-publico.json",
+   "buffer_asset": "6b26d9599006684a26b2c09e",
+   "buffer_post": "6b26d96b8853afb10be074d6",
+   "narrado": true,
+   "collab": false,
+   "obs": "as fontes concordam no total de 10, mas não nos anos: UOL conta 1997 e não 1971; Wikipédia conta 1971 e não 1997; RSSSF dá 1994 ao Corinthians e 1995 ao Flamengo"
   }
  ],
  "metricas": [
@@ -228,15 +340,15 @@
    "buffer_post": "6b1ede98f839790dea28f89e",
    "formato": "carrossel história (manual)",
    "tema": "Vavá, último Campeão do Gelo",
-   "alcance": 5903,
-   "visualizacoes": 9733,
+   "alcance": 5937,
+   "visualizacoes": 9812,
    "compartilhamentos": 21,
    "salvamentos": 25,
    "seguidores": 13,
-   "engajamento_pct": 10.89,
-   "atualizado": "2026-12-18",
+   "engajamento_pct": 11,
+   "atualizado": "2026-12-19",
    "comentarios": 3,
-   "curtidas": 568,
+   "curtidas": 578,
    "collab": true
   },
   {
@@ -277,7 +389,9 @@
    "compartilhamentos": null,
    "seguidores": null,
    "engajamento_pct": 7.52,
-   "atualizado": "2026-12-16"
+   "atualizado": "2026-12-19",
+   "comentarios": 0,
+   "curtidas": 23
   },
   {
    "data": "2026-12-14",
@@ -289,23 +403,25 @@
    "compartilhamentos": null,
    "seguidores": null,
    "engajamento_pct": 0,
-   "atualizado": "2026-12-16"
+   "atualizado": "2026-12-19",
+   "comentarios": 0,
+   "curtidas": 0
   },
   {
    "data": "2026-12-14",
    "buffer_post": "6b205bfa8e94aac05a3c2af9",
    "formato": "reel narrado (shareNow 18:16)",
    "tema": "Time dos artilheiros",
-   "alcance": 11806,
-   "visualizacoes": 18040,
-   "compartilhamentos": 93,
+   "alcance": 12184,
+   "visualizacoes": 18540,
+   "compartilhamentos": 97,
    "salvamentos": 38,
-   "comentarios": 20,
-   "curtidas": 878,
+   "comentarios": 21,
+   "curtidas": 889,
    "seguidores": null,
-   "engajamento_pct": 8.83,
-   "tempo_medio_s": 25.7,
-   "atualizado": "2026-12-18",
+   "engajamento_pct": 8.7,
+   "tempo_medio_s": 25.46,
+   "atualizado": "2026-12-19",
    "collab": true
   }
  ],
@@ -332,6 +448,12 @@
    "decisao": "post extra para 19/12 12:30 (Reel dos gols do título de 1971, 55 anos); Reel Pela carreira 01 (Éder Aleixo) para 19/12 10:00",
    "motivo": "último post normal em 17/12, sem post normal hoje; 19/12 é data redonda (55 anos de Botafogo 0 x 1 Galo); Buffer com 10 de 10 agendados até o Quem é? sair às 10h; sem jogo até 06/01 (Minas do Sul, Arena MRV); notícias: negociação com Rodrigo Caetano (nova conversa em 18/12), interesse em Tagliafico segundo o Olé, protesto da torcida contra a diretoria: nada confirmado para post",
    "metricas": "time dos artilheiros 11,8 mil de alcance; corrida do Brasileirão 10,1 mil e 130 compartilhamentos; funil do Hulk 478 de alcance e 47 compartilhamentos; Mais ou menos 01 passou de 1,6 mil; Galodle 01 com 346 nas primeiras horas; nenhum comentário nos desafios"
+  },
+  {
+   "data": "2026-12-19 16:10",
+   "decisao": "Reel Conexões 01 para 20/12 10:00; dois Reels de teste (artilharias por clube, com e sem hino) para 20/12 12:30 e 12:35; média de público em rascunho; mais de 110 mil pronto na fila",
+   "motivo": "pedido do dono (três vídeos e variantes de teste); post normal de hoje já agendado (Iugoslávia, 19:30); Buffer com 10 de 10; notícias: Rodrigo Caetano sem acerto com o Galo, Borbas não fica em 2027, base puxa o Mineiro: nada para post extra; morte de integrante da Charanga do Galo aos 93 anos: homenagem só com aval do dono",
+   "metricas": "time dos artilheiros 12,2 mil de alcance; corrida do Brasileirão 10,5 mil; artilheiros da Libertadores 3,6 mil, 4 comentários e 6 seguidores; Galodle 498, Quem é? 226, Pela carreira 263 e gols de 1971 243 (os dois últimos com poucas horas)"
   }
  ],
  "desafios_reels": {
@@ -345,7 +467,7 @@
    "Escalação",
    "Linha do tempo"
   ],
-  "ultimo": "Pela carreira",
+  "ultimo": "Conexões",
   "quiz_ep_usados": [
    "ep01"
   ],
@@ -391,6 +513,49 @@
     "nomes": [
      "Éder Aleixo"
     ]
+   },
+   {
+    "data": "2026-12-20",
+    "jogo": "Conexões",
+    "nomes": [
+     "Jô",
+     "Bernard",
+     "Pierre",
+     "Josué",
+     "Nelinho",
+     "Palhinha",
+     "Vantuir",
+     "Procópio"
+    ]
+   }
+  ]
+ },
+ "reels_teste": {
+  "pedido": "19/12/2026: três vídeos do dono e variantes de teste todo dia",
+  "fila": [
+   {
+    "tema": "artilharias-por-clube",
+    "variante": "c",
+    "diferenca": "outro gancho, com hino",
+    "arquivo": "assets/reels/artilharias-por-clube-c-2026-12-20.mp4"
+   },
+   {
+    "tema": "mais-de-110-mil",
+    "variante": "a",
+    "diferenca": "com hino",
+    "arquivo": "assets/reels/mais-de-110-mil-a-2026-12-20.mp4"
+   },
+   {
+    "tema": "mais-de-110-mil",
+    "variante": "b",
+    "diferenca": "sem hino",
+    "arquivo": "assets/reels/mais-de-110-mil-b-2026-12-20.mp4"
+   },
+   {
+    "tema": "mais-de-110-mil",
+    "variante": "c",
+    "diferenca": "outro gancho, com hino",
+    "arquivo": "assets/reels/mais-de-110-mil-c-2026-12-20.mp4"
    }
   ]
  }
