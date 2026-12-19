@@ -9,9 +9,13 @@ import sys
 SPEC=json.load(open(sys.argv[1])); VAR=sys.argv[2]; OUT=sys.argv[3]; V=SPEC['variantes'][VAR]
 TMP=OUT.rsplit('.',1)[0]+'.voz'
 open(TMP+'.txt','w').write(V['gancho']+' '+SPEC['corpo'])
-subprocess.run(['python3',R+'/automacao/videos/narrar.py',TMP+'.txt',TMP+'.mp3'],check=True,stdout=subprocess.DEVNULL)
+# Voz do ElevenLabs: <spec>.voz-<variante>.json traz o tempo de cada palavra. O vídeo sai com a base (hino e efeitos)
+# SEM a voz, que entra depois no ElevenLabs (creative_execute_sandbox), porque daqui não dá para baixar o áudio.
+VJ=sys.argv[1].replace('.json',f".voz-{V.get('voz',VAR)}.json")
+if not os.path.exists(VJ): sys.exit('falta a voz do ElevenLabs: '+VJ)
+VZ=json.load(open(VJ))
 PAL=[]
-for w in json.load(open(TMP+'.palavras.json')):  # a voz junta "em 1971" num bloco só: separa por tamanho
+for w in VZ['palavras']:  # a voz junta "em 1971" num bloco só: separa por tamanho
     ps=w['p'].split(); tot=sum(map(len,ps)); t=w['t']
     for p in ps: PAL.append({'p':p,'t':t,'d':w['d']*len(p)/tot}); t+=w['d']*len(p)/tot
 def lp(p): return p.strip('.,?:!…').lower()
@@ -23,7 +27,7 @@ def tw(g):
     p,n=(g if isinstance(g,list) else (g,0)); c=[w['t'] for w in CORPO if lp(w['p'])==p.lower()]
     if len(c)<=n: sys.exit(f'gatilho não achado na narração: {g} em {[w["p"] for w in CORPO]}')
     return c[n]
-DUR=PAL[-1]['t']+PAL[-1]['d']+1.0
+DUR=max(VZ['duracao'],PAL[-1]['t']+PAL[-1]['d'])+1.0
 CENAS=SPEC['cenas']
 for i,c in enumerate(CENAS): c['t']=T0-0.1 if i==0 else tw(c['gatilho'])-0.15
 for i,c in enumerate(CENAS): c['fim']=CENAS[i+1]['t'] if i+1<len(CENAS) else DUR+9
@@ -90,14 +94,14 @@ def gancho(im,t):
 CH=[]; cur=[]
 for i,w in enumerate(PAL):
     cur.append(w); prox=PAL[i+1]['t'] if i+1<len(PAL) else 1e9
-    if len(cur)>=3 or prox-(w['t']+w['d'])>0.18: CH.append(cur); cur=[]
+    if len(cur)>=3 or re.search(r'[.,?:!]$',w['p']) or prox-(w['t']+w['d'])>0.18: CH.append(cur); cur=[]
 if cur: CH.append(cur)
 def legenda(im,t):
     d=ImageDraw.Draw(im)
     for k,ch in enumerate(CH):
         f1=min(ch[-1]['t']+ch[-1]['d']+0.25,CH[k+1][0]['t']-0.04 if k+1<len(CH) else 1e9)
         if ch[0]['t']-0.04<=t<f1:
-            ws=[w['p'].upper() for w in ch]; fo=arch(58,900,70)
+            ws=[w['p'].strip('.,?:!').upper() for w in ch]; fo=arch(58,900,70)
             while sum(L(d,x,fo) for x in ws)+18*(len(ws)-1)>W-160: fo=arch(fo.size-3,900,70)
             tot=sum(L(d,x,fo) for x in ws)+18*(len(ws)-1); x=(W-tot)/2; y=1530
             d.rounded_rectangle([x-24,y-10,x+tot+24,y+76],radius=14,fill=(0,0,0))
@@ -124,8 +128,8 @@ else:
     json.dump(ev,open(TMP+'.json','w')); subprocess.run(['python3',R+'/automacao/videos/sfx.py',TMP+'.json',TMP+'.wav',str(DUR)],check=True,stdout=subprocess.DEVNULL)
     # com hino: hino baixo por baixo da voz. sem hino: só voz e efeitos.
     h=0.22 if V['hino'] else 0  # 0.22 para a diferença entre com e sem hino ser audível no teste
-    cmd=['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',TMP+'.mp3','-i',R+'/automacao/audio/hino-base.mp3','-i',TMP+'.wav',
-     '-filter_complex',f'[1:a]apad[v];[2:a]volume={h},afade=t=out:st={DUR-2}:d=2[h];[3:a]volume=0.18[s];[v][h][s]amix=inputs=3:duration=longest:normalize=0,alimiter=limit=0.95[a]',
+    cmd=['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-f','lavfi','-i','anullsrc=r=44100:cl=stereo','-i',R+'/automacao/audio/hino-base.mp3','-i',TMP+'.wav',
+     '-filter_complex',f'[1:a]anull[v];[2:a]volume={h},afade=t=out:st={DUR-2}:d=2[h];[3:a]volume=0.18[s];[v][h][s]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[a]',
      '-map','0:v','-map','[a]','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-t',f'{DUR:.2f}','-movflags','+faststart',OUT]
     p=subprocess.Popen(cmd,stdin=subprocess.PIPE)
     for f in range(int(DUR*FPS)): p.stdin.write(quadro(f/FPS).tobytes())
