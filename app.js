@@ -1124,7 +1124,7 @@ function gMescla(o){
   const obj=k=>{ if(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])){ G[k] ||= {}; Object.entries(o[k]).forEach(([i,v])=>{ if(G[k][i]===undefined) G[k][i]=v; }); } };
   ['diario','palpites','avj','jd','jogVistos','perfil'].forEach(obj);
   if(o.conq){ G.conq ||= {}; Object.entries(o.conq).forEach(([i,d])=>{ if(!G.conq[i]||(d&&d<G.conq[i])) G.conq[i]=d; }); }
-  if(o.vis){ G.vis ||= {}; Object.entries(o.vis).forEach(([t,m])=>{ G.vis[t] ||= {}; Object.entries(m||{}).forEach(([i,v])=>{ if(G.vis[t][i]===undefined) G.vis[t][i]=v; }); }); }
+  if(o.casa&&!G.casa) G.casa=o.casa; if(o.vis){ G.vis ||= {}; Object.entries(o.vis).forEach(([t,m])=>{ G.vis[t] ||= {}; Object.entries(m||{}).forEach(([i,v])=>{ if(G.vis[t][i]===undefined) G.vis[t][i]=v; }); }); }
   ['seq','jdSeq'].forEach(k=>{ const a=G[k]||{}, b=o[k]; if(b&&typeof b==='object'){ G[k]={ult:(b.ult||'')>(a.ult||'')?b.ult:a.ult, atual:(b.ult||'')>(a.ult||'')?b.atual:a.atual, max:Math.max(a.max||0,b.max||0)}; } });
   if(o.perfil&&G.perfil){ for(const k in o.perfil) if(!G.perfil[k]&&o.perfil[k]) G.perfil[k]=o.perfil[k]; }
   if(o.criado&&(!G.criado||o.criado<G.criado)) G.criado=o.criado;
@@ -2789,6 +2789,7 @@ async function desenhaArte(s){
   if(s.t==='lista') return desenhaArteLista(s);
   if(s.t==='clima') return desenhaArteClima(s);
   if(s.t==='regiao') return desenhaArteRegiao(s);
+  if(s.t==='viagem') return desenhaArteViagem(s);
   if(s.t==='titulo') return desenhaArteTitulo(s);
   if(s.t==='cartao') return desenhaArteCartao(s);
   if(s.t==='dupla') return desenhaArteDupla(s);
@@ -2970,7 +2971,7 @@ function route0(){
   else if(h==='pergunte') { html=vPergunte(params); linkSemAcento(params); }
   else if(h==='cidades') html=vCidades();
   else if(h.startsWith('cidade-')) {html=vCidade(h.slice(7)); sec='cidades';}
-  else if(h==='mapa') html=/aba=nasc/.test(params||'')?vMapaNasc(new URLSearchParams(params).get('aba'),new URLSearchParams(params).get('uf'),new URLSearchParams(params).get('cid')):vMapa(params);
+  else if(h==='mapa') html=/aba=viagens/.test(params||'')?vViagens(params):/aba=nasc/.test(params||'')?vMapaNasc(new URLSearchParams(params).get('aba'),new URLSearchParams(params).get('uf'),new URLSearchParams(params).get('cid')):vMapa(params);
   else if(h==='viradas') {html=vViradas(params); sec='recordes';}
   else if(h==='sugestoes') html=vSugestoes(params);
   else if(h==='colaboradores') html=vColaboradores();
@@ -3328,11 +3329,105 @@ function vMapa(params){
   }
   return `<div class="kicker">Almanaque · geografia</div><h1>O mapa do Galo</h1>
   <div class="tiles"><div class="tile"><b>${N(rows.length)}</b><span>Cidades</span></div><div class="tile"><b>${Object.keys(porUF).length}<small>/27</small></b><span>Estados</span></div><div class="tile"><b>${nPaises}</b><span>Países</span></div><div class="tile"><b>${N(nEst)}</b><span>Estádios</span></div></div>
-  <div class="abas"><a href="#mapa?aba=brasil" class="${aba==='brasil'?'on':''}">Brasil</a><a href="#mapa?aba=mundo" class="${aba!=='brasil'?'on':''}">Mundo</a><a href="#mapa?aba=nasc">Nascimento: Brasil</a><a href="#mapa?aba=nasc-mundo">Nascimento: mundo</a><a href="#cidades">Lista de cidades</a></div>
+  <div class="abas"><a href="#mapa?aba=brasil" class="${aba==='brasil'?'on':''}">Brasil</a><a href="#mapa?aba=mundo" class="${aba!=='brasil'?'on':''}">Mundo</a><a href="#mapa?aba=viagens">Viagens</a><a href="#mapa?aba=nasc">Nascimento: Brasil</a><a href="#mapa?aba=nasc-mundo">Nascimento: mundo</a><a href="#cidades">Lista de cidades</a></div>
   <div class="mapa-box">${svg}<div class="mapa-leg"><span><i class="t1"></i>poucos jogos</span><span><i class="t5"></i>muitos jogos</span><span><i class="dotl"></i>cidade (tamanho = jogos)</span></div></div>
   ${lista}`;
 }
 function tabCid(l){ return `<table><thead><tr><th>Cidade</th><th class="n">Jogos</th><th class="n hide-s">V</th><th class="n hide-s">E</th><th class="n hide-s">D</th><th class="n">Aprov.</th></tr></thead><tbody>${l.map(r=>`<tr class="click" onclick="location.hash='cidade-${slug(r.c)}'"><td><b>${esc(r.nome)}</b></td><td class="n">${N(r.l.length)}</td><td class="n hide-s">${r.V}</td><td class="n hide-s">${r.E}</td><td class="n hide-s">${r.D}</td><td class="n">${r.ap}</td></tr>`).join('')}</tbody></table>`; }
+
+/* ---------- Viagens do Galo: km rodados (história, ano e meu mapa) ---------- */
+/* mesma conta de automacao/ideias/viagens_km.py: linha reta, saindo de BH; jogos fora próximos são a mesma viagem
+   (4 dias no Brasil, 3 na América do Sul, 10 em excursões). Brasil e exterior em separado: em 1977 houve dois times ao mesmo tempo. */
+const VJ_BH='Belo Horizonte, MG', VJ_LUA=384400, VJ_TERRA=40075;
+const VJ_SUL=new Set(['Brasil','Argentina','Uruguai','Paraguai','Bolívia','Chile','Peru','Equador','Colômbia','Venezuela']);
+function vjKm(a,b){ const p=geoC(a), q=geoC(b), r=Math.PI/180; if(!p||!q) return 0; const s=Math.sin((q.lat-p.lat)*r/2)**2+Math.cos(p.lat*r)*Math.cos(q.lat*r)*Math.sin((q.lon-p.lon)*r/2)**2; return 12742*Math.asin(Math.sqrt(s)); }
+const vjJogos=()=>J.filter(j=>estValido(j)&&j.cidade&&geoC(j.cidade)).sort((a,b)=>a.data<b.data?-1:a.data>b.data?1:a.id-b.id);
+function vjPernas(){ if(vjPernas.c) return vjPernas.c; const out=[];
+  [false,true].forEach(fora=>{ let loc=VJ_BH, ult=null;
+    const volta=()=>out.push({a:loc,b:VJ_BH,ano:ult.slice(0,4),data:ult,volta:1});
+    vjJogos().forEach(j=>{ const c=j.cidade, p=geoC(c).pais; if((p!=='Brasil')!==fora) return;
+      if(loc!==VJ_BH){ const lim=!fora?4:VJ_SUL.has(geoC(loc).pais)?3:10; if(diasEntre(ult,j.data)>lim){ volta(); loc=VJ_BH; } }
+      if(c!==loc) out.push({a:loc,b:c,ano:j.data.slice(0,4),data:j.data,j});
+      loc=c; ult=j.data; });
+    if(loc!==VJ_BH) volta(); });
+  out.forEach(p=>p.km=vjKm(p.a,p.b)); out.sort((x,y)=>x.data<y.data?-1:x.data>y.data?1:0);
+  return vjPernas.c=out; }
+function vjCasa(){ return G.casa&&geoC(G.casa)?G.casa:VJ_BH; }
+function vjDados(modo,ano){ const casa=modo==='meu'?vjCasa():VJ_BH; let P, L;
+  if(modo==='meu'){ L=vistoAoVivo().filter(j=>j.cidade&&geoC(j.cidade)); const dia={}; P=[]; L.forEach(j=>{ const k=j.data+j.cidade; if(dia[k]||j.cidade===casa) return; dia[k]=1; P.push({a:casa,b:j.cidade,ano:j.data.slice(0,4),data:j.data,j,km:2*vjKm(casa,j.cidade)}); }); }
+  else { P=vjPernas(); L=vjJogos(); if(ano){ P=P.filter(p=>p.ano===ano); L=L.filter(j=>j.data.slice(0,4)===ano); } }
+  const fora=L.filter(j=>j.cidade!==casa), cid=[...new Set(L.map(j=>j.cidade))], pais=new Set(cid.map(c=>geoC(c).pais));
+  // passos da animação: anos na história, viagens no resto
+  const passos=[]; let km=0; P.forEach(p=>{ km+=p.km; const u=passos[passos.length-1]; if(!modo&&!ano&&u&&u.r===p.ano){ u.km=km; } else passos.push({r:!modo&&!ano?p.ano:fmtD(p.data)+' · '+(p.volta?'volta para BH':p.b.split(',')[0]), km}); p.i=passos.length-1; });
+  const arcos={}; P.forEach(p=>{ const k=[p.a,p.b].sort().join('|'); const o=(arcos[k] ||= {a:p.a,b:p.b,n:0,i:p.i}); o.n++; });
+  const longe=[...fora].sort((x,y)=>vjKm(casa,y.cidade)-vjKm(casa,x.cidade))[0];
+  return {modo,ano,casa,P,L,fora,cid,pais,km,passos,arcos:Object.values(arcos),longe,ext:[...pais].some(p=>p!=='Brasil')}; }
+/* enquadramento e curvas do mapa, usados na página e na arte */
+function vjMapa(d,vista,prop){ const M=D.geo, br=vista==='br', X=br?'bx':'wx', Y=br?'by':'wy', ok=c=>!br||geoC(c).pais==='Brasil';
+  const pts=[...new Set([d.casa,...d.cid])].filter(c=>ok(c)&&geoC(c)[X]!=null); let x0,y0,w,h;
+  if(br){ x0=0; y0=0; w=M.br.w; h=M.br.h; }
+  else { const xs=pts.map(c=>geoC(c)[X]), ys=pts.map(c=>geoC(c)[Y]); x0=Math.min(...xs)-28; w=Math.max(...xs)+28-x0; y0=Math.min(...ys)-34; h=Math.max(...ys)+28-y0; const mw=230; if(w<mw){ x0-=(mw-w)/2; w=mw; } prop=prop||1.75; if(w/h>prop){ const n=w/prop; y0-=(n-h)/2; h=n; } else { const n=h*prop; x0-=(n-w)/2; w=n; } x0=Math.max(0,Math.min(1000-w,x0)); y0=Math.max(0,y0); }
+  const u=w/600, arcos=d.arcos.filter(o=>ok(o.a)&&ok(o.b)).map(o=>{ const p=geoC(o.a), q=geoC(o.b), dx=q[X]-p[X], dy=q[Y]-p[Y], L=Math.hypot(dx,dy); return {...o, d:`M${p[X]} ${p[Y]}Q${((p[X]+q[X])/2).toFixed(1)} ${((p[Y]+q[Y])/2-L*.2).toFixed(1)} ${q[X]} ${q[Y]}`, w:u*Math.min(3,.9+.16*Math.sqrt(o.n))}; });
+  const lands=br?Object.entries(M.br.uf):Object.entries(M.mundo.p);
+  return {x0,y0,w,h,u,arcos,lands,pts:pts.map(c=>({c,x:geoC(c)[X],y:geoC(c)[Y]})),fora:d.arcos.length-arcos.length}; }
+const vjLua=km=>{ const v=km/VJ_LUA; return v>=1?`Dá para ir até a Lua <b>${N(Math.floor(v))} ${Math.floor(v)===1?'vez':'vezes'}</b>`:`<b>${(v*100).toFixed(v<.1?1:0).replace('.',',')}%</b> do caminho até a Lua`; };
+const vjTerra=km=>{ const v=km/VJ_TERRA; return v>=1?`${v.toFixed(1).replace('.',',')} voltas na Terra`:`${Math.round(v*100)}% de uma volta na Terra`; };
+let vjAnim=0;
+function vjToca(d){ const box=$('#vjbox'); if(!box||!d.passos.length) return; cancelAnimationFrame(vjAnim); const arcs=[...box.querySelectorAll('.vj-arc')], rot=$('#vjrot'), kmEl=$('#vjkm'), fog=$('#vjfog'), bt=$('#vjplay');
+  arcs.forEach(a=>a.classList.remove('ok')); const n=d.passos.length, T=Math.min(14000,Math.max(2500,n*(d.modo||d.ano?380:110))), t0=performance.now(); bt.disabled=true; let ult=-1;
+  const f=t=>{ if(!document.body.contains(box)) return; const k=Math.min(1,(t-t0)/T), i=Math.min(n-1,Math.floor(k*n)); if(i!==ult){ ult=i; const s=d.passos[i]; rot.textContent=s.r; kmEl.textContent=N(Math.round(s.km))+' km'; fog.style.width=Math.min(100,s.km/VJ_LUA*100)+'%'; arcs.forEach(a=>{ if(+a.dataset.i<=i) a.classList.add('ok'); }); }
+    if(k<1) vjAnim=requestAnimationFrame(f); else { bt.disabled=false; rot.textContent=d.rotulo; } };
+  vjAnim=requestAnimationFrame(f); }
+const vjAbas=at=>`<div class="abas"><a href="#mapa?aba=brasil">Brasil</a><a href="#mapa?aba=mundo">Mundo</a><a href="#mapa?aba=viagens" class="${at?'on':''}">Viagens</a><a href="#mapa?aba=nasc">Nascimento: Brasil</a><a href="#mapa?aba=nasc-mundo">Nascimento: mundo</a><a href="#cidades">Lista de cidades</a></div>`;
+function vViagens(params){
+  if(!D.geo) return '<p class="empty">Mapa indisponível.</p>';
+  const P=new URLSearchParams(params||''), modo=P.get('meu')?'meu':'', ano=!modo&&/^\d{4}$/.test(P.get('ano')||'')?P.get('ano'):'';
+  const tot={}; vjPernas().forEach(p=>tot[p.ano]=(tot[p.ano]||0)+p.km); const anos=Object.keys(tot).sort(), rank=Object.entries(tot).sort((a,b)=>b[1]-a[1]);
+  const d=vjDados(modo,ano), vista=P.get('vista')==='br'||!d.ext?'br':'mundo', m=vjMapa(d,vista), hoje=anos[anos.length-1];
+  d.rotulo=modo?'Meu mapa':ano?'Temporada '+ano:`De ${anos[0]} a ${hoje}`;
+  const base='#mapa?aba=viagens'+(modo?'&meu=1':ano?'&ano='+ano:''), KM=x=>N(Math.round(x))+' km';
+  setTimeout(()=>{ const s=$('#vjano'); if(s) s.onchange=()=>{ location.hash='#mapa?aba=viagens'+(s.value?'&ano='+s.value:''); };
+    const b=$('#vjplay'); if(b) b.onclick=()=>vjToca(d);
+    const c=$('#vjcasaf'); if(c) c.onsubmit=e=>{ e.preventDefault(); const v=$('#vjcasa').value.trim(), k=Object.keys(D.geo.cidades).find(x=>nrm(x)===nrm(v))||Object.keys(D.geo.cidades).find(x=>nrm(x.split(',')[0])===nrm(v)); if(!k){ toast('Não achei essa cidade. Escolha uma da lista.'); return; } G.casa=k; gSave(); toast('Saindo de '+k+'.'); route.keep=true; route(); }; });
+  const svg=`<svg class="mapa" viewBox="${[m.x0,m.y0,m.w,m.h].map(v=>(+v).toFixed(1)).join(' ')}" role="img" aria-label="Mapa das viagens: ${esc(d.rotulo)}">${m.lands.map(([k,p])=>`<path d="${p}"/>`).join('')}${m.arcos.map(a=>`<path class="vj-arc ok" pathLength="1" data-i="${a.i}" d="${a.d}" style="stroke-width:${a.w.toFixed(2)}"/>`).join('')}${m.pts.map(q=>`<a href="#cidade-${slug(q.c)}"><circle class="vj-pt${q.c===d.casa?' casa':''}" cx="${q.x}" cy="${q.y}" r="${(m.u*(q.c===d.casa?4.5:m.pts.length>60?1.5:2.6)).toFixed(2)}"><title>${esc(q.c)}</title></circle></a>`).join('')}</svg>`;
+  const i=anos.indexOf(ano), nav=ano?`<div class="vj-nav">${i>0?`<a href="#mapa?aba=viagens&ano=${anos[i-1]}">← ${anos[i-1]}</a>`:'<span></span>'}${i>=0&&i<anos.length-1?`<a href="#mapa?aba=viagens&ano=${anos[i+1]}">${anos[i+1]} →</a>`:'<span></span>'}</div>`:'';
+  const tabJ=l=>`<table><thead><tr><th>Data</th><th>Jogo</th><th>Cidade</th><th class="n">${modo?'Ida e volta':'De BH'}</th></tr></thead><tbody>${l.map(j=>`<tr class="click" onclick="location.hash='jogo-${j.id}'"><td>${fmtD(j.data,j.data_aprox)}</td><td>${cr(j.adversario_id)}${esc(j.adversario)} <b>${j.gp} x ${j.gc}</b></td><td>${esc(j.cidade.split(',')[0])}</td><td class="n">${KM(vjKm(d.casa,j.cidade)*(modo?2:1))}</td></tr>`).join('')}</tbody></table>`;
+  const casaF=`<form id="vjcasaf" class="vj-casa"><label for="vjcasa">Você sai de qual cidade?</label><input id="vjcasa" list="vjcids" value="${esc(vjCasa())}" autocomplete="off"><datalist id="vjcids">${Object.entries(D.geo.cidades).filter(([,g])=>g.pais==='Brasil').map(([c])=>`<option value="${esc(c)}">`).sort().join('')}</datalist><button type="submit" class="ghost">Salvar</button><p class="count">Não achou a sua? Escolha a mais próxima.</p></form>`;
+  const vazio=modo&&!d.L.length;
+  const txt=modo?`Já rodei ${KM(d.km)} para ver o Galo em ${d.L.length} ${d.L.length===1?'jogo':'jogos'}. E você?`:ano?`O Galo rodou ${KM(d.km)} em ${ano}.`:`O Galo já viajou ${(d.km/1e6).toFixed(1).replace('.',',')} milhões de km. Dá para ir até a Lua ${Math.floor(d.km/VJ_LUA)} vezes.`;
+  const lista=modo?(d.fora.length?`<h2>Meus jogos na estrada</h2>${tabJ([...d.fora].reverse())}`:''):ano?(d.fora.length?`<h2>Jogos fora de BH em ${ano}</h2>${tabJ(d.fora)}`:''):`<h2>Os anos em que o Galo mais viajou</h2><div class="vj-rank">${rank.slice(0,12).map(([y,k],n)=>`<a href="#mapa?aba=viagens&ano=${y}"><b>${y}</b><i><u style="width:${(k/rank[0][1]*100).toFixed(1)}%"></u></i><span>${KM(k)}</span></a>`).join('')}</div>
+    <h2>Os destinos mais distantes</h2><table><tbody>${d.cid.map(c=>[c,vjKm(VJ_BH,c)]).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([c,k])=>`<tr class="click" onclick="location.hash='cidade-${slug(c)}'"><td><b>${esc(c)}</b></td><td class="n">${KM(k)}</td></tr>`).join('')}</tbody></table>`;
+  return `<div class="kicker">Almanaque · geografia</div><h1>${modo?'Meu mapa do Galo':ano?'As viagens de '+ano:'As viagens do Galo'}</h1>
+  ${vjAbas(1)}
+  <div class="vj-modo"><a href="#mapa?aba=viagens" class="${!modo&&!ano?'on':''}">História toda</a><label class="${ano?'on':''}"><span>Por ano</span><select id="vjano" aria-label="Escolha o ano"><option value="">Escolha</option>${[...anos].reverse().map(y=>`<option${y===ano?' selected':''}>${y}</option>`).join('')}</select></label><a href="#mapa?aba=viagens&meu=1" class="${modo?'on':''}">Meu mapa</a></div>
+  ${modo?casaF:nav}
+  ${vazio?`<p class="empty">Seu mapa ainda está vazio. Abra um jogo em que você esteve, entre em "Meu diário" e marque "Eu estava no estádio". Cada jogo marcado vira uma viagem aqui.</p><p><a class="more" href="#jogos">Procurar meus jogos</a></p>`:!d.P.length&&!modo?`<p class="empty">Nenhuma viagem registrada em ${esc(ano)}.</p>`:`
+  <div class="vj-topo"><div><span id="vjrot">${esc(d.rotulo)}</span><b id="vjkm">${KM(d.km)}</b></div><button type="button" class="more" id="vjplay">▶ Ver a viagem</button></div>
+  <div class="mapa-box" id="vjbox">${svg}${d.ext?`<div class="vj-vista"><a href="${base}" class="${vista==='mundo'?'on':''}">Mundo</a><a href="${base}&vista=br" class="${vista==='br'?'on':''}">Só o Brasil</a></div>`:''}</div>
+  <div class="vj-lua"><span>Terra</span><i><u id="vjfog" style="width:${Math.min(100,d.km/VJ_LUA*100).toFixed(2)}%"></u></i><span>Lua</span></div>
+  <p class="lede">${vjLua(d.km)}. São ${vjTerra(d.km)}.</p>
+  <div class="tiles"><div class="tile"><b>${N(d.cid.length)}</b><span>${d.cid.length===1?'Cidade':'Cidades'}</span></div><div class="tile"><b>${N(d.pais.size)}</b><span>${d.pais.size===1?'País':'Países'}</span></div><div class="tile"><b>${N(d.fora.length)}</b><span>${modo?'Jogos na estrada':'Jogos fora de BH'}</span></div>${d.longe?`<div class="tile"><b>${N(Math.round(vjKm(d.casa,d.longe.cidade)))}</b><span>km até ${esc(d.longe.cidade.split(',')[0])}, o mais longe</span></div>`:''}</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">${tw(txt)}${artBtn({t:'viagem',modo,ano})}</div>
+  ${ano==='1977'?'<p class="lede">Em fevereiro e março de 1977, o Galo teve dois times jogando ao mesmo tempo: um na Ásia e outro em Minas.</p>':''}
+  ${lista}`}
+  <p class="count">${modo?'Distância em linha reta, ida e volta, da sua cidade até a cidade de cada jogo. Só você vê este mapa.':'Estimativa em linha reta, saindo de BH. Jogos fora em datas próximas contam como a mesma viagem (até 4 dias no Brasil e 10 em excursões). Jogos antigos sem cidade na ficha ficam de fora.'}</p>`;
+}
+async function desenhaArteViagem(s){
+  const d=vjDados(s.modo||'',s.ano||''), A=await arteBase('/viagens'), {cv,x,W,P,T,wrap,galo,INK,GOLD,CINZA,CAMPO1,PAP}=A, KM=v=>N(Math.round(v))+' km';
+  const ap=(G.perfil&&G.perfil.apelido)||'', v=Math.floor(d.km/VJ_LUA);
+  const tit=d.modo?`Rodei ${KM(d.km)} para ver o Galo`:d.ano?`O Galo rodou ${N(Math.round(d.km/1000))} mil km em ${d.ano}`:`O Galo já viajou até a Lua. Mais de ${v} vezes`;
+  galo(W-P-75,262,150); T('★ '+(d.modo?(ap?'MAPA DE '+ap.toUpperCase():'MEU MAPA DO GALO'):'NA ESTRADA COM O GALO'),P,232,'osw',36,GOLD,'left',W-2*P-190);
+  const y=wrap(tit,P,320,'abril',70,W-2*P-180,76,INK,'left',3), top=y+40, alt=A.BOT-190-top, larg=W-2*P, vista=d.ext?'mundo':'br', m=vjMapa(d,vista,larg/alt);
+  const sc=Math.min(larg/m.w,alt/m.h), ox=P+(larg-m.w*sc)/2, oy=top+(alt-m.h*sc)/2;
+  x.save(); x.beginPath(); x.rect(P,top,larg,alt); x.clip(); x.translate(ox,oy); x.scale(sc,sc); x.translate(-m.x0,-m.y0);
+  m.lands.forEach(([,p])=>{ const q=new Path2D(p); x.fillStyle=CAMPO1; x.fill(q); x.strokeStyle=CINZA; x.globalAlpha=.35; x.lineWidth=1/sc; x.stroke(q); x.globalAlpha=1; });
+  x.strokeStyle=GOLD; x.lineCap='round'; m.arcos.forEach(a=>{ x.globalAlpha=Math.min(.95,(d.ano||d.modo?.75:.35)+.05*Math.sqrt(a.n)); x.lineWidth=a.w; x.stroke(new Path2D(a.d)); }); x.globalAlpha=1;
+  m.pts.forEach(q=>{ x.beginPath(); x.arc(q.x,q.y,(q.c===d.casa?7:3.4)/sc,0,7); x.fillStyle=INK; x.fill(); if(q.c===d.casa){ x.lineWidth=3/sc; x.strokeStyle=GOLD; x.stroke(); } });
+  x.restore();
+  const cx=[[N(d.fora.length),d.modo?'JOGOS NA ESTRADA':'JOGOS FORA DE BH'],[N(d.cid.length),d.cid.length===1?'CIDADE':'CIDADES'],[N(d.pais.size),d.pais.size===1?'PAÍS':'PAÍSES']], cw=larg/3, by=A.BOT-110;
+  cx.forEach(([n,l],i)=>{ T(n,P+cw*i+cw/2,by,'abril',72,i?INK:GOLD,'center',cw-20); T(l,P+cw*i+cw/2,by+38,'osw',22,CINZA,'center',cw-16); });
+  T(d.modo?`Linha reta, ida e volta, saindo de ${d.casa.split(',')[0]}.`:'Estimativa em linha reta, saindo de Belo Horizonte.',P,A.BOT-12,'cas',19,CINZA,'left',larg);
+  return cv; }
 
 /* ---------- Fui ao estádio: estatísticas completas ---------- */
 /* "Fui ao estádio": só jogos que já aconteceram */
@@ -3378,6 +3473,7 @@ function secEstadio(){
   const mapa = M ? `<svg class="mapa mini" viewBox="0 0 ${M.br.w} ${M.br.h}" role="img" aria-label="Cidades onde você viu o Galo">${Object.entries(M.br.uf).map(([u,d])=>`<path d="${d}" class="${ufs.has(u)?'on':''}"/>`).join('')}${Object.keys(cid).map(c=>{ const g=geoC(c); return g&&g.pais==='Brasil'?`<circle cx="${g.bx}" cy="${g.by}" r="${Math.min(14,4+2*Math.sqrt(cid[c]))}" class="pin"><title>${esc(c)}: ${cid[c]}</title></circle>`:''; }).join('')}</svg>` : '';
   const carimbo=(nome,n,j,href)=>`<a class="carimbo" href="${href}"><b>${esc(nome)}</b><span>${n} ${n===1?'jogo':'jogos'}</span><small>desde ${fmtD(j.data)}</small></a>`;
   return `<h2>Fui ao estádio</h2>
+  <p><a class="more" href="#mapa?aba=viagens&meu=1">Ver meu mapa de viagens →</a></p>
   <div class="tiles"><div class="tile"><b>${L.length}</b><span>Jogos no estádio</span></div><div class="tile"><b style="color:var(--v)">${r.V}</b><span>Vitórias</span></div><div class="tile"><b style="color:var(--e)">${r.E}</b><span>Empates</span></div><div class="tile"><b style="color:var(--d)">${r.D}</b><span>Derrotas</span></div>
   <div class="tile"><b>${ap}</b><span>${L.length>=5?(p>=0.6?'Pé-quente':p<0.4?'Pé-frio':'Aproveitamento'):'Aproveitamento'}</span></div></div>${resultBar(r)}
   <div class="tiles"><div class="tile"><b>${r.gp}</b><span>Gols do Galo vistos</span></div><div class="tile"><b>${sofr}</b><span>Gols sofridos vistos</span></div><div class="tile"><b>${N(pub)}</b><span>Pessoas viram junto com você</span></div>
@@ -5535,7 +5631,7 @@ function vMapaNasc(aba,uf,cid){
   const nBR=R.filter(r=>r.g.iso3==='BRA').length;
   return `<div class="kicker">Almanaque · naturalidade</div><h1>Onde nasceram os jogadores do Galo</h1>
   <div class="tiles"><div class="tile"><b>${N(R.length)}</b><span>Jogadores com naturalidade</span></div><div class="tile"><b>${N(nBR)}</b><span>Brasileiros</span></div><div class="tile"><b>${N(R.length-nBR)}</b><span>Estrangeiros</span></div><div class="tile"><b>${new Set(R.filter(r=>r.g.uf).map(r=>r.g.uf)).size}<small>/27</small></b><span>Estados</span></div></div>
-  <div class="abas"><a href="#mapa?aba=brasil">Jogos no Brasil</a><a href="#mapa?aba=mundo">Jogos no mundo</a><a href="#mapa?aba=nasc" class="${aba==='nasc'?'on':''}">Nascimento: Brasil</a><a href="#mapa?aba=nasc-mundo" class="${aba!=='nasc'?'on':''}">Nascimento: mundo</a></div>
+  <div class="abas"><a href="#mapa?aba=brasil">Jogos no Brasil</a><a href="#mapa?aba=mundo">Jogos no mundo</a><a href="#mapa?aba=viagens">Viagens</a><a href="#mapa?aba=nasc" class="${aba==='nasc'?'on':''}">Nascimento: Brasil</a><a href="#mapa?aba=nasc-mundo" class="${aba!=='nasc'?'on':''}">Nascimento: mundo</a></div>
   <div class="mapa-box">${svg}<div class="mapa-leg"><span><i class="t1"></i>poucos jogadores</span><span><i class="t5"></i>muitos jogadores</span><span><i class="dotl"></i>cidade natal (tamanho = jogadores)</span></div></div>${lista}`;
 }
 (function(){
