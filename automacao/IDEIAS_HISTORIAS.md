@@ -25,11 +25,12 @@ Conferido:
 
 ## 2. Guará: o herói precoce
 
-O maior artilheiro do Galo nos anos 30 parou de jogar por causa de uma cabeçada. Ele tinha só 23 anos.
+Uma cabeçada acabou com a carreira do maior artilheiro da história do clássico mineiro. Ele tinha só 23 anos.
 Guará chegou ao Galo adolescente. Magrinho, loiro e impossível de marcar. Virou o Perigo Louro.
 Foram 168 gols em 200 jogos, e o título de campeão brasileiro em 1937.
-Em abril de 1939, ele fez três gols no Palestra. Três a zero, todos dele.
-Seis semanas depois, os dois times se encontraram de novo. Lourdes lotado. Dez minutos de jogo, bola no alto. Guará subiu. O zagueiro Caieira também.
+E a vítima preferida era o Palestra, o atual Cruzeiro: 26 gols no clássico. Até hoje, ninguém fez mais.
+Em abril de 1939, foram três num jogo só. Três a zero, todos dele.
+Seis semanas depois, outro clássico. Lourdes lotado. Dez minutos de jogo, bola no alto. Guará subiu. O zagueiro Caieira também.
 Cabeça com cabeça. O estádio ficou em silêncio.
 O Galo ainda ganhou, um a zero. Mas ninguém queria saber do placar. Guará passou dias entre a vida e a morte.
 Ele sobreviveu. E até tentou voltar. Num jogo de 1941, fez cinco gols! Mas nunca mais foi o mesmo, e teve que parar.
@@ -39,6 +40,7 @@ Veja todos os gols do Guará em galometrics ponto com ponto bê erre.
 
 Conferido:
 - 168 gols em 200 jogos (número aceito; base 159 em 172). Campeão brasileiro de 1937.
+- Maior artilheiro do clássico: 26 gols, número aceito (não usar a soma da base).
 - 23/04/1939: Palestra 0 x 3 Galo, três gols do Guará (base). 04/06/1939: choque com Caieira aos 10 minutos; saiu, Galo 1 x 0 (Paulista, 84).
 - Tempo desacordado varia por fonte (72 horas em choque, 23 dias em coma, um mês). Tentou voltar em 1940 e 1941 (base: 15 jogos, último em 22/06/1941; 5 gols no 10 x 2 no Aeroporto).
 - Frase de Ary Barroso: "A fama teve inveja de Guará". Troféu Guará existe até 2026.
