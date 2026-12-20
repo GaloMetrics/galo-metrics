@@ -1,0 +1,19 @@
+{
+ "jogo": "impostor",
+ "pergunta": "QUEM FEZ 200 JOGOS PELO GALO?",
+ "sub": "Tem 4 impostores no meio. Achou?",
+ "campo": "jogos",
+ "corte": 200,
+ "nomes": [
+  "Leandro Donizete",
+  "Taffarel",
+  "Alan Franco",
+  "Juan Cazares",
+  "Matías Zaracho",
+  "Jemerson",
+  "Igor Rabello",
+  "Márcio Araújo",
+  "Patric",
+  "Fábio Santos"
+ ]
+}

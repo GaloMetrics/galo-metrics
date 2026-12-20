@@ -13,3 +13,6 @@ Story 3, chamada (sem imagem nova)
   Compartilhar no Story o Reel do episódio 1 (Galo x Iugoslávia 1968, publicado em 19/12).
   Texto por cima: "Perdeu a estreia? O Galo de amarelinha ganhando da Iugoslávia está no feed."
   Pergunta binária (sticker de enquete): "Quer o episódio 2?" Sim, manda / Quero outro tema
+
+Opção B do Story 1 (1-enquete-opcao-b.png), recomendada
+  Igual à primeira, mas com "o Galo campeão brasileiro" no lugar de "o primeiro título brasileiro" (a torcida conta 1937). Mesmo sticker e mesmas opções.
