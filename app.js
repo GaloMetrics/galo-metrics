@@ -3379,6 +3379,21 @@ function vjToca(d){ const box=$('#vjbox'); if(!box||!d.passos.length) return; ca
     if(k<1) vjAnim=requestAnimationFrame(f); else { bt.disabled=false; rot.textContent=d.rotulo; } };
   vjAnim=requestAnimationFrame(f); }
 const vjAbas=at=>`<div class="abas"><a href="#mapa?aba=brasil">Brasil</a><a href="#mapa?aba=mundo">Mundo</a><a href="#mapa?aba=viagens" class="${at?'on':''}">Viagens</a><a href="#mapa?aba=nasc">Nascimento: Brasil</a><a href="#mapa?aba=nasc-mundo">Nascimento: mundo</a><a href="#cidades">Lista de cidades</a></div>`;
+/* marcar vários jogos de uma vez no Meu mapa */
+let vjPend={}, vjF={ano:null,onde:'',q:''};
+function vjMarcador(aberto){ const anos=[...new Set(J.filter(estValido).map(j=>j.data.slice(0,4)))].sort().reverse(); if(vjF.ano===null) vjF.ano=anos[0];
+  return `<details class="vj-marca" id="vjmarca"${aberto?' open':''}><summary>Marcar os jogos em que eu estive</summary>
+  <div class="vj-filtros"><label>Ano<select id="vjmano"><option value="">Todos os anos</option>${anos.map(a=>`<option${a===vjF.ano?' selected':''}>${a}</option>`).join('')}</select></label><label>Onde<select id="vjmonde">${[['','Em todo lugar'],['bh','Em BH'],['fora','Fora de BH']].map(([v,t])=>`<option value="${v}"${v===vjF.onde?' selected':''}>${t}</option>`).join('')}</select></label><label class="vj-q">Adversário ou estádio<input type="search" id="vjmq" value="${esc(vjF.q)}" placeholder="Ex.: Olimpia, Mineirão"></label></div>
+  <div id="vjmlista" class="vj-lista"></div><div class="vj-salva"><span id="vjmn" class="count" role="status"></span><button type="button" class="more" id="vjmok">Salvar no meu mapa</button></div></details>`; }
+function vjMarcaLiga(){ const box=$('#vjmlista'); if(!box) return; const D_=diario(), foi=id=>id in vjPend?vjPend[id]:!!(D_[id]&&D_[id].est);
+  const conta=()=>{ const k=Object.keys(vjPend).length; $('#vjmn').textContent=k?`${k} ${k===1?'mudança':'mudanças'} para salvar`:`${vistoAoVivo().length} jogos no seu mapa`; $('#vjmok').disabled=!k; };
+  const desenha=()=>{ const q=nrm(vjF.q.trim()), L=J.filter(j=>estValido(j)&&(!vjF.ano||j.data.slice(0,4)===vjF.ano)&&(!vjF.onde||(j.cidade===VJ_BH)===(vjF.onde==='bh'))&&(!q||nrm([j.adversario,j.estadio,j.cidade].join(' ')).includes(q))).sort((a,b)=>a.data<b.data?1:-1), M=L.slice(0,120);
+    if(!vjF.ano&&!q){ box.innerHTML='<p class="count">Escreva um adversário ou estádio para procurar em todos os anos.</p>'; return; }
+    box.innerHTML=M.length?M.map(j=>`<label><input type="checkbox" value="${j.id}"${foi(j.id)?' checked':''}><span><b>${j.gp} x ${j.gc} ${esc(j.adversario)}</b><small>${fmtD(j.data,j.data_aprox)} · ${esc((j.cidade||'').split(',')[0])}${j.estadio?' · '+esc(j.estadio):''}</small></span></label>`).join('')+(L.length>M.length?`<p class="count">Mostrando 120 de ${N(L.length)}. Escolha um ano para ver o resto.</p>`:''):'<p class="count">Nenhum jogo com esse filtro.</p>'; };
+  box.onchange=e=>{ const id=e.target.value; if(!id) return; const era=!!(D_[id]&&D_[id].est); if(e.target.checked===era) delete vjPend[id]; else vjPend[id]=e.target.checked; conta(); };
+  $('#vjmano').onchange=e=>{ vjF.ano=e.target.value; desenha(); }; $('#vjmonde').onchange=e=>{ vjF.onde=e.target.value; desenha(); }; $('#vjmq').oninput=e=>{ vjF.q=e.target.value; desenha(); };
+  $('#vjmok').onclick=()=>{ const P=Object.entries(vjPend); P.forEach(([id,v])=>{ const x=D_[id]||{}; if(v) D_[id]={...x,est:true,estEm:x.estEm||hojeStr(),d:x.d||hojeStr()}; else { delete x.est; delete x.estEm; if(!x.n&&!x.t&&!x.cr&&!Object.keys(x.nj||{}).length) delete D_[id]; } }); vjPend={}; gSave(); try{ checaConquistas(); }catch(e){} toast(`Mapa atualizado: ${vistoAoVivo().length} jogos.`); route.keep=true; route(); };
+  desenha(); conta(); }
 function vViagens(params){
   if(!D.geo) return '<p class="empty">Mapa indisponível.</p>';
   const P=new URLSearchParams(params||''), modo=P.get('meu')?'meu':'', ano=!modo&&/^\d{4}$/.test(P.get('ano')||'')?P.get('ano'):'';
@@ -3386,7 +3401,7 @@ function vViagens(params){
   const d=vjDados(modo,ano), vista=P.get('vista')==='br'||!d.ext?'br':'mundo', m=vjMapa(d,vista), hoje=anos[anos.length-1];
   d.rotulo=modo?'Meu mapa':ano?'Temporada '+ano:`De ${anos[0]} a ${hoje}`;
   const base='#mapa?aba=viagens'+(modo?'&meu=1':ano?'&ano='+ano:''), KM=x=>N(Math.round(x))+' km';
-  setTimeout(()=>{ const s=$('#vjano'); if(s) s.onchange=()=>{ location.hash='#mapa?aba=viagens'+(s.value?'&ano='+s.value:''); };
+  setTimeout(()=>{ vjMarcaLiga(); const s=$('#vjano'); if(s) s.onchange=()=>{ location.hash='#mapa?aba=viagens'+(s.value?'&ano='+s.value:''); };
     const b=$('#vjplay'); if(b) b.onclick=()=>vjToca(d);
     const c=$('#vjcasaf'); if(c) c.onsubmit=e=>{ e.preventDefault(); const v=$('#vjcasa').value.trim(), k=Object.keys(D.geo.cidades).find(x=>nrm(x)===nrm(v))||Object.keys(D.geo.cidades).find(x=>nrm(x.split(',')[0])===nrm(v)); if(!k){ toast('Não achei essa cidade. Escolha uma da lista.'); return; } G.casa=k; gSave(); toast('Saindo de '+k+'.'); route.keep=true; route(); }; });
   const svg=`<svg class="mapa" viewBox="${[m.x0,m.y0,m.w,m.h].map(v=>(+v).toFixed(1)).join(' ')}" role="img" aria-label="Mapa das viagens: ${esc(d.rotulo)}">${m.lands.map(([k,p])=>`<path d="${p}"/>`).join('')}${m.arcos.map(a=>`<path class="vj-arc ok" pathLength="1" data-i="${a.i}" d="${a.d}" style="stroke-width:${a.w.toFixed(2)}"/>`).join('')}${m.pts.map(q=>`<a href="#cidade-${slug(q.c)}"><circle class="vj-pt${q.c===d.casa?' casa':''}" cx="${q.x}" cy="${q.y}" r="${(m.u*(q.c===d.casa?4.5:m.pts.length>60?1.5:2.6)).toFixed(2)}"><title>${esc(q.c)}</title></circle></a>`).join('')}</svg>`;
@@ -3400,8 +3415,8 @@ function vViagens(params){
   return `<div class="kicker">Almanaque · geografia</div><h1>${modo?'Meu mapa do Galo':ano?'As viagens de '+ano:'As viagens do Galo'}</h1>
   ${vjAbas(1)}
   <div class="vj-modo"><a href="#mapa?aba=viagens" class="${!modo&&!ano?'on':''}">História toda</a><label class="${ano?'on':''}"><span>Por ano</span><select id="vjano" aria-label="Escolha o ano"><option value="">Escolha</option>${[...anos].reverse().map(y=>`<option${y===ano?' selected':''}>${y}</option>`).join('')}</select></label><a href="#mapa?aba=viagens&meu=1" class="${modo?'on':''}">Meu mapa</a></div>
-  ${modo?casaF:nav}
-  ${vazio?`<p class="empty">Seu mapa ainda está vazio. Abra um jogo em que você esteve, entre em "Meu diário" e marque "Eu estava no estádio". Cada jogo marcado vira uma viagem aqui.</p><p><a class="more" href="#jogos">Procurar meus jogos</a></p>`:!d.P.length&&!modo?`<p class="empty">Nenhuma viagem registrada em ${esc(ano)}.</p>`:`
+  ${modo?casaF+vjMarcador(!d.L.length):nav}
+  ${vazio?`<p class="empty">Seu mapa ainda está vazio. Marque acima os jogos em que você esteve e toque em "Salvar no meu mapa".</p>`:!d.P.length&&!modo?`<p class="empty">Nenhuma viagem registrada em ${esc(ano)}.</p>`:`
   <div class="vj-topo"><div><span id="vjrot">${esc(d.rotulo)}</span><b id="vjkm">${KM(d.km)}</b></div><button type="button" class="more" id="vjplay">▶ Ver a viagem</button></div>
   <div class="mapa-box" id="vjbox">${svg}${d.ext?`<div class="vj-vista"><a href="${base}" class="${vista==='mundo'?'on':''}">Mundo</a><a href="${base}&vista=br" class="${vista==='br'?'on':''}">Só o Brasil</a></div>`:''}</div>
   <div class="vj-lua"><span>Terra</span><i><u id="vjfog" style="width:${Math.min(100,d.km/VJ_LUA*100).toFixed(2)}%"></u></i><span>Lua</span></div>

@@ -35,7 +35,7 @@ ALIAS = {'munich': 'Munich', 'hamburgo': 'Hamburg', 'viena': 'Vienna', 'bruxelas
   'cidade de luxemburgo': 'Luxembourg', 'montevideu': 'Montevideo', 'assuncao': 'Asunción', 'yauonde': 'Yaoundé', 'bucareste': 'Bucharest',
   'roma': 'Rome', 'la coruna': 'A Coruña', 'djakarta': 'Jakarta', 'ujung-pandang': 'Makassar', 'mahama': 'Manama', 'jeddah': 'Jeddah',
   'napoli': 'Naples', 'argel': 'Algiers', 'salzburg': 'Salzburg', 'madri': 'Madrid', 'liege': 'Liège', 'berna': 'Bern', 'padova': 'Padova',
-  'amsterdam': 'Amsterdam', 'berlim': 'Berlin', 'reggio calabria': 'Reggio Calabria', 'turim': 'Turin', 'lerida': 'Lleida', 'fusuoka': 'Fukuoka',
+  'amsterdam': 'Amsterdam', 'berlim': 'Berlin', 'reggio calabria': 'Reggio Calabria', 'turim': 'Turin', 'lerida': 'Lleida', 'fukuoka': 'Fukuoka',
   'cali': 'Cali', 'rosario': 'Rosario', 'kowloon': 'Kowloon', 'ho chi minh': 'Ho Chi Minh City', 'calama': 'Calama', 'marrakesh': 'Marrakesh',
   'tayiuan': 'Taiyuan', 'santa fe': 'Santa Fe', 'cusco': 'Cusco', 'timisiora': 'Timişoara', 'guayaquil': 'Guayaquil', 'kuwait': 'Kuwait City',
   'doha': 'Doha', 'saarbrucken': 'Saarbrücken', 'bogota': 'Bogotá', 'cadiz': 'Cádiz', 'malaga': 'Málaga', 'leon': 'León de los Aldama',
