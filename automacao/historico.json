@@ -388,6 +388,18 @@
    "buffer_asset": "6b27f0f24068b6b35bd3f1c5",
    "collab": false,
    "aprovado": "dono, 20/12/2026"
+  },
+  {
+   "data": null,
+   "formato": "reel narrado (mapa e foguete)",
+   "tema": "O Galo já viajou até a Lua, mais de 8 vezes; chama para galometrics.com.br/viagens",
+   "status": "pronto, aguardando aprovação do dono (NÃO agendar sozinho)",
+   "arquivo": "assets/reels/base/viagens-lua.mp4 (base sem voz; o final fica no ElevenLabs)",
+   "fonte": "automacao/videos/viagens/",
+   "flow_elevenlabs": "Pu8Xq4ZjDjA4QsIXJqPA",
+   "no_final": "TkUSpPFOTZX6ZCteUJrU",
+   "narrado": true,
+   "voz": "Marcelo (ElevenLabs, eleven_v4)"
   }
  ],
  "metricas": [
