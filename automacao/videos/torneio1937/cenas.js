@@ -218,33 +218,29 @@ cena({nome:'As pazes',ini:41.42,fim:47.36,trans:'flash',
   const k=clamp((t-45.72)/.16,0,1);mostra(this.car,k>0);$('carimbo9').setAttribute('transform',`translate(540,1500) rotate(-7) scale(${lerp(2.4,1,k*k)})`);
  }});
 
-/* 10 · Sem taça, sem campeão */
-cena({nome:'Sem campeão',ini:47.36,fim:49.66,trans:'iris',humor:'frio2',
+/* 10 · Classificação quando parou: quatro empatados na frente */
+const CLAS=[['FLU','FLUMINENSE',2,1,50.92],['AMER','AMERICA',2,1,51.88],['GALO','GALO',2,2,53.84],['BONS','BONSUCESSO',2,2,52.64],['PORT','PORTUGUESA',0,1,49.3],['FLA','FLAMENGO',0,1,49.3]];
+cena({nome:'Empatados',ini:47.36,fim:54.66,trans:'iris',
+ montar(g){
+  camada(g,.6,`<rect x="-400" y="-400" width="1880" height="2700" fill="#d8c193"/><rect x="-400" y="1460" width="1880" height="900" fill="#a97b4e"/><path d="M-400 1460 H1480" stroke="#1b1714" stroke-width="6"/>`);
+  camada(g,.9,`<rect class="ol" x="80" y="400" width="920" height="850" rx="14" fill="#8f6339"/><rect class="ol" x="110" y="430" width="860" height="790" fill="#2d3a30"/><text x="540" y="516" text-anchor="middle" font-family="GMCond" font-size="60" letter-spacing="3" fill="#f3ead6">QUANDO O TORNEIO PAROU</text><text x="728" y="572" text-anchor="middle" font-family="GMCond" font-size="32" fill="#e5b52f">JOGOS</text><text x="874" y="572" text-anchor="middle" font-family="GMCond" font-size="32" fill="#e5b52f">PONTOS</text>${CLAS.map(([k,n,p,j],i)=>{const y=640+i*104+(i>3?6:0),c=i>3?'#a9a795':k==='GALO'?'#1b1714':'#f3ead6';return `<g id="cl${i}"><rect x="130" y="${y-48}" width="820" height="94" rx="10" fill="${k==='GALO'?'#f1c40f':'#fff'}" opacity="${k==='GALO'?1:i>3?0:.08}"/><image href="${ESC[k]}" x="152" y="${y-41}" width="80" height="80"/><text x="262" y="${y+21}" font-family="GMCond" font-size="60" letter-spacing="2" fill="${c}">${n}</text><text x="728" y="${y+19}" text-anchor="middle" font-family="GMCond" font-size="50" fill="${c}">${j}</text><text x="874" y="${y+26}" text-anchor="middle" font-family="GMCond" font-size="74" fill="${c}">${p}</text></g>`;}).join('')}`);
+  const mid=camada(g,1.05);this.gl=personagem({id:'g10',x:540,y:1400,s:.78,...GALO,expr:'desconfianca'});mid.appendChild(this.gl.el);
+ },
+ camera:[[0,540,900,1.12,0],[2.0,540,940,1.0,0],[6.2,540,940,1.0,0],[7.3,540,930,1.06,0]],
+ tick(l,t){
+  CLAS.forEach((c,i)=>{const k=clamp((t-c[4])/.3,0,1),e=$('cl'+i),s=k?lerp(1.12,1,easeOut(k)):1,y=640+i*104;e.setAttribute('opacity',k*(i>3?.8:1));e.setAttribute('transform',`translate(${540*(1-s)},${y*(1-s)}) scale(${s})`);});
+  const f=t>53.84,p=this.gl;p.alvo=f?'gargalhada':t>49.1?'surpresa':'desconfianca';p.olharAlvo=f?[0,0]:[Math.sin(t*2)*.5,-.8];p.bracoD=f?-130:0;p.bracoE=f?130:0;p.pulo=f?salto(t,6,40):0;
+ }});
+
+/* 11 · Sem final, sem taça, sem campeão */
+cena({nome:'Sem campeão',ini:54.66,fim:57.8,trans:'iris',humor:'frio2',
  montar(g){
   camada(g,.3,`<rect x="-400" y="-400" width="1880" height="2700" fill="#2b2620"/><path d="M400 -200 L120 1600 H960 L680 -200Z" fill="#fff6d8" opacity=".2"/><rect x="-400" y="1480" width="1880" height="900" fill="#3a332a"/>`);
   camada(g,1,`<ellipse cx="540" cy="1500" rx="330" ry="46" fill="#000" opacity=".35"/><path class="ol" d="M350 1030 H730 V1080 H700 V1470 H740 V1510 H340 V1470 H380 V1080 H350Z" fill="#d8cfbb"/><rect class="ol" x="410" y="1150" width="260" height="150" rx="8" fill="#e5b52f"/><text x="540" y="1204" text-anchor="middle" font-family="GMCond" font-size="31" letter-spacing="1" fill="#1b1714">CAMPEÃO DE 1937</text><path d="M446 1264 H634" stroke="#1b1714" stroke-width="5" stroke-dasharray="12 9"/>`);
   this.t=camada(g,1,taca('tc10',540,910,1.7));
   this.x=camada(g,1.02,`<g id="fant10" opacity="0"><path d="M421 672 H659 C659 825 622 900 564 910 V968 H516 V910 C458 900 421 825 421 672Z" fill="none" stroke="#f3ead6" stroke-width="6" stroke-dasharray="18 14"/></g>`);
  },
- camera:[[0,540,960,1.45,0],[2.3,540,1060,1.12,0]],
- tick(l,t){const k=clamp((t-47.75)/.35,0,1);$('tc10').setAttribute('opacity',1-k);$('tc10').setAttribute('transform',`translate(540,${910-k*60}) scale(1.7)`);$('fant10').setAttribute('opacity',k*.8);}});
+ camera:[[0,540,960,1.45,0],[3.1,540,1060,1.12,0]],
+ tick(l,t){const k=clamp((t-55.84)/.35,0,1);$('tc10').setAttribute('opacity',1-k);$('tc10').setAttribute('transform',`translate(540,${910-k*60}) scale(1.7)`);$('fant10').setAttribute('opacity',k*.8);}});
 
-/* 11 · Guará: gol em todos os jogos */
-const JG=[['FLOR',2],['AMER',3],['CARB',1],['BARR',1],['PORT',1],['BONS',1]];
-cena({nome:'Guará',ini:49.66,fim:54.12,trans:'flash',humor:'ouro2',
- montar(g){
-  camada(g,.2,`<rect x="-400" y="-400" width="1880" height="2700" fill="#f1c45c"/>`);
-  this.sol=camada(g,.3,`<g id="sol11">${Array.from({length:16},(_,i)=>`<path d="M0 0 L120 -1500 L-120 -1500Z" fill="#fbf0c8" opacity=".5" transform="rotate(${i*22.5})"/>`).join('')}</g>`);
-  camada(g,.7,gramado(1420,'#5aa84b','#53a044'));
-  const mid=camada(g,1);this.gl=personagem({id:'gu11',x:540,y:1230,s:1.45,...GALO,expr:'determinado'});mid.appendChild(this.gl.el);
-  this.q=camada(g,1,JG.map(([k,n],i)=>`<g class="j11"><rect class="ol" x="-74" y="-92" width="148" height="196" rx="14" fill="#f3ead6"/>${ESC[k]?`<image href="${ESC[k]}" x="-46" y="-82" width="92" height="96"/>`:`<path class="ol" d="M-36 -76 H36 V-28 Q36 0 0 12 Q-36 0 -36 -28Z" fill="#171512"/><text y="-18" text-anchor="middle" font-family="GMCond" font-size="46" fill="#e5b52f">P</text>`}<text y="80" text-anchor="middle" font-family="GMCond" font-size="46" fill="#1b1714">${n} ${n>1?'GOLS':'GOL'}</text></g>`).join(''));
-  this.conf=camada(g,1.3,Array.from({length:36},(_,i)=>`<rect class="pap" width="18" height="30" fill="${['#f1c40f','#1b1714','#fbf6ea'][i%3]}" stroke="#1b1714" stroke-width="2" data-x="${R()*1080}" data-v="${.6+R()}" data-f="${R()*6}"/>`).join(''));
- },
- camera:[[0,540,1100,1.6,0],[.9,540,1010,1.0,0],[4.46,540,1010,1.05,0]],
- tick(l,t){
-  $('sol11').setAttribute('transform',`translate(540,1050) rotate(${t*12})`);
-  const f=t>52.9,g=this.gl;g.alvo=t<50.6?'feliz':f?'gargalhada':'determinado';g.pulo=f?salto(t,6,60):0;g.bracoD=f?-135:t>50.6?-40:0;g.bracoE=f?135:t>50.6?40:0;g.olharAlvo=t>50.9&&!f?[Math.sin((t-50.9)*3)*.8,-1]:[0,0];
-  document.querySelectorAll('.j11').forEach((e,i)=>{const k=clamp((t-50.9-i*.2)/.25,0,1);e.setAttribute('transform',`translate(${135+i*162},620) rotate(${(i%2?2:-2)}) scale(${k?back(k):0})`);});
-  this.conf.querySelectorAll('.pap').forEach(p=>{const v=+p.dataset.v,q=+p.dataset.f;p.setAttribute('opacity',f?1:0);p.setAttribute('transform',`translate(${+p.dataset.x+Math.sin(t*2+q)*40},${((t*300*v+q*300)%2300)-300}) rotate(${t*220*v+q*50})`);});
- }});
-const FIM=54.12;
+const FIM=57.8;

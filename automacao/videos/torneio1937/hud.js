@@ -7,7 +7,7 @@ const CARDS=[['RIO DE JANEIRO, 1937','ouro',345,4.3,8.5],['TORNEIO ABERTO','tint
  ['★ DUDA 3 · GUARÁ 2','ouro',500,14.5,15.75],['3 GOLS EM 23 MINUTOS','ouro',1400,19.5,21.0],['PRORROGAÇÃO','tinta',500,22.75,23.9],
  ['GALO 2 x 0 CARBONÍFERA','ouro',400,27.95,29.0],['GALO 3 x 1 BARROSO','ouro',400,29.3,30.3],['ENTRE OS 6 FINALISTAS','tinta',314,30.6,31.9],
  ['PRÓXIMO: FLUMINENSE','tinta',380,36.9,39.7],['JOGO NÃO REALIZADO','ouro',700,40.1,41.35],['1937: AS LIGAS SE UNEM','tinta',380,43.5,47.2],
- ['GUARÁ, 1937','tinta',350,49.95,54.0],['9 GOLS EM 6 JOGOS','ouro',1420,52.95,54.1]];
+ ['GOL DO GUARÁ NOS DOIS JOGOS','ouro',400,26.3,27.7],['4 TIMES EMPATADOS','tinta',314,49.2,54.5]];
 const CEL=CARDS.map(c=>{const e=document.createElement('div');e.className='card '+c[1];e.style.top=c[2]+'px';e.textContent=c[0];$('stage').insertBefore(e,$('leg'));return e;});
 function janela(t,a,b,d){ return Math.min(ease((t-a)/d), ease((b-t)/d)); }
 function hud(t){
