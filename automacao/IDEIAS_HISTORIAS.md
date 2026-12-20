@@ -64,3 +64,9 @@ Conferido:
 - 05/11/1933: apitou Galo 2 x 1 Retiro, no Estádio Antônio Carlos, com o filme "Campeões do Futebol", estrelado por ele, em cartaz em BH.
 - 08/11/1933 (Galo Digital diz 09/11): Galo 3 x 0 Siderúrgica, dois gols dele, aos 5 e 44 (base). Guará, 17 anos, entrou nesse jogo.
 - Idade: 41 anos pela data de nascimento (18/07/1892); fontes repetem 40.
+
+## Ideia de dados: quantos km o Galo já viajou (20/12/2026)
+
+- Conta em automacao/ideias/viagens_km.py (rodar da raiz do repositório): 3,4 milhões de km em linha reta, mais de 8 vezes a distância até a Lua. 160 jogos antigos sem cidade ficam fora, então é "mais de".
+- Anos com mais km: 2014, 2025 e 1977.
+- História à parte: em fev/mar de 1977 o Galo teve dois times jogando ao mesmo tempo, um na Ásia e outro em Minas (ex.: 16/02/1977, Ujung Pandang e Belo Horizonte no mesmo dia).
