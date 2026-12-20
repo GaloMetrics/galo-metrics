@@ -1124,7 +1124,7 @@ function gMescla(o){
   const obj=k=>{ if(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])){ G[k] ||= {}; Object.entries(o[k]).forEach(([i,v])=>{ if(G[k][i]===undefined) G[k][i]=v; }); } };
   ['diario','palpites','avj','jd','jogVistos','perfil'].forEach(obj);
   if(o.conq){ G.conq ||= {}; Object.entries(o.conq).forEach(([i,d])=>{ if(!G.conq[i]||(d&&d<G.conq[i])) G.conq[i]=d; }); }
-  if(o.casa&&!G.casa) G.casa=o.casa; if(o.vis){ G.vis ||= {}; Object.entries(o.vis).forEach(([t,m])=>{ G.vis[t] ||= {}; Object.entries(m||{}).forEach(([i,v])=>{ if(G.vis[t][i]===undefined) G.vis[t][i]=v; }); }); }
+  if(o.casa&&!G.casa){ G.casa=o.casa; if(o.casaG) G.casaG=o.casaG; } if(o.vis){ G.vis ||= {}; Object.entries(o.vis).forEach(([t,m])=>{ G.vis[t] ||= {}; Object.entries(m||{}).forEach(([i,v])=>{ if(G.vis[t][i]===undefined) G.vis[t][i]=v; }); }); }
   ['seq','jdSeq'].forEach(k=>{ const a=G[k]||{}, b=o[k]; if(b&&typeof b==='object'){ G[k]={ult:(b.ult||'')>(a.ult||'')?b.ult:a.ult, atual:(b.ult||'')>(a.ult||'')?b.atual:a.atual, max:Math.max(a.max||0,b.max||0)}; } });
   if(o.perfil&&G.perfil){ for(const k in o.perfil) if(!G.perfil[k]&&o.perfil[k]) G.perfil[k]=o.perfil[k]; }
   if(o.criado&&(!G.criado||o.criado<G.criado)) G.criado=o.criado;
@@ -3262,7 +3262,7 @@ function vPergunte(params){
 let _CID=null, _EST=null;
 function cidadesAll(){ if(_CID) return _CID; const m={}; J.forEach(j=>{ if(!j.cidade) return; (m[j.cidade] ||= {l:[]}).l.push(j); }); return _CID=m; }
 function estadiosAll(){ if(_EST) return _EST; const m={}; J.forEach(j=>{ if(j.estadio && !/n[ãa]o identificado/i.test(j.estadio)) m[j.estadio]=(m[j.estadio]||0)+1; }); return _EST=m; }
-const geoC = c => ((D.geo||{}).cidades||{})[c];
+const geoC = c => ((D.geo||{}).cidades||{})[c]||(G.casaG&&c===G.casa?G.casaG:undefined);
 function cidadeRows(){ return Object.entries(cidadesAll()).map(([c,o])=>{ const r=rec(o.l), g=geoC(c)||{}; return {c, nome:c.split(',')[0], reg:g.uf||g.pais||c.split(', ')[1]||'', pais:g.pais||'Brasil', l:o.l, ...r, ap:aprov(r), est:new Set(o.l.map(j=>j.estadio).filter(Boolean)).size}; }).sort((a,b)=>b.l.length-a.l.length); }
 function vCidades(){
   const rows = cidadeRows();
@@ -3379,6 +3379,22 @@ function vjToca(d){ const box=$('#vjbox'); if(!box||!d.passos.length) return; ca
     if(k<1) vjAnim=requestAnimationFrame(f); else { bt.disabled=false; rot.textContent=d.rotulo; } };
   vjAnim=requestAnimationFrame(f); }
 const vjAbas=at=>`<div class="abas"><a href="#mapa?aba=brasil">Brasil</a><a href="#mapa?aba=mundo">Mundo</a><a href="#mapa?aba=viagens" class="${at?'on':''}">Viagens</a><a href="#mapa?aba=nasc">Nascimento: Brasil</a><a href="#mapa?aba=nasc-mundo">Nascimento: mundo</a><a href="#cidades">Lista de cidades</a></div>`;
+/* cidade de saída: todos os municípios do Brasil (data/municipios.json: nome, UF, lat, lon), com ou sem acento */
+let VJ_MUN=null; const vjN=s=>nrm(s).replace(/[^a-z0-9]+/g,' ').trim();
+function vjMun(){ return VJ_MUN||(VJ_MUN=fetch('data/municipios.json'+(window.GM_BUILD?'?v='+window.GM_BUILD:'')).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(M=>{ const base={}; Object.entries(D.geo.cidades).forEach(([k,g])=>{ if(g.pais==='Brasil') base[vjN(k)]=k; });
+  const usa=new Set(M.map(m=>vjN(m[0]+' '+m[1]))); Object.keys(base).forEach(q=>{ if(!usa.has(q)){ const g=D.geo.cidades[base[q]]; M.push([base[q].split(',')[0],g.uf,g.lat,g.lon]); } });
+  return M.map(([n,uf,lat,lon])=>{ const q=vjN(n+' '+uf), k=base[q]; return {k:k||n+', '+uf, q, n:vjN(n), uf, g:k?null:{lat,lon,uf,pais:'Brasil',iso3:'BRA',bx:+(15.1517*lon+1124.2543).toFixed(1),by:+(84.6904-15.6869*lat).toFixed(1),wx:+(500+2.77782*lon).toFixed(1),wy:+(250-2.77781*lat).toFixed(1)}}; }); }).catch(()=>{ VJ_MUN=null; return []; })); }
+const vjAcha=(M,t)=>{ const q=vjN(t); if(!q) return []; const p=x=>x.n===q||x.q===q?0:x.q.startsWith(q)?1:(' '+x.q).includes(' '+q)?2:9; return M.map(x=>[p(x),x]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||(b[1].uf==='MG')-(a[1].uf==='MG')||(a[1].q<b[1].q?-1:1)).map(x=>x[1]); };
+function vjCidLiga(){ const f=$('#vjcasaf'); if(!f) return; const inp=$('#vjcasa'), box=$('#vjcids'); let L=[], at=-1, pede=0;
+  const fecha=()=>{ box.hidden=true; at=-1; inp.setAttribute('aria-expanded','false'); inp.removeAttribute('aria-activedescendant'); };
+  const salva=x=>{ G.casa=x.k; if(x.g) G.casaG=x.g; else delete G.casaG; gSave(); toast('Saindo de '+x.k+'.'); route.keep=true; route(); };
+  const marca=()=>[...box.children].forEach((b,i)=>{ b.setAttribute('aria-selected',i===at); if(i===at){ inp.setAttribute('aria-activedescendant',b.id); b.scrollIntoView({block:'nearest'}); } });
+  const busca=async()=>{ const n=++pede, M=await vjMun(); if(n!==pede||!document.body.contains(inp)) return; L=vjAcha(M,inp.value).slice(0,8); at=-1; if(!vjN(inp.value)){ fecha(); return; }
+    box.innerHTML=L.length?L.map((x,i)=>`<button type="button" role="option" tabindex="-1" id="vjc${i}" data-i="${i}" aria-selected="false">${esc(x.k)}</button>`).join(''):`<p>${M.length?'Nenhuma cidade com esse nome. Confira a escrita.':'Não deu para carregar as cidades. Tente de novo.'}</p>`; box.hidden=false; inp.setAttribute('aria-expanded','true'); };
+  inp.onfocus=()=>{ inp.select(); vjMun(); }; inp.oninput=busca; inp.onblur=()=>setTimeout(fecha,150);
+  inp.onkeydown=e=>{ if(e.key==='Escape') fecha(); else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&!box.hidden&&L.length){ e.preventDefault(); at=e.key==='ArrowDown'?(at+1)%L.length:(at<=0?L.length-1:at-1); marca(); } };
+  box.onmousedown=e=>e.preventDefault(); box.onclick=e=>{ const b=e.target.closest('[data-i]'); if(b) salva(L[+b.dataset.i]); };
+  f.onsubmit=async e=>{ e.preventDefault(); if(at>=0&&L[at]){ salva(L[at]); return; } const R=vjAcha(await vjMun(),inp.value), q=vjN(inp.value), ex=R.filter(x=>x.n===q||x.q===q); if(ex.length===1) salva(ex[0]); else if(R.length===1) salva(R[0]); else { inp.focus(); await busca(); toast(R.length?'Toque na sua cidade na lista.':'Não achei essa cidade. Confira a escrita.'); } }; }
 /* marcar vários jogos de uma vez no Meu mapa */
 let vjPend={}, vjF={ano:null,onde:'',q:''};
 function vjMarcador(aberto){ const anos=[...new Set(J.filter(estValido).map(j=>j.data.slice(0,4)))].sort().reverse(); if(vjF.ano===null) vjF.ano=anos[0];
@@ -3403,11 +3419,11 @@ function vViagens(params){
   const base='#mapa?aba=viagens'+(modo?'&meu=1':ano?'&ano='+ano:''), KM=x=>N(Math.round(x))+' km';
   setTimeout(()=>{ vjMarcaLiga(); const s=$('#vjano'); if(s) s.onchange=()=>{ location.hash='#mapa?aba=viagens'+(s.value?'&ano='+s.value:''); };
     const b=$('#vjplay'); if(b) b.onclick=()=>vjToca(d);
-    const c=$('#vjcasaf'); if(c) c.onsubmit=e=>{ e.preventDefault(); const v=$('#vjcasa').value.trim(), k=Object.keys(D.geo.cidades).find(x=>nrm(x)===nrm(v))||Object.keys(D.geo.cidades).find(x=>nrm(x.split(',')[0])===nrm(v)); if(!k){ toast('Não achei essa cidade. Escolha uma da lista.'); return; } G.casa=k; gSave(); toast('Saindo de '+k+'.'); route.keep=true; route(); }; });
-  const svg=`<svg class="mapa" viewBox="${[m.x0,m.y0,m.w,m.h].map(v=>(+v).toFixed(1)).join(' ')}" role="img" aria-label="Mapa das viagens: ${esc(d.rotulo)}">${m.lands.map(([k,p])=>`<path d="${p}"/>`).join('')}${m.arcos.map(a=>`<path class="vj-arc ok" pathLength="1" data-i="${a.i}" d="${a.d}" style="stroke-width:${a.w.toFixed(2)}"/>`).join('')}${m.pts.map(q=>`<a href="#cidade-${slug(q.c)}"><circle class="vj-pt${q.c===d.casa?' casa':''}" cx="${q.x}" cy="${q.y}" r="${(m.u*(q.c===d.casa?4.5:m.pts.length>60?1.5:2.6)).toFixed(2)}"><title>${esc(q.c)}</title></circle></a>`).join('')}</svg>`;
+    vjCidLiga(); });
+  const svg=`<svg class="mapa" viewBox="${[m.x0,m.y0,m.w,m.h].map(v=>(+v).toFixed(1)).join(' ')}" role="img" aria-label="Mapa das viagens: ${esc(d.rotulo)}">${m.lands.map(([k,p])=>`<path d="${p}"/>`).join('')}${m.arcos.map(a=>`<path class="vj-arc ok" pathLength="1" data-i="${a.i}" d="${a.d}" style="stroke-width:${a.w.toFixed(2)}"/>`).join('')}${m.pts.map(q=>`<a${D.geo.cidades[q.c]?` href="#cidade-${slug(q.c)}"`:''}><circle class="vj-pt${q.c===d.casa?' casa':''}" cx="${q.x}" cy="${q.y}" r="${(m.u*(q.c===d.casa?4.5:m.pts.length>60?1.5:2.6)).toFixed(2)}"><title>${esc(q.c)}</title></circle></a>`).join('')}</svg>`;
   const i=anos.indexOf(ano), nav=ano?`<div class="vj-nav">${i>0?`<a href="#mapa?aba=viagens&ano=${anos[i-1]}">← ${anos[i-1]}</a>`:'<span></span>'}${i>=0&&i<anos.length-1?`<a href="#mapa?aba=viagens&ano=${anos[i+1]}">${anos[i+1]} →</a>`:'<span></span>'}</div>`:'';
   const tabJ=l=>`<table><thead><tr><th>Data</th><th>Jogo</th><th>Cidade</th><th class="n">${modo?'Ida e volta':'De BH'}</th></tr></thead><tbody>${l.map(j=>`<tr class="click" onclick="location.hash='jogo-${j.id}'"><td>${fmtD(j.data,j.data_aprox)}</td><td>${cr(j.adversario_id)}${esc(j.adversario)} <b>${j.gp} x ${j.gc}</b></td><td>${esc(j.cidade.split(',')[0])}</td><td class="n">${KM(vjKm(d.casa,j.cidade)*(modo?2:1))}</td></tr>`).join('')}</tbody></table>`;
-  const casaF=`<form id="vjcasaf" class="vj-casa"><label for="vjcasa">Você sai de qual cidade?</label><input id="vjcasa" list="vjcids" value="${esc(vjCasa())}" autocomplete="off"><datalist id="vjcids">${Object.entries(D.geo.cidades).filter(([,g])=>g.pais==='Brasil').map(([c])=>`<option value="${esc(c)}">`).sort().join('')}</datalist><button type="submit" class="ghost">Salvar</button><p class="count">Não achou a sua? Escolha a mais próxima.</p></form>`;
+  const casaF=`<form id="vjcasaf" class="vj-casa"><label for="vjcasa">Você sai de qual cidade?</label><div class="vj-cid"><input id="vjcasa" type="text" role="combobox" aria-expanded="false" aria-controls="vjcids" aria-autocomplete="list" value="${esc(vjCasa())}" placeholder="Escreva o nome da cidade" autocomplete="off" spellcheck="false"><div id="vjcids" role="listbox" aria-label="Cidades" hidden></div></div><button type="submit" class="ghost">Salvar</button><p class="count">Todas as cidades do Brasil. Escreva e toque na sua.</p></form>`;
   const vazio=modo&&!d.L.length;
   const txt=modo?`Já rodei ${KM(d.km)} para ver o Galo em ${d.L.length} ${d.L.length===1?'jogo':'jogos'}. E você?`:ano?`O Galo rodou ${KM(d.km)} em ${ano}.`:`O Galo já viajou ${(d.km/1e6).toFixed(1).replace('.',',')} milhões de km. Dá para ir até a Lua ${Math.floor(d.km/VJ_LUA)} vezes.`;
   const lista=modo?(d.fora.length?`<h2>Meus jogos na estrada</h2>${tabJ([...d.fora].reverse())}`:''):ano?(d.fora.length?`<h2>Jogos fora de BH em ${ano}</h2>${tabJ(d.fora)}`:''):`<h2>Os anos em que o Galo mais viajou</h2><div class="vj-rank">${rank.slice(0,12).map(([y,k],n)=>`<a href="#mapa?aba=viagens&ano=${y}"><b>${y}</b><i><u style="width:${(k/rank[0][1]*100).toFixed(1)}%"></u></i><span>${KM(k)}</span></a>`).join('')}</div>

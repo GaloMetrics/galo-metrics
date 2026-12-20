@@ -59,7 +59,8 @@ Conclusões (valem até a próxima revisão):
 
 ## Narração (pedido do dono em 18/12/2026)
 - Todo Reel animado (corrida, time em campo, ranking animado, data redonda) sai narrado.
-- VOZ: sempre ElevenLabs (pedido do dono em 19/12/2026: a voz do edge-tts é horrível, não usar mais narrar.py). Voz Marcelo, voice_id DteIEjMXUS22aWAXO1zG, modelo eleven_v4, generations_count 1 (a conta é grátis: 10 mil créditos por mês, cerca de 1 por caractere; conferir account_get_usage antes). Se não houver créditos ou o conector não estiver disponível, NÃO publicar Reel narrado com outra voz: avisar o dono e usar outro formato.
+- ORDEM (pedido do dono em 20/12/2026): 1) rascunho completo com a voz genérica (videos/narrar.py, que também gera os tempos das palavras), enviado ao dono como RASCUNHO; 2) ajustes ainda na voz genérica; 3) com o ok dele, voz final no ElevenLabs e novo render com os tempos novos. A voz genérica nunca é publicada nem agendada.
+- VOZ FINAL: sempre ElevenLabs (o dono não gosta da voz do edge-tts no vídeo publicado). Voz Marcelo, voice_id DteIEjMXUS22aWAXO1zG, modelo eleven_v4, generations_count 1 (a conta é grátis: 10 mil créditos por mês, cerca de 1 por caractere; conferir account_get_usage antes). Se não houver créditos ou o conector não estiver disponível, NÃO publicar Reel narrado com outra voz: avisar o dono e usar outro formato.
 - Passo a passo (daqui não dá para baixar o áudio):
   1. creative_generate_speech com o texto ("galometrics ponto com ponto bê erre" no fim); creative_get_flow_run_status devolve "words" com o tempo de cada palavra.
   2. Salvar em videos/rankings/<spec>.voz-<variante>.json (modelo: artilharias-por-clube.voz-a.json) e renderizar com videos/ranking_narrado.py em assets/reels/base/: sai o vídeo com hino e efeitos, sem voz. Commit, push e esperar o Pages.

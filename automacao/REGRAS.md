@@ -58,7 +58,7 @@ Leia tudo antes de criar qualquer post. Estas regras foram definidas pelo dono d
 - Leia automacao/FORMATOS.md: ele tem o cardápio de formatos, o que funcionou e como montar cada um.
 - Arte estática de feed: `python3 automacao/arte.py <spec.json> <saida.png>` (tipos ranking, numeros, comparativo, texto).
 - Gráfico de barras animado (Reel): `python3 automacao/corrida.py <tema> <saida.mp4>`. Temas em automacao/temas.json. Pode criar temas novos no mesmo formato (gols, jogos, vitorias_tecnico; filtros por grupo, estádio ou ano).
-- Todo Reel animado sai narrado (ver "Narração" em FORMATOS.md): gere a voz no ElevenLabs, voz Marcelo, nunca com narrar.py, e junte ao vídeo com o hino baixo por baixo; marque "narrado" em historico.json.
+- Todo Reel animado sai narrado (ver "Narração" em FORMATOS.md): faça primeiro o vídeo completo com a voz genérica (videos/narrar.py), marque como RASCUNHO e mande ao dono; só depois do ok dele no texto e na animação gere a voz final no ElevenLabs, voz Marcelo, para não gastar créditos à toa. Nunca publicar nem agendar com a voz genérica. Ao trocar a voz, reajuste o tempo das cenas às palavras novas, e junte ao vídeo com o hino baixo por baixo; marque "narrado" em historico.json.
 - Não repetir o mesmo tema em menos de 30 dias (ver automacao/historico.json).
 
 ## Collab
