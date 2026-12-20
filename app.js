@@ -2967,7 +2967,7 @@ function route0(){
   else if(h==='embreve') html=vEmBreve();
   else if(h==='comparar') {html=vComparar(params); sec='jogadores';}
   else if(h==='competicoes') html=vCompeticoes();
-  else if(h==='pergunte') html=vPergunte(params);
+  else if(h==='pergunte') { html=vPergunte(params); linkSemAcento(params); }
   else if(h==='cidades') html=vCidades();
   else if(h.startsWith('cidade-')) {html=vCidade(h.slice(7)); sec='cidades';}
   else if(h==='mapa') html=/aba=nasc/.test(params||'')?vMapaNasc(new URLSearchParams(params).get('aba'),new URLSearchParams(params).get('uf'),new URLSearchParams(params).get('cid')):vMapa(params);
@@ -3208,6 +3208,8 @@ const filtroPer=(id,pr,dia,ent)=>{ const anos=[...new Set(J.map(j=>j.temporada))
   const go=`(()=>{ const d=document.getElementById('perde').value, a=document.getElementById('perate').value; location.hash='pergunte?lista=${id}'+(d?'&de='+d+'-01-01':'')+(a?'&ate='+a+'-12-31':'')${pr&&(pr.grupo||pr.loc||pr.mando)?`+'${perQS({grupo:pr.grupo,loc:pr.loc,mando:pr.mando})}'`:''}${dia?`+'&dia=${dia}'`:''}${ent?`+'&ent=${encodeURIComponent(ent)}'`:''}; })()`;
   return `<p class="count per-f">Período: de <select id="perde" onchange="${go}"><option value="">1908</option>${anos.map(a=>`<option ${a===de?'selected':''}>${a}</option>`).join('')}</select> até <select id="perate" onchange="${go}"><option value="">hoje</option>${anos.slice().reverse().map(a=>`<option ${a===ate?'selected':''}>${a}</option>`).join('')}</select></p>`; };
 const liLista=(x,i)=>`<li><span class="rank-n">${i+1}</span>${x.href?`<a href="${x.href}">${esc(x.nome)}</a>`:esc(x.nome)}${x.obs?`<small class="rank-obs">* ${esc(x.obs)}</small>`:''}${x.txt?`<b class="rank-t ${x.cls||''}">${esc(x.txt)}</b>`:`<b>${N(x.v)}</b>`}</li>`;
+/* endereço da busca sem acento: X e WhatsApp cortam o link na primeira letra acentuada */
+function linkSemAcento(params){ try{ const P=new URLSearchParams(params||''), q=P.get('q'); if(!q) return; const l=q.normalize('NFD').replace(/[\u0300-\u036f]/g,''); if(l===q) return; P.set('q',l); history.replaceState(history.state,'','/#pergunte?'+P); }catch(e){} }
 let NQ=null, RDQ=null;
 function vPergunte(params){
   try{ garantePaisesMM(); }catch(e){}
