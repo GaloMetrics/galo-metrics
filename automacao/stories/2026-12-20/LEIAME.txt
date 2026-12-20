@@ -1,0 +1,15 @@
+Stories de domingo, 20/12/2026 (postar entre 18h30 e 20h). Aprovação do dono antes de postar.
+
+Story 1, enquete (1-enquete.png)
+  Sticker de enquete no espaço tracejado: "Qual foi maior?"
+  Opções: "Selegalo 1968" / "Dadá 1971"
+
+Story 2, resposta + link (2-resposta.png)
+  Sticker de link no espaço tracejado:
+  URL: https://galometrics.com.br/jogador/dario/
+  Texto do link: Todos os números do Dadá
+
+Story 3, chamada (sem imagem nova)
+  Compartilhar no Story o Reel do episódio 1 (Galo x Iugoslávia 1968, publicado em 19/12).
+  Texto por cima: "Perdeu a estreia? O Galo de amarelinha ganhando da Iugoslávia está no feed."
+  Pergunta binária (sticker de enquete): "Quer o episódio 2?" Sim, manda / Quero outro tema

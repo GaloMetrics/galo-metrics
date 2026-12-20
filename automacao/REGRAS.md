@@ -22,6 +22,16 @@ Leia tudo antes de criar qualquer post. Estas regras foram definidas pelo dono d
 - Respeitar o limite de 10 agendados: o Reel de desafio tem prioridade, e os testes ocupam as vagas que sobrarem. Fila em historico.json, "reels_teste"; marcar "teste", "variante" e "diferenca" em cada post.
 - Não comparar o alcance de um Reel de teste com o de um post normal: só entre variantes do mesmo tema.
 
+## Stories diários (briefing do dono em 19/12/2026: Stories são o funil para o site)
+- Todo dia, 3 Stories (no máximo 5) para o dono postar entre 18h30 e 20h. Se faltar tempo, corta o feed, não os Stories. NADA é publicado sem aprovação do dono: os Stories são entregues prontos, ele aprova e posta (os stickers de enquete, link e contagem só existem no app do Instagram).
+- Story 1, enquete (fixo): pergunta binária ligada ao Reel de desafio do dia (ou ao tema do dia), com 2 opções para o sticker de enquete.
+- Story 2, resposta + link (fixo): a resposta do desafio de ontem com o número (nome e número, não só o nome) e um link para uma página ESPECÍFICA do site (jogador, desafio, dossiê), nunca só a home. Texto do link: "Jogue os desafios de hoje" ou o nome da página. Número aceito (data/aceitos.json) quando houver, com o da base no rodapé.
+- Story 3, chamada (fixo): se teve post no feed, compartilhar o post no Story (pelo próprio app) com uma frase de provocação e uma pergunta binária; se não teve, "número do dia" (template numero).
+- Variáveis: véspera de episódio de história animada (template episodio + sticker de contagem regressiva), ranking cego (caixa de perguntas), fim de semana (retrospectiva da semana + chamada para os desafios).
+- Gerar: `python3 automacao/stories.py <spec.json> <saida.png>` (tipos enquete, resposta, numero, episodio; zonas seguras já respeitadas: nada acima de y=270 nem abaixo de y=1640). Specs e PNGs em automacao/stories/<data>/ e cópia em assets/stories/<data>/ (URL pública para o dono abrir no celular).
+- Entregar junto: texto de cada sticker (pergunta e 2 opções da enquete; URL e texto do link) num arquivo automacao/stories/<data>/LEIAME.txt, e listar tudo no resumo da rotina.
+- Medir na segunda (resumo semanal): views por Story, conclusão do Story 1 ao 3, votos na enquete, cliques no link (meta: passar de 28 cliques de bio por mês). Se a enquete ficar abaixo de 20 votos por dia por 7 dias seguidos, mudar o formato da pergunta.
+
 ## Notícias
 - Antes de decidir o post, pesquise as notícias do Galo dos últimos 2 dias (jogos, contratações, marcos, aniversários de ídolos, datas históricas).
 - Se houver algo especial (jogo grande, marco histórico, contratação de peso, aniversário redondo), o post do dia deve falar disso, mesmo fora do dia normal.
