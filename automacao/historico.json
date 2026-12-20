@@ -281,7 +281,7 @@
    "data": "2026-12-20 10:00",
    "formato": "reel desafio: Conexões",
    "tema": "Conexões 01: titulares na final da Libertadores 2013; jogaram no Galo e foram técnicos do Galo",
-   "status": "agendado",
+   "status": "publicado",
    "arquivo": "assets/reels/conexoes-01-2026-12-20.mp4",
    "spec": "automacao/videos/desafios/conexoes-2026-12-20.json",
    "buffer_asset": "6b26d9569006684a26b2c09b",
@@ -289,7 +289,8 @@
    "sem_resposta": false,
    "narrado": false,
    "collab": false,
-   "obs": "2 grupos, 18,3 s; legenda com a resposta do Pela carreira 01"
+   "obs": "2 grupos, 18,3 s; legenda com a resposta do Pela carreira 01",
+   "publicado_em": "2026-12-20 10:03"
   },
   {
    "data": "2026-12-20 12:30",
@@ -361,13 +362,15 @@
    "data": "2026-12-21 10:00",
    "formato": "reel desafio: Impostor",
    "tema": "Impostor 01: quem fez 200 jogos pelo Galo? Impostores: Taffarel, Zaracho, Jemerson, Patric",
-   "status": "pronto, aguardando vaga no Buffer",
+   "status": "agendado",
    "arquivo": "assets/reels/impostor-01-2026-12-21.mp4",
    "spec": "automacao/videos/desafios/impostor-2026-12-21.json",
    "sem_resposta": false,
    "narrado": false,
    "collab": false,
-   "obs": "13,8 s; conteúdo novo em vez do ex-impostor (Guilherme, Marques, Hulk, Éder e outros já usados na semana)"
+   "obs": "13,8 s; conteúdo novo em vez do ex-impostor (Guilherme, Marques, Hulk, Éder e outros já usados na semana)",
+   "buffer_asset": "6b27c7bf15ed6f0fc06cc3d1",
+   "buffer_post": "6b27d351544619e1600c5050"
   }
  ],
  "metricas": [
@@ -495,7 +498,8 @@
    "data": "2026-12-20 09:13",
    "decisao": "sem post normal novo; Reel Impostor 01 para 21/12 10:00",
    "motivo": "posts normais saíram em 19/12 e calendário coberto até 31/12; Buffer com 10 de 10 até o Conexões sair às 10h; sem nada especial nas notícias: fim da negociação com Rodrigo Caetano, líderes (Everson, Bernard, Alan Franco) no último ano de contrato",
-   "metricas": "Galo x Iugoslávia animado é o melhor sem collab: 10,1 mil de alcance, 360 compartilhamentos, 1.440 curtidas em menos de 1 dia; desafios seguem baixos (272 a 1,7 mil)"
+   "metricas": "Galo x Iugoslávia animado é o melhor sem collab: 10,1 mil de alcance, 360 compartilhamentos, 1.440 curtidas em menos de 1 dia; desafios seguem baixos (272 a 1,7 mil)",
+   "pendente": "depois das 12h35 de 20/12 sobram 2 vagas no Buffer: usar na próxima execução para o desafio de 22/12 e para a média de público (27/12 19:00)"
   }
  ],
  "desafios_reels": {
