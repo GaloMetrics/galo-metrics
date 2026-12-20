@@ -48,8 +48,9 @@
    "data": "2026-12-21 19:30",
    "formato": "reel corrida",
    "tema": "artilheiros-arena-mrv",
-   "status": "agendado",
-   "buffer_post": "6b1ee5085f81751efe230471"
+   "status": "rascunho",
+   "buffer_post": "6b1ee5085f81751efe230471",
+   "obs": "tirado da agenda em 20/12 a pedido do dono, para dar lugar à história de 1937; remarcar só com aval dele"
   },
   {
    "data": "2026-12-22 19:30",
@@ -373,16 +374,20 @@
    "buffer_post": "6b27d351544619e1600c5050"
   },
   {
-   "data": null,
+   "data": "2026-12-21 19:30",
    "formato": "reel narrado animado (história, episódio 2)",
    "tema": "Torneio Aberto do Rio de Janeiro, 1937: o Galo quase campeão carioca",
-   "status": "pronto, aguardando aprovação do dono (NÃO agendar sozinho)",
+   "status": "agendado",
    "arquivo": "assets/reels/base/historia-torneio-aberto-1937-v2.mp4 (base sem voz; o final fica no ElevenLabs)",
    "fonte": "automacao/videos/torneio1937/",
    "flow_elevenlabs": "Pu8Xq4ZjDjA4QsIXJqPA",
    "no_final": "wsr2htmLCYewJYfLK5B5",
    "narrado": true,
-   "voz": "Marcelo (ElevenLabs, eleven_v4)"
+   "voz": "Marcelo (ElevenLabs, eleven_v4)",
+   "buffer_post": "6b27f10b0a2e7b2b4277e378",
+   "buffer_asset": "6b27f0f24068b6b35bd3f1c5",
+   "collab": false,
+   "aprovado": "dono, 20/12/2026"
   }
  ],
  "metricas": [
