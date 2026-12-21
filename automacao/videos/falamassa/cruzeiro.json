@@ -1,0 +1,63 @@
+{
+ "cat": "cruzeiro",
+ "frase": "CITE UM JOGADOR QUE FEZ GOL NO CRUZEIRO",
+ "total": 236,
+ "niveis": [
+  {
+   "nome": "Hulk",
+   "v": 10,
+   "un": "gols",
+   "era": "2021–2026",
+   "pts": 5
+  },
+  {
+   "nome": "Reinaldo",
+   "v": 15,
+   "un": "gols",
+   "era": "1973–1985",
+   "pts": 10
+  },
+  {
+   "nome": "Diego Tardelli",
+   "v": 9,
+   "un": "gols",
+   "era": "2009–2021",
+   "pts": 18
+  },
+  {
+   "nome": "Marques",
+   "v": 7,
+   "un": "gols",
+   "era": "1997–2010",
+   "pts": 28
+  },
+  {
+   "nome": "Éder",
+   "v": 8,
+   "un": "gols",
+   "era": "1980–1995",
+   "pts": 40
+  },
+  {
+   "nome": "Dario",
+   "v": 8,
+   "un": "gols",
+   "era": "1968–1979",
+   "pts": 55
+  },
+  {
+   "nome": "Ubaldo",
+   "v": 17,
+   "un": "gols",
+   "era": "1950–1961",
+   "pts": 75
+  },
+  {
+   "nome": "Guará",
+   "v": 24,
+   "un": "gols",
+   "era": "1933–1951",
+   "pts": 99
+  }
+ ]
+}
