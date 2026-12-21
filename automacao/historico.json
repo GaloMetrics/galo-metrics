@@ -459,6 +459,16 @@
    "status": "agendado",
    "buffer_post": "6b2945c59adc5e355801cd1b",
    "spec": "automacao/carrosseis/sete-lagoas.json"
+  },
+  {
+   "data": "2026-12-22 12:30",
+   "formato": "reel Voa, Galo! (modo raiz)",
+   "tema": "Cite um jogador que fez gol no Cruzeiro (troca do tema Libertadores/Sul-Americana, que o dono achou fraco)",
+   "status": "agendado",
+   "arquivo": "assets/reels/voagalo-cruzeiro-raiz.mp4",
+   "spec": "automacao/videos/falamassa/cruzeiro.json",
+   "buffer_post": "6b29765c559f09b033ccc4ac",
+   "obs": "8 nomes escolhidos à mão; Palestra Itália contado como Cruzeiro"
   }
  ],
  "metricas": [
