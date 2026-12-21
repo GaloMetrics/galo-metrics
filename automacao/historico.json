@@ -451,6 +451,14 @@
    "narrado": false,
    "collab": false,
    "obs": "15,2 s; conteúdo novo em vez do ex-escalacao (final da Libertadores 2013, repetiria o Conexões de 20/12); Taffarel e Marques repetem (inevitável num time de 11)"
+  },
+  {
+   "data": "2026-12-24 12:30",
+   "formato": "carrossel raio-x cidade",
+   "tema": "Sete Lagoas",
+   "status": "agendado",
+   "buffer_post": "6b2945c59adc5e355801cd1b",
+   "spec": "automacao/carrosseis/sete-lagoas.json"
   }
  ],
  "metricas": [
