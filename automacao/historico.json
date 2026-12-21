@@ -61,7 +61,7 @@
    "obs": "no Buffer está para 22/12 19:30 (o Reel animado do mesmo tema saiu em 19/12)"
   },
   {
-   "data": "2026-12-24 12:30",
+   "data": "2026-12-22 12:30",
    "formato": "carrossel raio-x cidade",
    "tema": "Nova Lima",
    "status": "agendado",
@@ -701,20 +701,19 @@
   "pedido": "19/12/2026: três vídeos do dono e variantes de teste todo dia",
   "fila": [
    {
+    "tema": "mais-de-110-mil",
+    "variante": "clubismo",
+    "diferenca": "gancho clubista, com hino",
+    "status": "RASCUNHO com voz genérica, aguardando ok do dono"
+   },
+   {
+    "tema": "mais-de-110-mil",
+    "variante": "numero",
+    "diferenca": "gancho com número, com hino",
+    "status": "RASCUNHO com voz genérica, aguardando ok do dono"
+   },
+   {
     "tema": "artilharias-por-clube",
-    "variante": "c",
-    "diferenca": "outro gancho, com hino",
-    "pendente": "gerar a narração no ElevenLabs (o gancho é outro)"
-   },
-   {
-    "tema": "mais-de-110-mil",
-    "variante": "a",
-    "diferenca": "com hino",
-    "buffer_asset": "6b26e33c3bc763acbf4792fd",
-    "voz": "Marcelo (ElevenLabs, eleven_v4)"
-   },
-   {
-    "tema": "mais-de-110-mil",
     "variante": "c",
     "diferenca": "outro gancho, com hino",
     "pendente": "gerar a narração no ElevenLabs (o gancho é outro)"

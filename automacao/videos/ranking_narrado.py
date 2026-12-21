@@ -11,9 +11,16 @@ TMP=OUT.rsplit('.',1)[0]+'.voz'
 open(TMP+'.txt','w').write(V['gancho']+' '+SPEC['corpo'])
 # Voz do ElevenLabs: <spec>.voz-<variante>.json traz o tempo de cada palavra. O vídeo sai com a base (hino e efeitos)
 # SEM a voz, que entra depois no ElevenLabs (creative_execute_sandbox), porque daqui não dá para baixar o áudio.
-VJ=sys.argv[1].replace('.json',f".voz-{V.get('voz',VAR)}.json")
-if not os.path.exists(VJ): sys.exit('falta a voz do ElevenLabs: '+VJ)
-VZ=json.load(open(VJ))
+# RASCUNHO (regra de 20/12/2026): VOZ=generica usa a voz genérica (narrar.py), já misturada no vídeo. Nunca publicar assim.
+GEN=os.environ.get('VOZ')=='generica'
+if GEN:
+    subprocess.run(['python3',R+'/automacao/videos/narrar.py',TMP+'.txt',TMP+'.mp3'],check=True,stdout=subprocess.DEVNULL)
+    du=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',TMP+'.mp3'],capture_output=True,text=True).stdout)
+    VZ={'duracao':du,'palavras':json.load(open(TMP+'.palavras.json'))}
+else:
+    VJ=sys.argv[1].replace('.json',f".voz-{V.get('voz',VAR)}.json")
+    if not os.path.exists(VJ): sys.exit('falta a voz do ElevenLabs: '+VJ)
+    VZ=json.load(open(VJ))
 PAL=[]
 for w in VZ['palavras']:  # a voz junta "em 1971" num bloco só: separa por tamanho
     ps=w['p'].split(); tot=sum(map(len,ps)); t=w['t']
@@ -130,8 +137,8 @@ else:
     json.dump(ev,open(TMP+'.json','w')); subprocess.run(['python3',R+'/automacao/videos/sfx.py',TMP+'.json',TMP+'.wav',str(DUR)],check=True,stdout=subprocess.DEVNULL)
     # com hino: hino baixo por baixo da voz. sem hino: só voz e efeitos.
     h=0.14 if V['hino'] else 0  # 0.14: o dono pediu o hino mais baixo em 19/12/2026 (era 0.22)
-    cmd=['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-f','lavfi','-i','anullsrc=r=44100:cl=stereo','-i',R+'/automacao/audio/hino-base.mp3','-i',TMP+'.wav',
-     '-filter_complex',f'[1:a]anull[v];[2:a]volume={h},afade=t=out:st={DUR-2}:d=2[h];[3:a]volume=0.18[s];[v][h][s]amix=inputs=3:duration=first:normalize=0,alimiter=limit=0.95[a]',
+    cmd=['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-f','lavfi','-i','anullsrc=r=44100:cl=stereo','-i',R+'/automacao/audio/hino-base.mp3','-i',TMP+'.wav',*(['-i',TMP+'.mp3'] if GEN else []),
+     '-filter_complex',f'[1:a]anull[v];[2:a]volume={h},afade=t=out:st={DUR-2}:d=2[h];[3:a]volume=0.18[s];'+(f'[4:a]volume=1.6[n];[v][h][s][n]amix=inputs=4' if GEN else '[v][h][s]amix=inputs=3')+':duration=first:normalize=0,alimiter=limit=0.95[a]',
      '-map','0:v','-map','[a]','-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-t',f'{DUR:.2f}','-movflags','+faststart',OUT]
     p=subprocess.Popen(cmd,stdin=subprocess.PIPE)
     for f in range(int(DUR*FPS)): p.stdin.write(quadro(f/FPS).tobytes())
