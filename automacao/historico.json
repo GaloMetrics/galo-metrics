@@ -308,7 +308,7 @@
    "teste": true,
    "variante": "a",
    "diferenca": "com hino",
-   "status": "agendado",
+   "status": "publicado",
    "arquivo": "assets/reels/base/artilharias-por-clube-a-v2.mp4 (base sem voz; o final fica no Buffer)",
    "spec": "automacao/videos/rankings/artilharias-por-clube.json",
    "buffer_asset": "6b26e33abe1551a467d35666",
@@ -323,6 +323,12 @@
     "salvamentos": 3,
     "alcance": 1923,
     "atualizado": "2026-12-21"
+   },
+   "resultado": {
+    "plays": 3041,
+    "curtidas": 115,
+    "comentarios": 8,
+    "medido_em": "2026-12-21"
    }
   },
   {
@@ -332,7 +338,7 @@
    "teste": true,
    "variante": "b",
    "diferenca": "sem hino",
-   "status": "agendado",
+   "status": "publicado",
    "arquivo": "assets/reels/base/artilharias-por-clube-b.mp4 (base sem voz; o final fica no Buffer)",
    "spec": "automacao/videos/rankings/artilharias-por-clube.json",
    "buffer_asset": "6b26df259006684a26b2c52a",
@@ -347,6 +353,12 @@
     "salvamentos": 0,
     "alcance": 1355,
     "atualizado": "2026-12-21"
+   },
+   "resultado": {
+    "plays": 1967,
+    "curtidas": 57,
+    "comentarios": 1,
+    "medido_em": "2026-12-21"
    }
   },
   {
@@ -703,19 +715,21 @@
    },
    {
     "tema": "mais-de-110-mil",
-    "variante": "b",
-    "diferenca": "sem hino",
-    "buffer_asset": "6b26df27cbd811272167561a",
-    "voz": "Marcelo (ElevenLabs, eleven_v4)"
-   },
-   {
-    "tema": "mais-de-110-mil",
     "variante": "c",
     "diferenca": "outro gancho, com hino",
     "pendente": "gerar a narração no ElevenLabs (o gancho é outro)"
    }
   ],
-  "flow_elevenlabs": "Pu8Xq4ZjDjA4QsIXJqPA"
+  "flow_elevenlabs": "Pu8Xq4ZjDjA4QsIXJqPA",
+  "aprendizados": [
+   {
+    "data": "2026-12-21",
+    "teste": "com hino x sem hino (artilharias-por-clube)",
+    "resultado": "com hino venceu: 3.041 x 1.967 plays, 115 x 57 curtidas, 8 x 1 comentários",
+    "regra": "rankings animados sempre com hino de fundo; próxima variável: gancho ou duração",
+    "csv": "automacao/testes_reels.csv"
+   }
+  ]
  },
  "stories": [
   {

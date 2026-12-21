@@ -82,6 +82,7 @@ Conclusões (valem até a próxima revisão):
 - Em cada execução, leia no Buffer (list_posts com includeMetrics) os posts dos últimos 14 dias e anote em historico.json o alcance, compartilhamentos, salvos, comentários e seguidores de cada um.
 - Compare formatos por compartilhamentos e salvos a cada 1.000 de alcance (some os números do grupo e divida pela soma do alcance), além do alcance bruto. Só compare posts com pelo menos 3 dias.
 - Toda segunda-feira, atualize a tabela "Desempenho recente" acima com os posts da semana e ajuste o cardápio se um formato ficar 2 semanas seguidas abaixo da metade da média.
+- Na mesma rotina de segunda, leia automacao/testes_reels.csv: aplique as regras dos testes fechados (por enquanto, hino de fundo sempre nos rankings animados) e escolha a próxima variável que ainda não foi testada.
 - Dê preferência aos formatos que tiveram mais alcance e seguidores nas últimas semanas, sem abandonar a variedade.
 
 ## Série "um ano melhor que..." (regras)
