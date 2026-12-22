@@ -539,6 +539,17 @@
    "spec": "automacao/videos/falamassa/cruzeiro.json",
    "buffer_post": "6b29765c559f09b033ccc4ac",
    "obs": "8 nomes escolhidos à mão; topo raiz = Euller (168 jogos, só 1 gol no Cruzeiro, 2005), pedido do dono: raro na animação mas conhecido, fim dos anos 90/início dos 2000; Palestra Itália contado como Cruzeiro"
+  },
+  {
+   "data": "2026-12-23 10:00",
+   "formato": "reel desafio: Linha do tempo",
+   "tema": "Linha do tempo 01: estreias de Leonardo Silva (2011), Marcos Rocha (2009) e Neto Berola (2010); 3 cartas para caber em ~20 s",
+   "status": "agendado",
+   "arquivo": "assets/reels/linha-2026-12-23.mp4",
+   "spec": "automacao/videos/desafios/linha-2026-12-23.json",
+   "buffer_post": "6b2a6ae425c10d342eea66ff",
+   "sem_resposta": false,
+   "obs": "ex-linha não usado: repetia Reinaldo, Dario, 1971 e o Galo x Seleção de 1969 (carrossel de 29/12)"
   }
  ],
  "metricas": [
@@ -675,6 +686,13 @@
    "motivo": "post normal de hoje já agendado (Torneio Aberto 1937, 19:30) e calendário coberto até 31/12; Buffer com 10 de 10 depois do agendamento (libera 1 vaga às 10h com o Impostor); notícias sem nada especial (mercado de 2027, sem jogo até o Mineiro em janeiro)",
    "metricas": "Iugoslávia animado 25,5 mil de alcance e 975 compartilhamentos; teste artilharias A 1,9 mil x B 1,4 mil; desafios 335 a 1,8 mil",
    "pendente": "média de público (rascunho aprovado) para 27/12 19:00 quando houver vaga; Arena MRV em rascunho, só com aval do dono"
+  },
+  {
+   "data": "2026-12-22 09:13",
+   "decisao": "Reel Linha do tempo 01 para 23/12 10:00; Stories de 22/12 prontos para aprovação; sem post normal novo",
+   "motivo": "post normal de hoje já agendado (carrossel Iugoslávia, 19:30) e calendário coberto até 31/12; Buffer com 10 de 10; notícias sem nada especial",
+   "metricas": "Iugoslávia animado 27,5 mil de alcance e 1.019 compartilhamentos; Torneio Aberto 1937 12,5 mil e 193 em 1 dia; Impostor 1,1 mil; Conexões 415; Nova Lima 288",
+   "pendente": "média de público (rascunho aprovado) para 27/12 19:00 quando houver vaga; Arena MRV em rascunho"
   }
  ],
  "desafios_reels": {
@@ -688,7 +706,7 @@
    "Escalação",
    "Linha do tempo"
   ],
-  "ultimo": "Escalação",
+  "ultimo": "Linha do tempo",
   "quiz_ep_usados": [
    "ep01"
   ],
@@ -782,6 +800,15 @@
      "Marques",
      "Emerson Leão"
     ]
+   },
+   {
+    "data": "2026-12-23",
+    "jogo": "Linha do tempo",
+    "nomes": [
+     "Leonardo Silva",
+     "Marcos Rocha",
+     "Neto Berola"
+    ]
    }
   ]
  },
@@ -834,6 +861,14 @@
    "enquete": "Achou os 4 impostores? Achei os 4 / Errei algum",
    "link": "https://galometrics.com.br/jogador/nelinho/",
    "chamada": "compartilhar o Reel do Torneio Aberto 1937 (19h30): Sabia dessa? Sabia / Nunca ouvi falar"
+  },
+  {
+   "data": "2026-12-22",
+   "status": "prontos, aguardando aprovação do dono",
+   "pasta": "automacao/stories/2026-12-22/",
+   "enquete": "Lembrou os 11 da Conmebol 97? Lembrei todos / Travei",
+   "link": "https://galometrics.com.br/jogador/taffarel/",
+   "chamada": "compartilhar o carrossel Galo x Iugoslávia 1968 (19h30): Conhecia essa história? Conhecia / Nunca ouvi falar"
   }
  ]
 }
