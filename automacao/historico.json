@@ -21,7 +21,12 @@
     "alcance": 10713,
     "obs": "Buffer atualizou as métricas em 20/12 08:08 (Brasília)"
    },
-   "collab": true
+   "collab": true,
+   "alcance": 10772,
+   "compartilhamentos": 132,
+   "seguidores": null,
+   "comentarios": 21,
+   "metricas_em": "2026-12-22"
   },
   {
    "data": "2026-12-17 19:30",
@@ -42,7 +47,12 @@
     "alcance": 4578,
     "obs": "Buffer atualizou as métricas em 20/12 08:08 (Brasília)"
    },
-   "collab": false
+   "collab": false,
+   "alcance": 4806,
+   "compartilhamentos": 48,
+   "seguidores": 6,
+   "comentarios": 5,
+   "metricas_em": "2026-12-22"
   },
   {
    "data": "2026-12-21 19:30",
@@ -65,7 +75,12 @@
    "formato": "carrossel raio-x cidade",
    "tema": "Nova Lima",
    "status": "publicado (enviado na hora, pedido do dono)",
-   "buffer_post": "6b1eeb2f4e5641fbccdd4979"
+   "buffer_post": "6b1eeb2f4e5641fbccdd4979",
+   "alcance": 288,
+   "compartilhamentos": 0,
+   "seguidores": 1,
+   "comentarios": 1,
+   "metricas_em": "2026-12-22"
   },
   {
    "data": "2026-12-27 12:30",
@@ -124,7 +139,12 @@
     "alcance": 1018,
     "obs": "Buffer atualizou as métricas em 20/12 08:08 (Brasília)"
    },
-   "collab": false
+   "collab": false,
+   "alcance": 1470,
+   "compartilhamentos": 65,
+   "seguidores": 2,
+   "comentarios": 1,
+   "metricas_em": "2026-12-22"
   },
   {
    "data": "2026-12-26 12:30",
@@ -170,7 +190,12 @@
     "obs": "Buffer atualizou as métricas em 20/12 08:08 (Brasília)"
    },
    "publicado_em": "2026-12-16 10:06",
-   "collab": false
+   "collab": false,
+   "alcance": 1925,
+   "compartilhamentos": 3,
+   "seguidores": null,
+   "comentarios": 0,
+   "metricas_em": "2026-12-22"
   },
   {
    "data": "2026-12-17 10:00",
@@ -197,7 +222,12 @@
     "obs": "Buffer atualizou as métricas em 20/12 08:08 (Brasília)"
    },
    "publicado_em": "2026-12-17 10:06",
-   "collab": false
+   "collab": false,
+   "alcance": 656,
+   "compartilhamentos": 1,
+   "seguidores": null,
+   "comentarios": 0,
+   "metricas_em": "2026-12-22"
   },
   {
    "data": "2026-12-18 10:00",
@@ -224,7 +254,12 @@
     "alcance": 347,
     "obs": "Buffer atualizou as métricas em 20/12 08:08 (Brasília)"
    },
-   "sem_resposta": false
+   "sem_resposta": false,
+   "alcance": 378,
+   "compartilhamentos": 0,
+   "seguidores": null,
+   "comentarios": 1,
+   "metricas_em": "2026-12-22"
   },
   {
    "data": "2026-12-19 10:00",
@@ -252,7 +287,12 @@
     "tempo_medio_s": 8.04,
     "alcance": 534,
     "obs": "Buffer atualizou as métricas em 20/12 08:08 (Brasília)"
-   }
+   },
+   "alcance": 611,
+   "compartilhamentos": 0,
+   "seguidores": null,
+   "comentarios": 2,
+   "metricas_em": "2026-12-22"
   },
   {
    "data": "2026-12-19 12:30",
@@ -276,7 +316,12 @@
     "tempo_medio_s": 9.7,
     "alcance": 1295,
     "obs": "Buffer atualizou as métricas em 20/12 08:08 (Brasília)"
-   }
+   },
+   "alcance": 1351,
+   "compartilhamentos": 3,
+   "seguidores": null,
+   "comentarios": 0,
+   "metricas_em": "2026-12-22"
   },
   {
    "data": "2026-12-20 10:00",
@@ -299,7 +344,12 @@
     "salvamentos": 0,
     "alcance": 335,
     "atualizado": "2026-12-21"
-   }
+   },
+   "alcance": 415,
+   "compartilhamentos": 1,
+   "seguidores": null,
+   "comentarios": 0,
+   "metricas_em": "2026-12-22"
   },
   {
    "data": "2026-12-20 12:30",
@@ -329,7 +379,12 @@
     "curtidas": 115,
     "comentarios": 8,
     "medido_em": "2026-12-21"
-   }
+   },
+   "alcance": 2060,
+   "compartilhamentos": 20,
+   "seguidores": null,
+   "comentarios": 8,
+   "metricas_em": "2026-12-22"
   },
   {
    "data": "2026-12-20 12:35",
@@ -359,7 +414,12 @@
     "curtidas": 57,
     "comentarios": 1,
     "medido_em": "2026-12-21"
-   }
+   },
+   "alcance": 1448,
+   "compartilhamentos": 1,
+   "seguidores": null,
+   "comentarios": 1,
+   "metricas_em": "2026-12-22"
   },
   {
    "data": null,
@@ -407,7 +467,12 @@
    "collab": false,
    "obs": "13,8 s; conteúdo novo em vez do ex-impostor (Guilherme, Marques, Hulk, Éder e outros já usados na semana)",
    "buffer_asset": "6b27c7bf15ed6f0fc06cc3d1",
-   "buffer_post": "6b27d351544619e1600c5050"
+   "buffer_post": "6b27d351544619e1600c5050",
+   "alcance": 1124,
+   "compartilhamentos": 1,
+   "seguidores": null,
+   "comentarios": 1,
+   "metricas_em": "2026-12-22"
   },
   {
    "data": "2026-12-21 19:30",
@@ -423,7 +488,12 @@
    "buffer_post": "6b27f10b0a2e7b2b4277e378",
    "buffer_asset": "6b27f0f24068b6b35bd3f1c5",
    "collab": false,
-   "aprovado": "dono, 20/12/2026"
+   "aprovado": "dono, 20/12/2026",
+   "alcance": 12469,
+   "compartilhamentos": 193,
+   "seguidores": null,
+   "comentarios": 22,
+   "metricas_em": "2026-12-22"
   },
   {
    "data": "2026-12-23",

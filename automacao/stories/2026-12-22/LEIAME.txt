@@ -1,0 +1,15 @@
+Stories de terça, 22/12/2026 (postar entre 18h30 e 20h). Aprovação do dono antes de postar.
+
+Story 1, enquete (1-enquete.png)
+  Sticker de enquete no espaço tracejado: "Lembrou os 11 da Conmebol 97?"
+  Opções: "Lembrei todos" / "Travei"
+
+Story 2, resposta + link (2-resposta.png)
+  Sticker de link no espaço tracejado:
+  URL: https://galometrics.com.br/jogador/taffarel/
+  Texto do link: Todos os números do Taffarel
+
+Story 3, chamada (sem imagem nova)
+  Compartilhar no Story o carrossel Galo x Iugoslávia 1968, que sai às 19h30.
+  Texto por cima: "Em 1968, o Galo entrou de amarelo e virou a Seleção."
+  Pergunta binária (sticker de enquete): "Conhecia essa história?" Conhecia / Nunca ouvi falar

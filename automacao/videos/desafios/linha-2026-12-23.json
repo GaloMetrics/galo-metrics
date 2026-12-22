@@ -1,0 +1,38 @@
+{
+ "jogo": "linha",
+ "pergunta": "ONDE ESSA CARTA ENTRA?",
+ "chamada": [
+  "ACERTOU",
+  "A ORDEM?"
+ ],
+ "ancoras": [
+  {
+   "titulo": "Fundação do Galo",
+   "ano": 1908
+  },
+  {
+   "titulo": "Começa a temporada 2027",
+   "ano": 2027
+  }
+ ],
+ "cartas": [
+  {
+   "titulo": "Leonardo Silva estreia no Galo",
+   "rotulo": "jogador",
+   "ano": 2011,
+   "fato": "12 de fevereiro de 2011"
+  },
+  {
+   "titulo": "Marcos Rocha estreia no Galo",
+   "rotulo": "jogador",
+   "ano": 2009,
+   "fato": "Social 0 x 3 Galo, Ipatingão"
+  },
+  {
+   "titulo": "Neto Berola estreia no Galo",
+   "rotulo": "jogador",
+   "ano": 2010,
+   "fato": "Galo 0 x 1 Ceará, Mineirão"
+  }
+ ]
+}
