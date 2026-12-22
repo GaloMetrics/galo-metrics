@@ -37,7 +37,7 @@ for nm,x,y,pal in POS:
     TIT.append(dict(nome=EXIB.get(nm,nm),eur=c['eur'],valor=val(c['eur']),jg='' if nm=='Victor' else f"{j['jogos']} J · {j['gols']} G",esc=c['ano'],x=x,y=y,t=tw(pal)))
 TOTAL=sum(p['eur'] for p in TIT)
 JS=JOG[CON['Júnior Santos']['jogador']]
-T_JOGO=tw('No')-0.3; T_JR=tw('Júnior'); T_TOTAL=tw('onze')-0.3; T_BANCO=T_TOTAL; T_CTA=tw('pagaria')-0.9
+T_JOGO=tw('montamos')+0.2; T_JR=tw('Júnior'); T_TOTAL=tw('onze')-0.3; T_BANCO=T_TOTAL; T_CTA=tw('pagaria')-0.9
 # ---------- campo em perspectiva
 TOP,BOT=470,1450; WT,WB=720,980
 def P(x,y):
@@ -135,44 +135,36 @@ for f in LISTA:
         foco=1.0 if p['nome']==foco_nome else 0
         cx,cy=P(p['x'],p['y'])
         d=card(im,d,cx,cy,p,s*(1.1 if foco else 1),foco,dim)
-    # gancho
+    # gancho: o número cruel já no primeiro quadro
     if t<T_JOGO+0.5:
         a=1-ease((t-T_JOGO)/0.5) if t>T_JOGO else 1
-        ov=Image.new('L',(W,H),int(230*a)); im.paste(Image.new('RGB',(W,H),PRETO),(0,0),ov); d=ImageDraw.Draw(im)
-        linhas=['E SE O GALO','MONTASSE UM TIME','SÓ COM AS','CONTRATAÇÕES','MAIS CARAS?']
-        for i,l in enumerate(linhas):
-            ti=PAL[0]['t']+i*0.55; aa=ease((t-ti)/0.3)
-            if aa<=0: continue
-            fo=arch(104 if i<3 else 124); col=OURO if i>=3 else PAPEL
-            d.text(((W-L(d,l,fo))/2,560+i*130+(1-aa)*30),l,font=fo,fill=col)
-        if t>=tw('Valores')-0.1:
-            centro(d,1250,'VALORES DO TRANSFERMARKT, EM EURO',cour(30),CINZA)
-    # a mais cara
-    if T_JR+0.9<=t<T_BANCO:
-        d=escurece(im,T_JR+0.9,t)
-        centro(d,430,'A MAIS CARA DA HISTÓRIA',arch(58,800,75),CINZA)
-        cr=CRESTS['Júnior Santos G']; im.paste(cr,((W-cr.width)//2,530),cr); d=ImageDraw.Draw(im)
-        centro(d,670,'JÚNIOR SANTOS',arch(118),PAPEL)
-        if t>=tw('Sete')-0.1: centro(d,820,'€7,6 MI',arch(170),OURO)
-        if t>=tw('Vinte')-0.1:
-            fo=arch(120); centro(d,1040,f"{JS['jogos']} JOGOS",fo,PAPEL)
-        if t>=tw('Dois')-0.1:
-            centro(d,1180,f"{JS['gols']} GOLS",arch(120),OURO)
+        ov=Image.new('L',(W,H),int(255*a)); im.paste(Image.new('RGB',(W,H),PRETO),(0,0),ov); d=ImageDraw.Draw(im)
+        if a>0.05:
+            k=a
+            if t>=tw('Essa')-0.1:
+                centro(d,330,'A CONTRATAÇÃO MAIS CARA',arch(56,800,75),CINZA); centro(d,395,'DA HISTÓRIA DO GALO',arch(56,800,75),CINZA)
+            pp=pop(t+0.25); fo=arch(230*min(1,pp) if pp>0 else 10); centro(d,500,'€7,6 MI',fo,PAPEL)
+            if t>=tw('Dois')-0.1:
+                pp=pop(t-tw('Dois')+0.1); centro(d,780,'2 GOLS',arch(max(10,230*min(1.12,pp))),OURO)
+            if t>=tw('Essa')-0.1:
+                cr=CRESTS['Júnior Santos G']; im.paste(cr,((W-cr.width)//2,1080),cr); d=ImageDraw.Draw(im)
+                centro(d,1210,'JÚNIOR SANTOS',arch(110),PAPEL)
     # total
     if T_TOTAL<=t<T_CTA:
-        d=escurece(im,T_TOTAL,t)
+        d=escurece(im,T_TOTAL,t,255)
         centro(d,560,'OS 11 TITULARES',arch(70,800,75),PAPEL)
+        if t>=tw('Transfermarkt')-0.1: centro(d,1060,'VALORES DO TRANSFERMARKT',cour(30),CINZA)
         v='€'+mi(TOTAL*ease((t-T_TOTAL)/1.4)); centro(d,680,v,arch(230),OURO)
         centro(d,950,'MILHÕES DE EUROS',arch(64,700,80),PAPEL)
     # cta
     if t>=T_CTA:
-        d=escurece(im,T_CTA,t,240)
-        centro(d,560,'€57 MILHÕES.',arch(90,800,75),CINZA)
-        for i,l in enumerate(['VOCÊ PAGARIA','R$ 1','POR ESSE TIME?']):
-            fo=arch(200 if i==1 else 100); centro(d,690+i*130+(40 if i==2 else 0),l,fo,OURO if i==1 else PAPEL)
+        d=escurece(im,T_CTA,t,255)
+        y=470
+        for l,fo,col in [('€57 MILHÕES.',arch(80,800,75),CINZA),('VOCÊ PAGARIA',arch(104),PAPEL),('UM REAL',arch(190),OURO),('POR ESSE TIME?',arch(104),PAPEL)]:
+            x0,y0,x1,y1=d.textbbox((0,0),l,font=fo); d.text(((W-(x1-x0))/2-x0,y-y0),l,font=fo,fill=col); y+=(y1-y0)+44
         if t>=tw('Comenta'):
-            fo=arch(54,700,80); tx='COMENTA AÍ'; x=(W-L(d,tx,fo)-40)/2; d.rounded_rectangle([x-10,1150,x+L(d,tx,fo)+50,1240],radius=45,fill=OURO); d.text((x+20,1162),tx,font=fo,fill=PRETO)
-        centro(d,1300,'GALOMETRICS.COM.BR',cour(30),CINZA)
+            fo=arch(54,700,80); tx='COMENTA AÍ'; x=(W-L(d,tx,fo)-40)/2; d.rounded_rectangle([x-10,1170,x+L(d,tx,fo)+50,1260],radius=45,fill=OURO); d.text((x+20,1182),tx,font=fo,fill=PRETO)
+        centro(d,1320,'GALOMETRICS.COM.BR',cour(30),CINZA)
     if t>=T_JOGO-0.2 and t<T_CTA: legenda(d,t)
     fo=arch(34,800,70); m1='@GALOMETRICS'; fo2=cour(26); m2='GALOMETRICS.COM.BR'
     w1=L(d,m1,fo); w2=L(d,m2,fo2); tot=w1+40+w2; x=(W-tot)/2; y=1770
