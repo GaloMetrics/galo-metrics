@@ -552,16 +552,16 @@
    "obs": "ex-linha não usado: repetia Reinaldo, Dario, 1971 e o Galo x Seleção de 1969 (carrossel de 29/12)"
   },
   {
-   "data": "2026-12-22 19:30",
+   "data": "2026-12-22 11:42",
    "formato": "reel narrado (time em campo)",
    "tema": "Time das contratações mais caras (Transfermarkt): 11 titulares por €56,9 mi; Júnior Santos €7,6 mi, 28 jogos e 2 gols; CTA 'você pagaria R$ 1 por esse time?'",
-   "status": "agendado (voz final do Marcelo, aprovado pelo dono)",
+   "status": "publicado na hora (shareNow), pedido do dono: Júnior Santos acertou com o Juventude",
    "arquivo": "assets/reels/base/time-caras-base.mp4 (base sem voz; vídeo final no ElevenLabs, flow HmyVERkcjH3ypiup5lSL)",
    "spec": "automacao/videos/time_caras.py + automacao/videos/caras/narracao.txt",
    "buffer_post": "6b2a80d2819b3ab22ac1c0e0",
    "narrado": true,
    "collab": false,
-   "obs": "ideia do dono; abertura com Júnior Santos (€7,6 mi, 2 gols); sem banco e Hulk; CTA 'você pagaria um real por esse time?'; pronúncia: Zaratcho e Cuêio no texto da voz; voz refeita com 'Cuêdjo' (pedido do dono) e jogos do Victor de volta no cartão (só saíram da narração); asset Buffer 6b2a84d6a79aa8ff24506943"
+   "obs": "ideia do dono; abertura com Júnior Santos (€7,6 mi, 2 gols); sem banco e Hulk; CTA 'você pagaria um real por esse time?'; pronúncia: Zaratcho e Cuêio no texto da voz; voz refeita com 'Cuêdjo' (pedido do dono) e jogos do Victor de volta no cartão (só saíram da narração); asset Buffer 6b2a84d6a79aa8ff24506943; legenda abre com a notícia do Juventude"
   }
  ],
  "metricas": [

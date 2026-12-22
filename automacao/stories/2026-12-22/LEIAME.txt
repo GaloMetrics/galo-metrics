@@ -10,6 +10,6 @@ Story 2, resposta + link (2-resposta.png)
   Texto do link: Todos os números do Taffarel
 
 Story 3, chamada (sem imagem nova)
-  Compartilhar no Story o Reel das contratações mais caras, que sai às 19h30.
+  Compartilhar no Story o Reel das contratações mais caras (já publicado, saiu às 11h42 com a notícia do Juventude).
   Texto por cima: "€57 milhões num time só. E o mais caro fez 2 gols."
   Pergunta binária (sticker de enquete): "Pagaria R$ 1 nesse time?" Pagaria / Nem de graça
