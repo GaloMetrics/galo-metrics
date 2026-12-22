@@ -34,13 +34,10 @@ EXIB={'Angelo Preciado':'Preciado','Douglas Santos':'Douglas Santos','Matías Za
 TIT=[]
 for nm,x,y,pal in POS:
     c=CON[nm]; j=JOG[c['jogador']]
-    TIT.append(dict(nome=EXIB.get(nm,nm),eur=c['eur'],valor=val(c['eur']),jg=f"{j['jogos']} J · {j['gols']} G",esc=c['ano'],x=x,y=y,t=tw(pal)))
+    TIT.append(dict(nome=EXIB.get(nm,nm),eur=c['eur'],valor=val(c['eur']),jg='' if nm=='Victor' else f"{j['jogos']} J · {j['gols']} G",esc=c['ano'],x=x,y=y,t=tw(pal)))
 TOTAL=sum(p['eur'] for p in TIT)
-BANCO=[]
-for nm,pal in [('Alan Minda','Minda'),('Rony','Rony'),('Gustavo Scarpa','Scarpa'),('Réver','Réver'),('Everson','Everson')]:
-    c=CON[nm]; j=JOG[c['jogador']]; BANCO.append((nm,val(c['eur']),f"{j['jogos']} jogos, {j['gols']} gols",tw(pal)))
-JS=JOG[CON['Júnior Santos']['jogador']]; HK=JOG['Hulk']
-T_JOGO=tw('No')-0.3; T_JR=tw('Júnior'); T_BANCO=tw('banco')-0.2; T_HULK=tw('Hulk')-0.3; T_TOTAL=tw('onze')-0.3; T_CTA=tw('Quem')-0.15
+JS=JOG[CON['Júnior Santos']['jogador']]
+T_JOGO=tw('No')-0.3; T_JR=tw('Júnior'); T_TOTAL=tw('onze')-0.3; T_BANCO=T_TOTAL; T_CTA=tw('pagaria')-0.9
 # ---------- campo em perspectiva
 TOP,BOT=470,1450; WT,WB=720,980
 def P(x,y):
@@ -65,7 +62,7 @@ def campo():
     return im
 BASE=campo()
 CRESTS={p['nome']:crest(p['esc'],46) for p in TIT}
-CRESTS['Hulk']=crest(2021,70); CRESTS['Júnior Santos G']=crest(2025,110)
+CRESTS['Júnior Santos G']=crest(2025,110)
 LOGO=crest(9999,92)
 @lru_cache(maxsize=None)
 def _cr(nm,s):
@@ -161,31 +158,6 @@ for f in LISTA:
             fo=arch(120); centro(d,1040,f"{JS['jogos']} JOGOS",fo,PAPEL)
         if t>=tw('Dois')-0.1:
             centro(d,1180,f"{JS['gols']} GOLS",arch(120),OURO)
-    # banco
-    if T_BANCO<=t<T_HULK+0.4:
-        a=ease((t-T_BANCO)/0.5); b=1-ease((t-T_HULK)/0.4) if t>T_HULK else 1; a*=b
-        px=int(W-(W-120)*a)
-        pan=Image.new('RGBA',(W-120,1100),(16,16,14,245)); im.paste(pan,(px,360),pan); d=ImageDraw.Draw(im)
-        d.rectangle([px,360,px+6,1460],fill=OURO)
-        d.text((px+50,390),'O BANCO',font=arch(96),fill=OURO)
-        y=540
-        for nm,vl,jg,tt in BANCO:
-            if t>=tt:
-                aa=ease((t-tt)/0.3); dx=(1-aa)*40
-                d.text((px+50+dx,y),nm.upper(),font=arch(56,850,70),fill=PAPEL)
-                fg=arch(50,700,80); d.text((px+W-120-50-L(d,vl,fg),y+4),vl,font=fg,fill=OURO)
-                d.text((px+50+dx,y+70),jg,font=cour(26),fill=CINZA)
-            y+=170
-    # Hulk
-    if T_HULK<=t<T_TOTAL:
-        d=escurece(im,T_HULK,t)
-        centro(d,480,'E O HULK?',arch(120),PAPEL)
-        if t>=tw('Nem')-0.1:
-            centro(d,640,'NEM APARECE ENTRE',arch(64,800,75),CINZA); centro(d,720,'AS 100 MAIS CARAS',arch(64,800,75),CINZA)
-        if t>=tw('Cento')-0.1:
-            cr=CRESTS['Hulk']; im.paste(cr,((W-cr.width)//2,860),cr); d=ImageDraw.Draw(im)
-            v=int(HK['gols']*ease((t-tw('Cento')+0.1)/0.9)); centro(d,950,str(v),arch(260),OURO)
-            centro(d,1230,'GOLS PELO GALO',arch(60,700,80),PAPEL)
     # total
     if T_TOTAL<=t<T_CTA:
         d=escurece(im,T_TOTAL,t)
@@ -195,11 +167,12 @@ for f in LISTA:
     # cta
     if t>=T_CTA:
         d=escurece(im,T_CTA,t,240)
-        for i,l in enumerate(['QUEM VOCÊ','TIRAVA','DESSE TIME?']):
-            fo=arch(120 if i==1 else 100); centro(d,640+i*130,l,fo,OURO if i==1 else PAPEL)
+        centro(d,560,'€57 MILHÕES.',arch(90,800,75),CINZA)
+        for i,l in enumerate(['VOCÊ PAGARIA','R$ 1','POR ESSE TIME?']):
+            fo=arch(200 if i==1 else 100); centro(d,690+i*130+(40 if i==2 else 0),l,fo,OURO if i==1 else PAPEL)
         if t>=tw('Comenta'):
-            fo=arch(54,700,80); tx='COMENTA AÍ'; x=(W-L(d,tx,fo)-40)/2; d.rounded_rectangle([x-10,1080,x+L(d,tx,fo)+50,1170],radius=45,fill=OURO); d.text((x+20,1092),tx,font=fo,fill=PRETO)
-        centro(d,1260,'GALOMETRICS.COM.BR',cour(30),CINZA)
+            fo=arch(54,700,80); tx='COMENTA AÍ'; x=(W-L(d,tx,fo)-40)/2; d.rounded_rectangle([x-10,1150,x+L(d,tx,fo)+50,1240],radius=45,fill=OURO); d.text((x+20,1162),tx,font=fo,fill=PRETO)
+        centro(d,1300,'GALOMETRICS.COM.BR',cour(30),CINZA)
     if t>=T_JOGO-0.2 and t<T_CTA: legenda(d,t)
     fo=arch(34,800,70); m1='@GALOMETRICS'; fo2=cour(26); m2='GALOMETRICS.COM.BR'
     w1=L(d,m1,fo); w2=L(d,m2,fo2); tot=w1+40+w2; x=(W-tot)/2; y=1770

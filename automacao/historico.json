@@ -550,6 +550,18 @@
    "buffer_post": "6b2a6ae425c10d342eea66ff",
    "sem_resposta": false,
    "obs": "ex-linha não usado: repetia Reinaldo, Dario, 1971 e o Galo x Seleção de 1969 (carrossel de 29/12)"
+  },
+  {
+   "data": null,
+   "formato": "reel narrado (time em campo)",
+   "tema": "Time das contratações mais caras (Transfermarkt): 11 titulares por €56,9 mi; Júnior Santos €7,6 mi, 28 jogos e 2 gols; CTA 'você pagaria R$ 1 por esse time?'",
+   "status": "RASCUNHO com voz genérica, enviado ao dono em 22/12; ele pediu Reel narrado e trocar a data com um post agendado (qual, a definir)",
+   "arquivo": "assets/reels/base/time-caras-generica.mp4",
+   "spec": "automacao/videos/time_caras.py + automacao/videos/caras/narracao.txt",
+   "buffer_post": null,
+   "narrado": true,
+   "collab": false,
+   "obs": "ideia do dono; tirados a pedido dele os jogos do Victor, o banco e o Hulk"
   }
  ],
  "metricas": [
