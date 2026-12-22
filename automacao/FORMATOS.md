@@ -73,6 +73,7 @@ Conclusões (valem até a próxima revisão):
 - Volume do hino: 0.14 em ranking_narrado.py (o dono pediu mais baixo em 19/12/2026). Não aumentar.
 - Média de público: o Galo tem 11 lideranças, contando 1971 (decisão do dono em 19/12/2026, com o aviso "1971 varia conforme a fonte"), mais 2006 na Série B.
 - Legenda palavra a palavra na tela (muita gente assiste sem som).
+- Pronúncia na voz do ElevenLabs (dono, 22/12/2026): escrever no texto da voz "Zaratcho" (Zaracho) e "Cuêdjo" (Cuello); na legenda da tela, o nome certo.
 - Carrossel de história com tema forte (ex.: 9x2, Campeão do Gelo) pode ganhar também uma versão em Reel narrado, com as fotos e escalações do carrossel; postar em outro dia, não no mesmo.
 - Reels de desafio continuam sem narração por enquanto; em 30/12/2026, se continuarem abaixo de 1 mil de alcance, testar um episódio narrado.
 - Em historico.json, marcar "narrado": true ou false em cada Reel, para comparar.
