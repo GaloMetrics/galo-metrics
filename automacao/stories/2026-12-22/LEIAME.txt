@@ -10,6 +10,6 @@ Story 2, resposta + link (2-resposta.png)
   Texto do link: Todos os números do Taffarel
 
 Story 3, chamada (sem imagem nova)
-  Compartilhar no Story o carrossel Galo x Iugoslávia 1968, que sai às 19h30.
-  Texto por cima: "Em 1968, o Galo entrou de amarelo e virou a Seleção."
-  Pergunta binária (sticker de enquete): "Conhecia essa história?" Conhecia / Nunca ouvi falar
+  Compartilhar no Story o Reel das contratações mais caras, que sai às 19h30.
+  Texto por cima: "€57 milhões num time só. E o mais caro fez 2 gols."
+  Pergunta binária (sticker de enquete): "Pagaria R$ 1 nesse time?" Pagaria / Nem de graça

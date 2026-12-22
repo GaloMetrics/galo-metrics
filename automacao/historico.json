@@ -63,10 +63,10 @@
    "obs": "tirado da agenda em 20/12 a pedido do dono, para dar lugar à história de 1937; remarcar só com aval dele"
   },
   {
-   "data": "2026-12-22 19:30",
+   "data": null,
    "formato": "carrossel história",
    "tema": "Galo x Iugoslávia 1968 (58 anos)",
-   "status": "agendado",
+   "status": "rascunho: tirado de 22/12 19:30 para dar lugar às mais caras (decisão do dono); voltar com data nova quando abrir vaga",
    "buffer_post": "6b1eeb26cc218f1d97c20021",
    "obs": "no Buffer está para 22/12 19:30 (o Reel animado do mesmo tema saiu em 19/12)"
   },
@@ -552,16 +552,16 @@
    "obs": "ex-linha não usado: repetia Reinaldo, Dario, 1971 e o Galo x Seleção de 1969 (carrossel de 29/12)"
   },
   {
-   "data": null,
+   "data": "2026-12-22 19:30",
    "formato": "reel narrado (time em campo)",
    "tema": "Time das contratações mais caras (Transfermarkt): 11 titulares por €56,9 mi; Júnior Santos €7,6 mi, 28 jogos e 2 gols; CTA 'você pagaria R$ 1 por esse time?'",
-   "status": "RASCUNHO com voz genérica, enviado ao dono em 22/12; ele pediu Reel narrado e trocar a data com um post agendado (qual, a definir)",
-   "arquivo": "assets/reels/base/time-caras-generica.mp4",
+   "status": "agendado (voz final do Marcelo, aprovado pelo dono)",
+   "arquivo": "assets/reels/base/time-caras-base.mp4 (base sem voz; vídeo final no ElevenLabs, flow HmyVERkcjH3ypiup5lSL)",
    "spec": "automacao/videos/time_caras.py + automacao/videos/caras/narracao.txt",
-   "buffer_post": null,
+   "buffer_post": "6b2a80d2819b3ab22ac1c0e0",
    "narrado": true,
    "collab": false,
-   "obs": "ideia do dono; tirados a pedido dele os jogos do Victor, o banco e o Hulk"
+   "obs": "ideia do dono; abertura com Júnior Santos (€7,6 mi, 2 gols); sem banco e Hulk; CTA 'você pagaria um real por esse time?'; pronúncia: Zaratcho e Cuêio no texto da voz"
   }
  ],
  "metricas": [
@@ -704,7 +704,7 @@
    "decisao": "Reel Linha do tempo 01 para 23/12 10:00; Stories de 22/12 prontos para aprovação; sem post normal novo",
    "motivo": "post normal de hoje já agendado (carrossel Iugoslávia, 19:30) e calendário coberto até 31/12; Buffer com 10 de 10; notícias sem nada especial",
    "metricas": "Iugoslávia animado 27,5 mil de alcance e 1.019 compartilhamentos; Torneio Aberto 1937 12,5 mil e 193 em 1 dia; Impostor 1,1 mil; Conexões 415; Nova Lima 288",
-   "pendente": "média de público (rascunho aprovado) para 27/12 19:00 quando houver vaga; Arena MRV em rascunho"
+   "pendente": "dono pediu (22/12): conforme os agendados forem saindo, repor na fila: carrossel Iugoslávia 1968 (rascunho, data nova), média de público (27/12 19:00 ou próxima vaga); Arena MRV só com aval"
   }
  ],
  "desafios_reels": {
@@ -880,7 +880,7 @@
    "pasta": "automacao/stories/2026-12-22/",
    "enquete": "Lembrou os 11 da Conmebol 97? Lembrei todos / Travei",
    "link": "https://galometrics.com.br/jogador/taffarel/",
-   "chamada": "compartilhar o carrossel Galo x Iugoslávia 1968 (19h30): Conhecia essa história? Conhecia / Nunca ouvi falar"
+   "chamada": "compartilhar o Reel das contratações mais caras (19h30): Pagaria R$ 1 nesse time? Pagaria / Nem de graça"
   }
  ]
 }
