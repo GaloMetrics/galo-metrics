@@ -34,7 +34,7 @@ EXIB={'Angelo Preciado':'Preciado','Douglas Santos':'Douglas Santos','Matías Za
 TIT=[]
 for nm,x,y,pal in POS:
     c=CON[nm]; j=JOG[c['jogador']]
-    TIT.append(dict(nome=EXIB.get(nm,nm),eur=c['eur'],valor=val(c['eur']),jg='' if nm=='Victor' else f"{j['jogos']} J · {j['gols']} G",esc=c['ano'],x=x,y=y,t=tw(pal)))
+    TIT.append(dict(nome=EXIB.get(nm,nm),eur=c['eur'],valor=val(c['eur']),jg=f"{j['jogos']} J · {j['gols']} G",esc=c['ano'],x=x,y=y,t=tw(pal)))
 TOTAL=sum(p['eur'] for p in TIT)
 JS=JOG[CON['Júnior Santos']['jogador']]
 T_JOGO=tw('montamos')+0.2; T_JR=tw('Júnior'); T_TOTAL=tw('onze')-0.3; T_BANCO=T_TOTAL; T_CTA=tw('pagaria')-0.9
