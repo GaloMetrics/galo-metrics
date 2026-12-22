@@ -110,10 +110,15 @@ def escurece(im,t0,t,k=235):
     a=ease((t-t0)/0.4); ov=Image.new('L',(W,H),int(k*a)); im.paste(Image.new('RGB',(W,H),PRETO),(0,0),ov); return ImageDraw.Draw(im)
 def centro(d,y,tx,fo,col): d.text(((W-L(d,tx,fo))/2,y),tx,font=fo,fill=col)
 def mi(e): return ('%.1f'%(e/1e6)).replace('.',',')
-cmd=['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
-     '-i',VOZ,'-i',R+'/automacao/audio/hino-base.mp3',
-     '-filter_complex',f'[2:a]volume=0.10,afade=t=out:st={DUR-3}:d=3[h];[1:a]volume=1.0,apad[v];[v][h]amix=inputs=2:duration=longest:dropout_transition=0:normalize=0,alimiter=limit=0.95[a]',
+if VOZ=='-':  # base sem voz (a voz do ElevenLabs entra depois, no sandbox)
+    cmd=['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
+     '-i',R+'/automacao/audio/hino-base.mp3','-filter_complex',f'[1:a]volume=0.10,afade=t=out:st={DUR-3}:d=3,apad[a]',
      '-map','0:v','-map','[a]','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-t',str(DUR),OUT+'.tmp.mp4']
+else:
+    cmd=['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
+         '-i',VOZ,'-i',R+'/automacao/audio/hino-base.mp3',
+         '-filter_complex',f'[2:a]volume=0.10,afade=t=out:st={DUR-3}:d=3[h];[1:a]volume=1.0,apad[v];[v][h]amix=inputs=2:duration=longest:dropout_transition=0:normalize=0,alimiter=limit=0.95[a]',
+         '-map','0:v','-map','[a]','-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-t',str(DUR),OUT+'.tmp.mp4']
 QU=os.environ.get('QUADROS')
 if not QU: pr=subprocess.Popen(cmd,stdin=subprocess.PIPE)
 LISTA=[int(float(x)*FPS) for x in QU.split(',')] if QU else range(int(DUR*FPS))
