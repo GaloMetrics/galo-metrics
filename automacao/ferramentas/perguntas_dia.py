@@ -19,7 +19,7 @@ while True:
 G=collections.OrderedDict()
 for o in L:
     k=nrm(o.get('q',''))
-    if not k: continue
+    if not k or k=='teste da rotina': continue   # teste de 23/12/2026 (só o dono apaga)
     g=G.setdefault(k,{'q':o['q'],'n':0,'r':collections.Counter(),'bom':0,'ruim':0})
     if 'fb' in o: g['bom' if o['fb'] else 'ruim']+=1
     else: g['n']+=1; g['r'][o.get('r','')]+=1
