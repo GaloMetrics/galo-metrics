@@ -8064,3 +8064,34 @@ window.gmSeoTudo=function(){
   return out;
 };
 
+
+/* ---------- Tema de Natal (pedido do dono em 23/12/2026; some sozinho depois de 06/01/2027) ---------- */
+(function natal(){ try{
+  const hoje=new Date(), fim=new Date('2027-01-07T03:00:00Z'); if(hoje>=fim||document.getElementById('gm-natal-css')) return;
+  const css=`#gm-natal-faixa{position:relative;z-index:50;background:#171714;color:#f2ecdc;border-bottom:2px solid #c9962b;font:600 14px Oswald,Arial Narrow,sans-serif;letter-spacing:.3px;text-align:center;padding:8px 40px}
+#gm-natal-faixa b{color:#e5b52f;font-weight:700}#gm-natal-faixa a{color:#e5b52f;text-decoration:underline;margin-left:8px;white-space:nowrap}
+#gm-natal-faixa button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#f2ecdc;font-size:20px;line-height:1;cursor:pointer;padding:4px 8px}
+.logo{position:relative}.gm-gorro{position:absolute;left:-12px;top:-16px;width:34px;height:30px;pointer-events:none;transform:rotate(-18deg);z-index:2}
+#gm-neve{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+#gm-neve i{position:absolute;top:-12px;display:block;border-radius:50%;background:#fff;box-shadow:0 0 2px rgba(0,0,0,.35);opacity:.85;animation:gmNeve linear infinite}
+@keyframes gmNeve{0%{transform:translate3d(0,-12px,0)}50%{transform:translate3d(18px,50vh,0)}100%{transform:translate3d(-8px,105vh,0)}}
+@media (prefers-reduced-motion:reduce){#gm-neve{display:none}}`;
+  const st=document.createElement('style'); st.id='gm-natal-css'; st.textContent=css; document.head.appendChild(st);
+  const gorro='<svg class="gm-gorro" viewBox="0 0 34 30" aria-hidden="true"><path d="M4 24 C6 12 14 3 25 4 C29 5 31 9 30 14 C27 11 23 10 21 12 C20 17 21 21 22 24 Z" fill="#c0392b" stroke="#171714" stroke-width="1.2"/><rect x="2" y="22" width="22" height="6" rx="3" fill="#fbf6ea" stroke="#171714" stroke-width="1.2"/><circle cx="30" cy="15" r="3.4" fill="#fbf6ea" stroke="#171714" stroke-width="1.2"/></svg>';
+  const pronto=()=>{
+    document.querySelectorAll('.logo').forEach(l=>{ if(!l.querySelector('.gm-gorro')) l.insertAdjacentHTML('afterbegin',gorro); });
+    let fechou=false; try{ fechou=localStorage.getItem('gm-natal-fechou')==='1'; }catch(e){}
+    if(!fechou&&!document.getElementById('gm-natal-faixa')){
+      const f=document.createElement('div'); f.id='gm-natal-faixa';
+      f.innerHTML='🎄 <b>Feliz Natal, Massa!</b> Que 2027 venha com muito Galo. <a href="#desafios">Jogue os desafios de hoje</a><button aria-label="Fechar">×</button>';
+      f.querySelector('button').onclick=()=>{ f.remove(); try{ localStorage.setItem('gm-natal-fechou','1'); }catch(e){} };
+      document.body.insertBefore(f,document.body.firstChild);
+    }
+    if(!document.getElementById('gm-neve')){
+      const n=document.createElement('div'); n.id='gm-neve'; const q=window.innerWidth<700?22:40; let h='';
+      for(let i=0;i<q;i++){ const s=(2+Math.random()*4).toFixed(1); h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${s}px;height:${s}px;animation-duration:${(9+Math.random()*10).toFixed(1)}s;animation-delay:-${(Math.random()*18).toFixed(1)}s"></i>`; }
+      n.innerHTML=h; document.body.appendChild(n);
+    }
+  };
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',pronto); else pronto();
+}catch(e){} })();
