@@ -8065,31 +8065,52 @@ window.gmSeoTudo=function(){
 };
 
 
-/* ---------- Tema de Natal (pedido do dono em 23/12/2026; some sozinho depois de 06/01/2027) ---------- */
-(function natal(){ try{
-  const hoje=new Date(), fim=new Date('2027-01-07T03:00:00Z'); if(hoje>=fim||document.getElementById('gm-natal-css')) return;
+/* ---------- Tema de fim de ano (pedido do dono em 23/12/2026): Natal até 26/12, contagem para 2027 de 27 a 31/12, Feliz 2027 de 01 a 06/01; some sozinho em 07/01/2027 ---------- */
+(function fimDeAno(){ try{
+  let agora=Date.now(); try{ const m=location.search.match(/[?&]gmteste=([\dT:-]+)/); if(m) agora=new Date(m[1]+'-03:00').getTime(); }catch(e){}
+  const B=x=>new Date(x+'-03:00').getTime(); // horário de Brasília
+  if(agora>=B('2027-01-07T00:00:00')||document.getElementById('gm-natal-css')) return;
+  const fase=agora<B('2026-12-27T00:00:00')?'natal':agora<B('2027-01-01T00:00:00')?'contagem':'ano';
+  const JOGO='/jogo/100016-galo-x-minas-do-sul-2027-01-06/';
   const css=`#gm-natal-faixa{position:relative;z-index:50;background:#171714;color:#f2ecdc;border-bottom:2px solid #c9962b;font:600 14px Oswald,Arial Narrow,sans-serif;letter-spacing:.3px;text-align:center;padding:8px 40px}
 #gm-natal-faixa b{color:#e5b52f;font-weight:700}#gm-natal-faixa a{color:#e5b52f;text-decoration:underline;margin-left:8px;white-space:nowrap}
+#gm-natal-faixa .gm-rel{font-variant-numeric:tabular-nums;color:#e5b52f;font-weight:700}
 #gm-natal-faixa button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#f2ecdc;font-size:20px;line-height:1;cursor:pointer;padding:4px 8px}
 .logo{position:relative}.gm-gorro{position:absolute;left:-12px;top:-16px;width:34px;height:30px;pointer-events:none;transform:rotate(-18deg);z-index:2}
 #gm-neve{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
 #gm-neve i{position:absolute;top:-12px;display:block;border-radius:50%;background:#fff;box-shadow:0 0 2px rgba(0,0,0,.35);opacity:.85;animation:gmNeve linear infinite}
+#gm-neve.conf i{border-radius:1px;box-shadow:none;opacity:.9;animation-name:gmConf}
 @keyframes gmNeve{0%{transform:translate3d(0,-12px,0)}50%{transform:translate3d(18px,50vh,0)}100%{transform:translate3d(-8px,105vh,0)}}
+@keyframes gmConf{0%{transform:translate3d(0,-12px,0) rotate(0)}50%{transform:translate3d(22px,50vh,0) rotate(360deg)}100%{transform:translate3d(-10px,105vh,0) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){#gm-neve{display:none}}`;
   const st=document.createElement('style'); st.id='gm-natal-css'; st.textContent=css; document.head.appendChild(st);
   const gorro='<svg class="gm-gorro" viewBox="0 0 34 30" aria-hidden="true"><path d="M4 24 C6 12 14 3 25 4 C29 5 31 9 30 14 C27 11 23 10 21 12 C20 17 21 21 22 24 Z" fill="#c0392b" stroke="#171714" stroke-width="1.2"/><rect x="2" y="22" width="22" height="6" rx="3" fill="#fbf6ea" stroke="#171714" stroke-width="1.2"/><circle cx="30" cy="15" r="3.4" fill="#fbf6ea" stroke="#171714" stroke-width="1.2"/></svg>';
+  const p2=n=>String(n).padStart(2,'0');
+  const texto=t=>{
+    if(fase==='natal') return '🎄 <b>Feliz Natal, Massa!</b> Que 2027 venha com muito Galo. <a href="#desafios">Jogue os desafios de hoje</a>';
+    if(fase==='contagem'){ const ms=B('2027-01-01T00:00:00')-t;
+      if(ms<=0) return '🎆 <b>Feliz 2027, Massa!</b> O Galo volta em 06/01, contra o Minas do Sul, na Arena MRV. <a href="'+JOGO+'">Ver o jogo</a>';
+      if(ms<864e5){ const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3); return '🎆 <b>Hoje tem virada!</b> Faltam <span class="gm-rel">'+p2(h)+':'+p2(m)+':'+p2(s)+'</span> para 2027. <a href="#desafios">Jogue os desafios enquanto isso</a>'; }
+      const d=Math.ceil(ms/864e5); return '🎆 <b>Faltam '+d+' dias para 2027.</b> E o Galo volta em 06/01, contra o Minas do Sul, na Arena MRV. <a href="'+JOGO+'">Ver o jogo</a>'; }
+    const dj=Math.round((B('2027-01-06T00:00:00')-B(new Date(t-3*36e5).toISOString().slice(0,10)+'T00:00:00'))/864e5);
+    if(dj<=0) return '🐓 <b>É hoje!</b> O primeiro jogo de 2027: Galo x Minas do Sul, 20h, Arena MRV. <a href="'+JOGO+'">Ver o jogo</a>';
+    return '🥂 <b>Feliz 2027, Massa!</b> '+(dj===1?'Amanhã':'Faltam '+dj+' dias para')+' o primeiro jogo do ano: Galo x Minas do Sul, 06/01, Arena MRV. <a href="'+JOGO+'">Ver o jogo</a>';
+  };
   const pronto=()=>{
-    document.querySelectorAll('.logo').forEach(l=>{ if(!l.querySelector('.gm-gorro')) l.insertAdjacentHTML('afterbegin',gorro); });
-    let fechou=false; try{ fechou=localStorage.getItem('gm-natal-fechou')==='1'; }catch(e){}
+    if(fase==='natal') document.querySelectorAll('.logo').forEach(l=>{ if(!l.querySelector('.gm-gorro')) l.insertAdjacentHTML('afterbegin',gorro); });
+    const chave='gm-fimdeano-fechou-'+fase; let fechou=false; try{ fechou=localStorage.getItem(chave)==='1'; }catch(e){}
     if(!fechou&&!document.getElementById('gm-natal-faixa')){
       const f=document.createElement('div'); f.id='gm-natal-faixa';
-      f.innerHTML='🎄 <b>Feliz Natal, Massa!</b> Que 2027 venha com muito Galo. <a href="#desafios">Jogue os desafios de hoje</a><button aria-label="Fechar">×</button>';
-      f.querySelector('button').onclick=()=>{ f.remove(); try{ localStorage.setItem('gm-natal-fechou','1'); }catch(e){} };
+      f.innerHTML='<span class="gm-txt">'+texto(agora)+'</span><button aria-label="Fechar">×</button>';
+      f.querySelector('button').onclick=()=>{ f.remove(); try{ localStorage.setItem(chave,'1'); }catch(e){} };
       document.body.insertBefore(f,document.body.firstChild);
+      if(fase==='contagem'){ const t0=Date.now(), a0=agora; const tk=setInterval(()=>{ const e=f.querySelector('.gm-txt'); if(!document.body.contains(f)) return clearInterval(tk); e.innerHTML=texto(a0+Date.now()-t0); },1000); }
     }
     if(!document.getElementById('gm-neve')){
-      const n=document.createElement('div'); n.id='gm-neve'; const q=window.innerWidth<700?22:40; let h='';
-      for(let i=0;i<q;i++){ const s=(2+Math.random()*4).toFixed(1); h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${s}px;height:${s}px;animation-duration:${(9+Math.random()*10).toFixed(1)}s;animation-delay:-${(Math.random()*18).toFixed(1)}s"></i>`; }
+      const n=document.createElement('div'); n.id='gm-neve'; const conf=fase!=='natal'; if(conf) n.className='conf';
+      const cores=['#e5b52f','#c9962b','#fbf6ea','#f2ecdc','#c0392b']; const q=window.innerWidth<700?22:40; let h='';
+      for(let i=0;i<q;i++){ const s=conf?(4+Math.random()*4):(2+Math.random()*4), w=s.toFixed(1), hh=(conf?s*0.5:s).toFixed(1);
+        h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${w}px;height:${hh}px;${conf?'background:'+cores[i%cores.length]+';':''}animation-duration:${(9+Math.random()*10).toFixed(1)}s;animation-delay:-${(Math.random()*18).toFixed(1)}s"></i>`; }
       n.innerHTML=h; document.body.appendChild(n);
     }
   };
