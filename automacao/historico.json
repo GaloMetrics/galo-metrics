@@ -589,6 +589,33 @@
    "buffer_post": "6b2bbd53b215087c462974bc",
    "sem_resposta": false,
    "obs": "ep02 a ep05 repetiam jogadores dos últimos 30 dias; Fred trocado por Paulinho (página do Fred mostra 2016 a 2026, conferir)"
+  },
+  {
+   "data": "2026-12-28 19:30",
+   "formato": "reel narrado animado (história, episódio 3)",
+   "tema": "Campeão do Gelo: excursão à Europa em 1950 (10 jogos, 5V 3E 2D)",
+   "status": "agendado",
+   "narrado": true,
+   "voz": "Marcelo (ElevenLabs, eleven_v4)",
+   "collab": false,
+   "aprovado": "roteiro aprovado pelo dono em 23/12/2026",
+   "arquivo": "assets/reels/base/historia-gelo-1950.mp4 (base sem voz; o final fica no ElevenLabs, flow jhuzmqfW1bPeyK7q7p7w)",
+   "buffer_post": "6b2bdbb205e4ac11750ab6dd",
+   "duracao_s": 82.6
+  },
+  {
+   "data": "2027-01-04 19:30",
+   "formato": "reel narrado animado (história, episódio 4)",
+   "tema": "Galo 2 x 1 Brasil de Pelé (1969): antes (Eliminatórias 6 em 6) e depois (Copa de 1970)",
+   "status": "RASCUNHO no Buffer com data preenchida: Buffer cheio (10 de 10); passar para agendado (edit_post saveToDraft false) quando abrir vaga",
+   "narrado": true,
+   "voz": "Marcelo (ElevenLabs, eleven_v4)",
+   "collab": false,
+   "aprovado": "roteiro aprovado pelo dono em 23/12/2026, sem a frase do Centro Atleticano de Memória",
+   "arquivo": "assets/reels/base/historia-brasil-1969.mp4 (base sem voz; o final fica no ElevenLabs, flow 3UU9TQgF6pjYUeSRsHFL)",
+   "buffer_post": "6b2bdd2a99c01d442d5d7227",
+   "duracao_s": 61.6,
+   "obs": "o carrossel Galo x Brasil de Pelé (29/12) repete o tema; dono não decidiu"
   }
  ],
  "metricas": [

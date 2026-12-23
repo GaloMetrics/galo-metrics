@@ -67,6 +67,7 @@ Conclusões (valem até a próxima revisão):
   3. creative_attach_reference_file com a URL do vídeo, no mesmo flow.
   4. Nó "sandbox" (modelo eleven_sandbox, entradas clip e voice) que junta: ffmpeg com loudnorm I=-15 na voz, apad, amix duration=first normalize=0, vídeo em copy. O nó devolve download_url (creative_execute_sandbox não devolve).
   5. upload_asset do Buffer com esse download_url e criar o post.
+  - Atenção (23/12/2026): não aplicar apad direto na voz num comando separado (gera arquivo infinito e o nó estoura o tempo). Use apad só dentro do filtro do amix e ffmpeg com -nostdin.
 - Texto: português falado, frases curtas, gancho na primeira frase (um número ou um nome forte), sem travessões. Chamar o clube de Galo. Nada de "hoje" ou "ontem". Fechar com "Mais números do Galo em galometrics.com.br".
 - A narração manda no ritmo: cada barra, jogador ou número entra quando a voz fala dele. O hino instrumental fica baixo por baixo da voz.
 - Escudo do Cruzeiro nos vídeos: de cabeça para baixo e em preto e branco (pedido do dono em 19/12/2026; ranking_narrado.py já faz).
