@@ -46,20 +46,21 @@ cena({nome:'Gancho',ini:0,fim:8.1,trans:'whip',humor:'frio',
  }});
 
 /* 2 · Avião: Rio, Recife, Dacar, Lisboa, Zurique, Frankfurt */
-const ROTA=[['RIO',150,1460,8.6],['RECIFE',300,1250,10.32],['DACAR',470,1040,11.0],['LISBOA',650,820,11.76],['ZURIQUE',820,640,12.56],['FRANKFURT',930,480,13.1]];
+const MV=(x,y)=>[x*1.2,y*1.2+380];
+const ROTA=[['RIO',...MV(161.46,967.98),8.6,30,-25,'start'],['RECIFE',...MV(252.86,804.14),10.32,30,-25,'start'],['DACAR',...MV(445.15,553.42),11.0,30,-25,'start'],['LISBOA',...MV(536.66,288.47),11.76,-30,12,'end'],['ZURIQUE',...MV(731.59,193.1),12.56,-30,45,'end'],['FRANKFURT',...MV(733.14,162.89),13.1,-30,-28,'end']];
 cena({nome:'Avião',ini:8.1,fim:13.4,trans:'corte',humor:'quente',
  montar(g){
-  camada(g,.15,`<rect x="-400" y="-400" width="1880" height="2700" fill="#f2d7a2"/>`+nuvem(60,300,1.2,.8)+nuvem(700,1700,1.4,.8)+nuvem(780,1100,1,.6));
-  camada(g,.35,`<path class="ol" fill="#cdb98a" d="M-300 1200 Q60 1100 180 1500 Q260 1800 -300 2000Z"/><path class="ol" fill="#cdb98a" d="M380 1240 Q560 1060 520 900 Q700 700 1300 560 V1400 Q760 1300 380 1240Z"/><text x="40" y="1700" font-family="GMCond" font-size="54" fill="#8a7650">BRASIL</text><text x="760" y="860" font-family="GMCond" font-size="54" fill="#8a7650">EUROPA</text><text x="560" y="1150" font-family="GMCond" font-size="40" fill="#8a7650">ÁFRICA</text>`);
-  this.rota=camada(g,.6,`<path id="rt" d="M${ROTA.map(r=>r[1]+' '+r[2]).join(' L')}" fill="none" stroke="#1b1714" stroke-width="8" stroke-dasharray="22 16"/>`+ROTA.map((r,i)=>`<g id="pt${i}" transform="translate(${r[1]},${r[2]})"><circle class="ol" r="20" fill="#e5b52f"/><text x="${i%2?-30:30}" y="-30" text-anchor="${i%2?'end':'start'}" font-family="GMCond" font-size="50" fill="#1b1714">${r[0]}</text></g>`).join(''));
-  this.av=camada(g,.8,`<g id="aviao"><path class="ol" fill="#fbf6ea" d="M-110 0 Q-100 -26 -40 -24 H90 Q130 -20 130 0 Q130 20 90 24 H-40 Q-100 26 -110 0Z"/><path class="ol" fill="#c9372c" d="M-10 -20 L-60 -110 H-20 L50 -20Z M-10 20 L-60 110 H-20 L50 20Z"/><path class="ol" fill="#c9372c" d="M-100 -10 L-130 -60 H-104 L-80 -14Z"/>${[0,1,2,3].map(i=>`<circle cx="${-20+i*30}" cy="-4" r="7" fill="#1b1714"/>`).join('')}</g>`);
+  camada(g,.15,`<rect x="-400" y="-400" width="1880" height="2700" fill="#efe2bd"/>`);
+  camada(g,1,`<g transform="translate(0,380) scale(1.2)">${MAPA_VOO}</g>`);
+  this.rota=camada(g,1,`<path id="rt" d="M${ROTA.map(r=>r[1]+' '+r[2]).join(' L')}" fill="none" stroke="#c9372c" stroke-width="7" stroke-dasharray="20 14"/>`+ROTA.map((r,i)=>`<g id="pt${i}" transform="translate(${r[1]},${r[2]})"><circle class="ol" r="16" fill="#e5b52f"/><text x="${r[4]}" y="${r[5]}" text-anchor="${r[6]}" font-family="GMCond" font-size="46" fill="#1b1714" stroke="#efe2bd" stroke-width="8" paint-order="stroke">${r[0]}</text></g>`).join(''));
+  this.av=camada(g,1,`<g id="aviao"><path class="ol" fill="#fbf6ea" d="M-110 0 Q-100 -26 -40 -24 H90 Q130 -20 130 0 Q130 20 90 24 H-40 Q-100 26 -110 0Z"/><path class="ol" fill="#c9372c" d="M-10 -20 L-60 -110 H-20 L50 -20Z M-10 20 L-60 110 H-20 L50 20Z"/><path class="ol" fill="#c9372c" d="M-100 -10 L-130 -60 H-104 L-80 -14Z"/>${[0,1,2,3].map(i=>`<circle cx="${-20+i*30}" cy="-4" r="7" fill="#1b1714"/>`).join('')}</g>`);
  },
- camera:[[0,540,1000,1.0,0],[5.3,600,900,1.06,0]],
+ camera:[[0,540,960,1.0,0],[5.3,540,960,1.02,0]],
  tick(l,t){
   let i=0;while(i<ROTA.length-1&&t>=ROTA[i+1][3])i++;
   const a=ROTA[i],b=ROTA[Math.min(i+1,ROTA.length-1)];const k=b===a?1:ease((t-a[3])/(b[3]-a[3]));
   const x=lerp(a[1],b[1],k),y=lerp(a[2],b[2],k)-Math.sin(k*Math.PI)*30,ang=Math.atan2(b[2]-a[2],b[1]-a[1])*180/Math.PI;
-  $('aviao').setAttribute('transform',`translate(${x},${y-40}) rotate(${ang}) scale(.9)`);
+  $('aviao').setAttribute('transform',`translate(${x},${y-75}) rotate(${ang}) scale(.72)`);
   ROTA.forEach((r,j)=>{const kk=clamp((t-r[3]+.1)/.3,0,1);$('pt'+j).setAttribute('transform',`translate(${r[1]},${r[2]}) scale(${back(kk)})`);});
  }});
 
@@ -215,19 +216,20 @@ cena({nome:'Paris',ini:48.35,fim:55.55,trans:'whip',humor:'frio2',
 
 /* 9 · Mapa: 10 jogos, 5 países e o Sarre; 5V 3E 2D; 250 mil */
 const PONTOS=[['MUNIQUE',11.575,48.137],['HAMBURGO',9.993,53.551],['BREMEN',8.802,53.079],['GELSENKIRCHEN',7.086,51.517],['VIENA',16.373,48.208],['SAARBRÜCKEN',6.997,49.240],['BRUXELAS',4.352,50.850],['BRAUNSCHWEIG',10.521,52.269],['LUXEMBURGO',6.130,49.611],['PARIS',2.352,48.857]];
-const px=lon=>140+(lon-1.5)*56, py=lat=>1520-(lat-47.5)*120;
+const ME=[[571.21,591.5],[498.87,245.79],[453.32,276.35],[384.57,375.63],[775.72,573.3],[377.1,521.52],[272.88,413.54],[520.69,327.75],[341.73,496.56],[180.77,534.73]].map(([x,y])=>[x*1.2,y*1.2+720]);
+const NOME_EUR=[[34,12,'start'],[34,12,'start'],[-34,12,'end'],[-34,-14,'end'],[-34,12,'end'],[34,44,'start'],[-34,12,'end'],[34,12,'start'],[-34,-14,'end'],[-34,12,'end']];
 cena({nome:'Mapa',ini:55.55,fim:68.12,trans:'subida',humor:'',
  montar(g){
   camada(g,.1,`<rect x="-400" y="-400" width="1880" height="2700" fill="#1b1714"/>`);
-  camada(g,.4,`<path class="ol" fill="#3b342c" stroke="#e5b52f" d="M80 1560 L110 1380 L150 1240 L280 1000 L400 820 L540 760 L700 820 L800 960 L960 1180 L1050 1400 L1020 1560 L760 1620 L460 1640 L240 1620Z"/>`
-   +PONTOS.map((p,i)=>`<g id="mp${i}" transform="translate(${px(p[1])},${py(p[2])})"><circle class="ol" r="22" fill="#e5b52f"/><text y="9" text-anchor="middle" font-family="GMCond" font-size="26" fill="#1b1714">${i+1}</text></g>`).join('')
-   +`<g id="sarre" transform="translate(${px(6.997)},${py(49.24)})"><circle r="60" fill="none" stroke="#fbf6ea" stroke-width="8" stroke-dasharray="14 10"/><text x="-70" y="120" text-anchor="middle" font-family="GMCond" font-size="44" fill="#fbf6ea">SARRE</text><text x="-70" y="160" text-anchor="middle" font-family="GMCond" font-size="30" fill="#e5b52f">1947 · 1956</text></g>`);
+  camada(g,1,`<g transform="translate(0,720) scale(1.2)">${MAPA_EUR}</g>`
+   +PONTOS.map((p,i)=>`<g id="mp${i}" transform="translate(${ME[i][0]},${ME[i][1]})"><circle class="ol" r="20" fill="#e5b52f"/><text y="9" text-anchor="middle" font-family="GMCond" font-size="24" fill="#1b1714">${i+1}</text><text x="${NOME_EUR[i][0]}" y="${NOME_EUR[i][1]}" text-anchor="${NOME_EUR[i][2]}" font-family="GMCond" font-size="30" fill="#fbf6ea" stroke="#171714" stroke-width="7" paint-order="stroke">${p[0]}</text></g>`).join('')
+   +`<g id="sarre" transform="translate(${ME[5][0]},${ME[5][1]})"><circle r="58" fill="none" stroke="#fbf6ea" stroke-width="7" stroke-dasharray="14 10"/><text x="0" y="130" text-anchor="middle" font-family="GMCond" font-size="44" fill="#fbf6ea" stroke="#171714" stroke-width="8" paint-order="stroke">SARRE</text><text x="0" y="170" text-anchor="middle" font-family="GMCond" font-size="30" fill="#e5b52f" stroke="#171714" stroke-width="6" paint-order="stroke">1947 · 1956</text></g>`);
   this.cont=camada(g,1,[['5','VITÓRIAS','#e5b52f',61.04],['3','EMPATES','#fbf6ea',62.2],['2','DERROTAS','#8f8a80',63.36]].map(([n,tx,c,a],i)=>`<g id="ct${i}" data-a="${a}" transform="translate(${200+i*340},590)"><rect class="ol" x="-140" y="-130" width="280" height="250" rx="18" fill="#2a241c" stroke="${c}"/><text y="40" text-anchor="middle" font-family="GMCond" font-size="170" fill="${c}">${n}</text><text y="100" text-anchor="middle" font-family="GMCond" font-size="44" fill="#fbf6ea">${tx}</text></g>`).join(''));
  },
- camera:[[0,540,1150,1.1,0],[2.4,560,1250,1.25,0],[5.0,540,1150,1.05,0],[5.45,540,960,1.0,0],[12.57,540,960,1.0,0]],
+ camera:[[0,540,1150,1.08,0],[2.4,520,1250,1.15,0],[5.0,540,1150,1.05,0],[5.45,540,960,1.0,0],[12.57,540,960,1.0,0]],
  tick(l,t){
-  PONTOS.forEach((p,i)=>{const k=clamp((t-55.6-i*.09)/.25,0,1);$('mp'+i).setAttribute('transform',`translate(${px(p[1])},${py(p[2])}) scale(${back(k)})`);});
-  const ks=clamp((t-58.0)/.3,0,1); $('sarre').setAttribute('opacity',ks*(t<61?1:.35)); $('sarre').setAttribute('transform',`translate(${px(6.997)},${py(49.24)}) scale(${1+.08*Math.sin(t*6)})`);
+  PONTOS.forEach((p,i)=>{const k=clamp((t-55.6-i*.09)/.25,0,1);$('mp'+i).setAttribute('transform',`translate(${ME[i][0]},${ME[i][1]}) scale(${back(k)})`);});
+  const ks=clamp((t-58.0)/.3,0,1); $('sarre').setAttribute('opacity',ks*(t<61?1:.35)); $('sarre').setAttribute('transform',`translate(${ME[5][0]},${ME[5][1]}) scale(${1+.08*Math.sin(t*6)})`);
   [0,1,2].forEach(i=>{const e=$('ct'+i),a=+e.dataset.a,k=clamp((t-a)/.35,0,1);e.setAttribute('opacity',k);e.setAttribute('transform',`translate(${200+i*340},${590+(1-back(k))*80})`);});
  }});
 

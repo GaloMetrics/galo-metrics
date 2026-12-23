@@ -12,7 +12,7 @@ while i<len(W):
     if tx=='mil' and i+3<len(W) and W[i+1]['text']=='oitocentos': out.append({'t':w['start'],'d':round(W[i+3]['end']-w['start'],3),'p':'1860,'}); i+=4; continue
     out.append({'t':w['start'],'d':round(w['end']-w['start'],3),'p':tx}); i+=1
 s=open('../iugoslavia/v2/template.html').read()
-a=s.index("const AMARELO="); b=s.index("const FIM=38.66;")+len("const FIM=38.66;"); s=s[:a]+open('cenas.js').read()+s[b:]
+a=s.index("const AMARELO="); b=s.index("const FIM=38.66;")+len("const FIM=38.66;"); s=s[:a]+open('mapas.js').read()+open('cenas.js').read()+s[b:]
 a=s.index("const GOLS=[["); b=s.index("/* ====",a); s=s[:a]+open('hud.js').read()+s[b:]
 s=re.sub(r'  <div class="card ouro" id="cVice".*?(?=  <div id="leg">)','',s,flags=re.S)
 T=[("const DUR = 44.3;","const DUR = 82.6;"),("escala=narr.duration/44.24","escala=1"),("const R=rnd(1968)","const R=rnd(1950)"),

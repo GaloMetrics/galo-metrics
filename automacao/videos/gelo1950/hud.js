@@ -5,7 +5,7 @@ const PLAC=[[22.9,28.0,'1860','#f3efe6','#1b1714',[[23.16,'1 x 0'],[23.44,'2 x 1
  [54.1,55.55,'STADE FRANÇAIS','#c9372c','#fbf6ea',[[54.64,'2 x 1']]]];
 /* cartões: [texto, classe, topo, início, fim] */
 const CARDS=[['1950','ouro',470,0.24,4.5],['EUROPA DO PÓS-GUERRA','tinta',580,3.0,5.2],['CAMPEÃO DO GELO','ouro',500,6.4,8.05],
- ['2 DIAS DE AVIÃO','tinta',360,8.4,13.3],['PRIMEIRA NEVE DA VIDA','ouro',840,14.6,15.85],['SEM ROUPA DE FRIO','tinta',840,16.9,18.25],['AGASALHOS NA CIDADE','ouro',840,18.6,20.3],
+ ['2 DIAS DE AVIÃO','tinta',300,8.4,13.3],['PRIMEIRA NEVE DA VIDA','ouro',840,14.6,15.85],['SEM ROUPA DE FRIO','tinta',840,16.9,18.25],['AGASALHOS NA CIDADE','ouro',840,18.6,20.3],
  ['ESTREIA · MUNIQUE','tinta',500,20.5,22.8],['40 MIL ALEMÃES','ouro',1380,26.3,28.0],['TORNEIO DE INVERNO','ouro',500,32.1,33.4],
  ['SELEÇÃO ALEMÃ: 0 JOGOS','tinta',1420,36.6,39.9],['GELSENKIRCHEN','ouro',500,40.1,41.5],
  ['VIENA','ouro',380,43.6,45.4],['KAFUNGA E MÃO DE ONÇA','tinta',500,45.5,48.2],
