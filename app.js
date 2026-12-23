@@ -451,7 +451,7 @@ function vTemporadas(params){
     {k:'ap',t:'Aprov.',n:1,f:o=>o.apT},{k:'art',t:'Artilheiro',f:o=>o.artN?`${esc(nomeV(o.artN))} (${o.art})`:'–'}],rows,'ano',500),0);
   return `<div class="kicker">Ano a ano</div><h1>Temporadas</h1><p class="seg"><a class="${modo==='temp'?'more':'ghost'}" href="#temporadas">Por temporada</a> <a class="${modo==='ano'?'more':'ghost'}" href="#temporadas?modo=ano">Por ano (calendário)</a></p><p class="count">${modo==='temp'?'Temporada esportiva: quando uma competição termina no ano seguinte, como o Brasileiro 2020 (até fevereiro de 2021) ou Mineiros antigos, os jogos contam na temporada em que ela começou.':'Ano do calendário: cada jogo conta no ano em que foi disputado.'} Clique no título de uma coluna para ordenar. Em empate, o ano mais recente vem primeiro.</p><div id="ttab" class="tscroll" style="margin-top:12px"></div>`;
 }
-function vTemporada(y){
+function vTemporada(y){ y=String(y).replace(/\D/g,'').slice(0,4);
   const l=J.filter(j=>String(j.temporada)===y); const r=rec(l); const ult=l.reduce((m,j)=>j.data>m?j.data:m,''), pri=l.reduce((m,j)=>!m||j.data<m?j.data:m,''); const notaT=ult.slice(0,4)>y?`<p class="note">A temporada ${y} foi até ${fmtD(ult)}: ${l.filter(j=>j.data.slice(0,4)>y).length} jogos dela foram disputados em ${ult.slice(0,4)}.</p>`:''; const empr=J.filter(j=>j.data.slice(0,4)===y&&String(j.temporada)!==y).length; const notaA=empr?`<p class="count">${empr} jogos disputados em ${y} contam na temporada ${+y-1}. <a href="#temporadas?modo=ano">Ver por ano do calendário →</a></p>`:'';
   const byC={}; l.forEach(j=>(byC[j.competicao] ||= []).push(j));
   return `<a class="back" href="#temporadas">← Temporadas</a><div class="kicker">Temporada</div><h1>${y}</h1>${notaT}${notaA}${tiles(r)}${resultBar(r)}
@@ -2921,7 +2921,7 @@ function route0(){
   else if(h==='temporadas') html=vTemporadas(params);
   else if(h==='duplas') html=vDuplas(params);
   /* camisas: fora do ar até a autorização do Football Kit Archive (17/12/2026) */
-  else if(h.startsWith('temporada-')) {html=vTemporada(h.slice(10)); sec='temporadas';}
+  else if(h.startsWith('temporada-')) {const y=h.slice(10); html=/^\d{4}$/.test(y)?vTemporada(y):vTemporadas({}); sec='temporadas';}   // só ano de 4 dígitos (segurança: o ano vai para o HTML)
   else if(h==='tecnicos') html=vTecnicos();
   else if(h==='arena-mrv-100') {html=vArena100(); sec='mrv100';}
   else if(h==='everson-400') {html=vEverson400(); sec='ev400';}
@@ -3957,7 +3957,7 @@ function blocoTorcida(j, campo='aval', id=j&&j.id, titulo='Avaliações da torci
   return head+`<div class="torc">
     ${notas.length?`<div class="torc-res"><div class="torc-med"><b>${fmtNota(med.toFixed(1))}</b>${starsHTML(Math.round(med*2)/2,'stx-m')}<span class="uf">${notas.length} ${notas.length===1?'nota':'notas'}</span></div>
     <div class="torc-hist" aria-label="Distribuição das notas">${starsHTML(0.5,'stx-xs')}<div class="bars">${hist.map((n,i)=>`<span title="${n} ${n===1?'nota':'notas'} de ${fmtNota((i+1)/2)}" style="height:${Math.max(3,n/mx*100)}%"></span>`).join('')}</div>${starsHTML(5,'stx-xs')}</div></div>`:''}
-    <div class="torc-list">${L.slice(0,40).map(x=>`<div class="torc-it">${((RKU[x.uid]||{}).pub||{}).foto?`<img class="torc-av" src="${esc(RKU[x.uid].pub.foto)}" alt="" referrerpolicy="no-referrer">`:`<span class="torc-av" aria-hidden="true">${esc((x.ap||'?').trim()[0]||'?').toUpperCase()}</span>`}<div><div class="torc-top"><b>${linkTorcedor(x.uid,x.ap)}</b>${ehCriador(x.uid)?seloCriador():''}${seloPrimeiro(numPrimeiro(x.uid))}${x.n?starsHTML(x.n,'stx-s'):''}${x.est?'<span class="tag light">no estádio</span>':''}${x.uid===GUID?'<span class="tag">você</span>':''}</div>${x.t?`<p>${esc(x.t)}</p>`:''}${x.cr?`<small class="uf">Craque: ${esc(nomeV(x.cr))}</small>`:''}</div></div>`).join('')}</div></div>`;
+    <div class="torc-list">${L.slice(0,40).map(x=>`<div class="torc-it">${((RKU[x.uid]||{}).pub||{}).foto?`<img class="torc-av" src="${esc(fotoOk(RKU[x.uid].pub.foto))}" alt="" referrerpolicy="no-referrer">`:`<span class="torc-av" aria-hidden="true">${esc((x.ap||'?').trim()[0]||'?').toUpperCase()}</span>`}<div><div class="torc-top"><b>${linkTorcedor(x.uid,x.ap)}</b>${ehCriador(x.uid)?seloCriador():''}${seloPrimeiro(numPrimeiro(x.uid))}${x.n?starsHTML(x.n,'stx-s'):''}${x.est?'<span class="tag light">no estádio</span>':''}${x.uid===GUID?'<span class="tag">você</span>':''}</div>${x.t?`<p>${esc(x.t)}</p>`:''}${x.cr?`<small class="uf">Craque: ${esc(nomeV(x.cr))}</small>`:''}</div></div>`).join('')}</div></div>`;
 }
 
 /* ---------- Abertura de pacotinho, uma figurinha por vez ---------- */
@@ -4097,6 +4097,7 @@ async function publicaResumo(){
     const ref=GDB.doc('rankuser/'+GUID); const s=await ref.get(); const o=s.exists?s.data():{res:{}};
     o.oculto=!!(DONO&&(G.perfil||{}).oculto); o.pub=r; o.ap=apAtual(o); o.visto=hojeStr(); await ref.set(o); RKU[GUID]=o; G.resumoPub=k; gSave(); }catch(e){}
 }
+const fotoOk=u=>/^https:\/\/lh\d\.googleusercontent\.com\//.test(String(u||''))?String(u):''; // foto de perfil só do Google (evita link de rastreio)
 const linkTorcedor=(uid,nome)=>esc(nome||'Torcedor'); // perfis só abrem pelo código, não por links espalhados
 /* Código do torcedor: 6 caracteres derivados da conta; é o único jeito de achar um perfil */
 const COD_ALF='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // sem O, 0, I e 1 para não confundir
@@ -4114,7 +4115,7 @@ function vTorcedores(){
   <p class="lede">Os perfis não aparecem para qualquer um: só abre o perfil de quem tem o código. Mande o seu para os amigos e peça o deles.</p>
   ${meu?`<div class="cod-box"><span class="osw">Seu código de torcedor</span><b>${meu}</b><button type="button" class="ghost" id="trcopia">Copiar código e link</button></div>`:(window.GM_LOGIN?'<p class="count"><a href="javascript:GM_LOGIN()">Entre com sua conta Google</a> para ter seu código de torcedor.</p>':'')}
   <form id="trform" class="dono" style="max-width:520px"><label>Código do amigo<input id="trq" maxlength="6" placeholder="Ex.: 4K9Q2B" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.2em"></label><p id="trmsg" class="count" role="alert" style="color:var(--d)"></p><button type="submit" class="more">Abrir perfil</button></form>
-  <h2>Meus amigos</h2>${amigos.length?`<div class="trc-grid">${amigos.map(({c,u})=>{ const o=RKU[u], p=o.pub||{}; return `<div class="trc-it"><a href="#torcedor-${c}" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;flex:1">${p.foto?`<img src="${esc(p.foto)}" alt="" referrerpolicy="no-referrer">`:`<span class="torc-av">${esc((o.ap||'?').trim()[0]||'?').toUpperCase()}</span>`}<span><b>${esc(o.ap||'Torcedor')}</b><small class="uf">${p.fig!=null?`${N(p.fig)} figurinhas · ${p.conq||0} conquistas`:''}</small></span></a><button type="button" class="stx-limpa" data-tira="${c}" title="Tirar da lista">tirar</button></div>`; }).join('')}</div>`:'<p class="count">Quando você abrir o perfil de alguém pelo código, ele fica salvo aqui.</p>'}`;
+  <h2>Meus amigos</h2>${amigos.length?`<div class="trc-grid">${amigos.map(({c,u})=>{ const o=RKU[u], p=o.pub||{}; return `<div class="trc-it"><a href="#torcedor-${c}" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;flex:1">${p.foto?`<img src="${esc(fotoOk(p.foto))}" alt="" referrerpolicy="no-referrer">`:`<span class="torc-av">${esc((o.ap||'?').trim()[0]||'?').toUpperCase()}</span>`}<span><b>${esc(o.ap||'Torcedor')}</b><small class="uf">${p.fig!=null?`${N(p.fig)} figurinhas · ${p.conq||0} conquistas`:''}</small></span></a><button type="button" class="stx-limpa" data-tira="${c}" title="Tirar da lista">tirar</button></div>`; }).join('')}</div>`:'<p class="count">Quando você abrir o perfil de alguém pelo código, ele fica salvo aqui.</p>'}`;
 }
 function vTorcedor(cod){
   const uid=uidPorCodigo(decodeURIComponent(cod)); const o=uid&&(RKU||{})[uid];
@@ -4126,7 +4127,7 @@ function vTorcedor(cod){
   const pj=id=>D.jogadores.find(x=>slug(x.nome)===id);
   const rk=Object.values(o.res||{}).filter(x=>x&&x.d).reduce((s,x)=>s+(+x.pts||0),0);
   return `<a class="back" href="#torcedores">← Amigos</a><div class="kicker">Perfil do torcedor${uid===GUID?' · você':''}</div>
-  <div class="trc-head">${p.foto?`<img src="${esc(p.foto)}" alt="" referrerpolicy="no-referrer">`:`<span class="torc-av" style="width:64px;height:64px;font-size:28px">${esc(o.ap.trim()[0]||'?').toUpperCase()}</span>`}<h1 style="margin:0">${esc(o.ap)}</h1>${ehCriador(uid)?seloCriador():''}${seloPrimeiro(numPrimeiro(uid))}</div>${blocoPrimeiro(numPrimeiro(uid))}
+  <div class="trc-head">${p.foto?`<img src="${esc(fotoOk(p.foto))}" alt="" referrerpolicy="no-referrer">`:`<span class="torc-av" style="width:64px;height:64px;font-size:28px">${esc(o.ap.trim()[0]||'?').toUpperCase()}</span>`}<h1 style="margin:0">${esc(o.ap)}</h1>${ehCriador(uid)?seloCriador():''}${seloPrimeiro(numPrimeiro(uid))}</div>${blocoPrimeiro(numPrimeiro(uid))}
   <div class="perfil-top">${fav?figHTML(fav):''}<div style="flex:1;min-width:260px"><div class="tiles">
    <div class="tile"><b>${N(p.fig||0)}</b><small class="basesm">de ${N(p.figTot||0)}</small><span>Figurinhas</span></div>
    <div class="tile"><b>${p.conq||0}</b><span>Conquistas</span></div>
@@ -4761,7 +4762,7 @@ function blocoBuscaPerfisDono(){
   const todos=Object.entries(RKU||{}).map(([uid,o])=>({uid, ap:o.ap||'Torcedor', nome:o.nome||'', cod:codTorcedor(uid), oc:!!o.oculto, foto:(o.pub||{}).foto||'', pts:o.pts||0}));
   setTimeout(()=>{ const i=$('#dnq'), out=$('#dnres'); if(!i) return;
     const mostra=()=>{ const q=nrm(i.value.trim()); const l=todos.filter(x=>!q||nrm(x.ap+' '+x.nome+' '+x.cod).includes(q)).sort((a,b)=>a.ap.localeCompare(b.ap,'pt')).slice(0,60);
-      out.innerHTML=l.length?l.map(x=>`<a class="trc-it" href="#torcedor-${x.cod}" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit">${x.foto?`<img src="${esc(x.foto)}" alt="" referrerpolicy="no-referrer" style="width:40px;height:40px;border-radius:50%;object-fit:cover">`:'<span class="torc-av" style="width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--soft)">★</span>'}<span><b>${esc(x.ap)}</b>${x.nome&&x.nome!==x.ap?` <small class="count">${esc(x.nome)}</small>`:''}<br><small class="count">${x.cod}${x.oc?' · perfil privado':''}</small></span></a>`).join(''):'<p class="count">Ninguém com esse nome.</p>'; };
+      out.innerHTML=l.length?l.map(x=>`<a class="trc-it" href="#torcedor-${x.cod}" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit">${x.foto?`<img src="${esc(fotoOk(x.foto))}" alt="" referrerpolicy="no-referrer" style="width:40px;height:40px;border-radius:50%;object-fit:cover">`:'<span class="torc-av" style="width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--soft)">★</span>'}<span><b>${esc(x.ap)}</b>${x.nome&&x.nome!==x.ap?` <small class="count">${esc(x.nome)}</small>`:''}<br><small class="count">${x.cod}${x.oc?' · perfil privado':''}</small></span></a>`).join(''):'<p class="count">Ninguém com esse nome.</p>'; };
     i.oninput=mostra; mostra(); });
   return `<details class="dono-ed" open><summary>✎ Buscar qualquer perfil pelo nome (só você vê, ${todos.length} torcedores)</summary><div class="dono"><input id="dnq" placeholder="Apelido, nome ou código" autocomplete="off" style="width:100%"><div id="dnres" class="trc-grid" style="margin-top:10px;max-height:420px;overflow:auto"></div></div></details>`;
 }
