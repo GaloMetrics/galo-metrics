@@ -41,6 +41,13 @@ service cloud.firestore {
       allow delete: if dono();
     }
     // Registro de uso anônimo: qualquer visitante (com ou sem login) cria; só o dono lê
+    // perguntas da busca (só o texto e o tipo de resposta), lidas pela rotina diária
+    match /perguntas/{id} {
+      allow create: if jsonAte(600);
+      allow read: if true;
+      allow update, delete: if dono();
+    }
+
     match /ev/{id} {
       allow create: if jsonAte(6000);
       allow read, delete: if dono();
