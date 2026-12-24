@@ -1,12 +1,183 @@
 {
  "dia": "2026-12-23",
- "total": 1,
+ "total": 21,
  "perguntas": [
   {
-   "q": "teste da rotina",
+   "q": "desempenho do Galo por região mineira",
+   "n": 2,
+   "resp": {
+    "rd:abertos": 2
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "regiões",
    "n": 1,
    "resp": {
     "": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "Coração de Jesus",
+   "n": 1,
+   "resp": {
+    "": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "Montes Claros",
+   "n": 1,
+   "resp": {
+    "jogos-loc": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "Oliveira",
+   "n": 1,
+   "resp": {
+    "@": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos na mesorregiao Triângulo Mineiro",
+   "n": 1,
+   "resp": {
+    "rd:abertos": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "Centro oeste de Minas",
+   "n": 1,
+   "resp": {
+    "rd:abertos": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos na mesorregiao Campo das Vertentes",
+   "n": 1,
+   "resp": {
+    "rd:abertos": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos em Pouso Alegre",
+   "n": 1,
+   "resp": {
+    "jogos-loc": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos na mesorregiao Vale do Rio Doce",
+   "n": 1,
+   "resp": {
+    "rd:abertos": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "Guapé",
+   "n": 1,
+   "resp": {
+    "": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos na mesorregiao Norte de Minas",
+   "n": 1,
+   "resp": {
+    "rd:abertos": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos na mesorregiao Central Mineira",
+   "n": 1,
+   "resp": {
+    "rd:abertos": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos na mesorregiao Noroeste de Minas",
+   "n": 1,
+   "resp": {
+    "rd:abertos": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos na mesorregiao Zona da Mata",
+   "n": 1,
+   "resp": {
+    "rd:abertos": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "Sul de Minas",
+   "n": 1,
+   "resp": {
+    "rd:abertos": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos na mesorregiao Metropolitana de Belo Horizonte",
+   "n": 1,
+   "resp": {
+    "rd:abertos": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos na mesorregiao Sul",
+   "n": 1,
+   "resp": {
+    "mm-sula": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos na mesorregiao Vale do Mucuri",
+   "n": 1,
+   "resp": {
+    "rd:abertos": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "Reinier",
+   "n": 1,
+   "resp": {
+    "@": 1
    },
    "bom": 0,
    "ruim": 0

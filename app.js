@@ -7184,7 +7184,7 @@ async function desenhaArteRegiao(s){ await carregaAbertos(); const r=respostaDir
     T(N(z.r.n)+(z.r.n===1?' jogo':' jogos'),cx+cw-74,cy,'osw',19,CINZA,'right'); T(aprov(z.r),cx+cw,cy,'osw',24,corA(z.a),'right'); });
   T('Aproveitamento por mesorregião do IBGE. Cada bolinha é uma cidade; o tamanho mostra o número de jogos.',P,A.BOT-6,'cas',18,CINZA,'left',W-2*P);
   return cv; }
-function rdAbertos(n){ n=String(n);
+function rdAbertos(n){ n=String(n); if(/^(?:as )?(?:mesor)?regi(?:ao|oes)(?: do galo)?(?: mineiras?| de minas)?$/.test(n.trim())) n='por regiao mineira';
   const alt=/\baltitude|altiplano|cidades? mais altas?|nivel do mar\b/.test(n), alturaJ=/\b(mais altos?|mais baixos?|altura)\b/.test(n)&&/\b(jogador|jogadores|atleta|atletas|elenco|goleiros?|zagueiros?|atacantes?|time)\b/.test(n);
   const reg=/\b(interior|mesorregiao|por regiao|por regioes|microrregiao|regiao|regioes|grande bh|rmbh|grande belo horizonte|grande sp|grande sao paulo|grande rio|zona da mata|triangulo|vale do|norte de minas|sul de minas|campo das vertentes|oeste de minas|central mineira|jequitinhonha|alto paranaiba|noroeste de minas)\b/.test(n)&&!/\b(no|na) (norte|nordeste|sul|sudeste|centro.?oeste)( do brasil)?$/.test(n)&&!/nasc|natura|natal\b/.test(n);
   if(!alt&&!alturaJ&&!reg) return null;
