@@ -1023,6 +1023,26 @@
    "link": "galometrics.com.br (menu Desafios, Voa, Galo!)",
    "tipo": "pontuação Voa, Galo! RAIZ pela base (fmPontua), pedido do dono",
    "pts": 5
+  },
+  {
+   "data": "2026-12-24",
+   "comment_id": "18176292235472612",
+   "usuario": "danielhenrique_722",
+   "pergunta": "Maycon",
+   "resposta_id": "18147319909618474",
+   "link": "galometrics.com.br (menu Desafios, Voa, Galo!)",
+   "pts": 39
+  },
+  {
+   "data": "2026-12-24",
+   "comment_id": "17956312023350456",
+   "usuario": "arthurmiguelmc",
+   "pergunta": "Falei Luan (Menino maluquinho)",
+   "resposta_id": "18104822723430094",
+   "link": "galometrics.com.br (menu Desafios, Voa, Galo!)",
+   "pts": 5,
+   "obs": "o mesmo comentário saiu 3 vezes (18033602141929812, 17982685566154505): respondido só o último; não responder os outros"
   }
- ]
+ ],
+ "voagalo_cruzeiro_dica": "Windsor: para pegar comentários novos sem cache, use date_from/date_to explícitos (ex.: 2026-12-23 a hoje) em vez de date_preset"
 }
