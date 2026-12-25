@@ -1,0 +1,11 @@
+{
+ "jogo": "quem",
+ "pergunta": "QUEM É?",
+ "jogador": "Luan",
+ "chutes": [
+  "Maicosuel",
+  "Dátolo",
+  "Fernandinho"
+ ],
+ "sem_resposta": true
+}
