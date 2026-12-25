@@ -1,0 +1,196 @@
+{
+ "dia": "2026-12-24",
+ "total": 43,
+ "perguntas": [
+  {
+   "q": "Esportivo",
+   "n": 1,
+   "resp": {
+    "@": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "Menor público do Galo no Brasileirão",
+   "n": 1,
+   "resp": {
+    "publico": 1
+   },
+   "bom": 0,
+   "ruim": 1
+  },
+  {
+   "q": "jogos na mesorregiao Vale do Rio Doce",
+   "n": 2,
+   "resp": {
+    "rd:abertos": 2
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "Sul de Minas",
+   "n": 2,
+   "resp": {
+    "rd:abertos": 2
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos na mesorregiao Zona da Mata",
+   "n": 2,
+   "resp": {
+    "rd:abertos": 2
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos na mesorregiao Campo das Vertentes",
+   "n": 2,
+   "resp": {
+    "rd:abertos": 2
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos na mesorregiao Triângulo Mineiro",
+   "n": 2,
+   "resp": {
+    "rd:abertos": 2
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos na mesorregiao Vale do Mucuri",
+   "n": 2,
+   "resp": {
+    "rd:abertos": 2
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "Coração de Jesus",
+   "n": 3,
+   "resp": {
+    "": 3
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos na mesorregiao Central Mineira",
+   "n": 2,
+   "resp": {
+    "rd:abertos": 2
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos na mesorregiao Noroeste de Minas",
+   "n": 2,
+   "resp": {
+    "rd:abertos": 2
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "Oliveira",
+   "n": 2,
+   "resp": {
+    "@": 2
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos na mesorregiao Metropolitana de Belo Horizonte",
+   "n": 2,
+   "resp": {
+    "rd:abertos": 2
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos em Pouso Alegre",
+   "n": 2,
+   "resp": {
+    "jogos-loc": 2
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "Centro oeste de Minas",
+   "n": 3,
+   "resp": {
+    "rd:abertos": 3
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "Guapé",
+   "n": 3,
+   "resp": {
+    "": 3
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "Reinier",
+   "n": 2,
+   "resp": {
+    "@": 2
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "regiões",
+   "n": 2,
+   "resp": {
+    "": 1,
+    "rd:abertos": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos na mesorregiao Sul",
+   "n": 2,
+   "resp": {
+    "mm-sula": 2
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "Montes Claros",
+   "n": 2,
+   "resp": {
+    "jogos-loc": 2
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "jogos na mesorregiao Norte de Minas",
+   "n": 2,
+   "resp": {
+    "rd:abertos": 2
+   },
+   "bom": 0,
+   "ruim": 0
+  }
+ ]
+}
