@@ -66,7 +66,7 @@
    "data": null,
    "formato": "carrossel história",
    "tema": "Galo x Iugoslávia 1968 (58 anos)",
-   "status": "rascunho: tirado de 22/12 19:30 para dar lugar às mais caras (decisão do dono); voltar com data nova quando abrir vaga",
+   "status": "agendado 2027-01-02 12:30 (era rascunho; vaga aberta em 25/12)",
    "buffer_post": "6b1eeb26cc218f1d97c20021",
    "obs": "no Buffer está para 22/12 19:30 (o Reel animado do mesmo tema saiu em 19/12)"
   },
@@ -626,6 +626,24 @@
    "arquivo": "assets/reels/galodle-02-2026-12-25.mp4",
    "sem_resposta": true,
    "resposta_para_legenda_de_amanha": "Guilherme Arana"
+  },
+  {
+   "data": "2026-12-26 10:00",
+   "formato": "reel desafio: Quem é?",
+   "tema": "Quem é? 02: LUAN; chutes Maicosuel, Dátolo, Fernandinho",
+   "status": "agendado",
+   "buffer_post": "6b2e5ed81190b2fe84930f33",
+   "arquivo": "assets/reels/quem-02-2026-12-26.mp4",
+   "sem_resposta": true,
+   "resposta_para_legenda_de_amanha": "Luan",
+   "obs": "legenda já traz 'Resposta do Galodle de ontem: Guilherme Arana'; a rotina de 26/12 confere se o Galodle de 25/12 saiu (senão, tirar a linha)"
+  },
+  {
+   "data": "2027-01-02 12:30",
+   "formato": "carrossel história",
+   "tema": "Galo x Iugoslávia 1968 (o dia em que o Galo virou Seleção)",
+   "status": "agendado (rascunho aprovado pelo dono, agendado em 25/12 no recesso)",
+   "buffer_post": "6b1eeb26cc218f1d97c20021"
   }
  ],
  "metricas": [
@@ -766,6 +784,55 @@
      "compartilhamentos": 0
     }
    }
+  },
+  {
+   "data": "2026-12-25",
+   "fonte": "Buffer list_posts includeMetrics",
+   "posts": {
+    "Torneio Aberto 1937 (6b27f10b)": {
+     "alcance": 26984,
+     "compartilhamentos": 403
+    },
+    "Viagens/Lua (6b282e91)": {
+     "alcance": 1444,
+     "compartilhamentos": 2
+    },
+    "Mais ou menos 02 (6b2bbd53)": {
+     "alcance": 1472,
+     "compartilhamentos": 2
+    },
+    "Voa, Galo! Cruzeiro (6b29765c)": {
+     "alcance": 1328,
+     "compartilhamentos": 2
+    },
+    "Contratações caras (6b2a80d2)": {
+     "alcance": 1290,
+     "compartilhamentos": 4
+    },
+    "Impostor 01 (6b27d351)": {
+     "alcance": 1198,
+     "compartilhamentos": 1
+    },
+    "Linha do tempo 01 (6b2a6ae4)": {
+     "alcance": 1162,
+     "compartilhamentos": 0
+    },
+    "Nova Lima (6b1eeb2f)": {
+     "alcance": 372,
+     "compartilhamentos": 0,
+     "seguidores": 2
+    },
+    "Escalação 01 (6b291932)": {
+     "alcance": 309,
+     "compartilhamentos": 0
+    },
+    "Sete Lagoas (6b2945c5)": {
+     "alcance": 177,
+     "compartilhamentos": 0,
+     "seguidores": 1
+    }
+   },
+   "leitura": "histórias animadas seguem muito acima (25 a 30 mil); desafios ficam em 1,1 a 1,5 mil; carrosséis de cidade abaixo de 400"
   }
  ],
  "execucoes": [
@@ -834,6 +901,15 @@
    "noticias": "1 busca, nada grande",
    "para_o_dono": "comentários de crítica à diretoria no post das contratações caras (brunopac_, carlosfirmolucas, marcogalo, dayrell.victor, marioromualdo): não respondidos, são opinião",
    "pendente": "carrossel Iugoslávia 1968 (6b1eeb26) entre 01 e 03/01; conferir episódio 3 após 28/12; Arena MRV em 05/01"
+  },
+  {
+   "data": "2026-12-25 09:13",
+   "modo": "RECESSO",
+   "decisao": "Reel Quem é? 02 (Luan, sem resposta) agendado para 26/12 10:00; carrossel Iugoslávia 1968 agendado para 02/01 12:30; 1 resposta (Matozinhos, link regioes); sem Stories nem post normal",
+   "motivo": "Buffer com 10 de 10 agendados agora (o Galodle sai hoje 10:00)",
+   "noticias": "1 busca, nada grande",
+   "para_o_dono": "eduardoestillac sugeriu Patos de Minas (sugestão, não pergunta); adriano_tucano elogiou a história do gelo; não respondidos",
+   "pendente": "conferir episódio 3 após 28/12; Arena MRV em 05/01; confirmar em 26/12 que o Galodle de 25/12 saiu"
   }
  ],
  "desafios_reels": {
@@ -847,7 +923,7 @@
    "Escalação",
    "Linha do tempo"
   ],
-  "ultimo": "Galodle",
+  "ultimo": "Quem é?",
   "quiz_ep_usados": [
    "ep01",
    "ep06"
@@ -972,6 +1048,16 @@
      "Elias",
      "Nacho Fernández",
      "Eduardo Sasha"
+    ]
+   },
+   {
+    "data": "2026-12-26",
+    "jogo": "Quem é?",
+    "nomes": [
+     "Luan",
+     "Maicosuel",
+     "Dátolo",
+     "Fernandinho"
     ]
    }
   ]
@@ -1129,6 +1215,14 @@
    "resposta_id": "17962022181337283",
    "link": "galometrics.com.br (menu Desafios, Voa, Galo!)",
    "pts": 13
+  },
+  {
+   "data": "2026-12-25",
+   "comment_id": "18665127121060577",
+   "usuario": "caiojuan_s",
+   "pergunta": "Próximo: Matozinhos (nem sei se já jogou aqui)",
+   "resposta_id": "18112821917571230",
+   "link": "galometrics.com.br/regioes"
   }
  ],
  "voagalo_cruzeiro_dica": "Windsor: para pegar comentários novos sem cache, use date_from/date_to explícitos (ex.: 2026-12-23 a hoje) em vez de date_preset"
