@@ -1,0 +1,33 @@
+{
+ "dia": "2026-12-25",
+ "total": 3,
+ "perguntas": [
+  {
+   "q": "vendas para a Europa",
+   "n": 1,
+   "resp": {
+    "rd:contr": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "Reinier",
+   "n": 1,
+   "resp": {
+    "@": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  },
+  {
+   "q": "Galo voa",
+   "n": 1,
+   "resp": {
+    "": 1
+   },
+   "bom": 0,
+   "ruim": 0
+  }
+ ]
+}
