@@ -1,0 +1,24 @@
+{
+ "jogo": "carreira",
+ "pergunta": "QUEM É O JOGADOR?",
+ "jogador": "Keno",
+ "intervalo": 2.5,
+ "dicas": [
+  [
+   "Posição",
+   "@posicao"
+  ],
+  [
+   "Gols por temporada",
+   "@grafico"
+  ],
+  [
+   "Também jogou no",
+   "@clubes2"
+  ],
+  [
+   "Estreou pelo Galo em",
+   "@estreia"
+  ]
+ ]
+}
