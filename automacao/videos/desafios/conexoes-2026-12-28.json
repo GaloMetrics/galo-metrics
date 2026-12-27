@@ -1,0 +1,15 @@
+{
+ "jogo": "conexoes",
+ "pergunta": "O QUE ELES TÊM EM COMUM?",
+ "timer": 5,
+ "grupos": [
+  {
+   "tema": "Estrearam pelo Galo em 2016",
+   "nomes": ["Fred", "Robinho", "Otero", "Clayton"]
+  },
+  {
+   "tema": "Estrearam pelo Galo em 2020",
+   "nomes": ["Savarino", "Allan", "Junior Alonso", "Hyoran"]
+  }
+ ]
+}
