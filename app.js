@@ -1735,7 +1735,7 @@ function fmCats(){ if(fmCats.c) return fmCats.c;
       const es=FM_ESTADIOS.find(([k])=>j.estadio===k); if(es&&!(es[0]==='Mineirão'&&a<1965)) put('es'+es[0]+(es[0]==='Mineirão'?Math.floor(a/10):''),'es',`Cite um jogador que fez gol pelo Galo ${es[1]}${es[0]==='Mineirão'?' '+decT(a):''}`,'gols',n);
       if(t.includes('falta')) put('falta','falta','Cite um jogador que fez gol de falta pelo Galo','gols',n);
       if(j.grupo==='Libertadores') put('libg','libg','Cite um jogador que fez gol pelo Galo na Libertadores','gols',n);
-      if(j.fase&&/final/i.test(j.fase)&&!/semi|quartas|oitavas/i.test(j.fase)) put('final','final','Cite um jogador que fez gol pelo Galo em jogo de final','gols',n);
+      if(ehFinal(j)) put('final','final','Cite um jogador que fez gol pelo Galo em jogo de final','gols',n);
     });
     FM_ICONES.forEach(ic=>{ if(P.includes(ic)) P.forEach(n=>{ if(n!==ic) put('co'+ic,'co',`Cite um jogador que jogou ao lado de ${nomeV(ic)} pelo Galo`,'jogos juntos',n); }); });
   });
