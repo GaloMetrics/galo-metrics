@@ -1,0 +1,19 @@
+{
+ "jogo": "impostor",
+ "pergunta": "QUEM CHEGOU A 100 JOGOS PELO GALO?",
+ "sub": "Tem 4 impostores no meio. Achou?",
+ "campo": "jogos",
+ "corte": 100,
+ "nomes": [
+  "Richarlyson",
+  "Rodrigo Battaglia",
+  "Douglas Santos",
+  "Adilson Warken",
+  "Renan Oliveira",
+  "Lyanco",
+  "Zé Luis",
+  "Carlos César",
+  "Nathan Silva",
+  "Natanael"
+ ]
+}
