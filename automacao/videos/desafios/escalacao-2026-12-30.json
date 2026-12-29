@@ -1,0 +1,22 @@
+{
+ "jogo": "escalacao",
+ "pergunta": "JOÃO LEITE NO GOL. E O RESTO?",
+ "contexto": [
+  "GALO CAMPEÃO DA CONMEBOL 1992",
+  "Galo 2 x 0 Olimpia, Mineirão, 16/09/1992"
+ ],
+ "tecnico": "Procópio Cardoso",
+ "jogadores": [
+  ["João Leite", 0.5, 1.0],
+  ["Alfinête", 0.92, 0.74],
+  ["Luis Eduardo", 0.64, 0.8],
+  ["Ryuller", 0.36, 0.8],
+  ["Paulo Roberto", 0.08, 0.74],
+  ["Éder Lopes", 0.5, 0.56],
+  ["Moacir", 0.24, 0.42],
+  ["Negrini", 0.76, 0.42],
+  ["Sérgio Araújo", 0.88, 0.1],
+  ["Ailton", 0.5, 0.04],
+  ["Claudinho", 0.12, 0.1]
+ ]
+}
