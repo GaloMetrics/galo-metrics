@@ -48,11 +48,11 @@
     "obs": "Buffer atualizou as métricas em 20/12 08:08 (Brasília)"
    },
    "collab": false,
-   "alcance": 6626,
+   "alcance": 6850,
    "compartilhamentos": 50,
    "seguidores": 6,
    "comentarios": 9,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-21 19:30",
@@ -76,11 +76,11 @@
    "tema": "Nova Lima",
    "status": "publicado (enviado na hora, pedido do dono)",
    "buffer_post": "6b1eeb2f4e5641fbccdd4979",
-   "alcance": 414,
+   "alcance": 418,
    "compartilhamentos": 0,
    "seguidores": 2,
    "comentarios": 1,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-27 12:30",
@@ -88,18 +88,23 @@
    "tema": "Mascotinhos 1976",
    "status": "publicado",
    "buffer_post": "6b1eeb38409ff9579889f847",
-   "alcance": 1205,
-   "compartilhamentos": 13,
-   "seguidores": 3,
-   "comentarios": 5,
-   "metricas_em": "2026-12-29"
+   "alcance": 1330,
+   "compartilhamentos": 20,
+   "seguidores": 4,
+   "comentarios": 10,
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-29 19:30",
    "formato": "carrossel história",
    "tema": "Galo x Brasil de Pelé 1969",
    "status": "agendado",
-   "buffer_post": "6b1eeb41bee0e9daaefaba49"
+   "buffer_post": "6b1eeb41bee0e9daaefaba49",
+   "alcance": 84,
+   "compartilhamentos": 13,
+   "seguidores": 0,
+   "comentarios": 0,
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-31 19:30",
@@ -157,12 +162,12 @@
    "tema": "Ferguson x Galo 1987 (e o PSV da tríplice coroa)",
    "status": "publicado",
    "buffer_post": "6b204fd9d6af270813110d7b",
-   "alcance": 5785,
-   "compartilhamentos": 378,
-   "comentarios": 18,
-   "metricas_em": "2026-12-29",
+   "alcance": 6531,
+   "compartilhamentos": 407,
+   "comentarios": 20,
+   "metricas_em": "2026-12-30",
    "publicado_em": "2026-12-26 12:33",
-   "seguidores": 30
+   "seguidores": 42
   },
   {
    "data": "2026-12-14 18:01",
@@ -202,11 +207,11 @@
    },
    "publicado_em": "2026-12-16 10:06",
    "collab": false,
-   "alcance": 2090,
+   "alcance": 2101,
    "compartilhamentos": 3,
    "seguidores": null,
    "comentarios": 0,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-17 10:00",
@@ -238,7 +243,7 @@
    "compartilhamentos": 1,
    "seguidores": null,
    "comentarios": 0,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-18 10:00",
@@ -270,7 +275,7 @@
    "compartilhamentos": 0,
    "seguidores": null,
    "comentarios": 1,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-19 10:00",
@@ -303,7 +308,7 @@
    "compartilhamentos": 0,
    "seguidores": null,
    "comentarios": 2,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-19 12:30",
@@ -328,11 +333,11 @@
     "alcance": 1295,
     "obs": "Buffer atualizou as métricas em 20/12 08:08 (Brasília)"
    },
-   "alcance": 1426,
+   "alcance": 1428,
    "compartilhamentos": 3,
    "seguidores": null,
    "comentarios": 0,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-20 10:00",
@@ -356,11 +361,11 @@
     "alcance": 335,
     "atualizado": "2026-12-21"
    },
-   "alcance": 490,
+   "alcance": 492,
    "compartilhamentos": 1,
    "seguidores": null,
    "comentarios": 0,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-20 12:30",
@@ -395,7 +400,7 @@
    "compartilhamentos": 20,
    "seguidores": null,
    "comentarios": 9,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-20 12:35",
@@ -430,7 +435,7 @@
    "compartilhamentos": 1,
    "seguidores": null,
    "comentarios": 1,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-27 19:00",
@@ -445,10 +450,11 @@
    "collab": false,
    "obs": "1971 incluído a pedido do dono em 19/12/2026. as fontes concordam no total de 10, mas não nos anos: UOL conta 1997 e não 1971; Wikipédia conta 1971 e não 1997; RSSSF dá 1994 ao Corinthians e 1995 ao Flamengo",
    "voz": "Marcelo (ElevenLabs, eleven_v4)",
-   "alcance": 11837,
-   "compartilhamentos": 285,
-   "comentarios": 86,
-   "metricas_em": "2026-12-29"
+   "alcance": 12634,
+   "compartilhamentos": 326,
+   "comentarios": 89,
+   "metricas_em": "2026-12-30",
+   "seguidores": null
   },
   {
    "data": "2026-12-19 16:38",
@@ -469,11 +475,11 @@
     "alcance": 25460,
     "obs": "Buffer atualizou as métricas em 20/12 08:08 (Brasília)"
    },
-   "alcance": 33169,
-   "compartilhamentos": 1159,
+   "alcance": 33807,
+   "compartilhamentos": 1178,
    "seguidores": null,
-   "comentarios": 31,
-   "metricas_em": "2026-12-27"
+   "comentarios": 32,
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-21 10:00",
@@ -488,11 +494,11 @@
    "obs": "13,8 s; conteúdo novo em vez do ex-impostor (Guilherme, Marques, Hulk, Éder e outros já usados na semana)",
    "buffer_asset": "6b27c7bf15ed6f0fc06cc3d1",
    "buffer_post": "6b27d351544619e1600c5050",
-   "alcance": 1229,
+   "alcance": 1234,
    "compartilhamentos": 1,
    "seguidores": null,
    "comentarios": 1,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-21 19:30",
@@ -509,11 +515,11 @@
    "buffer_asset": "6b27f0f24068b6b35bd3f1c5",
    "collab": false,
    "aprovado": "dono, 20/12/2026",
-   "alcance": 29612,
-   "compartilhamentos": 454,
+   "alcance": 30111,
+   "compartilhamentos": 457,
    "seguidores": null,
    "comentarios": 61,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-23",
@@ -527,11 +533,11 @@
    "no_final": "TkUSpPFOTZX6ZCteUJrU",
    "narrado": true,
    "voz": "Marcelo (ElevenLabs, eleven_v4)",
-   "alcance": 1573,
+   "alcance": 1580,
    "compartilhamentos": 2,
    "seguidores": null,
    "comentarios": 0,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-22 10:00",
@@ -546,11 +552,11 @@
    "narrado": false,
    "collab": false,
    "obs": "15,2 s; conteúdo novo em vez do ex-escalacao (final da Libertadores 2013, repetiria o Conexões de 20/12); Taffarel e Marques repetem (inevitável num time de 11)",
-   "alcance": 340,
+   "alcance": 342,
    "compartilhamentos": 0,
    "seguidores": null,
    "comentarios": 0,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-24 12:30",
@@ -559,11 +565,11 @@
    "status": "publicado",
    "buffer_post": "6b2945c59adc5e355801cd1b",
    "spec": "automacao/carrosseis/sete-lagoas.json",
-   "alcance": 335,
+   "alcance": 342,
    "compartilhamentos": 0,
    "seguidores": 3,
    "comentarios": 3,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-23 12:30",
@@ -574,11 +580,11 @@
    "spec": "automacao/videos/falamassa/cruzeiro.json",
    "buffer_post": "6b29765c559f09b033ccc4ac",
    "obs": "8 nomes escolhidos à mão; topo raiz = Euller (168 jogos, só 1 gol no Cruzeiro, 2005), pedido do dono: raro na animação mas conhecido, fim dos anos 90/início dos 2000; Palestra Itália contado como Cruzeiro",
-   "alcance": 1386,
+   "alcance": 1394,
    "compartilhamentos": 2,
    "seguidores": null,
    "comentarios": 16,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-23 10:00",
@@ -590,11 +596,11 @@
    "buffer_post": "6b2a6ae425c10d342eea66ff",
    "sem_resposta": false,
    "obs": "ex-linha não usado: repetia Reinaldo, Dario, 1971 e o Galo x Seleção de 1969 (carrossel de 29/12)",
-   "alcance": 1220,
+   "alcance": 1221,
    "compartilhamentos": 0,
    "seguidores": null,
    "comentarios": 0,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-22 11:42",
@@ -607,11 +613,11 @@
    "narrado": true,
    "collab": false,
    "obs": "ideia do dono; abertura com Júnior Santos (€7,6 mi, 2 gols); sem banco e Hulk; CTA 'você pagaria um real por esse time?'; pronúncia: Zaratcho e Cuêio no texto da voz; voz refeita com 'Cuêdjo' (pedido do dono) e jogos do Victor de volta no cartão (só saíram da narração); asset Buffer 6b2a84d6a79aa8ff24506943; legenda abre com a notícia do Juventude",
-   "alcance": 2447,
+   "alcance": 2480,
    "compartilhamentos": 4,
    "seguidores": null,
    "comentarios": 5,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-24 10:00",
@@ -624,11 +630,11 @@
    "buffer_post": "6b2bbd53b215087c462974bc",
    "sem_resposta": false,
    "obs": "ep02 a ep05 repetiam jogadores dos últimos 30 dias; Fred trocado por Paulinho (página do Fred mostra 2016 a 2026, conferir)",
-   "alcance": 1621,
+   "alcance": 1623,
    "compartilhamentos": 2,
    "seguidores": null,
    "comentarios": 0,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-28 19:30",
@@ -642,10 +648,11 @@
    "arquivo": "assets/reels/base/historia-gelo-1950.mp4 (base sem voz; o final fica no ElevenLabs, flow jhuzmqfW1bPeyK7q7p7w)",
    "buffer_post": "6b2bdbb205e4ac11750ab6dd",
    "duracao_s": 82.6,
-   "alcance": 1661,
-   "compartilhamentos": 11,
-   "comentarios": 4,
-   "metricas_em": "2026-12-29"
+   "alcance": 5064,
+   "compartilhamentos": 119,
+   "comentarios": 9,
+   "metricas_em": "2026-12-30",
+   "seguidores": null
   },
   {
    "data": "2027-01-04 19:30",
@@ -670,11 +677,11 @@
    "arquivo": "assets/reels/galodle-02-2026-12-25.mp4",
    "sem_resposta": true,
    "resposta_para_legenda_de_amanha": "Guilherme Arana",
-   "alcance": 689,
+   "alcance": 695,
    "compartilhamentos": 0,
    "seguidores": null,
    "comentarios": 3,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-26 10:00",
@@ -686,11 +693,12 @@
    "sem_resposta": true,
    "resposta_para_legenda_de_amanha": "Luan",
    "obs": "legenda já traz 'Resposta do Galodle de ontem: Guilherme Arana'; a rotina de 26/12 confere se o Galodle de 25/12 saiu (senão, tirar a linha)",
-   "alcance": 215,
+   "alcance": 223,
    "compartilhamentos": 0,
    "comentarios": 0,
-   "metricas_em": "2026-12-29",
-   "publicado_em": "2026-12-26 10:04"
+   "metricas_em": "2026-12-30",
+   "publicado_em": "2026-12-26 10:04",
+   "seguidores": null
   },
   {
    "data": "2027-01-02 12:30",
@@ -711,10 +719,11 @@
    "sem_resposta": false,
    "collab": false,
    "obs": "legenda traz 'Resposta do Quem é? de ontem: Luan'",
-   "alcance": 1119,
+   "alcance": 1127,
    "compartilhamentos": 0,
    "comentarios": 1,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30",
+   "seguidores": null
   },
   {
    "data": "2026-12-28 10:00",
@@ -729,10 +738,11 @@
    "narrado": false,
    "collab": false,
    "obs": "2 grupos, 18,3 s; Pela carreira 02 tinha resposta, então sem linha de resposta",
-   "alcance": 1148,
+   "alcance": 1191,
    "compartilhamentos": 0,
    "comentarios": 1,
-   "metricas_em": "2026-12-29"
+   "metricas_em": "2026-12-30",
+   "seguidores": null
   },
   {
    "data": "2026-12-29 10:00",
@@ -746,7 +756,12 @@
    "sem_resposta": false,
    "narrado": false,
    "collab": false,
-   "obs": "13,8 s; Conexões 02 tinha resposta, então sem linha de resposta"
+   "obs": "13,8 s; Conexões 02 tinha resposta, então sem linha de resposta",
+   "alcance": 384,
+   "compartilhamentos": 0,
+   "seguidores": null,
+   "comentarios": 0,
+   "metricas_em": "2026-12-30"
   },
   {
    "data": "2026-12-30 10:00",
@@ -761,6 +776,17 @@
    "narrado": false,
    "collab": false,
    "obs": "15,2 s; só João Leite repete dos últimos 30 dias (goleiro, gancho)"
+  },
+  {
+   "data": "2026-12-31 10:00",
+   "formato": "reel desafio: Linha do tempo",
+   "tema": "Linha do tempo 02: estreias de Cazares (2016, Schalke 0 x 3 Galo, Flórida), Gustavo Scarpa (2024, Galo 4 x 0 Democrata-GV, Arena MRV) e Igor Rabello (2019, Galo 5 x 0 Boa Esporte, Independência)",
+   "status": "agendado",
+   "arquivo": "assets/reels/linha-02-2026-12-31.mp4",
+   "spec": "automacao/videos/desafios/linha-2026-12-31.json",
+   "buffer_asset": "6b34f6ab35c3e84956541e4a",
+   "buffer_post": "6b34f6b52d966fc1e397830c",
+   "sem_resposta": false
   }
  ],
  "metricas": [
@@ -1289,6 +1315,17 @@
    "confirmado": "episódio 3 (Campeão do Gelo) saiu 28/12 19:34, alcance 1.661 até agora; Conexões 02 saiu 28/12; Impostor 02 hoje 10:00; ep. 4 (04/01), Iugoslávia (02/01) e Hulk x CR7 (31/12) seguem agendados",
    "para_o_dono": "post média de público 2006: mais críticas à SAF e à Arena (ricardolanza, digotog, eduardomachado.costa, nerium_0004) e provocações (geraldodr10, sergio.brandao.503, gabrielmarcoscustodio sobre 1937, renato_zf 'time de vice'); geovanepassos17 perguntou sobre o gol de calcanhar do Galvão (site não detalha lances); a2bs sugeriu Tia Célia e Tia Terezinha no Mascotinhos e lembrou médias altas em 1980/83/85/86/87",
    "pendente": "30/12: comparar alcance dos Reels de desafio x outros posts e sem_resposta x com resposta (vai no resumo de 05/01); Arena MRV em 05/01"
+  },
+  {
+   "data": "2026-12-30 09:13",
+   "modo": "RECESSO",
+   "decisao": "Reel Linha do tempo 02 (estreias Cazares, Scarpa, Rabello) agendado para 31/12 10:00; métricas atualizadas (30 posts, 16/12 a 30/12); nenhuma resposta a comentário (nenhuma pergunta que o site responda; Voa, Galo! Cruzeiro sem comentário novo); sem Stories nem post normal",
+   "buffer": "5 agendados + 1 rascunho (Arena MRV)",
+   "noticias": "1 busca, nada grande; próximo jogo 06/01 (Minas do Sul, Mineiro)",
+   "confirmado": "Escalação 02 sai hoje 10:00; carrossel Galo x Brasil de Pelé saiu 29/12 19:33 (alcance 84 nas primeiras horas); Hulk x CR7 (31/12), Iugoslávia (02/01) e ep. 4 (04/01) seguem agendados, sem erro",
+   "comparacao_30_12": "Reels de desafio (14, de 16/12 a 29/12): alcance médio 889, 0,6 comentário por Reel. Outros posts sem teste (14): alcance médio cerca de 7.400 (mediana cerca de 1.900), puxado pelos animados narrados (Iugoslávia 33.807, Torneio Aberto 30.111, média de público 12.634). Sem resposta (3): alcance 531, 1,7 comentário; com resposta (9): alcance 892, 0,4 comentário. Ou seja: sem resposta puxa mais comentário e menos alcance. Vai no resumo de 05/01.",
+   "para_o_dono": "post média de público 2006: muitos relatos de quem foi aos jogos da Série B e mais críticas à SAF e à Arena (ricardolanza, digotog, beckhauserfotografia); provocações (renato_zf 'time de vice', deftonesjbtjr, jmendescantor, meno.tzh); viniciuseustaquiobh contou que entrou em campo como mascotinho em 1993; wjose77 lembrou Galo x Coritiba e Galo x América-RN",
+   "pendente": "Arena MRV em 05/01; resumo do recesso em 05/01"
   }
  ],
  "desafios_reels": {
@@ -1302,7 +1339,7 @@
    "Escalação",
    "Linha do tempo"
   ],
-  "ultimo": "Escalação",
+  "ultimo": "Linha do tempo",
   "quiz_ep_usados": [
    "ep01",
    "ep06"
@@ -1492,6 +1529,15 @@
      "Ailton",
      "Claudinho",
      "Procópio Cardoso"
+    ]
+   },
+   {
+    "data": "2026-12-31",
+    "jogo": "Linha do tempo",
+    "nomes": [
+     "Juan Cazares",
+     "Gustavo Scarpa",
+     "Igor Rabello"
     ]
    }
   ]
