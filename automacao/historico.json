@@ -787,6 +787,15 @@
    "buffer_asset": "6b34f6ab35c3e84956541e4a",
    "buffer_post": "6b34f6b52d966fc1e397830c",
    "sem_resposta": false
+  },
+  {
+   "data": "2027-01-01 10:00",
+   "formato": "reel desafio: Mais ou menos",
+   "tema": "Quiz 07 (Mais ou menos 03): Renaldo 79 x Gérson 92 gols; estreia Jair 2019 x Rubens 2021; final Éder Luis 43 x Marquinhos 45 gols",
+   "arquivo": "assets/reels/quiz-ep07-2027-01-01.mp4",
+   "status": "agendado",
+   "buffer_id": "6b3647eb6fcef7f14c84694c",
+   "sem_resposta": false
   }
  ],
  "metricas": [
@@ -1198,6 +1207,216 @@
      "seguidores": 6
     }
    }
+  },
+  {
+   "data": "2026-12-31",
+   "fonte": "Buffer list_posts includeMetrics (sent 17/12 a 31/12)",
+   "posts": {
+    "Galodle: quem é o jogador do Galo? 🐓🟩🟨   (6b22813b)": {
+     "alcance": 719,
+     "compartilhamentos": 1,
+     "comentarios": 0,
+     "seguidores": null
+    },
+    "Os artilheiros do Galo na Libertadores 🏆 (6b1ee505)": {
+     "alcance": 6958,
+     "compartilhamentos": 50,
+     "comentarios": 9,
+     "seguidores": 6
+    },
+    "Quem é o ídolo? Comenta o nome 👇🐓  Três  (6b23d2f2)": {
+     "alcance": 419,
+     "compartilhamentos": 0,
+     "comentarios": 1,
+     "seguidores": null
+    },
+    "Quem é o jogador? Comenta o nome 👇🐓  São (6b2524b5)": {
+     "alcance": 675,
+     "compartilhamentos": 0,
+     "comentarios": 2,
+     "seguidores": null
+    },
+    "Há 55 anos, o Maracanã viu o Galo ser ca (6b2524b5)": {
+     "alcance": 1432,
+     "compartilhamentos": 3,
+     "comentarios": 0,
+     "seguidores": null
+    },
+    "Há 58 anos, o Galo virou a Seleção Brasi (6b26dd27)": {
+     "alcance": 33942,
+     "compartilhamentos": 1181,
+     "comentarios": 33,
+     "seguidores": null
+    },
+    "O que Jô, Bernard, Pierre e Josué têm em (6b26d96a)": {
+     "alcance": 497,
+     "compartilhamentos": 1,
+     "comentarios": 0,
+     "seguidores": null
+    },
+    " (6b281c6b)": {
+     "alcance": 121,
+     "compartilhamentos": null,
+     "comentarios": null,
+     "seguidores": null
+    },
+    "Só um clube teve mais artilharias do Bra (6b26d96a)": {
+     "alcance": 2107,
+     "compartilhamentos": 20,
+     "comentarios": 9,
+     "seguidores": null
+    },
+    "Só um clube teve mais artilharias do Bra (6b26d96b)": {
+     "alcance": 1456,
+     "compartilhamentos": 1,
+     "comentarios": 1,
+     "seguidores": null
+    },
+    "Desempenho do Galo por região mineira. 🔺 (6b281b53)": {
+     "alcance": 4541,
+     "compartilhamentos": 2,
+     "comentarios": 4,
+     "seguidores": 22
+    },
+    "Quem NÃO chegou a 200 jogos pelo Galo? C (6b27d351)": {
+     "alcance": 1236,
+     "compartilhamentos": 1,
+     "comentarios": 1,
+     "seguidores": null
+    },
+    " (6b296806)": {
+     "alcance": 68,
+     "compartilhamentos": null,
+     "comentarios": null,
+     "seguidores": null
+    },
+    "Raio-x: o Galo em Nova Lima 📍  95 jogos  (6b1eeb2f)": {
+     "alcance": 419,
+     "compartilhamentos": 0,
+     "comentarios": 1,
+     "seguidores": 2
+    },
+    "O Galo quase foi campeão carioca. É isso (6b27f10b)": {
+     "alcance": 30410,
+     "compartilhamentos": 464,
+     "comentarios": 63,
+     "seguidores": null
+    },
+    " (6b29f1a6)": {
+     "alcance": 92,
+     "compartilhamentos": null,
+     "comentarios": null,
+     "seguidores": null
+    },
+    "Taffarel no gol. E o resto do time? Come (6b291932)": {
+     "alcance": 343,
+     "compartilhamentos": 0,
+     "comentarios": 0,
+     "seguidores": null
+    },
+    "O Júnior Santos acabou de fechar com o J (6b2a80d2)": {
+     "alcance": 2535,
+     "compartilhamentos": 4,
+     "comentarios": 5,
+     "seguidores": null
+    },
+    "Onde entra o Neto Berola? Comenta 1, 2 o (6b2a6ae4)": {
+     "alcance": 1225,
+     "compartilhamentos": 0,
+     "comentarios": 0,
+     "seguidores": null
+    },
+    "Cite um jogador que fez gol no Cruzeiro  (6b29765c)": {
+     "alcance": 1396,
+     "compartilhamentos": 2,
+     "comentarios": 16,
+     "seguidores": null
+    },
+    "O Galo já viajou até a Lua. Mais de 8 ve (6b282e91)": {
+     "alcance": 1582,
+     "compartilhamentos": 2,
+     "comentarios": 0,
+     "seguidores": null
+    },
+    "Paulinho ou Ricardo Oliveira: quem fez m (6b2bbd53)": {
+     "alcance": 1628,
+     "compartilhamentos": 2,
+     "comentarios": 0,
+     "seguidores": null
+    },
+    "Raio-x: o Galo em Sete Lagoas 📍  104 jog (6b2945c5)": {
+     "alcance": 346,
+     "compartilhamentos": 0,
+     "comentarios": 3,
+     "seguidores": 3
+    },
+    "Galodle de Natal: quem é o jogador do Ga (6b2d0dc1)": {
+     "alcance": 697,
+     "compartilhamentos": 0,
+     "comentarios": 3,
+     "seguidores": null
+    },
+    "Quem é o jogador do Galo? Comenta o nome (6b2e5ed8)": {
+     "alcance": 224,
+     "compartilhamentos": 0,
+     "comentarios": 0,
+     "seguidores": null
+    },
+    "A primeira taça de Sir Alex Ferguson no  (6b204fd9)": {
+     "alcance": 6857,
+     "compartilhamentos": 434,
+     "comentarios": 23,
+     "seguidores": 45
+    },
+    "Em qual dica você acertou? Responde com  (6b2fb0ac)": {
+     "alcance": 1129,
+     "compartilhamentos": 0,
+     "comentarios": 1,
+     "seguidores": null
+    },
+    "Sabe as crianças que entram em campo de  (6b1eeb38)": {
+     "alcance": 1374,
+     "compartilhamentos": 22,
+     "comentarios": 10,
+     "seguidores": 4
+    },
+    "Nem na Série B a torcida do Galo perdeu  (6b26d96b)": {
+     "alcance": 13195,
+     "compartilhamentos": 334,
+     "comentarios": 91,
+     "seguidores": null
+    },
+    "Fred, Robinho, Otero e Clayton: o que el (6b31026d)": {
+     "alcance": 1206,
+     "compartilhamentos": 0,
+     "comentarios": 1,
+     "seguidores": null
+    },
+    "Em 1950, o Galo jogou na neve da Europa  (6b2bdbb2)": {
+     "alcance": 5449,
+     "compartilhamentos": 144,
+     "comentarios": 9,
+     "seguidores": null
+    },
+    "Quem NÃO chegou a 100 jogos pelo Galo? C (6b32539b)": {
+     "alcance": 478,
+     "compartilhamentos": 1,
+     "comentarios": 0,
+     "seguidores": null
+    },
+    "Galo 2 x 1 Brasil de Pelé 🐓⚽  3 de setem (6b1eeb41)": {
+     "alcance": 126,
+     "compartilhamentos": 14,
+     "comentarios": 0,
+     "seguidores": 0
+    },
+    "João Leite no gol. E o resto do time? Co (6b33a506)": {
+     "alcance": 368,
+     "compartilhamentos": 0,
+     "comentarios": 1,
+     "seguidores": null
+    }
+   }
   }
  ],
  "execucoes": [
@@ -1326,6 +1545,16 @@
    "comparacao_30_12": "Reels de desafio (14, de 16/12 a 29/12): alcance médio 889, 0,6 comentário por Reel. Outros posts sem teste (14): alcance médio cerca de 7.400 (mediana cerca de 1.900), puxado pelos animados narrados (Iugoslávia 33.807, Torneio Aberto 30.111, média de público 12.634). Sem resposta (3): alcance 531, 1,7 comentário; com resposta (9): alcance 892, 0,4 comentário. Ou seja: sem resposta puxa mais comentário e menos alcance. Vai no resumo de 05/01.",
    "para_o_dono": "post média de público 2006: muitos relatos de quem foi aos jogos da Série B e mais críticas à SAF e à Arena (ricardolanza, digotog, beckhauserfotografia); provocações (renato_zf 'time de vice', deftonesjbtjr, jmendescantor, meno.tzh); viniciuseustaquiobh contou que entrou em campo como mascotinho em 1993; wjose77 lembrou Galo x Coritiba e Galo x América-RN",
    "pendente": "Arena MRV em 05/01; resumo do recesso em 05/01"
+  },
+  {
+   "data": "2026-12-31 09:13",
+   "modo": "RECESSO",
+   "decisao": "Reel Mais ou menos 03 (Quiz 07: Renaldo x Gérson, Jair x Rubens, Éder Luis x Marquinhos) agendado para 01/01 10:00; métricas atualizadas (17/12 a 31/12); 1 resposta a comentário (Ronaldo Drumond, link jogador/ronaldo); Voa, Galo! Cruzeiro sem comentário novo; sem Stories nem post normal",
+   "buffer": "5 agendados + 1 rascunho (Arena MRV)",
+   "noticias": "1 busca, nada grande; próximo jogo 06/01 (Mineiro)",
+   "confirmado": "Linha do tempo 02 hoje 10:00; Hulk x CR7 hoje 19:30; Iugoslávia (02/01) e ep. 4 (04/01) seguem agendados, sem erro. Carrossel Galo x Brasil de Pelé (29/12) com alcance baixo (126), mesmo tema do ep. 4",
+   "para_o_dono": "comentários sem resposta: torcedores lembrando jogos da Série B (marcio_roberto_galo, perninha_mdd, adriano.paes.12, allancarvalho1980 guarda o ingresso da final); podcastdogalo comentou a Escalação 1992; provocações (deftonesjbtjr, jmendescantor); crítica à SAF (beckhauserfotografia)",
+   "pendente": "Arena MRV em 05/01; resumo do recesso em 05/01"
   }
  ],
  "desafios_reels": {
@@ -1339,10 +1568,11 @@
    "Escalação",
    "Linha do tempo"
   ],
-  "ultimo": "Linha do tempo",
+  "ultimo": "Mais ou menos",
   "quiz_ep_usados": [
    "ep01",
-   "ep06"
+   "ep06",
+   "ep07"
   ],
   "exemplos_usados": [
    "ex-carreira"
@@ -1539,6 +1769,18 @@
      "Gustavo Scarpa",
      "Igor Rabello"
     ]
+   },
+   {
+    "data": "2027-01-01",
+    "jogo": "Mais ou menos",
+    "nomes": [
+     "Renaldo",
+     "Gérson",
+     "Jair",
+     "Rubens",
+     "Éder Luis",
+     "Marquinhos"
+    ]
    }
   ]
  },
@@ -1703,6 +1945,14 @@
    "pergunta": "Próximo: Matozinhos (nem sei se já jogou aqui)",
    "resposta_id": "18112821917571230",
    "link": "galometrics.com.br/regioes"
+  },
+  {
+   "data": "2026-12-31",
+   "comment_id": "18122079494042207",
+   "usuario": "pereiradanilootaviano",
+   "pergunta": "Ronaldo Drumond? (Reel Iugoslávia 1968)",
+   "resposta_id": "18005279847061817",
+   "link": "galometrics.com.br/jogador/ronaldo"
   }
  ],
  "voagalo_cruzeiro_dica": "Windsor: para pegar comentários novos sem cache, use date_from/date_to explícitos (ex.: 2026-12-23 a hoje) em vez de date_preset"
