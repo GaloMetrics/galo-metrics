@@ -3117,7 +3117,7 @@ function parsePer(q0){ let ambL=null; let q=nrm(q0||''), de=null, ate=null, txt=
     if(loc&&ultK&&L.cid[ultK]&&L.pais[ultK]&&(loc===L.cid[ultK].v||loc===L.pais[ultK].v)) ambP={cid:L.cid[ultK], pais:L.pais[ultK], sel:loc===L.pais[ultK].v?'pais':'cid', qCid:'jogos na cidade de '+ultK, qPais:'jogos no pais '+ultK}; }
   return {per:(de||ate||grupo||loc||mando)?{de,ate,grupo,loc,mando,txt}:null, amb:ambL, ambP, limpo:q.replace(/\s+/g,' ').trim()}; }
 /* Nomes em inglês, siglas e "país X" na busca: france -> França (o país), psg -> Paris Saint-Germain */
-const APELIDOS_BUSCA=[[/\bfrance\b/g,'franca','franca'],[/\bpsg\b/g,'paris saint germain'],[/\bgermany\b/g,'alemanha','alemanha'],[/\bspain\b/g,'espanha','espanha'],[/\bitaly\b/g,'italia','italia'],[/\bengland\b/g,'inglaterra','inglaterra'],[/\b(?:netherlands|holland)\b/g,'holanda','holanda'],[/\bswitzerland\b/g,'suica','suica'],[/\bbelgium\b/g,'belgica','belgica'],[/\bjapan\b/g,'japao','japao'],[/\b(?:usa|united states)\b/g,'estados unidos','estados unidos']];
+const APELIDOS_BUSCA=[[/\bkung guiducci gomes\b/g,'kung'],[/\bfrance\b/g,'franca','franca'],[/\bpsg\b/g,'paris saint germain'],[/\bgermany\b/g,'alemanha','alemanha'],[/\bspain\b/g,'espanha','espanha'],[/\bitaly\b/g,'italia','italia'],[/\bengland\b/g,'inglaterra','inglaterra'],[/\b(?:netherlands|holland)\b/g,'holanda','holanda'],[/\bswitzerland\b/g,'suica','suica'],[/\bbelgium\b/g,'belgica','belgica'],[/\bjapan\b/g,'japao','japao'],[/\b(?:usa|united states)\b/g,'estados unidos','estados unidos']];
 let PREF_PAIS=null;
 function apelidoBusca(q){ let t=nrm(q); const t0=t; PREF_PAIS=null;
   for(const [r,s,pp] of APELIDOS_BUSCA){ r.lastIndex=0; if(r.test(t)){ r.lastIndex=0; t=t.replace(r,s); if(pp) PREF_PAIS=pp; } r.lastIndex=0; }
