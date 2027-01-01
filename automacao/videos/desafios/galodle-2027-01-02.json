@@ -1,0 +1,12 @@
+{
+ "jogo": "galodle",
+ "pergunta": "QUEM É O JOGADOR?",
+ "resposta": "VELLOSO",
+ "chutes": [
+  "LINCOLN",
+  "MARINHO",
+  "RONILDO"
+ ],
+ "nome_exibido": "Velloso",
+ "sem_resposta": true
+}
