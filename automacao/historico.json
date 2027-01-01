@@ -796,6 +796,19 @@
    "status": "agendado",
    "buffer_id": "6b3647eb6fcef7f14c84694c",
    "sem_resposta": false
+  },
+  {
+   "data": "2027-01-02 10:00",
+   "formato": "reel desafio: Galodle",
+   "tema": "Galodle 03: VELLOSO (goleiro, 1999 a 2004); chutes Lincoln, Marinho, Ronildo",
+   "status": "agendado",
+   "arquivo": "assets/reels/galodle-03-2027-01-02.mp4",
+   "spec": "automacao/videos/desafios/galodle-2027-01-02.json",
+   "buffer_asset": "6b37992e72f9a1108d011ba9",
+   "buffer_post": "6b37993a57624d7ef7b8b6ea",
+   "sem_resposta": true,
+   "resposta_para_legenda_de_amanha": "Velloso",
+   "collab": false
   }
  ],
  "metricas": [
@@ -1417,6 +1430,198 @@
      "seguidores": null
     }
    }
+  },
+  {
+   "data": "2027-01-01",
+   "fonte": "Buffer list_posts includeMetrics (sent 18/12 a 31/12)",
+   "posts": {
+    "Cazares, Scarpa ou Igor Rabello: quem es (6b34f6b5)": {
+     "alcance": 320,
+     "compartilhamentos": 0,
+     "comentarios": 0,
+     "seguidores": null
+    },
+    "João Leite no gol. E o resto do time? Co (6b33a506)": {
+     "alcance": 483,
+     "compartilhamentos": 0,
+     "comentarios": 1,
+     "seguidores": null
+    },
+    "Quem NÃO chegou a 100 jogos pelo Galo? C (6b32539b)": {
+     "alcance": 489,
+     "compartilhamentos": 1,
+     "comentarios": 0,
+     "seguidores": null
+    },
+    "Fred, Robinho, Otero e Clayton: o que el (6b31026d)": {
+     "alcance": 1217,
+     "compartilhamentos": 0,
+     "comentarios": 1,
+     "seguidores": null
+    },
+    "Em qual dica você acertou? Responde com  (6b2fb0ac)": {
+     "alcance": 1129,
+     "compartilhamentos": 0,
+     "comentarios": 1,
+     "seguidores": null
+    },
+    "Quem é o jogador do Galo? Comenta o nome (6b2e5ed8)": {
+     "alcance": 225,
+     "compartilhamentos": 0,
+     "comentarios": 0,
+     "seguidores": null
+    },
+    "Galodle de Natal: quem é o jogador do Ga (6b2d0dc1)": {
+     "alcance": 699,
+     "compartilhamentos": 0,
+     "comentarios": 3,
+     "seguidores": null
+    },
+    "Em 1950, o Galo jogou na neve da Europa  (6b2bdbb2)": {
+     "alcance": 5593,
+     "compartilhamentos": 152,
+     "comentarios": 9,
+     "seguidores": null
+    },
+    "Paulinho ou Ricardo Oliveira: quem fez m (6b2bbd53)": {
+     "alcance": 1628,
+     "compartilhamentos": 2,
+     "comentarios": 0,
+     "seguidores": null
+    },
+    "O Júnior Santos acabou de fechar com o J (6b2a80d2)": {
+     "alcance": 2552,
+     "compartilhamentos": 4,
+     "comentarios": 5,
+     "seguidores": null
+    },
+    "Onde entra o Neto Berola? Comenta 1, 2 o (6b2a6ae4)": {
+     "alcance": 1225,
+     "compartilhamentos": 0,
+     "comentarios": 0,
+     "seguidores": null
+    },
+    "Cite um jogador que fez gol no Cruzeiro  (6b29765c)": {
+     "alcance": 1398,
+     "compartilhamentos": 2,
+     "comentarios": 16,
+     "seguidores": null
+    },
+    "Raio-x: o Galo em Sete Lagoas 📍\n\n104 jog (6b2945c5)": {
+     "alcance": 348,
+     "compartilhamentos": 0,
+     "comentarios": 3,
+     "seguidores": 3
+    },
+    "Taffarel no gol. E o resto do time? Come (6b291932)": {
+     "alcance": 344,
+     "compartilhamentos": 0,
+     "comentarios": 0,
+     "seguidores": null
+    },
+    "O Galo já viajou até a Lua. Mais de 8 ve (6b282e91)": {
+     "alcance": 1582,
+     "compartilhamentos": 2,
+     "comentarios": 0,
+     "seguidores": null
+    },
+    "Desempenho do Galo por região mineira. 🔺 (6b281b53)": {
+     "alcance": 4541,
+     "compartilhamentos": 2,
+     "comentarios": 4,
+     "seguidores": 22
+    },
+    "O Galo quase foi campeão carioca. É isso (6b27f10b)": {
+     "alcance": 30823,
+     "compartilhamentos": 465,
+     "comentarios": 63,
+     "seguidores": null
+    },
+    "Quem NÃO chegou a 200 jogos pelo Galo? C (6b27d351)": {
+     "alcance": 1240,
+     "compartilhamentos": 1,
+     "comentarios": 1,
+     "seguidores": null
+    },
+    "Há 58 anos, o Galo virou a Seleção Brasi (6b26dd27)": {
+     "alcance": 34051,
+     "compartilhamentos": 1184,
+     "comentarios": 34,
+     "seguidores": null
+    },
+    "Só um clube teve mais artilharias do Bra (6b26d96b)": {
+     "alcance": 1456,
+     "compartilhamentos": 1,
+     "comentarios": 1,
+     "seguidores": null
+    },
+    "Nem na Série B a torcida do Galo perdeu  (6b26d96b)": {
+     "alcance": 13390,
+     "compartilhamentos": 334,
+     "comentarios": 94,
+     "seguidores": null
+    },
+    "O que Jô, Bernard, Pierre e Josué têm em (6b26d96a)": {
+     "alcance": 497,
+     "compartilhamentos": 1,
+     "comentarios": 0,
+     "seguidores": null
+    },
+    "Só um clube teve mais artilharias do Bra (6b26d96a)": {
+     "alcance": 2107,
+     "compartilhamentos": 20,
+     "comentarios": 9,
+     "seguidores": null
+    },
+    "Quem é o jogador? Comenta o nome 👇🐓\n\nSão (6b2524b5)": {
+     "alcance": 676,
+     "compartilhamentos": 0,
+     "comentarios": 2,
+     "seguidores": null
+    },
+    "Há 55 anos, o Maracanã viu o Galo ser ca (6b2524b5)": {
+     "alcance": 1438,
+     "compartilhamentos": 3,
+     "comentarios": 0,
+     "seguidores": null
+    },
+    "Quem é o ídolo? Comenta o nome 👇🐓\n\nTrês  (6b23d2f2)": {
+     "alcance": 419,
+     "compartilhamentos": 0,
+     "comentarios": 1,
+     "seguidores": null
+    },
+    "A primeira taça de Sir Alex Ferguson no  (6b204fd9)": {
+     "alcance": 7067,
+     "compartilhamentos": 458,
+     "comentarios": 23,
+     "seguidores": 45
+    },
+    "Galo 2 x 1 Brasil de Pelé 🐓⚽\n\n3 de setem (6b1eeb41)": {
+     "alcance": 148,
+     "compartilhamentos": 14,
+     "comentarios": 0,
+     "seguidores": 0
+    },
+    "Sabe as crianças que entram em campo de  (6b1eeb38)": {
+     "alcance": 1610,
+     "compartilhamentos": 28,
+     "comentarios": 11,
+     "seguidores": 6
+    },
+    "Raio-x: o Galo em Nova Lima 📍\n\n95 jogos  (6b1eeb2f)": {
+     "alcance": 423,
+     "compartilhamentos": 0,
+     "comentarios": 1,
+     "seguidores": 2
+    },
+    "Toda semana, um jogador do Galo que teve (6b1ee501)": {
+     "alcance": 155,
+     "compartilhamentos": 0,
+     "comentarios": 0,
+     "seguidores": 0
+    }
+   }
   }
  ],
  "execucoes": [
@@ -1555,6 +1760,16 @@
    "confirmado": "Linha do tempo 02 hoje 10:00; Hulk x CR7 hoje 19:30; Iugoslávia (02/01) e ep. 4 (04/01) seguem agendados, sem erro. Carrossel Galo x Brasil de Pelé (29/12) com alcance baixo (126), mesmo tema do ep. 4",
    "para_o_dono": "comentários sem resposta: torcedores lembrando jogos da Série B (marcio_roberto_galo, perninha_mdd, adriano.paes.12, allancarvalho1980 guarda o ingresso da final); podcastdogalo comentou a Escalação 1992; provocações (deftonesjbtjr, jmendescantor); crítica à SAF (beckhauserfotografia)",
    "pendente": "Arena MRV em 05/01; resumo do recesso em 05/01"
+  },
+  {
+   "data": "2027-01-01 09:13",
+   "modo": "RECESSO",
+   "decisao": "Reel Galodle 03 (Velloso, sem resposta) agendado para 02/01 10:00; métricas atualizadas (18/12 a 31/12); nenhum comentário com dúvida para responder; Voa, Galo! Cruzeiro sem comentário novo; sem Stories nem post normal",
+   "buffer": "4 agendados + 1 rascunho (Arena MRV)",
+   "noticias": "1 busca, nada grande; próximo jogo 06/01 (Mineiro)",
+   "confirmado": "Hulk x CR7 saiu 31/12 19:30 sem erro; Mais ou menos 03 hoje 10:00, Iugoslávia 02/01 12:30 e ep. 4 04/01 19:30 seguem agendados",
+   "para_o_dono": "Hulk x CR7 rendeu muita discussão: _jaopredo_ contesta a conta (diz que CR7 fez 47 gols e 7 assistências em 2021 e que só contaram meia temporada); vários comentários 'CR7 no Brasil faria 60, 80, 100'; torcedores lembrando a Série B e o show da Beth Carvalho (allancarvalho1980, wellerson.fonseca, pabloroberto.moreira); podcastdogalo na Escalação 1992; lobatobreno elogiou o pioneirismo",
+   "pendente": "Arena MRV em 05/01; resumo do recesso em 05/01"
   }
  ],
  "desafios_reels": {
@@ -1568,7 +1783,7 @@
    "Escalação",
    "Linha do tempo"
   ],
-  "ultimo": "Mais ou menos",
+  "ultimo": "Galodle",
   "quiz_ep_usados": [
    "ep01",
    "ep06",
@@ -1780,6 +1995,16 @@
      "Rubens",
      "Éder Luis",
      "Marquinhos"
+    ]
+   },
+   {
+    "data": "2027-01-02",
+    "jogo": "Galodle",
+    "nomes": [
+     "Velloso",
+     "Lincoln",
+     "Marinho",
+     "Ronildo"
     ]
    }
   ]
