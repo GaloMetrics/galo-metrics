@@ -3,7 +3,7 @@
 > Arquivo estatístico do Clube Atlético Mineiro (o Galo): todos os jogos desde 1908, com placar, gols, escalações, artilheiros, técnicos e o retrospecto contra cada adversário. Site em português, feito por torcedores.
 
 Como os números são contados: a base é jogo a jogo (cada gol e cada escalação vêm de um jogo registrado). Para os maiores artilheiros, o site mostra a contagem aceita pelo clube e pela imprensa quando ela existe. Gols contra e jogos de times de transição (Sub-23, Galo B) não entram. Fontes: O Canto do Galo, RSSSF Brasil, Futebol80, Enciclopédia Galo Digital, ogol, Transfermarkt e pesquisa própria.
-Atualizado em 16/12/2026.
+Atualizado em 01/01/2027.
 
 ## Páginas principais
 - [Início](https://galometrics.com.br/): resumo da história do Galo em números
