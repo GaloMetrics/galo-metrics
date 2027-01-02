@@ -1,0 +1,11 @@
+{
+ "jogo": "quem",
+ "pergunta": "QUEM É?",
+ "jogador": "Rafael Carioca",
+ "chutes": [
+  "Otamendi",
+  "Carlos Alberto",
+  "Diego Souza"
+ ],
+ "sem_resposta": true
+}
